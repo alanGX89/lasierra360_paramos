@@ -1,7 +1,5 @@
 html[data-app-profile="mapas"] .sidebar-notif-actions,
 html[data-app-profile="mapas"] .sidebar-quick-nav,
-html[data-app-profile="mapas"] .sidebar-logo,
-html[data-app-profile="mapas"] .login-header img,
 html[data-app-profile="mapas"] [data-seccion="mapas-monitoreo"],
 html[data-app-profile="mapas"] [onclick*="activarModoOrden"],
 html[data-app-profile="mapas"] #panel-seleccion-oa { display: none !important; }
