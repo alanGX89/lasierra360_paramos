@@ -732,6 +732,7 @@ window.MapasModule = (function() {
             });
             actualizarHtmlVistaLotesEditor(); // para el editor
             actualizarHtmlPanelVisor();       // para el visor
+            _renderizarGruposLotesPanel();    // checkboxes de Bloques en el panel Capas
 
             if(lotesFetch.length > 0) {
                 mapInstance.fitBounds(mainLotesLayer.getBounds(), { padding: [40, 40] });
@@ -769,6 +770,7 @@ window.MapasModule = (function() {
         }
         _guardarLotesOcultos(ocultos);
         actualizarHtmlVistaLotesEditor();
+        _renderizarGruposLotesPanel();
     }
     function toggleVisibilidadGrupo(grupoId, mostrar) {
         const ocultos = _leerLotesOcultos();
@@ -782,6 +784,43 @@ window.MapasModule = (function() {
         });
         _guardarLotesOcultos(ocultos);
         actualizarHtmlVistaLotesEditor();
+        _renderizarGruposLotesPanel();
+    }
+
+    /** Oculta o muestra TODOS los polígonos de lotes de una vez (panel Capas del visor) */
+    function toggleCapaLotes(visible) {
+        if (!mapInstance || !mainLotesLayer) return;
+        if (visible) { if (!mapInstance.hasLayer(mainLotesLayer)) mapInstance.addLayer(mainLotesLayer); }
+        else { if (mapInstance.hasLayer(mainLotesLayer)) mapInstance.removeLayer(mainLotesLayer); }
+    }
+
+    /** Lista de Bloques con su propio checkbox ocultar/mostrar, para el panel Capas del visor */
+    function _renderizarGruposLotesPanel() {
+        const cont = document.getElementById('mapas-lotes-grupos-lista');
+        if (!cont) return;
+        const grupos = new Map();
+        lotesArr.forEach(l => {
+            const key = l.grupo_id || null;
+            if (key === null) return; // "Sin bloque" no se lista individualmente aquí
+            if (!grupos.has(key)) grupos.set(key, { nombre: l.bloque || ('Bloque ' + key), color: l.grupo_color || '#94a3b8', lotes: [] });
+            grupos.get(key).lotes.push(l);
+        });
+        if (grupos.size === 0) {
+            cont.innerHTML = '<p class="mapas-capas-nota">No hay lotes agrupados en Bloques todavía.</p>';
+            return;
+        }
+        cont.innerHTML = '';
+        [...grupos.entries()].sort((a, b) => a[1].nombre.localeCompare(b[1].nombre)).forEach(([grupoId, grupo]) => {
+            const todosOcultos = grupo.lotes.every(l => loteEstaOculto(l.id));
+            const label = document.createElement('label');
+            label.style.cssText = 'display:flex;align-items:center;gap:7px;';
+            label.innerHTML = `
+                <input type="checkbox" ${todosOcultos ? '' : 'checked'}
+                       onchange="window.MapasModule.toggleVisibilidadGrupo(${grupoId}, this.checked)">
+                <span class="grupo-lotes-swatch" style="background:${grupo.color};display:inline-block;width:10px;height:10px;border-radius:3px;"></span>
+                ${grupo.nombre} <span style="color:#94a3b8;font-size:11px;">(${grupo.lotes.length})</span>`;
+            cont.appendChild(label);
+        });
     }
 
     function dibujarPoligonoYVincular(lote) {
@@ -2137,6 +2176,7 @@ window.MapasModule = (function() {
         toggleEdicionVertices,
         toggleVisibilidadLote,
         toggleVisibilidadGrupo,
+        toggleCapaLotes,
         loteEstaOculto,
         abrirEditorColorLote,
         cerrarEditorColorLote,

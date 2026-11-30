@@ -97,6 +97,21 @@
             </div>
         </div>
 
+        <div class="seccion panel-section colapsada" data-seccion="mapas-lotes">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-draw-polygon"></i>
+                <span>Lotes</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+                <label><input type="checkbox" id="mapas-cap-lotes-todos" checked onchange="window.MapasModule.toggleCapaLotes(this.checked)"> Mostrar todos los lotes</label>
+                <div id="mapas-lotes-grupos-lista" class="mapas-teselas-lista" aria-label="Bloques de lotes" style="margin-top:6px;">
+                    <p class="mapas-capas-nota" role="status">Cargando bloques…</p>
+                </div>
+                <p class="mapas-capas-nota">Desmarca "Mostrar todos los lotes" para ocultar todos los polígonos de una vez, o desmarca un Bloque específico para ocultar solo esos.</p>
+            </div>
+        </div>
+
         <div class="seccion panel-section colapsada" data-seccion="mapas-ortofotos">
             <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
                 <i class="fas fa-camera"></i>
