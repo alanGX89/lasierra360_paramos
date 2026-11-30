@@ -831,7 +831,7 @@ window.MapasModule = (function() {
         let localStyles = {
             color: lote.color || '#2e7d32',
             fillColor: lote.color_relleno || lote.colorRelleno || '#0f172a',
-            fillOpacity: lote.opacidad !== undefined ? lote.opacidad : 0.35,
+            fillOpacity: lote.opacidad !== undefined ? lote.opacidad : 0,
             weight: lote.grosor || 2
         };
 
@@ -1129,7 +1129,7 @@ window.MapasModule = (function() {
             if (!swatch) return;
             const borde = cb?.value || '#c62828';
             const relleno = cr?.value || '#2e7d32';
-            const op = parseInt(document.getElementById('opacidad')?.value || 30) / 100;
+            const op = parseInt(document.getElementById('opacidad')?.value || 0) / 100;
             swatch.style.borderColor = borde;
             swatch.style.background = relleno;
             swatch.style.opacity = 0.4 + op * 0.6;
@@ -1177,7 +1177,7 @@ window.MapasModule = (function() {
             grupo_id,
             color:        document.getElementById('color-borde')?.value || '#2e7d32',
             color_relleno:document.getElementById('color-relleno')?.value || '#0f172a',
-            opacidad:     parseFloat((document.getElementById('opacidad')?.value || 30) / 100),
+            opacidad:     parseFloat((document.getElementById('opacidad')?.value || 0) / 100),
             grosor:       parseInt(document.getElementById('grosor')?.value || 2),
             coordenadas,
             geometria:    { type: "Polygon", coordinates: [fc] },
@@ -1387,7 +1387,7 @@ window.MapasModule = (function() {
 
         const colorBorde = lote.color || '#2e7d32';
         const colorRelleno = lote.color_relleno || '#0f172a';
-        const opacidadPct = Math.round((lote.opacidad !== undefined ? lote.opacidad : 0.35) * 100);
+        const opacidadPct = Math.round((lote.opacidad !== undefined ? lote.opacidad : 0) * 100);
         const sinRelleno = opacidadPct === 0;
 
         const modal = document.createElement('div');
