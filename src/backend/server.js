@@ -613,7 +613,10 @@ app.delete('/api/mapas/proyectos/:id', requireMapEditor, async (req, res) => {
 app.get('/api/mapas/proyectos/:proyectoId/lotes', requireAuth, async (req, res) => {
     try {
         const result = await db.query(
-            'SELECT * FROM lotes_mapa WHERE proyecto_id = $1 AND activo ORDER BY id',
+            `SELECT lm.*, gl.nombre AS bloque, gl.color AS grupo_color
+             FROM lotes_mapa lm
+             LEFT JOIN grupos_lotes gl ON gl.id = lm.grupo_id
+             WHERE lm.proyecto_id = $1 AND lm.activo ORDER BY lm.id`,
             [req.params.proyectoId]
         );
 
@@ -702,7 +705,7 @@ app.post('/api/mapas/proyectos/:proyectoId/lotes', requireMapEditor, async (req,
  */
 app.put('/api/mapas/lotes/:id', requireMapEditor, async (req, res) => {
     try {
-        const { nombre, coordenadas, color, color_relleno, opacidad, grosor, geometria, metadatos, grupo_id } = req.body;
+        const { nombre, coordenadas, color, color_relleno, opacidad, grosor, geometria, metadatos, grupo_id, area_ha } = req.body;
 
         await db.query(`
             UPDATE lotes_mapa SET
@@ -714,8 +717,9 @@ app.put('/api/mapas/lotes/:id', requireMapEditor, async (req, res) => {
                 opacidad      = COALESCE($6, opacidad),
                 grosor        = COALESCE($7, grosor),
                 metadatos     = CASE WHEN $8::text IS NOT NULL THEN $8::jsonb ELSE metadatos END,
-                geometria     = CASE WHEN $9::text IS NOT NULL THEN $9::jsonb ELSE geometria END
-            WHERE id = $10
+                geometria     = CASE WHEN $9::text IS NOT NULL THEN $9::jsonb ELSE geometria END,
+                area_ha       = COALESCE($10, area_ha)
+            WHERE id = $11
         `, [
             nombre || null,
             grupo_id !== undefined ? grupo_id : null,
@@ -726,6 +730,7 @@ app.put('/api/mapas/lotes/:id', requireMapEditor, async (req, res) => {
             grosor || null,
             metadatos ? JSON.stringify(metadatos) : null,
             geometria ? JSON.stringify(geometria) : null,
+            Number.isFinite(parseFloat(area_ha)) ? parseFloat(area_ha) : null,
             req.params.id
         ]);
 

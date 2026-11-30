@@ -3,15 +3,12 @@
  * RUTAS: MAPAS DE LOTES - ERP LaSierra360
  * ═══════════════════════════════════════════════════════════════════════════════
  *
- * Endpoints para proyectos cartográficos y lotes dibujados:
+ * El CRUD de proyectos y lotes (GET/POST/PUT/DELETE) vive en server.js, no aquí
+ * — ver el comentario junto a la sección "GET /api/mapas/lotes/todos" más abajo.
+ * Este archivo cubre lo demás: sync móvil, técnicos, importación de PDF/PNG/
+ * GeoTIFF georreferenciados y el registro de teselas.
  *
- *   GET  /api/mapas/proyectos/:id          - Obtener proyecto por ID
- *   GET  /api/mapas/proyectos/:id/lotes    - Listar lotes de un proyecto
- *   POST /api/mapas/proyectos/:id/lotes    - Crear lote en un proyecto
- *   PUT  /api/mapas/lotes/:id              - Actualizar lote existente
- *   DELETE /api/mapas/lotes/:id            - Eliminar lote
- *
- * @version 1.0.0
+ * @version 1.1.0
  */
 
 const express = require('express');
@@ -58,174 +55,12 @@ const router = express.Router();
 // Todas las rutas de mapas requieren autenticación
 router.use(requireAuth);
 
-// ─── GET /api/mapas/proyectos/:id ─────────────────────────────────────────────
-// Devuelve la información del proyecto cartográfico
-router.get('/proyectos/:id', async (req, res) => {
-    try {
-        const { id } = req.params;
-        const result = await db.query(
-            'SELECT id, nombre, descripcion, archivo_svg, activo, created_at FROM proyectos_mapa WHERE id = $1',
-            [id]
-        );
-
-        if (result.rows.length === 0) {
-            return res.status(404).json({ success: false, message: 'Proyecto no encontrado' });
-        }
-
-        res.json(result.rows[0]);
-    } catch (err) {
-        console.error('[mapasRoutes] GET proyectos/:id error:', err.message);
-        res.status(500).json({ success: false, message: 'Error al obtener proyecto' });
-    }
-});
-
-// ─── GET /api/mapas/proyectos/:id/lotes ───────────────────────────────────────
-// Devuelve todos los lotes de un proyecto
-router.get('/proyectos/:id/lotes', async (req, res) => {
-    try {
-        const { id } = req.params;
-        const result = await db.query(
-            `SELECT
-                lm.id, lm.proyecto_id, lm.nombre, lm.coordenadas,
-                lm.color, lm.color_relleno, lm.opacidad,
-                COALESCE(lm.grosor, 2)      AS grosor,
-                COALESCE(lm.metadatos, '{}') AS metadatos,
-                lm.grupo_id, gl.nombre AS bloque, gl.color AS grupo_color,
-                lm.created_at
-             FROM lotes_mapa lm
-             LEFT JOIN grupos_lotes gl ON gl.id = lm.grupo_id
-             WHERE lm.proyecto_id = $1 AND lm.activo
-             ORDER BY lm.id ASC`,
-            [id]
-        );
-
-        res.json(result.rows);
-    } catch (err) {
-        console.error('[mapasRoutes] GET proyectos/:id/lotes error:', err.message);
-        res.status(500).json({ success: false, message: 'Error al obtener lotes' });
-    }
-});
-
-// ─── POST /api/mapas/proyectos/:id/lotes ──────────────────────────────────────
-// Crea un nuevo lote en el proyecto
-router.post('/proyectos/:id/lotes', async (req, res) => {
-    try {
-        const { id } = req.params;
-        const {
-            nombre,
-            coordenadas,
-            color = '#c62828',
-            color_relleno = '#0f172a',
-            opacidad = 0.35,
-            grosor = 2,
-            metadatos = {},
-            grupo_id = null
-        } = req.body;
-
-        if (!nombre || !coordenadas) {
-            return res.status(400).json({
-                success: false,
-                message: 'nombre y coordenadas son requeridos'
-            });
-        }
-
-        const result = await db.query(
-            `INSERT INTO lotes_mapa
-                (proyecto_id, nombre, coordenadas, color, color_relleno, opacidad, grosor, metadatos, grupo_id)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-             RETURNING id, proyecto_id, nombre, coordenadas, color, color_relleno, opacidad, grosor, metadatos, grupo_id`,
-            [id, nombre, JSON.stringify(coordenadas), color, color_relleno, opacidad, grosor, JSON.stringify(metadatos), grupo_id]
-        );
-
-        // El frontend espera { id, ... } directamente (no anidado en data)
-        res.status(201).json({ success: true, id: result.rows[0].id, ...result.rows[0] });
-    } catch (err) {
-        console.error('[mapasRoutes] POST proyectos/:id/lotes error:', err.message);
-        res.status(500).json({ success: false, message: 'Error al crear lote' });
-    }
-});
-
-// ─── PUT /api/mapas/lotes/:id ─────────────────────────────────────────────────
-// Actualiza un lote existente (coordenadas, estilo o metadatos)
-router.put('/lotes/:id', async (req, res) => {
-    try {
-        const { id } = req.params;
-        const {
-            nombre,
-            coordenadas,
-            color,
-            color_relleno,
-            opacidad,
-            grosor,
-            metadatos,
-            grupo_id
-        } = req.body;
-
-        // Construir SET dinámico solo con los campos enviados
-        const campos = [];
-        const valores = [];
-        let idx = 1;
-
-        if (nombre       !== undefined) { campos.push(`nombre = $${idx++}`);        valores.push(nombre); }
-        if (coordenadas  !== undefined) { campos.push(`coordenadas = $${idx++}`);   valores.push(JSON.stringify(coordenadas)); }
-        if (color        !== undefined) { campos.push(`color = $${idx++}`);          valores.push(color); }
-        if (color_relleno!== undefined) { campos.push(`color_relleno = $${idx++}`); valores.push(color_relleno); }
-        if (opacidad     !== undefined) { campos.push(`opacidad = $${idx++}`);       valores.push(opacidad); }
-        if (grosor       !== undefined) { campos.push(`grosor = $${idx++}`);         valores.push(grosor); }
-        if (metadatos    !== undefined) { campos.push(`metadatos = $${idx++}`);      valores.push(JSON.stringify(metadatos)); }
-        if (grupo_id     !== undefined) { campos.push(`grupo_id = $${idx++}`);       valores.push(grupo_id); }
-
-        if (campos.length === 0) {
-            return res.status(400).json({ success: false, message: 'No hay campos para actualizar' });
-        }
-
-        campos.push(`updated_at = NOW()`);
-        valores.push(id);
-
-        const result = await db.query(
-            `UPDATE lotes_mapa SET ${campos.join(', ')} WHERE id = $${idx} RETURNING *`,
-            valores
-        );
-
-        if (result.rows.length === 0) {
-            return res.status(404).json({ success: false, message: 'Lote no encontrado' });
-        }
-
-        res.json({ success: true, data: result.rows[0] });
-    } catch (err) {
-        console.error('[mapasRoutes] PUT lotes/:id error:', err.message);
-        res.status(500).json({ success: false, message: 'Error al actualizar lote' });
-    }
-});
-
-// ─── DELETE /api/mapas/lotes/:id ──────────────────────────────────────────────
-// Baja lógica del lote (conserva historial de órdenes y siembras)
-router.delete('/lotes/:id', async (req, res) => {
-    try {
-        if (!tienePermiso(req.session.rol, PERMISOS.MAPAS_EDITAR)) {
-            return res.status(403).json({ success: false, message: 'No tiene permisos para editar mapas.' });
-        }
-        const { id } = req.params;
-        const result = await db.query(
-            `UPDATE lotes_mapa SET activo = FALSE, baja_por = $2, baja_en = NOW(), updated_at = NOW()
-              WHERE id = $1 AND activo RETURNING id, nombre`,
-            [id, req.session.userId]
-        );
-
-        if (result.rows.length === 0) {
-            return res.status(404).json({ success: false, message: 'Lote no encontrado o ya dado de baja' });
-        }
-        await db.query(
-            `INSERT INTO lotes_mapa_auditoria (lote_id, nombre, accion, usuario_id) VALUES ($1, $2, 'baja', $3)`,
-            [result.rows[0].id, result.rows[0].nombre, req.session.userId]
-        );
-
-        res.json({ success: true, id: result.rows[0].id });
-    } catch (err) {
-        console.error('[mapasRoutes] DELETE lotes/:id error:', err.message);
-        res.status(500).json({ success: false, message: 'Error al eliminar lote' });
-    }
-});
+// El CRUD de /proyectos/:id, /proyectos/:id/lotes (GET/POST) y /lotes/:id
+// (PUT/DELETE) vive exclusivamente en server.js: esas rutas se registran ahí
+// de forma síncrona, antes de que este router se monte en /api/mapas, así que
+// Express siempre las resuelve con el handler de server.js. Una versión de
+// estos mismos endpoints existió antes aquí; era código muerto (nunca se
+// ejecutaba) y se quitó para no tentar a editarla pensando que está viva.
 
 // ─── GET /api/mapas/lotes/todos ───────────────────────────────────────────────
 // Para la app móvil Flutter: devuelve TODOS los lotes de todos los proyectos.

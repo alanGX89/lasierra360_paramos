@@ -39,7 +39,7 @@ window.MapasModule = (function() {
 
     // Estado del editor
     let areaCalculadaHa = 0;   // área del polígono en curso (hectáreas)
-    let capsEnEdicion = {};   // { loteId: layer } — capas con edición activa de vértices
+    let capasEnEdicion = {};   // { loteId: layer } — capas con edición activa de vértices
 
     // Estado de selección de Orden de Aplicación
     let enModoOrden = false;
@@ -1301,7 +1301,7 @@ window.MapasModule = (function() {
                 const res = await fetch(`/api/mapas/lotes/${loteId}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ coordenadas, geometria, metadatos })
+                    body: JSON.stringify({ coordenadas, geometria, metadatos, area_ha })
                 });
                 if(!res.ok) throw new Error('Error al guardar edición');
                 // Actualizar el área en memoria
@@ -1314,8 +1314,23 @@ window.MapasModule = (function() {
                 if(window.showToast) window.showToast('Error al guardar edición: ' + e.message, 'error');
             }
         } else {
-            // Activar edición de vértices
-            capa.pm.enable({ allowSelfIntersection: false });
+            // Mover vértices cambia forma y hectáreas de forma permanente, y puede
+            // afectar mapas de aplicación, siembras y reportes ya registrados.
+            const ok = await confirmarModal({
+                titulo: 'Editar vértices del lote',
+                subtitulo: 'Cambia la geometría de forma permanente',
+                icono: 'fa-draw-polygon',
+                tono: 'ambar',
+                mensaje: 'Al mover los vértices cambian la forma y las hectáreas del lote de forma <strong>permanente</strong>. Esto puede afectar mapas de aplicación, siembras y reportes ya registrados con el polígono actual.',
+                textoOk: 'Sí, editar vértices'
+            });
+            if (!ok) return;
+
+            // false bloqueaba no solo crear un cruce nuevo, sino también ENTRAR en modo
+            // edición cuando el polígono ya venía autointersectado — justo el caso que
+            // se necesita poder corregir. La restricción al dibujar (aplicacion-mapa.js)
+            // no se toca.
+            capa.pm.enable({ allowSelfIntersection: true });
             capasEnEdicion[loteId] = capa;
             if(window.showToast) window.showToast('Edición activada — arrastra los vértices. Haz clic en ✏ para guardar.', 'info');
         }
