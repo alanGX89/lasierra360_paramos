@@ -1,5 +1,9 @@
 html[data-app-profile="mapas"] .sidebar-notif-actions,
 html[data-app-profile="mapas"] .sidebar-quick-nav,
 html[data-app-profile="mapas"] [data-seccion="mapas-monitoreo"],
+html[data-app-profile="mapas"] [data-seccion="mapas-ndvi"],
+html[data-app-profile="mapas"] [data-seccion="mapas-cultivo-rgb"],
+html[data-app-profile="mapas"] [data-seccion="mapas-hidrografia"],
+html[data-app-profile="mapas"] [data-seccion="mapas-riesgos-inra"],
 html[data-app-profile="mapas"] [onclick*="activarModoOrden"],
 html[data-app-profile="mapas"] #panel-seleccion-oa { display: none !important; }
