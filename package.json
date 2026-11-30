@@ -4,7 +4,7 @@
   "description": "Sistema de Órdenes de Aplicación Agrícola con Mapas Interactivos",
   "main": "index.js",
   "scripts": {
-    "test:agroparamo": "node --test tests/deployment-access.unit.cjs tests/agroparamo-deploy.unit.cjs",
+    "test:agroparamo": "node --test tests/deployment-access.unit.cjs tests/agroparamo-deploy.unit.cjs tests/agroparamo-migrations.unit.cjs",
     "start": "node --env-file=.env index.js",
     "dev": "node --watch --env-file=.env index.js",
     "server": "node --env-file=.env src/backend/server.js",
@@ -54,6 +54,7 @@
     "npm": ">=8.0.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
     "jest": "^30.3.0",
     "supertest": "^7.2.2"
   },

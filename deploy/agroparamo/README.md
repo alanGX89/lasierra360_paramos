@@ -90,6 +90,24 @@ arreglarla sin comprobar primero si contienen datos.
 
 ## 3. DNS y Nginx
 
+### Si el primer arranque falló en la migración 018
+
+El error `relation "ordenes_carga" does not exist` se corrige con el
+prerrequisito `017_prerrequisitos_app.sql`. Para recuperar la base parcialmente
+inicializada, desde la carpeta del repositorio:
+
+```bash
+git pull --ff-only origin main
+bash deploy/agroparamo/recuperar-db.sh
+bash deploy/agroparamo/desplegar.sh
+```
+
+La recuperación hace un respaldo privado, crea la tabla faltante y continúa
+desde 018. No vuelve a ejecutar 001 (que contiene instrucciones destructivas),
+no borra volúmenes y se niega a actuar si la aplicación ya está funcionando o
+la inicialización ya está marcada como completa. Si falla, conserva el error
+y revisa la salida antes de continuar.
+
 Crea un registro DNS `A` para `agroparamo.hswaretecnologia.com` apuntando a la
 IPv4 pública del VPS. Si existe un registro `AAAA`, también debe apuntar al VPS
 correcto o eliminarse si no utilizas IPv6.
