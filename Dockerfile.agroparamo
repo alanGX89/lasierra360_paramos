@@ -1,0 +1,27 @@
+FROM node:24-bookworm-slim
+
+# Importación PDF georreferenciada y preparación de rásteres.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-venv python3-gdal gdal-bin ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m venv --system-site-packages /opt/geo \
+    && /opt/geo/bin/pip install --no-cache-dir pymupdf==1.28.2
+ENV PATH="/opt/geo/bin:$PATH"
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+# Copia explícita: no incluye .env, música, documentos ni datos de otras fincas.
+COPY index.js ./
+COPY src ./src
+COPY public ./public
+COPY scripts ./scripts
+COPY database/postgresql ./database/postgresql
+RUN mkdir -p public/uploads uploads/rasters uploads/tiles uploads/geojson \
+    src/modules/mapas/mapa-interactivo/public/img \
+    && chown -R node:node /app
+USER node
+ENV NODE_ENV=production PORT=3000
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
+    CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "index.js"]

@@ -1,0 +1,2 @@
+deploy/agroparamo/*.sh text eol=lf
+Dockerfile.agroparamo text eol=lf

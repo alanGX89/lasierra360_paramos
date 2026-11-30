@@ -104,3 +104,5 @@ uploads/rasters/
 uploads/riesgos_inra/
 
 .tmp/
+.env.agroparamo
+.env.agroparamo

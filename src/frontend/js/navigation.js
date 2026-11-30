@@ -575,7 +575,7 @@ async function initNavigation() {
         const savedView   = normalizarVistaLegacy(localStorage.getItem('currentView'));
         const allowedViews = getAllowedViewsForRole(currentUser.rol);
 
-        let initialView = 'dashboard';
+        let initialView = window.APP_DEPLOYMENT?.mapsOnly ? 'mapas' : 'dashboard';
         const candidate = hashView || savedView;
         if (candidate && allowedViews.has(candidate)) {
             initialView = candidate;
@@ -631,6 +631,13 @@ const VISTAS_DESDE_BOTONES = {
 };
 
 function getAllowedViewsForRole(rol) {
+    if (window.APP_DEPLOYMENT?.mapsOnly) {
+        const permisos = currentUser?.permisos || [];
+        return new Set([
+            ...(permisos.includes('mapas:ver') ? ['mapas'] : []),
+            ...(permisos.includes('mapas:editar') ? ['mapas-editor'] : [])
+        ]);
+    }
     const menus = MENUS_POR_ROL[rol] || [];
     const views = new Set(VISTAS_DESDE_BOTONES[rol] || []);
 
@@ -661,7 +668,10 @@ function renderSidebar() {
     }
 
     console.log('renderSidebar: Rol del usuario:', currentUser?.rol);
-    const menus = MENUS_POR_ROL[currentUser?.rol] || [];
+    const menus = window.APP_DEPLOYMENT?.mapsOnly
+        ? [...getAllowedViewsForRole(currentUser?.rol)].map(view => ({
+            id: view, view, icon: 'fas fa-map', label: view === 'mapas' ? 'Ver Mapas' : 'Editor de Lotes'
+        })) : MENUS_POR_ROL[currentUser?.rol] || [];
     console.log('renderSidebar: Menus cargados:', menus.length);
 
     sidebar.innerHTML = `
@@ -669,8 +679,8 @@ function renderSidebar() {
         <div class="sidebar-header">
             <img src="/public/assets/images/lasierra360-icono.png" alt="LaSierra360" class="sidebar-logo" onerror="this.style.display='none'">
             <div class="sidebar-brand">
-                <h1>LaSierra<b>360</b></h1>
-                <span>Sistema ERP Agrícola</span>
+                <h1>${window.APP_DEPLOYMENT?.mapsOnly ? 'Agro<b>Paramo</b>' : 'LaSierra<b>360</b>'}</h1>
+                <span>${window.APP_DEPLOYMENT?.mapsOnly ? 'Mapas de Lotes' : 'Sistema ERP Agrícola'}</span>
             </div>
         </div>
 
@@ -833,6 +843,10 @@ function renderMenuItem(menu) {
  * (después de guardar, abrir un detalle, etc.) siempre cargan de nuevo.
  */
 async function navigateTo(view, opciones = {}) {
+    if (window.APP_DEPLOYMENT?.mapsOnly && !getAllowedViewsForRole(currentUser?.rol).has(view)) {
+        view = 'mapas';
+        if (!getAllowedViewsForRole(currentUser?.rol).has(view)) return;
+    }
     // Un segundo toque en el módulo abierto no debe reiniciar su pantalla o formulario.
     if (opciones.reusar && view === currentView && (_vistaCargadaOk || _vistaPendiente === view)) {
         registrarDiagnosticoVista('navegacion-repetida-omitida', { destino: view });
@@ -1144,6 +1158,7 @@ function toggleMobileMenu() {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 async function loadBadges() {
+    if (window.APP_DEPLOYMENT?.mapsOnly) return;
     try {
         // Cargar contadores según el rol. Las órdenes ya no esperan aprobación gerencial,
         // así que solo Mayerly tiene pendientes que atender.
@@ -1216,6 +1231,7 @@ function updateBadges() {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 function startBadgePolling() {
+    if (window.APP_DEPLOYMENT?.mapsOnly) return;
     if (badgePollingInterval) clearInterval(badgePollingInterval);
     badgePollingInterval = setInterval(async () => {
         const prevBadges = { ...badges };
@@ -1246,6 +1262,7 @@ function stopBadgePolling() {
 }
 
 async function refreshNotifications() {
+    if (window.APP_DEPLOYMENT?.mapsOnly) return;
     const btn = document.getElementById('btn-refresh-notif');
     if (btn) {
         btn.classList.add('spinning');

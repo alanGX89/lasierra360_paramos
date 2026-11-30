@@ -151,6 +151,7 @@ const PERMISOS_POR_ROL = {
      * SYSADMIN — Administrador del Sistema
      */
     [ROLES.SYSADMIN]: [
+        ...(require('./deployment').mapsOnly ? [PERMISOS.MAPAS_VER, PERMISOS.MAPAS_EDITAR, PERMISOS.MAPAS_CREAR] : []),
         PERMISOS.USUARIOS_VER,
         PERMISOS.USUARIOS_CREAR,
         PERMISOS.USUARIOS_EDITAR,

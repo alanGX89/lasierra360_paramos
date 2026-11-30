@@ -4,6 +4,7 @@
   "description": "Sistema de Órdenes de Aplicación Agrícola con Mapas Interactivos",
   "main": "index.js",
   "scripts": {
+    "test:agroparamo": "node --test tests/deployment-access.unit.cjs tests/agroparamo-deploy.unit.cjs",
     "start": "node --env-file=.env index.js",
     "dev": "node --watch --env-file=.env index.js",
     "server": "node --env-file=.env src/backend/server.js",

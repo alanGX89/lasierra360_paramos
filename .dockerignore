@@ -102,9 +102,16 @@ coverage/
 # Configuraciones de desarrollo
 # ─────────────────────────────────────────────────────────────────────
 .env
+.env.agroparamo
 .env.local
 .env.development
 .env.test
+.env.agroparamo
+.tmp/
+public/uploads/
+uploads/
+*.mp3
+*.pdf
 
 # ─────────────────────────────────────────────────────────────────────
 # Archivos de backup

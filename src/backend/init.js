@@ -715,7 +715,7 @@ async function runMigrations() {
 
         // Migración 042: superficies oficiales por lote, según los planos de noviembre de 2026.
         // Solo actualiza el área cartográfica; conserva geometrías, relaciones e historial operativo.
-        try {
+        if (!require('./config/deployment').mapsOnly) try {
             const sql042 = require('fs').readFileSync(
                 require('path').join(__dirname, '../../database/postgresql/042_areas_reales_lotes.sql'), 'utf8');
             const resultado042 = await db.query(sql042);
@@ -911,7 +911,7 @@ async function initializeModularSystem() {
     const calendarioController = new CalendarioController();
     const calendarioNotificador = new CalendarioNotificador(NotificacionPushService);
     calendarioController.setNotificador(calendarioNotificador);
-    calendarioNotificador.iniciar();
+    if (!require('./config/deployment').mapsOnly) calendarioNotificador.iniciar();
 
     // Capas de amenaza climática del INRA/SINACAR (inundación, sequía, helada,
     // granizo, CUMAT) — se descargan una vez y se refrescan solas cada mes,

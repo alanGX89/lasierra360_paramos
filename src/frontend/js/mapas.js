@@ -48,8 +48,6 @@ window.MapasModule = (function() {
     let _cacheTecnicos = [];   // [{ id, nombre }]
     let _cacheVariedades = []; // [{ id, nombre, categoria }]
 
-    // Constante compartida de Mapbox
-    const MAPBOX_TOKEN = '';
 
     // ════════════════════════════════════════════════════════════
     // UTILIDADES DE MEDICIÓN GEOESPACIAL
@@ -272,7 +270,7 @@ window.MapasModule = (function() {
             zoomControl: false,
             // Oculta el texto "Leaflet | © Mapbox © LaSierra360" de la
             // esquina inferior derecha — igual que en Monitoreo.
-            attributionControl: false
+            attributionControl: true
         });
 
         _mapaBaseLayer = null;
@@ -353,8 +351,8 @@ window.MapasModule = (function() {
         if (window._fitoGuardarPref) window._fitoGuardarPref('mapas_fondo', _mapaFondoId);
         if (_mapaBaseLayer) { mapInstance.removeLayer(_mapaBaseLayer); _mapaBaseLayer = null; }
         if (_mapaFondoId === 'sat') {
-            _mapaBaseLayer = L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/{z}/{x}/{y}?access_token=' + MAPBOX_TOKEN, {
-                attribution: '© Mapbox © LaSierra360', tileSize: 512, zoomOffset: -1, maxNativeZoom: 20, maxZoom: 21,
+            _mapaBaseLayer = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community', maxNativeZoom: 19, maxZoom: 21,
             }).addTo(mapInstance).bringToBack();
         }
         const contenedor = document.getElementById('map');
@@ -1251,7 +1249,7 @@ window.MapasModule = (function() {
             }
         } catch (e) { console.warn('No se pudieron cargar técnicos:', e.message); }
 
-        try {
+        if (!window.APP_DEPLOYMENT?.mapsOnly) try {
             // Cargar productos del inventario como variedades
             const resProductos = await fetch('/api/inventario/productos');
             if (resProductos.ok) {
@@ -1291,6 +1289,19 @@ window.MapasModule = (function() {
         }
 
         const selVar = document.getElementById('modal-variedad');
+        if (selVar && window.APP_DEPLOYMENT?.mapsOnly) {
+            if (selVar.tagName === 'SELECT') {
+                const input = document.createElement('input');
+                input.id = selVar.id;
+                input.className = selVar.className;
+                input.type = 'text';
+                input.maxLength = 100;
+                input.placeholder = 'Variedad (opcional)';
+                input.value = selVar.value;
+                selVar.replaceWith(input);
+            }
+            return;
+        }
         if (selVar) {
             selVar.innerHTML = '<option value="">— Sin especificar —</option>';
             if (_cacheVariedades.length === 0) {

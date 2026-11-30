@@ -33,6 +33,7 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 const logger = require('./config/logger');
+const deployment = require('./config/deployment');
 
 // Sistema Modular ERP (PostgreSQL)
 const { initializeModularSystem, initializeDefaultUsers, closeSystem } = require('./init');
@@ -129,6 +130,20 @@ app.use('/api/auth/login', loginLimiter);
 app.use(express.json({ limit: '25mb' }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 
+app.use(session({
+    name: deployment.mapsOnly ? 'agroparamo.sid' : 'connect.sid',
+    store: new pgSession({ pool: db.pool, tableName: 'session' }),
+    secret: sessionSecret || 'dev-session-secret',
+    resave: false, saveUninitialized: false, rolling: true,
+    cookie: { secure: isProduction, httpOnly: true, sameSite: 'lax', maxAge: SESSION_TIMEOUT }
+}));
+app.use(require('./middlewares/deploymentAccess'));
+app.get('/deployment.js', (req, res) => {
+    const { mapsOnly, appName } = deployment;
+    res.set('Cache-Control', 'no-store').type('application/javascript')
+        .send(`window.APP_DEPLOYMENT=${JSON.stringify({ mapsOnly, appName })};document.documentElement.dataset.appProfile=${JSON.stringify(deployment.profile)};`);
+});
+
 /**
  * Servir archivos estaticos
  * - /public - Librerias y assets
@@ -180,22 +195,6 @@ app.get('/sw.js', (req, res) => {
  * - Tiempo de vida: 8 minutos de inactividad
  * - Rolling: true = resetea el timeout en cada peticion
  */
-app.use(session({
-    store: new pgSession({
-        pool: db.pool,
-        tableName: 'session'
-    }),
-    secret: sessionSecret || 'dev-session-secret',
-    resave: false,
-    saveUninitialized: false,
-    rolling: true,
-    cookie: {
-        secure: isProduction,
-        httpOnly: true,
-        sameSite: 'lax',
-        maxAge: SESSION_TIMEOUT
-    }
-}));
 
 // ═══════════════════════════════════════════════════════════════════════
 // MIDDLEWARES DE AUTENTICACION Y PERMISOS
@@ -892,8 +891,13 @@ async function startServer() {
 
         // Inicializar usuarios ERP por defecto (no fatal si falla)
         try {
-            await initializeDefaultUsers(services.usuarioService);
+            if (deployment.mapsOnly) {
+                await require('./services/bootstrapMapAdmin')(services.usuarioService);
+            } else {
+                await initializeDefaultUsers(services.usuarioService);
+            }
         } catch (userInitErr) {
+            if (deployment.mapsOnly) throw userInitErr;
             logger.warn({ err: userInitErr }, 'initializeDefaultUsers falló (no crítico) — el servidor continúa');
         }
 

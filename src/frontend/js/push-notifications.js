@@ -193,7 +193,7 @@ Object.assign(PushManagerApp, {
 
 // Autoiniciar
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => PushManagerApp.init());
+    document.addEventListener('DOMContentLoaded', () => { if (!window.APP_DEPLOYMENT?.mapsOnly) PushManagerApp.init(); });
 } else {
-    PushManagerApp.init();
+    if (!window.APP_DEPLOYMENT?.mapsOnly) PushManagerApp.init();
 }
