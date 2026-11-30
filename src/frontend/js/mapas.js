@@ -1347,6 +1347,7 @@ window.MapasModule = (function() {
         const colorBorde = lote.color || '#2e7d32';
         const colorRelleno = lote.color_relleno || '#0f172a';
         const opacidadPct = Math.round((lote.opacidad !== undefined ? lote.opacidad : 0.35) * 100);
+        const sinRelleno = opacidadPct === 0;
 
         const modal = document.createElement('div');
         modal.id = 'modal-editar-color-lote';
@@ -1367,16 +1368,23 @@ window.MapasModule = (function() {
                     </div>
                     <div>
                         <label style="font-size:.76rem;font-weight:600;color:#475569;display:block;margin-bottom:5px;">Color de relleno</label>
-                        <input type="color" id="editcolor-relleno" value="${colorRelleno}" style="width:100%;height:34px;border:1px solid #e2e8f0;border-radius:7px;cursor:pointer;">
+                        <input type="color" id="editcolor-relleno" value="${colorRelleno}" ${sinRelleno ? 'disabled' : ''}
+                               style="width:100%;height:34px;border:1px solid #e2e8f0;border-radius:7px;cursor:pointer;">
                     </div>
                     <div>
                         <label style="display:flex;justify-content:space-between;font-size:.76rem;font-weight:600;color:#475569;">
                             <span>Opacidad del relleno</span><span id="editcolor-opacidad-val">${opacidadPct}%</span>
                         </label>
-                        <input type="range" id="editcolor-opacidad" min="0" max="100" value="${opacidadPct}"
+                        <input type="range" id="editcolor-opacidad" min="0" max="100" value="${opacidadPct}" ${sinRelleno ? 'disabled' : ''}
                                oninput="document.getElementById('editcolor-opacidad-val').textContent=this.value+'%'"
                                style="width:100%;margin-top:4px;">
                     </div>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:#475569;cursor:pointer;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 10px;">
+                        <input type="checkbox" id="editcolor-sin-relleno" ${sinRelleno ? 'checked' : ''}
+                               onchange="window.MapasModule.toggleSinRellenoColorLote(this.checked)"
+                               style="width:15px;height:15px;accent-color:#8b5cf6;cursor:pointer;">
+                        Sin relleno (transparente) — solo se ve el borde
+                    </label>
                 </div>
                 <div style="padding:12px 20px 18px;display:flex;gap:10px;justify-content:flex-end;">
                     <button onclick="document.getElementById('modal-editar-color-lote').remove()"
@@ -1392,10 +1400,29 @@ window.MapasModule = (function() {
         document.getElementById('modal-editar-color-lote')?.remove();
     }
 
+    function toggleSinRellenoColorLote(sinRelleno) {
+        const relleno = document.getElementById('editcolor-relleno');
+        const opacidad = document.getElementById('editcolor-opacidad');
+        const opacidadVal = document.getElementById('editcolor-opacidad-val');
+        if (!relleno || !opacidad) return;
+        if (sinRelleno) {
+            opacidad.dataset.valorPrevio = opacidad.value;
+            relleno.disabled = true;
+            opacidad.disabled = true;
+            opacidad.value = 0;
+        } else {
+            relleno.disabled = false;
+            opacidad.disabled = false;
+            opacidad.value = opacidad.dataset.valorPrevio && opacidad.dataset.valorPrevio !== '0' ? opacidad.dataset.valorPrevio : 35;
+        }
+        if (opacidadVal) opacidadVal.textContent = opacidad.value + '%';
+    }
+
     async function guardarColorLote(loteId) {
+        const sinRelleno = document.getElementById('editcolor-sin-relleno')?.checked;
         const color = document.getElementById('editcolor-borde')?.value;
         const color_relleno = document.getElementById('editcolor-relleno')?.value;
-        const opacidad = parseInt(document.getElementById('editcolor-opacidad')?.value ?? 35, 10) / 100;
+        const opacidad = sinRelleno ? 0 : parseInt(document.getElementById('editcolor-opacidad')?.value ?? 35, 10) / 100;
         try {
             const res = await fetch(`/api/mapas/lotes/${loteId}`, {
                 method: 'PUT',
@@ -2113,6 +2140,7 @@ window.MapasModule = (function() {
         loteEstaOculto,
         abrirEditorColorLote,
         cerrarEditorColorLote,
+        toggleSinRellenoColorLote,
         guardarColorLote,
         verDetalleLote,
         cerrarDetalleLote,
