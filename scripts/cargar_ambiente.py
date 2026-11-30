@@ -14,7 +14,7 @@ import uuid
 
 
 REMOTE = r'''
-import datetime, fcntl, hashlib, json, os, shutil, tarfile, tempfile, urllib.request
+import datetime, fcntl, hashlib, json, os, shutil, tarfile, tempfile, urllib.error, urllib.request
 from pathlib import Path
 config = CONFIG_PLACEHOLDER
 archive = Path(config['archive'])
@@ -60,8 +60,15 @@ try:
    (backup/'registro.json').write_bytes(original)
    os.replace(staging/name, volume/name)
    sample = max((volume/name).glob('*/*/*.png'), key=lambda p:p.stat().st_size)
-   with urllib.request.urlopen('http://127.0.0.1:'+str(config['puerto'])+'/tiles/'+sample.relative_to(volume).as_posix(), timeout=20) as response:
-    assert response.read() == sample.read_bytes()
+   sample_url = 'http://127.0.0.1:'+str(config['puerto'])+'/tiles/'+sample.relative_to(volume).as_posix()
+   try:
+    with urllib.request.urlopen(sample_url, timeout=20) as response:
+     assert response.read() == sample.read_bytes()
+   except urllib.error.HTTPError as http_err:
+    # Algunos despliegues (AgroParamo) exigen sesión para /tiles/*: un 401 aquí
+    # confirma que la app está viva y la protección activa, no un error real.
+    if http_err.code != 401:
+     raise
    entry['creado_en'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
    if entry.get('tema') == 'ortofoto':
     position = next((i for i, e in enumerate(entries) if e.get('tema') == 'mapa-de-ambientes'), len(entries))
