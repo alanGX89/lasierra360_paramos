@@ -770,6 +770,7 @@ window.MapasModule = (function() {
         }
         _guardarLotesOcultos(ocultos);
         actualizarHtmlVistaLotesEditor();
+        actualizarHtmlPanelVisor();
         _renderizarGruposLotesPanel();
     }
     function toggleVisibilidadGrupo(grupoId, mostrar) {
@@ -784,6 +785,7 @@ window.MapasModule = (function() {
         });
         _guardarLotesOcultos(ocultos);
         actualizarHtmlVistaLotesEditor();
+        actualizarHtmlPanelVisor();
         _renderizarGruposLotesPanel();
     }
 
@@ -1797,8 +1799,9 @@ window.MapasModule = (function() {
             if (meta.area_ha)     tags.push(`<span class="lote-tag lote-tag-area">${meta.area_ha} ha</span>`);
             if (meta.responsable) tags.push(`<span class="lote-tag lote-tag-resp"><i class="fas fa-user" style="font-size:9px;"></i> ${meta.responsable.split(' ')[0]}</span>`);
 
+            const oculto = loteEstaOculto(l.id);
             const card = document.createElement('div');
-            card.className = 'lote-card lote-card-visor';
+            card.className = 'lote-card lote-card-visor' + (oculto ? ' lote-oculto' : '');
             card.style.borderLeftColor = color;
             card.innerHTML = `
                 <div class="lote-card-top">
@@ -1812,6 +1815,10 @@ window.MapasModule = (function() {
                         <button class="btn-mini btn-ver" title="Ver datos del lote"
                                 onclick="window.MapasModule.verDetalleLote(${l.id})">
                             <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn-mini btn-ocultar" title="${oculto ? 'Mostrar en el mapa' : 'Ocultar del mapa'}"
+                                onclick="window.MapasModule.toggleVisibilidadLote(${l.id})">
+                            <i class="fas ${oculto ? 'fa-eye-slash' : 'fa-eye'}"></i>
                         </button>
                     </div>
                 </div>
