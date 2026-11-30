@@ -86,14 +86,16 @@ router.get('/proyectos/:id/lotes', async (req, res) => {
         const { id } = req.params;
         const result = await db.query(
             `SELECT
-                id, proyecto_id, nombre, coordenadas,
-                color, color_relleno, opacidad,
-                COALESCE(grosor, 2)      AS grosor,
-                COALESCE(metadatos, '{}') AS metadatos,
-                created_at
-             FROM lotes_mapa
-             WHERE proyecto_id = $1 AND activo
-             ORDER BY id ASC`,
+                lm.id, lm.proyecto_id, lm.nombre, lm.coordenadas,
+                lm.color, lm.color_relleno, lm.opacidad,
+                COALESCE(lm.grosor, 2)      AS grosor,
+                COALESCE(lm.metadatos, '{}') AS metadatos,
+                lm.grupo_id, gl.nombre AS bloque, gl.color AS grupo_color,
+                lm.created_at
+             FROM lotes_mapa lm
+             LEFT JOIN grupos_lotes gl ON gl.id = lm.grupo_id
+             WHERE lm.proyecto_id = $1 AND lm.activo
+             ORDER BY lm.id ASC`,
             [id]
         );
 
@@ -116,7 +118,8 @@ router.post('/proyectos/:id/lotes', async (req, res) => {
             color_relleno = '#0f172a',
             opacidad = 0.35,
             grosor = 2,
-            metadatos = {}
+            metadatos = {},
+            grupo_id = null
         } = req.body;
 
         if (!nombre || !coordenadas) {
@@ -128,10 +131,10 @@ router.post('/proyectos/:id/lotes', async (req, res) => {
 
         const result = await db.query(
             `INSERT INTO lotes_mapa
-                (proyecto_id, nombre, coordenadas, color, color_relleno, opacidad, grosor, metadatos)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-             RETURNING id, proyecto_id, nombre, coordenadas, color, color_relleno, opacidad, grosor, metadatos`,
-            [id, nombre, JSON.stringify(coordenadas), color, color_relleno, opacidad, grosor, JSON.stringify(metadatos)]
+                (proyecto_id, nombre, coordenadas, color, color_relleno, opacidad, grosor, metadatos, grupo_id)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+             RETURNING id, proyecto_id, nombre, coordenadas, color, color_relleno, opacidad, grosor, metadatos, grupo_id`,
+            [id, nombre, JSON.stringify(coordenadas), color, color_relleno, opacidad, grosor, JSON.stringify(metadatos), grupo_id]
         );
 
         // El frontend espera { id, ... } directamente (no anidado en data)
@@ -154,7 +157,8 @@ router.put('/lotes/:id', async (req, res) => {
             color_relleno,
             opacidad,
             grosor,
-            metadatos
+            metadatos,
+            grupo_id
         } = req.body;
 
         // Construir SET dinámico solo con los campos enviados
@@ -169,6 +173,7 @@ router.put('/lotes/:id', async (req, res) => {
         if (opacidad     !== undefined) { campos.push(`opacidad = $${idx++}`);       valores.push(opacidad); }
         if (grosor       !== undefined) { campos.push(`grosor = $${idx++}`);         valores.push(grosor); }
         if (metadatos    !== undefined) { campos.push(`metadatos = $${idx++}`);      valores.push(JSON.stringify(metadatos)); }
+        if (grupo_id     !== undefined) { campos.push(`grupo_id = $${idx++}`);       valores.push(grupo_id); }
 
         if (campos.length === 0) {
             return res.status(400).json({ success: false, message: 'No hay campos para actualizar' });

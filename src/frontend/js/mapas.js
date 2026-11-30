@@ -12,6 +12,7 @@ window.MapasModule = (function() {
     
     // Variables compartidas con Editor
     let lotesArr = [];
+    const lotesLayerById = new Map(); // id -> capa Leaflet, para ocultar/mostrar sin perder la referencia
     let herramientaEditor = 'select';
     let enDibujo = false;
     let arrayPuntos = [];
@@ -716,7 +717,12 @@ window.MapasModule = (function() {
             const res = await fetch(`/api/mapas/proyectos/${pid}/lotes`);
             if(!res.ok) throw new Error("No payload PostGIS");
             const lotesFetch = await res.json();
-            
+
+            // Evitar duplicados si ya había lotes dibujados (p.ej. tras guardar lotes nuevos)
+            mainLotesLayer.clearLayers();
+            lotesLayerById.clear();
+            lotesArr = [];
+
             let idDOMT = document.getElementById('total');
             if(idDOMT) idDOMT.textContent = lotesFetch.length;
 
@@ -736,9 +742,51 @@ window.MapasModule = (function() {
         }
     }
 
+    // ── Visibilidad de lotes (ocultar/mostrar sin borrar) — persistida por proyecto ──
+    function _claveLotesOcultos() {
+        return 'lotesOcultos_' + (proyectoData?.id || 1);
+    }
+    function _leerLotesOcultos() {
+        try { return new Set(JSON.parse(localStorage.getItem(_claveLotesOcultos())) || []); }
+        catch (_) { return new Set(); }
+    }
+    function _guardarLotesOcultos(set) {
+        try { localStorage.setItem(_claveLotesOcultos(), JSON.stringify([...set])); } catch (_) {}
+    }
+    function loteEstaOculto(loteId) {
+        return _leerLotesOcultos().has(loteId);
+    }
+    function toggleVisibilidadLote(loteId) {
+        const capa = lotesLayerById.get(loteId);
+        if (!capa) return;
+        const ocultos = _leerLotesOcultos();
+        if (ocultos.has(loteId)) {
+            ocultos.delete(loteId);
+            mainLotesLayer.addLayer(capa);
+        } else {
+            ocultos.add(loteId);
+            mainLotesLayer.removeLayer(capa);
+        }
+        _guardarLotesOcultos(ocultos);
+        actualizarHtmlVistaLotesEditor();
+    }
+    function toggleVisibilidadGrupo(grupoId, mostrar) {
+        const ocultos = _leerLotesOcultos();
+        lotesArr.forEach(l => {
+            const perteneceAlGrupo = grupoId === null ? !l.grupo_id : l.grupo_id === grupoId;
+            if (!perteneceAlGrupo) return;
+            const capa = lotesLayerById.get(l.id);
+            if (!capa) return;
+            if (mostrar) { ocultos.delete(l.id); mainLotesLayer.addLayer(capa); }
+            else { ocultos.add(l.id); mainLotesLayer.removeLayer(capa); }
+        });
+        _guardarLotesOcultos(ocultos);
+        actualizarHtmlVistaLotesEditor();
+    }
+
     function dibujarPoligonoYVincular(lote) {
         let formaOptimizada;
-        
+
         let localStyles = {
             color: lote.color || '#2e7d32',
             fillColor: lote.color_relleno || lote.colorRelleno || '#0f172a',
@@ -753,11 +801,13 @@ window.MapasModule = (function() {
             return;
         }
         const rawLatLng = lote.coordenadas.map(c => [c[1], c[0]]);
-        formaOptimizada = L.polygon(rawLatLng, localStyles).addTo(mainLotesLayer);
+        formaOptimizada = L.polygon(rawLatLng, localStyles);
 
         const loteIdReal = lote.id || Date.now();
         formaOptimizada.loteId = loteIdReal;
         formaOptimizada.loteData = lote; // Memoria viva
+        lotesLayerById.set(loteIdReal, formaOptimizada);
+        if (!loteEstaOculto(loteIdReal)) formaOptimizada.addTo(mainLotesLayer);
         lotesArr.push(lote);
 
         const safeBotonAnalisis = `
@@ -1104,6 +1154,10 @@ window.MapasModule = (function() {
             if(!res.ok) throw new Error(data.error || 'Falla al persistir en PostGIS');
 
             objLote.id = data.id;
+            if (grupo_id) {
+                const g = _cacheGrupos.find(g => g.id === grupo_id);
+                if (g) { objLote.bloque = g.nombre; objLote.grupo_color = g.color; }
+            }
             dibujarPoligonoYVincular(objLote);
             cerrarDialogoModal();
             actualizarHtmlVistaLotesEditor();
@@ -1112,6 +1166,44 @@ window.MapasModule = (function() {
             console.error(e);
             if(window.showToast) window.showToast('Error al guardar: ' + e.message, 'error');
         }
+    }
+
+    function _renderTarjetaLote(l) {
+        const meta = l.metadatos || {};
+        const color = l.color || '#2e7d32';
+        const oculto = loteEstaOculto(l.id);
+        const tags = [];
+        if (meta.cultivo)    tags.push(`<span class="lote-tag lote-tag-cultivo">${_capitalizar(meta.cultivo)}</span>`);
+        if (meta.area_ha)    tags.push(`<span class="lote-tag lote-tag-area">${meta.area_ha} ha</span>`);
+        if (meta.responsable) tags.push(`<span class="lote-tag lote-tag-resp"><i class="fas fa-user" style="font-size:9px;"></i> ${meta.responsable.split(' ')[0]}</span>`);
+
+        const card = document.createElement('div');
+        card.className = 'lote-card' + (oculto ? ' lote-oculto' : '');
+        card.style.borderLeftColor = color;
+        card.innerHTML = `
+            <div class="lote-card-top">
+                <span class="lote-card-nombre" onclick="window.MapasModule.focusLote(${l.id})" title="Centrar en mapa">${l.nombre}</span>
+                <div class="lote-card-actions">
+                    <button class="btn-mini btn-ver" title="Ver datos del lote" onclick="window.MapasModule.verDetalleLote(${l.id})">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-mini btn-color" title="Editar color" onclick="window.MapasModule.abrirEditorColorLote(${l.id})">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                    <button class="btn-mini btn-ocultar" title="${oculto ? 'Mostrar en el mapa' : 'Ocultar del mapa'}" onclick="window.MapasModule.toggleVisibilidadLote(${l.id})">
+                        <i class="fas ${oculto ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                    </button>
+                    <button class="btn-mini btn-editar" title="Editar vértices" onclick="window.MapasModule.toggleEdicionVertices(${l.id})">
+                        <i class="fas fa-pencil-alt"></i>
+                    </button>
+                    <button class="btn-mini btn-eliminar" title="Eliminar lote" onclick="window.MapasModule.eliminarBotonera(${l.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            ${tags.length ? `<div class="lote-card-meta">${tags.join('')}</div>` : ''}
+        `;
+        return card;
     }
 
     function actualizarHtmlVistaLotesEditor() {
@@ -1127,37 +1219,41 @@ window.MapasModule = (function() {
             return;
         }
 
-        lh.innerHTML = '';
+        // Agrupar por Bloque (grupo_id) — "Sin bloque" al final
+        const grupos = new Map(); // grupoId(null permitido) -> { nombre, color, lotes:[] }
         lotesArr.forEach(l => {
-            const meta = l.metadatos || {};
-            const color = l.color || '#2e7d32';
-            const tags = [];
-            if (l.bloque && l.bloque !== 'Sin bloque') tags.push(`<span class="lote-tag" style="background:#ede9fe;color:#5b21b6;"><i class="fas fa-layer-group" style="font-size:9px;"></i> ${l.bloque}</span>`);
-            if (meta.cultivo)    tags.push(`<span class="lote-tag lote-tag-cultivo">${_capitalizar(meta.cultivo)}</span>`);
-            if (meta.area_ha)    tags.push(`<span class="lote-tag lote-tag-area">${meta.area_ha} ha</span>`);
-            if (meta.responsable) tags.push(`<span class="lote-tag lote-tag-resp"><i class="fas fa-user" style="font-size:9px;"></i> ${meta.responsable.split(' ')[0]}</span>`);
+            const key = l.grupo_id || null;
+            if (!grupos.has(key)) {
+                grupos.set(key, { nombre: l.bloque || 'Sin bloque', color: l.grupo_color || '#94a3b8', lotes: [] });
+            }
+            grupos.get(key).lotes.push(l);
+        });
+        const entradasOrdenadas = [...grupos.entries()].sort((a, b) => {
+            if (a[0] === null) return 1;
+            if (b[0] === null) return -1;
+            return a[1].nombre.localeCompare(b[1].nombre);
+        });
 
-            const card = document.createElement('div');
-            card.className = 'lote-card';
-            card.style.borderLeftColor = color;
-            card.innerHTML = `
-                <div class="lote-card-top">
-                    <span class="lote-card-nombre" onclick="window.MapasModule.focusLote(${l.id})" title="Centrar en mapa">${l.nombre}</span>
-                    <div class="lote-card-actions">
-                        <button class="btn-mini btn-ver" title="Ver datos del lote" onclick="window.MapasModule.verDetalleLote(${l.id})">
-                            <i class="fas fa-eye"></i>
-                        </button>
-                        <button class="btn-mini btn-editar" title="Editar vértices" onclick="window.MapasModule.toggleEdicionVertices(${l.id})">
-                            <i class="fas fa-pencil-alt"></i>
-                        </button>
-                        <button class="btn-mini btn-eliminar" title="Eliminar lote" onclick="window.MapasModule.eliminarBotonera(${l.id})">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-                ${tags.length ? `<div class="lote-card-meta">${tags.join('')}</div>` : ''}
-            `;
-            lh.appendChild(card);
+        lh.innerHTML = '';
+        entradasOrdenadas.forEach(([grupoId, grupo]) => {
+            if (grupos.size > 1 || grupoId !== null) {
+                const todosOcultos = grupo.lotes.every(l => loteEstaOculto(l.id));
+                const header = document.createElement('div');
+                header.className = 'grupo-lotes-header';
+                header.innerHTML = `
+                    <span class="grupo-lotes-swatch" style="background:${grupo.color};"></span>
+                    <span>${grupo.nombre}</span>
+                    <span class="grupo-lotes-count">${grupo.lotes.length}</span>
+                    <button class="grupo-lotes-toggle" title="${todosOcultos ? 'Mostrar todo el bloque' : 'Ocultar todo el bloque'}"
+                            onclick="window.MapasModule.toggleVisibilidadGrupo(${grupoId === null ? 'null' : grupoId}, ${todosOcultos})">
+                        <i class="fas ${todosOcultos ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                    </button>`;
+                lh.appendChild(header);
+            }
+            const contenedor = document.createElement('div');
+            contenedor.className = 'grupo-lotes-cards';
+            grupo.lotes.forEach(l => contenedor.appendChild(_renderTarjetaLote(l)));
+            lh.appendChild(contenedor);
         });
     }
 
@@ -1222,6 +1318,85 @@ window.MapasModule = (function() {
             capa.pm.enable({ allowSelfIntersection: false });
             capasEnEdicion[loteId] = capa;
             if(window.showToast) window.showToast('Edición activada — arrastra los vértices. Haz clic en ✏ para guardar.', 'info');
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════
+    // EDITAR COLOR / RELLENO / OPACIDAD DE UN LOTE YA GUARDADO
+    // ════════════════════════════════════════════════════════════
+    function abrirEditorColorLote(loteId) {
+        const lote = lotesArr.find(l => l.id === loteId);
+        if (!lote) return;
+        document.getElementById('modal-editar-color-lote')?.remove();
+
+        const colorBorde = lote.color || '#2e7d32';
+        const colorRelleno = lote.color_relleno || '#0f172a';
+        const opacidadPct = Math.round((lote.opacidad !== undefined ? lote.opacidad : 0.35) * 100);
+
+        const modal = document.createElement('div');
+        modal.id = 'modal-editar-color-lote';
+        modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:10003;display:flex;align-items:center;justify-content:center;background:rgba(10,16,28,.72);backdrop-filter:blur(6px);';
+        modal.innerHTML = `
+            <div style="background:#fff;border-radius:16px;width:100%;max-width:340px;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:Inter,Arial,sans-serif;overflow:hidden;">
+                <div style="background:linear-gradient(135deg,#5b21b6,#8b5cf6);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
+                    <div style="color:#fff;font-weight:700;font-size:.92rem;"><i class="fas fa-palette"></i> Color de "${lote.nombre}"</div>
+                    <button onclick="document.getElementById('modal-editar-color-lote').remove()"
+                        style="background:rgba(255,255,255,.15);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
+                    <div>
+                        <label style="font-size:.76rem;font-weight:600;color:#475569;display:block;margin-bottom:5px;">Color de borde</label>
+                        <input type="color" id="editcolor-borde" value="${colorBorde}" style="width:100%;height:34px;border:1px solid #e2e8f0;border-radius:7px;cursor:pointer;">
+                    </div>
+                    <div>
+                        <label style="font-size:.76rem;font-weight:600;color:#475569;display:block;margin-bottom:5px;">Color de relleno</label>
+                        <input type="color" id="editcolor-relleno" value="${colorRelleno}" style="width:100%;height:34px;border:1px solid #e2e8f0;border-radius:7px;cursor:pointer;">
+                    </div>
+                    <div>
+                        <label style="display:flex;justify-content:space-between;font-size:.76rem;font-weight:600;color:#475569;">
+                            <span>Opacidad del relleno</span><span id="editcolor-opacidad-val">${opacidadPct}%</span>
+                        </label>
+                        <input type="range" id="editcolor-opacidad" min="0" max="100" value="${opacidadPct}"
+                               oninput="document.getElementById('editcolor-opacidad-val').textContent=this.value+'%'"
+                               style="width:100%;margin-top:4px;">
+                    </div>
+                </div>
+                <div style="padding:12px 20px 18px;display:flex;gap:10px;justify-content:flex-end;">
+                    <button onclick="document.getElementById('modal-editar-color-lote').remove()"
+                        style="padding:9px 16px;border-radius:8px;border:1.5px solid #e2e8f0;background:#fff;color:#374151;cursor:pointer;font-size:.82rem;font-weight:600;">Cancelar</button>
+                    <button onclick="window.MapasModule.guardarColorLote(${loteId})"
+                        style="padding:9px 18px;border-radius:8px;border:none;background:#8b5cf6;color:#fff;cursor:pointer;font-size:.82rem;font-weight:700;">Guardar</button>
+                </div>
+            </div>`;
+        document.body.appendChild(modal);
+    }
+
+    function cerrarEditorColorLote() {
+        document.getElementById('modal-editar-color-lote')?.remove();
+    }
+
+    async function guardarColorLote(loteId) {
+        const color = document.getElementById('editcolor-borde')?.value;
+        const color_relleno = document.getElementById('editcolor-relleno')?.value;
+        const opacidad = parseInt(document.getElementById('editcolor-opacidad')?.value ?? 35, 10) / 100;
+        try {
+            const res = await fetch(`/api/mapas/lotes/${loteId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ color, color_relleno, opacidad })
+            });
+            if (!res.ok) throw new Error('No se pudo guardar el color');
+            const lote = lotesArr.find(l => l.id === loteId);
+            if (lote) { lote.color = color; lote.color_relleno = color_relleno; lote.opacidad = opacidad; }
+            const capa = lotesLayerById.get(loteId);
+            if (capa) capa.setStyle({ color, fillColor: color_relleno, fillOpacity: opacidad });
+            cerrarEditorColorLote();
+            actualizarHtmlVistaLotesEditor();
+            if (window.showToast) window.showToast('Color del lote actualizado', 'success');
+        } catch (e) {
+            if (window.showToast) window.showToast('Error al guardar color: ' + e.message, 'error');
         }
     }
 
@@ -1765,6 +1940,9 @@ window.MapasModule = (function() {
             mainLotesLayer.eachLayer(lr => {
                 if(lr.loteId===q_id) mainLotesLayer.removeLayer(lr);
             });
+            lotesLayerById.delete(q_id);
+            const ocultos = _leerLotesOcultos();
+            if (ocultos.delete(q_id)) _guardarLotesOcultos(ocultos);
             actualizarHtmlVistaLotesEditor();
             if(window.showToast) window.showToast('Lote "' + nombreLote + '" eliminado', 'warning');
         } catch(e) {
@@ -1911,9 +2089,16 @@ window.MapasModule = (function() {
         confirmarLote: grabarDialogoModal,
         guardarTodo: subirCambiosTotalesBD,
         limpiarTodo: pulverizarLotesBD,
+        descargarYRenderizarLotes,
         focusLote: enfoqueGeograficoLocal,
         eliminarBotonera: erradicarCromaticaBD,
         toggleEdicionVertices,
+        toggleVisibilidadLote,
+        toggleVisibilidadGrupo,
+        loteEstaOculto,
+        abrirEditorColorLote,
+        cerrarEditorColorLote,
+        guardarColorLote,
         verDetalleLote,
         cerrarDetalleLote,
         ubicarLote,
@@ -2784,6 +2969,7 @@ function _mostrarControlPng(map, nombre) {
 
 let _dxfCapaActual = null;
 let _dxfLayer = null;
+let _dxfGruposCache = [];
 let _geojsonCapas = new Map();
 
 // Conversión UTM 32720 a WGS84 sin librería externa
@@ -3273,12 +3459,19 @@ function abrirGuardarLotesDxf() {
     return;
 }
 
-function _abrirModalGuardarLotes(capa, poligonos) {
+async function _abrirModalGuardarLotes(capa, poligonos) {
     if (!poligonos?.length) poligonos = _dxfCapaActual?.[capa]?.poligonos;
     if (!poligonos?.length) return;
 
     const existing2 = document.getElementById('modal-guardar-lotes');
     if (existing2) existing2.remove();
+
+    try {
+        const resGrupos = await fetch('/api/mapas/grupos');
+        if (resGrupos.ok) _dxfGruposCache = await resGrupos.json();
+    } catch (_) { _dxfGruposCache = []; }
+    const opcionesBloque = _dxfGruposCache.map(g =>
+        `<option value="${g.id}">${g.nombre}</option>`).join('');
 
     const conNombre = poligonos.filter(p => p.nombre).length;
     const sinNombre = poligonos.length - conNombre;
@@ -3339,6 +3532,17 @@ function _abrirModalGuardarLotes(capa, poligonos) {
                     <span><i class="fas fa-square" style="color:#bbf7d0;margin-right:3px;"></i>${conNombre} con nombre</span>
                 </span>
             </div>
+            <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 20px;display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                <label style="font-size:.78rem;font-weight:600;color:#374151;white-space:nowrap;"><i class="fas fa-layer-group" style="color:#7c3aed;margin-right:3px;"></i> Bloque para todos:</label>
+                <select id="dxf-select-bloque" style="flex:1;border:1.5px solid #e2e8f0;border-radius:7px;padding:6px 10px;font-size:.8rem;color:#111827;outline:none;">
+                    <option value="">— Sin bloque —</option>
+                    ${opcionesBloque}
+                </select>
+                <button type="button" onclick="_dxfCrearBloqueNuevo()" title="Nuevo bloque"
+                    style="padding:6px 10px;border-radius:7px;border:1.5px dashed #cbd5e1;background:#f8fafc;color:#475569;cursor:pointer;font-size:.76rem;font-weight:600;white-space:nowrap;">
+                    <i class="fas fa-plus"></i> Nuevo
+                </button>
+            </div>
             <div style="overflow-y:auto;flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:7px;">
                 ${rows}
             </div>
@@ -3361,6 +3565,32 @@ function _abrirModalGuardarLotes(capa, poligonos) {
         </div>`;
     document.body.appendChild(modal);
     _dxfActualizarContador();
+}
+
+async function _dxfCrearBloqueNuevo() {
+    const nombre = prompt('Nombre del nuevo bloque:');
+    if (!nombre?.trim()) return;
+    try {
+        const res = await fetch('/api/mapas/grupos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre: nombre.trim() })
+        });
+        if (!res.ok) throw new Error('No se pudo crear el bloque');
+        const nuevo = await res.json();
+        _dxfGruposCache.push(nuevo);
+        const sel = document.getElementById('dxf-select-bloque');
+        if (sel) {
+            const opt = document.createElement('option');
+            opt.value = nuevo.id;
+            opt.textContent = nuevo.nombre;
+            sel.appendChild(opt);
+            sel.value = nuevo.id;
+        }
+        if (window.showToast) window.showToast(`Bloque "${nuevo.nombre}" creado`, 'success');
+    } catch (e) {
+        if (window.showToast) window.showToast('Error al crear bloque: ' + e.message, 'error');
+    }
 }
 
 // ── Helpers de selección de CAPAS en el modal preview
@@ -3423,6 +3653,13 @@ async function confirmarGuardarLotesDxf(capa) {
     const btn = document.getElementById('btn-confirmar-guardar-lotes');
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando…'; }
 
+    const grupoIdSel = document.getElementById('dxf-select-bloque')?.value || '';
+    const grupoId = grupoIdSel ? parseInt(grupoIdSel) : null;
+    const grupoElegido = grupoId ? _dxfGruposCache.find(g => g.id === grupoId) : null;
+    // Si se eligió un bloque, cada bloque queda con su propio color — así los
+    // lotes importados no se confunden entre sí al quedar todos del mismo amarillo.
+    const colorLotes = grupoElegido?.color || '#fbbf24';
+
     const checks = document.querySelectorAll('.chk-lote');
     let ok = 0, err = 0, errMsg = '';
 
@@ -3462,9 +3699,11 @@ async function confirmarGuardarLotesDxf(capa) {
             nombre,
             coordenadas: pol.coords,
             geometria: { type: 'Polygon', coordinates: [fc] },
-            // Solo borde: el relleno tapaba la imagen satelital del lote
-            color:         '#fbbf24',
-            color_relleno: '#fbbf24',
+            grupo_id:      grupoId,
+            // Solo borde: el relleno tapaba la imagen satelital del lote.
+            // El color varía por bloque para poder distinguir lotes adyacentes.
+            color:         colorLotes,
+            color_relleno: colorLotes,
             opacidad:      0,
             grosor:        2,
             metadatos: {

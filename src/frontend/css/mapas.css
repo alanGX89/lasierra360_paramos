@@ -339,6 +339,47 @@
 .btn-ver      { background: #0ea5e9; }
 .btn-editar   { background: #f59e0b; }
 .btn-eliminar { background: #ef4444; }
+.btn-ocultar  { background: #64748b; }
+.btn-color    { background: #8b5cf6; }
+.lote-card.lote-oculto { opacity: 0.5; }
+
+.grupo-lotes-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 4px;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.grupo-lotes-swatch {
+    width: 11px; height: 11px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.15);
+}
+.grupo-lotes-count {
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 20px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+.grupo-lotes-toggle {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 3px 5px;
+}
+.grupo-lotes-toggle:hover { color: #334155; }
+.grupo-lotes-cards { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
 
 /* Sección que crece para ocupar el espacio restante */
 .panel-section-flex {
