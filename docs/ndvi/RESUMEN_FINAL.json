@@ -1,0 +1,19 @@
+{
+  "carpeta": "F:/NDVI RIO VERDE",
+  "verificados": 70,
+  "pendientes": 0,
+  "teselas": 105319,
+  "bytes": 6831330431,
+  "bytes_origen": 9347706587,
+  "http_publico": 560,
+  "registro": 283,
+  "ndvi": 70,
+  "ortofotos": 74,
+  "ambientes": 139,
+  "anteriores_intactas": 213,
+  "disco_libre_bytes": 21088817152,
+  "respaldo": "/root/backups/ndvi-rio-verde-20261105T162551Z/registro.json",
+  "inicio": "2026-11-05T16:26:46.098633+00:00",
+  "verificado_en": "2026-11-05T17:24:47.131354+00:00",
+  "interfaz_publica": true
+}

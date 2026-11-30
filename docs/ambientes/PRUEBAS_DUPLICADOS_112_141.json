@@ -1,0 +1,113 @@
+{
+  "omitir": [
+    129,
+    131,
+    134
+  ],
+  "pruebas": [
+    {
+      "orden": 113,
+      "archivo": "CLAS A15.tif",
+      "sha256": "8877927ec1bc1164183ef3a360a07a61e6070b14f54dbd043c8300a63893fc84",
+      "raster_sha256": "6cb6cdc957048e1cea9f2f70d3e33c0b0d5e5d7aa0fbc4e12915775e97992d9d"
+    },
+    {
+      "orden": 112,
+      "archivo": "CLAS 15.tif",
+      "sha256": "ef3a49e541183adc53e86a7685064d0a296424e7a72af5dc816f2c1ed93ce022",
+      "raster_sha256": "24a7b77589dcf561d2195b9d06daff378ff30eccd8d84350dc1e31a33fac8cfa"
+    },
+    {
+      "orden": 128,
+      "archivo": "CLAS A13-2.tif",
+      "sha256": "54e65063f767b5e0a16d458810cec17b5871d869ce293c6547332dc35c652593",
+      "raster_sha256": "25478b814af3cd457fafecda21d7d6ca9277e7a17b96f2b753e34b3c5792e29e"
+    },
+    {
+      "orden": 129,
+      "archivo": "CLAS A13.tif",
+      "sha256": "0ccd1841f2bdb9da069588f44815f0c117060c6c398fdcda1e8e895e494238c5",
+      "raster_sha256": "7db8a9aefaa4aa011ebe32bc3a9f2e859be33310906abd503cae0203db401ea7"
+    },
+    {
+      "orden": 136,
+      "archivo": "CLAS A16N-A16P.tif",
+      "sha256": "a24a17926c8cda85232c61ba4e19046e897cddc800bc0f0656ad3b0ef1e733a7",
+      "raster_sha256": "f194b1ec08441c8523a5bb713a7261af6e5fed3e100e7700d3298d407e0d1d40"
+    },
+    {
+      "orden": 134,
+      "archivo": "A16N-A16P.tif",
+      "sha256": "39396f55a944000de2fb81d81ae221bcf1bd35393f4d058340c6f7dad7ff6465",
+      "raster_sha256": "12bd944b7e298530749cd239f5516d83c533a85a64c262633b5326569e3617e2"
+    },
+    {
+      "orden": 135,
+      "archivo": "A16N.tif",
+      "sha256": "0ff4a2db3f1f88960f70eb83d1644a2d28daf10c134110eeb95c6e8949c5fbcd",
+      "raster_sha256": "a9c5745fa6020b6d74a5758eb9f3ffe280a75c208790b5a53c70edcdcf8488c0"
+    },
+    {
+      "orden": 131,
+      "archivo": "A13-1.tif",
+      "estado": "Ya publicado como ambientes-a13-1-z21",
+      "bounds": {
+        "west": -63.633038257892224,
+        "east": -63.62026533075537,
+        "south": -16.303022393612117,
+        "north": -16.291763699829875
+      }
+    },
+    {
+      "orden": 129,
+      "duplicado_visual_de": 128,
+      "metodo": "Comparacion completa de clases y NoData con rampa establecida, misma georreferenciacion",
+      "pixeles_visualmente_distintos": 0
+    },
+    {
+      "orden": 134,
+      "variante_del_mismo_lote": 136,
+      "metodo": "Mismo lote normalizado A16N-A16P; conservar archivo CLAS",
+      "pixeles_visualmente_distintos": 4151,
+      "porcentaje": 0.0008071580683098555,
+      "duplicado_exacto": false
+    }
+  ],
+  "comparaciones_visuales": [
+    {
+      "orden": 112,
+      "comparado_con": 113,
+      "pixeles": 229250950,
+      "pixeles_visualmente_distintos": 77399811,
+      "porcentaje": 33.76204591518596
+    },
+    {
+      "orden": 129,
+      "comparado_con": 128,
+      "pixeles": 387781533,
+      "pixeles_visualmente_distintos": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "orden": 134,
+      "comparado_con": 136,
+      "pixeles": 514273494,
+      "pixeles_visualmente_distintos": 4151,
+      "porcentaje": 0.0008071580683098555
+    },
+    {
+      "orden": 135,
+      "comparado_con": 136,
+      "pixeles": 514273494,
+      "pixeles_visualmente_distintos": 153881900,
+      "porcentaje": 29.922191556697264
+    },
+    {
+      "orden": 135,
+      "comparado_con": 134,
+      "pixeles": 514273494,
+      "pixeles_visualmente_distintos": 153880373,
+      "porcentaje": 29.921894632975192
+    }
+  ]
+}

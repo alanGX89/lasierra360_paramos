@@ -1,0 +1,54 @@
+{
+  "archivos_encontrados": 71,
+  "bytes_originales_encontrados": 9142711871,
+  "archivos_distintos": 70,
+  "bytes_originales_distintos": 8928917059,
+  "publicados": 1,
+  "pendientes": 69,
+  "bytes_teselas_publicadas": 182239401,
+  "muestras": [
+    {
+      "archivo": "LOTE  A2N/LOTE A2N.rgb.tif",
+      "grupo": "alta_resolucion",
+      "bytes_origen": 213794812,
+      "bytes_teselas": 182239401,
+      "teselas": 1596,
+      "area_opaca_estimada_m2": 346710.2658450013,
+      "factor": 0.8524032893744868,
+      "bytes_por_m2": 525.6244736677947
+    },
+    {
+      "archivo": "LOTE B1/LOTE B1 RECORTADO.rgb.tif",
+      "grupo": "alta_resolucion",
+      "bytes_origen": 132002664,
+      "bytes_teselas": 223945730,
+      "teselas": 2051,
+      "area_opaca_estimada_m2": 460875.58590685227,
+      "factor": 1.6965243216606598,
+      "bytes_por_m2": 485.91363232953233
+    },
+    {
+      "archivo": "LOTE A13/LOTE A13 RECORTADO.rgb.tif",
+      "grupo": "alta_resolucion",
+      "bytes_origen": 634502074,
+      "bytes_teselas": 589045873,
+      "teselas": 3992,
+      "area_opaca_estimada_m2": 963464.3771483145,
+      "factor": 0.9283592554498096,
+      "bytes_por_m2": 611.3831367003651
+    },
+    {
+      "archivo": "LOTE C15P/LOTE C15P SATELITE RECORTADO.rgb.tif",
+      "grupo": "satelital",
+      "bytes_origen": 17399,
+      "bytes_teselas": 4497435,
+      "teselas": 349,
+      "area_opaca_estimada_m2": 54101.570537515014,
+      "factor": 258.48813150181047,
+      "bytes_por_m2": 83.12947212653276
+    }
+  ],
+  "estimacion_por_peso_bytes": 9331743250.11202,
+  "estimacion_por_area_muestreada_bytes": 10837671546.23049,
+  "estimacion_satelital_bytes": 267245525.17138582
+}

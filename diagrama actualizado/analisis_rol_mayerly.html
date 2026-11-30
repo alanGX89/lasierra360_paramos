@@ -1,0 +1,414 @@
+<title>Rol de Mayerly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87,600;87,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una columna de lectura (~68ch) con tablas y flujo que pueden ensancharse; hallazgos marcados por severidad */
+:root {
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --ink: #17221e;
+  --muted: #5a6b64;
+  --line: #d9e1dd;
+  --accent: #1f6b4f;
+  --accent-soft: #e3f0ea;
+  --warn: #9a5b00;
+  --warn-soft: #fbf0dc;
+  --bad: #a3271c;
+  --bad-soft: #fbe5e2;
+  --info: #2a5a8a;
+  --info-soft: #e4eef8;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --surface: #18201d; --ink: #e4ebe7; --muted: #9aaba3; --line: #2b3632;
+    --accent: #6cc39d; --accent-soft: #1b3128; --warn: #e2a64a; --warn-soft: #33270f;
+    --bad: #f08a7e; --bad-soft: #3a1c18; --info: #8dbbe8; --info-soft: #182a3b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --surface: #18201d; --ink: #e4ebe7; --muted: #9aaba3; --line: #2b3632;
+  --accent: #6cc39d; --accent-soft: #1b3128; --warn: #e2a64a; --warn-soft: #33270f;
+  --bad: #f08a7e; --bad-soft: #3a1c18; --info: #8dbbe8; --info-soft: #182a3b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; padding: 0 20px; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 40px 72px; display: flex; flex-direction: column; gap: 48px; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 87%; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lead { font-size: 1.15rem; color: var(--muted); }
+code, .mono { font-family: var(--f-mono); font-size: .85em; }
+code { background: var(--accent-soft); color: var(--ink); padding: 1px 5px; border-radius: 3px; }
+header { display: flex; flex-direction: column; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9rem; color: var(--muted); }
+
+/* Flujo documental */
+.flow-scroll { overflow-x: auto; padding-bottom: 4px; }
+.flow { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 0; min-width: 760px; }
+.step { position: relative; padding: 14px 16px 16px; border-top: 4px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.step.mine { border-top-color: var(--accent); background: var(--accent-soft); }
+.step .doc { font-family: var(--f-mono); font-size: .8rem; font-weight: 500; color: var(--muted); }
+.step.mine .doc { color: var(--accent); }
+.step strong { font-family: var(--f-display); font-stretch: 87%; font-size: 1.05rem; }
+.step .who { font-size: .85rem; color: var(--muted); }
+.step p { font-size: .9rem; }
+.legend { font-size: .85rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.swatch { width: 14px; height: 14px; background: var(--accent-soft); border-top: 3px solid var(--accent); display: inline-block; }
+
+/* Tablas */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.yes { color: var(--accent); font-weight: 600; }
+.no { color: var(--muted); }
+.flag { color: var(--warn); font-weight: 600; }
+
+/* Casos de uso */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.case .id { font-family: var(--f-mono); font-size: .75rem; color: var(--accent); }
+.case p { font-size: .93rem; }
+.case .where { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+
+/* Hallazgos */
+.findings { display: flex; flex-direction: column; gap: 12px; }
+.finding { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 4px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.finding.bad { border-left-color: var(--bad); }
+.finding.warn { border-left-color: var(--warn); }
+.finding.info { border-left-color: var(--info); }
+.finding .top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; }
+.pill { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.bad .pill { background: var(--bad-soft); color: var(--bad); }
+.warn .pill { background: var(--warn-soft); color: var(--warn); }
+.info .pill { background: var(--info-soft); color: var(--info); }
+.finding p { font-size: .95rem; }
+.finding .src { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+.finding .fix { font-size: .93rem; }
+.finding .fix b { color: var(--accent); }
+
+/* Mejoras */
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+.plan > div { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.plan h3 { padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.plan ol, .plan ul, .qs { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; font-size: .95rem; }
+.note { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* Excel actual */
+.docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.docs .case h3 { font-size: 1rem; }
+.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--f-mono); font-size: .88rem; }
+td.num { font-weight: 400; white-space: nowrap; }
+.hl { color: var(--warn); font-weight: 600; }
+.ok { color: var(--accent); font-weight: 600; }
+.formula { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; font-family: var(--f-mono); font-size: .85rem; overflow-x: auto; white-space: nowrap; }
+.formula span { color: var(--muted); }
+.timeline-scroll { overflow-x: auto; }
+.timeline { display: grid; grid-template-columns: 1fr 120px 1fr; min-width: 620px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.timeline > div { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.timeline .gap { background: var(--bad-soft); color: var(--bad); align-items: center; justify-content: center; text-align: center; font-family: var(--f-mono); font-size: .8rem; border-inline: 1px dashed var(--bad); }
+.timeline strong { font-family: var(--f-display); font-stretch: 87%; font-size: 1rem; }
+.timeline .muted { color: var(--muted); font-size: .85rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.facts div { background: var(--surface); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.facts b { font-family: var(--f-display); font-stretch: 87%; font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.facts span { font-size: .82rem; color: var(--muted); }
+.quote { border-left: 3px solid var(--info); background: var(--info-soft); padding: 12px 16px; font-size: .95rem; border-radius: 0 4px 4px 0; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">LaSierra360 ERP · análisis de rol</span>
+  <h1>Rol de Mayerly (Administrador)</h1>
+  <p class="lead prose">Qué hace Mayerly en el sistema según el código, cómo lo hace hoy a mano en Excel, dónde encaja en el ciclo de una aplicación fitosanitaria, qué no cuadra y qué se podría mejorar.</p>
+  <div class="meta">
+    <span>Rol en el código: <code>administrador</code> (antes <code>administrativa</code>)</span>
+    <span>Revisado: 2 oct 2026</span>
+    <span>Fuentes: código del repositorio y Excel de Río Verde 2026</span>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Lo que entiendo</span>
+  <h2>En una frase: Mayerly controla la bodega</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p>Mayerly es el punto entre la orden técnica y el producto físico. Franklin decide <em>qué</em> aplicar (Orden de Aplicación); Mayerly decide <em>qué sale</em> de bodega (Nota de Salida) y <em>qué vuelve</em> (Devolución). También alimenta el inventario: crea productos, carga stock y sube cargas desde Excel.</p>
+    <p>Su pantalla de inicio es la bandeja <strong>Pendientes</strong>, que suma tres contadores: órdenes aprobadas sin nota de salida, descargos registrados esperando validación y devoluciones por aprobar. Además ve, sin poder cambiar, el monitoreo de campo y la trazabilidad de recorridos, y gestiona logística (tractores y órdenes de carga de cosecha).</p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Ciclo documental</span>
+  <h2>Dónde entra en el flujo</h2>
+  <div class="flow-scroll">
+    <div class="flow">
+      <div class="step"><span class="doc">OA</span><strong>Orden de Aplicación</strong><span class="who">Franklin crea</span><p>Define lotes, productos y dosis.</p></div>
+      <div class="step mine"><span class="doc">NS</span><strong>Nota de Salida</strong><span class="who">Mayerly crea y entrega</span><p>Verifica stock, despacha y descuenta inventario.</p></div>
+      <div class="step"><span class="doc">Campo</span><strong>Aplicación</strong><span class="who">Franklin / auxiliar</span><p>Se aplica y se pinta lo aplicado en el mapa.</p></div>
+      <div class="step mine"><span class="doc">DA</span><strong>Descargo</strong><span class="who">Técnico registra · Mayerly valida · Gerente aprueba</span><p>Lo aplicado contra lo despachado. Cierra la OA.</p></div>
+      <div class="step mine"><span class="doc">DEV</span><strong>Devolución</strong><span class="who">Técnico crea · Mayerly aprueba y procesa</span><p>El sobrante vuelve a bodega y al stock.</p></div>
+    </div>
+  </div>
+  <span class="legend"><i class="swatch"></i> Pasos donde actúa Mayerly</span>
+</section>
+
+<section>
+  <span class="eyebrow">Permisos reales</span>
+  <h2>Qué puede hacer, módulo por módulo</h2>
+  <p class="prose">Sacado de <code>src/backend/config/roles.js</code> y comparado con el menú lateral (<code>navigation.js</code>) y la documentación de flujo. Lo marcado en ámbar no coincide entre esas fuentes.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Módulo</th><th>Ver</th><th>Crear / actuar</th><th>Observación</th></tr></thead>
+      <tbody>
+        <tr><td>Órdenes de Aplicación</td><td class="yes">Todas</td><td class="no">No</td><td>Correcto: solo las consulta para despachar.</td></tr>
+        <tr><td>Notas de Salida</td><td class="yes">Todas</td><td class="yes">Crear, despachar, entregar, cancelar, borrar</td><td>Es su función principal.</td></tr>
+        <tr><td>Devoluciones</td><td class="yes">Todas</td><td class="yes">Aprobar, rechazar, procesar</td><td>No las crea; las crea el técnico o se generan solas desde el descargo.</td></tr>
+        <tr><td>Descargos</td><td class="yes">Todos</td><td class="flag">Crear, editar, borrar, validar</td><td class="flag">Tiene <code>da:crear</code>. Validar usa ese mismo permiso, así que quien crea también valida.</td></tr>
+        <tr><td>Inventario</td><td class="yes">Sí + análisis</td><td class="yes">Crear producto, cargar stock, Excel</td><td class="flag">No puede editar ni corregir productos (<code>inv:modificar</code>).</td></tr>
+        <tr><td>Mapas</td><td class="yes">Sí</td><td class="flag">Crear y editar lotes</td><td class="flag">La documentación dice “solo lectura”.</td></tr>
+        <tr><td>Precipitaciones</td><td class="yes">Sí</td><td class="yes">Crear y eliminar</td><td>Acceso total, igual que sysadmin.</td></tr>
+        <tr><td>Monitoreo / Trazabilidad</td><td class="yes">Todos los recorridos</td><td class="no">No</td><td>Solo lectura, coherente.</td></tr>
+        <tr><td>Tractores y Cosecha</td><td class="yes">Sí</td><td class="flag">Sí</td><td class="flag">No existe permiso propio: cualquier usuario con sesión puede hacerlo.</td></tr>
+        <tr><td>Campañas / Costos</td><td class="no">No</td><td class="no">No</td><td>Fuera de su rol.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Casos de uso</span>
+  <h2>Lo que hace en su día a día</h2>
+  <div class="cases">
+    <div class="case"><span class="id">CU-01</span><h3>Revisar pendientes</h3><p>Abre la bandeja y ve cuántas OA esperan despacho, cuántos descargos esperan validación y cuántas devoluciones esperan aprobación.</p><span class="where">Menú Pendientes</span></div>
+    <div class="case"><span class="id">CU-02</span><h3>Despachar una orden</h3><p>Elige una OA aprobada, el sistema revisa si hay stock y genera la Nota de Salida con número correlativo.</p><span class="where">POST /api/notas-salida/desde-orden/:ordenId</span></div>
+    <div class="case"><span class="id">CU-03</span><h3>Entregar productos</h3><p>Marca la NS como entregada al técnico. Desde ahí se puede crear una devolución sobre esa NS.</p><span class="where">POST /api/notas-salida/:id/entregar</span></div>
+    <div class="case"><span class="id">CU-04</span><h3>Validar un descargo</h3><p>Revisa lo aplicado contra lo despachado y lo valida. Después el gerente lo aprueba y la OA queda ejecutada.</p><span class="where">POST /api/descargos/:id/validar</span></div>
+    <div class="case"><span class="id">CU-05</span><h3>Recibir una devolución</h3><p>Aprueba o rechaza con motivo. Al procesarla, los productos vuelven a sumar al stock.</p><span class="where">POST /api/devoluciones/:id/aprobar · /procesar</span></div>
+    <div class="case"><span class="id">CU-06</span><h3>Cargar inventario</h3><p>Crea productos nuevos, ingresa stock de una compra o sube un Excel con muchas filas.</p><span class="where">Menú Inventario</span></div>
+    <div class="case"><span class="id">CU-07</span><h3>Seguir una aplicación</h3><p>Ve en qué paso está cada OA (NS, descargo, devolución) desde Aplicaciones Fitosanitarias.</p><span class="where">Vista seguimiento-flujo</span></div>
+    <div class="case"><span class="id">CU-08</span><h3>Logística</h3><p>Administra el catálogo de tractores y crea órdenes de carga de cosecha.</p><span class="where">Menú Logística</span></div>
+    <div class="case"><span class="id">CU-09</span><h3>Registrar lluvia</h3><p>Carga y elimina registros de precipitación para el análisis de clima.</p><span class="where">Planificación → Precipitaciones</span></div>
+  </div>
+</section>
+
+<section id="excel">
+  <span class="eyebrow">Cómo lo hace hoy · Río Verde 2026</span>
+  <h2>El trabajo manual en Excel</h2>
+  <p class="prose">Se revisó la carpeta <code>_archivo/04_datos_campo/Rio_Verde_2026</code>. Cada documento es un archivo Excel aparte, que se crea copiando el anterior (de ahí los nombres “- copia - copia”). Se siguió de punta a punta el ciclo 70 de la campaña de verano, que además tiene fotos del papel, y se analizaron los dos libros de inventario.</p>
+
+  <div class="facts">
+    <div><b>71</b><span>Órdenes de Aplicación</span></div>
+    <div><b>187</b><span>Notas de Salida</span></div>
+    <div><b>83</b><span>Devoluciones</span></div>
+    <div><b>143</b><span>Descargos</span></div>
+    <div><b>217</b><span>productos en el maestro de inventario</span></div>
+  </div>
+
+  <h3>Los cuatro formatos</h3>
+  <div class="docs">
+    <div class="case"><span class="id">OA-V-25/26-070</span><h3>Orden de Aplicación</h3><p>Fecha, lote, cultivo, variedad, máquina, boquilla, caudal y hasta 10 productos con área, dosis y volumen. Firman Autoriza, Ejecuta, Recepciona (Mayerly) y Operador.</p></div>
+    <div class="case"><span class="id">SP-V-25/26-070</span><h3>Nota de Salida</h3><p>Solo producto y volumen despachado. <strong>No indica a qué OA corresponde</strong>; el vínculo es que comparten número.</p></div>
+    <div class="case"><span class="id">DEV-VER-25/26-70</span><h3>Devolución</h3><p>Producto y volumen devuelto a bodega, con firmas de entrega y recepción.</p></div>
+    <div class="case"><span class="id">DES-VER-25/26-070</span><h3>Descargo</h3><p>Repite la cabecera de la OA, con el volumen que realmente se aplicó en campo.</p></div>
+  </div>
+
+  <h3>Un ciclo completo: el 70 de verano</h3>
+  <p class="prose">Arroz IPAGRI 121, lotes Z1-Z2-Z7, 36 ha, aplicado con dron el 20 de marzo de 2026. La cuenta cierra exacta: <strong>Salida − Devolución = Descargo</strong> en los cuatro productos. Pero cada número se escribió a mano en un archivo distinto; ninguna fórmula une los documentos.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Producto</th><th class="num">OA pidió</th><th class="num">NS despachó</th><th class="num">DEV devolvió</th><th class="num">DA aplicó</th><th>Lectura</th></tr></thead>
+      <tbody>
+        <tr><td>Cross Fire</td><td class="num">18</td><td class="num">25</td><td class="num">7,5</td><td class="num">17,5</td><td>Cuadra</td></tr>
+        <tr><td>Only Max</td><td class="num">10</td><td class="num">12</td><td class="num">2</td><td class="num">10</td><td>Cuadra</td></tr>
+        <tr><td>Big Gran</td><td class="num">18</td><td class="num">25</td><td class="num">6</td><td class="num hl">19</td><td class="hl">Se aplicó 1 más de lo ordenado</td></tr>
+        <tr><td>Redut</td><td class="num">1</td><td class="num">1,5</td><td class="num">0,5</td><td class="num">1</td><td>Cuadra</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">Se despacha más de lo que pide la OA, probablemente redondeando a envases completos, y el sobrante vuelve como devolución. Es el comportamiento normal, y por eso la devolución es tan importante para que el stock sea real.</p>
+
+  <h3>Cómo calcula el stock</h3>
+  <p class="prose">El libro tiene dos hojas. En <strong>NOTAS</strong> Mayerly copia cada movimiento en tres bloques (entradas, salidas y devoluciones) con fecha, número de nota, artículo y cantidad. <strong>INVENTARIO</strong> suma esos bloques buscando por el nombre del producto:</p>
+  <div class="formula">Stock = SUMIFS(entradas, artículo) − SUMIFS(salidas, artículo) + SUMIFS(devoluciones, artículo) <span>· búsqueda por nombre escrito a mano</span></div>
+  <p class="prose">También guarda ingrediente activo, casa comercial, envase, vencimiento, dosis recomendada y cuántas hectáreas alcanza el stock (stock ÷ dosis). Los nombres están bien mantenidos: en los dos libros, todos los movimientos cruzan con el maestro.</p>
+
+  <h3>Dos libros y un hueco entre ellos</h3>
+  <div class="timeline-scroll">
+    <div class="timeline">
+      <div><strong>INVENTARIO INV26.xlsx</strong><span class="muted">Corte 25 ago 2026</span><span>NS 44 a 72, más una serie 520–538. 241 líneas de salida, solo 8 de devolución.</span></div>
+      <div class="gap">NS 73 y 74<br>en ningún libro</div>
+      <div><strong>INVENTARIO INV2026.xlsx</strong><span class="muted">Corte 10 sep 2026</span><span>Empieza de nuevo el 4 sep con el saldo cargado como “entrada”. NS 75 a 81. Ninguna devolución.</span></div>
+    </div>
+  </div>
+  <p class="prose">La <strong>NS SP-INV-26-73</strong> del 26 de agosto existe como archivo (Vigilant 22, Alga 300 21, Vigora 73, Dagger 18, Noctur Plus 20, Pac Control 2, Tenazi 43 22, Citro 7,5), pero no aparece en ninguno de los dos libros. Si el saldo del 4 de septiembre no salió de un conteo físico, esas salidas nunca se descontaron.</p>
+
+  <h3>Lo que se observa en los datos</h3>
+  <div class="findings">
+    <div class="finding bad">
+      <div class="top"><span class="pill">Stock</span><h3>Las devoluciones casi no llegan al inventario</h3></div>
+      <p>Hay 83 archivos de devolución, pero el libro de agosto registra solo 8 líneas de devolución (3 notas) y el de septiembre ninguna. Como el despacho siempre se redondea hacia arriba, el stock real probablemente es <strong>mayor</strong> que el del Excel.</p>
+    </div>
+    <div class="finding bad">
+      <div class="top"><span class="pill">Trazabilidad</span><h3>El mismo número en dos campañas</h3></div>
+      <p><code>SP-V-25/26-070</code> (marzo, verano) y <code>SP-INV-26-70</code> (agosto, invierno) son documentos distintos. En la carpeta solo los separa el nombre de archivo: <code>70.</code> contra <code>070.</code>. También hay errores de tipeo, como <code>OA-V-25/26-O32</code> con la letra O en vez de cero.</p>
+    </div>
+    <div class="finding warn">
+      <div class="top"><span class="pill">Compras</span><h3>Las entradas no tienen documento</h3></div>
+      <p>Ninguna de las 253 líneas de entrada tiene número de nota. La columna “EMPRESA” tiene números sueltos (145, 251, 252…), que parecen facturas del proveedor puestas en la columna equivocada. Hoy no se puede ir de un ingreso a su factura.</p>
+    </div>
+    <div class="finding warn">
+      <div class="top"><span class="pill">Vencimientos</span><h3>19 productos vencidos con stock</h3></div>
+      <p>Al corte del 10 de septiembre: Difenmyl Max (vencido en 2023, 277,5), Fosfato Diamónico (1.000), Smartfoil (1.000), Nabo (1.000), 2,4 D Amina (725), Bushkill Duo (610), Super-K 60 (575), entre otros. El Excel tiene la fecha, pero nada avisa.</p>
+    </div>
+    <div class="finding info">
+      <div class="top"><span class="pill">Salidas directas</span><h3>Una segunda serie que no viene de una OA</h3></div>
+      <p>Las notas 520 a 538 sacan producto (Aliado Plus, Citro, Pyton, Lusack…) sin orden de aplicación detrás. Coincide con las “órdenes emitidas directas” que el sistema ya contempla (migración 026).</p>
+    </div>
+    <div class="finding info">
+      <div class="top"><span class="pill">Maestro</span><h3>Un producto, varios nombres según el envase</h3></div>
+      <p>“Citro de 1 lt” y “Citro de 5 lt” son filas distintas. Lo correcto es un solo producto, con el stock en litros y las presentaciones aparte.</p>
+    </div>
+    <div class="finding info">
+      <div class="top"><span class="pill">Cálculo</span><h3>La dosis sale del volumen</h3></div>
+      <p>En la OA y en el DA, la dosis se calcula como <code>=volumen / área</code>. Se escribe el volumen y la dosis resulta. En el sistema conviene lo contrario: el técnico define la dosis y el volumen se calcula y se redondea a envases.</p>
+    </div>
+  </div>
+
+  <h3>Una pregunta que ya está escrita en las OA</h3>
+  <p class="quote">“En cada bloque existe la posibilidad que se utilicen 2 maquinarias, con el mismo tipo de producto. ¿Cómo modificaríamos ese problema, para evitar doble descargo?”<br><span class="mono" style="color:var(--muted)">Hoja OBSERVACIONES de las OA 70 y 73</span></p>
+  <p class="prose">Es un requisito real: una OA puede ejecutarse con dos máquinas (por ejemplo, dron y Stara 3100) sobre el mismo bloque. El sistema debería permitir varios descargos parciales por OA, uno por máquina, y controlar que la suma no supere lo despachado.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Hallazgos en el código</span>
+  <h2>Lo que no funciona o no cuadra en el sistema</h2>
+  <div class="findings">
+
+    <div class="finding bad">
+      <div class="top"><span class="pill">Error</span><h3>Mayerly no ve todos los reportes de tractores</h3></div>
+      <p>El controlador todavía pregunta por el rol antiguo <code>administrativa</code>. Como todos los usuarios se migraron a <code>administrador</code>, a Mayerly se la trata como técnico y solo ve sus propios reportes.</p>
+      <span class="src">src/backend/controllers/ReporteTractorController.js:31</span>
+      <p class="fix"><b>Arreglo:</b> usar <code>ROLES.ADMINISTRADOR</code> en lugar del texto fijo.</p>
+    </div>
+
+    <div class="finding bad">
+      <div class="top"><span class="pill">Error</span><h3>No le llega la notificación de “flujo completado”</h3></div>
+      <p>Cuando el gerente aprueba un descargo, la notificación push se envía a los roles <code>administrativa</code> y <code>tecnico</code>, que ya no existen. Ni Mayerly ni Franklin la reciben.</p>
+      <span class="src">src/backend/services/DescargoService.js:624-633</span>
+      <p class="fix"><b>Arreglo:</b> enviar a <code>ROLES.ADMINISTRADOR</code> y <code>ROLES.TECNICO_AGRONOMO</code>.</p>
+    </div>
+
+    <div class="finding bad">
+      <div class="top"><span class="pill">Riesgo · confirmar</span><h3>El sobrante puede volver dos veces al stock</h3></div>
+      <p>Al <strong>validar un descargo</strong>, el sistema suma al inventario la <code>cantidad_devuelta</code> de cada producto. Pero ese mismo sobrante también genera una Devolución, y cuando Mayerly la <strong>procesa</strong>, los productos se suman otra vez. Si ambos pasos ocurren sobre la misma orden, el stock queda inflado. Además, si una suma de stock falla, el error se ignora y el descargo queda validado igual.</p>
+      <span class="src">DescargoService.js:352-371 (validar) · DevolucionService.js:287-290 (procesar) · DescargoService._generarDevolucionSiHaySobrante</span>
+      <p>El Excel muestra que el ciclo real es Salida − Devolución = Descargo: el sobrante vuelve <em>una sola vez</em>, por la devolución.</p>
+      <p class="fix"><b>Arreglo:</b> que solo la Devolución mueva stock de regreso; el descargo solo registra. Hacer el cambio de estado y el movimiento de stock en una misma transacción. Antes de cambiar nada, conviene comprobarlo con una orden real (comparar el historial de movimientos de un producto).</p>
+    </div>
+
+    <div class="finding warn">
+      <div class="top"><span class="pill">Control interno</span><h3>Quien registra el descargo también lo puede validar</h3></div>
+      <p>La ruta de validar exige el mismo permiso que crear (<code>da:crear</code>). Franklin y el auxiliar pueden validar su propio descargo sin pasar por Mayerly. Y Mayerly, al tener <code>da:crear</code>, puede crear, editar y borrar descargos que no son suyos.</p>
+      <span class="src">src/backend/routes/descargoRoutes.js:137-147 · config/roles.js:253</span>
+      <p class="fix"><b>Arreglo:</b> crear un permiso <code>da:validar</code> solo para Mayerly y quitarle <code>da:crear</code> si no lo necesita.</p>
+    </div>
+
+    <div class="finding warn">
+      <div class="top"><span class="pill">Control interno</span><h3>La misma persona carga y despacha stock</h3></div>
+      <p>Mayerly crea productos, ingresa stock y emite las salidas. Es normal en una finca chica, pero nadie revisa lo que ella carga. A la vez, no puede corregir un producto mal cargado: depende del gerente o del contador.</p>
+      <p class="fix"><b>Mejora:</b> que las cargas grandes o los ajustes queden “por revisar” para el contador, o que Mayerly pueda corregir dentro de las 24 h con registro en el historial.</p>
+    </div>
+
+    <div class="finding warn">
+      <div class="top"><span class="pill">Permisos</span><h3>Tractores y cosecha no tienen permisos propios</h3></div>
+      <p>Las rutas de catálogo de tractores y órdenes de carga solo piden sesión iniciada. Un auxiliar agrónomo podría borrar un tractor o editar una orden de carga llamando a la API.</p>
+      <span class="src">routes/tractorGestionRoutes.js · routes/cosechaRoutes.js</span>
+      <p class="fix"><b>Arreglo:</b> agregar <code>tractores:gestionar</code> y <code>cosecha:gestionar</code> y asignarlos a Mayerly y al gerente.</p>
+    </div>
+
+    <div class="finding info">
+      <div class="top"><span class="pill">Documentación</span><h3>Mapas: documento y código dicen cosas distintas</h3></div>
+      <p>El flujo documentado dice que Mayerly ve los mapas en solo lectura, pero el código le da permiso para crear y editar lotes. Hay que decidir cuál es la regla y alinear el otro.</p>
+      <span class="src">diagrama actualizado/03_flujo_administrador_mayerly.md · config/roles.js:258-260</span>
+    </div>
+
+    <div class="finding info">
+      <div class="top"><span class="pill">Mantenimiento</span><h3>El rol antiguo sigue repartido por el código</h3></div>
+      <p>Hay comparaciones con <code>'administrativa'</code> en el frontend y el backend, y listas de roles copiadas a mano en <code>server.js</code>. Cada copia es un lugar donde puede repetirse el error de tractores.</p>
+      <p class="fix"><b>Mejora:</b> usar siempre las constantes de <code>ROLES</code> y borrar las referencias al nombre antiguo.</p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Propuesta</span>
+  <h2>Mejoras posibles</h2>
+  <div class="plan">
+    <div>
+      <h3>Rápidas (horas)</h3>
+      <ol>
+        <li>Corregir el rol en reportes de tractores.</li>
+        <li>Corregir los destinatarios de las notificaciones push.</li>
+        <li>Reemplazar textos fijos de rol por <code>ROLES.*</code>.</li>
+        <li>Alinear documento y código sobre mapas.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>De permisos (1–2 días)</h3>
+      <ol>
+        <li>Permiso <code>da:validar</code> separado de <code>da:crear</code>.</li>
+        <li>Permisos propios para tractores y cosecha.</li>
+        <li>Decidir si Mayerly puede corregir productos.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>De proceso</h3>
+      <ul>
+        <li>Revisar y corregir el doble reingreso de stock.</li>
+        <li>Ordenar la bandeja de pendientes por antigüedad y marcar lo que lleva más de N días.</li>
+        <li>Avisar en la NS cuando un producto queda bajo el mínimo después del despacho.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Lo que pide el Excel</h3>
+      <ul>
+        <li>NS siempre atada a su OA, y numeración única por campaña.</li>
+        <li>Cada entrada de stock con su factura y proveedor.</li>
+        <li>Aviso de productos vencidos o por vencer.</li>
+        <li>Varios descargos parciales por OA, uno por máquina.</li>
+        <li>Un producto con varias presentaciones de envase.</li>
+        <li>Importar el saldo inicial desde <code>INV2026.xlsx</code> después de un conteo físico.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Para decidir con el cliente</span>
+  <h2>Preguntas abiertas</h2>
+  <ol class="qs prose">
+    <li>¿Mayerly debe validar todos los descargos, o el técnico puede cerrarlos solo cuando no hay sobrante?</li>
+    <li>¿Debe poder editar lotes en el mapa, o solo verlos?</li>
+    <li>¿Puede corregir un producto o una carga de stock, o eso es tarea del contador?</li>
+    <li>¿Quién más debe poder crear órdenes de carga y administrar tractores?</li>
+    <li>¿El saldo del 4 de septiembre en <code>INV2026</code> salió de un conteo físico? ¿Se descontó la NS SP-INV-26-73?</li>
+    <li>¿Por qué las devoluciones no se pasan a la hoja NOTAS? ¿Se registran en otro lado?</li>
+    <li>¿Qué es la serie de notas 520–538 y quién la emite?</li>
+    <li>¿Qué se hace con los productos vencidos que siguen en bodega?</li>
+  </ol>
+  <p class="note prose">Este análisis se hizo leyendo el código, la documentación de flujo y los Excel de Río Verde 2026 (un ciclo completo y los dos libros de inventario). No se probó contra la base de datos real; el hallazgo del doble reingreso de stock hay que confirmarlo con un caso concreto antes de corregirlo.</p>
+</section>
+
+</div>

@@ -1,0 +1,457 @@
+<!-- Vista: Gestión de Tractores (Premium Green Theme) -->
+<style>
+    .tractor-header-gradient {
+        background: linear-gradient(135deg, #1a472a 0%, #0f2918 100%);
+        border-radius: 16px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 20px rgba(26, 71, 42, 0.15);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .tractor-header-gradient::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.03)" points="0,100 100,0 100,100"/></svg>');
+        background-size: cover;
+        pointer-events: none;
+    }
+
+    .title-section {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .icon-box {
+        background: rgba(255, 255, 255, 0.1);
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+    }
+
+    .btn-action-premium {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 10px 24px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        backdrop-filter: blur(5px);
+        transition: all 0.3s ease;
+        z-index: 1;
+    }
+
+    .btn-action-premium:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .btn-action-primary {
+        background: #2ea043;
+        color: white;
+        border: none;
+        box-shadow: 0 4px 10px rgba(46, 160, 67, 0.3);
+    }
+
+    .btn-action-primary:hover {
+        background: #238636;
+        background: #238636;
+        box-shadow: 0 6px 15px rgba(46, 160, 67, 0.4);
+    }
+
+    /* Tabla Premium */
+    .premium-table-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+        margin-bottom: 40px;
+    }
+
+    .premium-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .premium-table th {
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        padding: 15px 24px;
+        border-bottom: 2px solid #e2e8f0;
+        text-align: left;
+    }
+
+    .premium-table td {
+        padding: 15px 24px;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: middle;
+        color: #1e293b;
+    }
+
+    .premium-table tr:hover td {
+        background: #f1f5f9;
+    }
+
+    .premium-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .tractor-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        object-fit: cover;
+        background: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94a3b8;
+        font-size: 1.2rem;
+    }
+
+    /* Badges */
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .badge-operativo {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .badge-detenido {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .badge-manten {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .badge-activo {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .badge-inactivo {
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+    .btn-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-right: 5px;
+    }
+
+    .btn-edit {
+        background: #eff6ff;
+        color: #3b82f6;
+    }
+
+    .btn-edit:hover {
+        background: #3b82f6;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #fef2f2;
+        color: #ef4444;
+    }
+
+    .btn-delete:hover {
+        background: #ef4444;
+        color: white;
+    }
+
+    /* Modal Form */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.show {
+        display: flex;
+        opacity: 1;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: 24px;
+        width: 100%;
+        max-width: 600px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        transform: scale(0.95);
+        transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.show .modal-content {
+        transform: scale(1);
+    }
+
+    .modal-header {
+        padding: 24px 30px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8fafc;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #1e293b;
+    }
+
+    .modal-close {
+        background: transparent;
+        border: none;
+        font-size: 1.5rem;
+        color: #94a3b8;
+        cursor: pointer;
+    }
+
+    .modal-close:hover {
+        color: #0f172a;
+    }
+
+    .modal-body {
+        padding: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.9rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: border-color 0.2s;
+        font-family: inherit;
+    }
+
+    .form-control:focus {
+        border-color: #2ea043;
+        outline: none;
+    }
+
+    .modal-footer {
+        padding: 20px 30px;
+        border-top: 1px solid #e2e8f0;
+        background: #f8fafc;
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+    }
+
+    .loader-container {
+        padding: 60px;
+        text-align: center;
+        color: #64748b;
+    }
+
+    .loader-container i {
+        font-size: 3rem;
+        color: #1a472a;
+        margin-bottom: 20px;
+        animation: spin 1.5s linear infinite;
+    }
+
+    @keyframes spin {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
+<div style="padding: 20px 40px; max-width: 1400px; margin: 0 auto; width: 100%;">
+
+    <!-- Premium Header -->
+    <div class="tractor-header-gradient">
+        <div class="title-section">
+            <div class="icon-box">
+                <i class="fas fa-tractor" style="font-size: 2rem; color: #4ade80;"></i>
+            </div>
+            <div>
+                <h2 style="margin: 0; font-size: 1.8rem; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                    Gestión de Tractores</h2>
+                <p style="margin: 5px 0 0 0; opacity: 0.85; font-size: 1rem;">Catálogo, telemetría y administración del
+                    parque automotor.</p>
+            </div>
+        </div>
+        <div style="display: flex; gap: 15px;">
+            <button class="btn-action-premium" onclick="cargarListaTractoresPremium()">
+                <i class="fas fa-sync-alt"></i> Sincronizar
+            </button>
+            <button class="btn-action-premium btn-action-primary" onclick="abrirModalTractor()">
+                <i class="fas fa-plus"></i> Nuevo Tractor
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor de la Tabla -->
+    <div class="premium-table-container">
+        <table class="premium-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">Foto</th>
+                    <th>Identificador</th>
+                    <th>Marca/Modelo</th>
+                    <th>Propiedad</th>
+                    <th>Estado Catálogo</th>
+                    <th>Estado Operativo</th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="lista-tractores-premium-tbody">
+                <tr>
+                    <td colspan="7">
+                        <div class="loader-container">
+                            <i class="fas fa-circle-notch"></i>
+                            <h3 style="margin:0; font-weight:600;">Cargando catálogo...</h3>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Tractor -->
+<div id="modal-tractor" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-tractor-title">Registrar Nuevo Tractor</h3>
+            <button class="modal-close" onclick="cerrarModalTractor()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="form-tractor" onsubmit="guardarTractorPremium(event)">
+            <div class="modal-body">
+                <input type="hidden" id="tr-id" name="id">
+
+                <div class="form-group">
+                    <label class="form-label">Identificador (Placa o Código interno)</label>
+                    <input type="text" id="tr-identificador" name="identificador" class="form-control" required
+                        placeholder="Ej: TR-001">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">Marca</label>
+                        <input type="text" id="tr-marca" name="marca" class="form-control" required
+                            placeholder="Ej: John Deere">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Modelo</label>
+                        <input type="text" id="tr-modelo" name="modelo" class="form-control" placeholder="Ej: 5090E">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Propiedad</label>
+                        <select id="tr-tipo" name="tipo_propiedad" class="form-control" required>
+                            <option value="PROPIO">Propio de LaSierra360</option>
+                            <option value="ALQUILADO">Tercero / Alquilado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Proveedor (Si es tercero)</label>
+                        <input type="text" id="tr-proveedor" name="proveedor" class="form-control"
+                            placeholder="Nombre Proveedor">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Choferes (uno por línea)</label>
+                    <textarea id="tr-choferes" name="choferes" class="form-control" rows="3"
+                        placeholder="Ej:&#10;Juan Pérez&#10;Luis Rojas"></textarea>
+                    <small style="color:#64748b;">Aparecen al registrar el descargo, para indicar quién manejó en cada área.</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estado en Catálogo</label>
+                    <select id="tr-estado-cat" name="estado_general" class="form-control" required>
+                        <option value="ACTIVO">Activo</option>
+                        <option value="INACTIVO">Inactivo</option>
+                    </select>
+                </div>
+
+                <!-- Foto (simplificado temporalmente, asume texto url o file dependiente del backend) -->
+                <div class="form-group">
+                    <label class="form-label">Fotografía</label>
+                    <input type="file" id="tr-foto-cat" name="foto" class="form-control" accept="image/*">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-action-premium" style="color: #475569; border-color: #cbd5e1"
+                    onclick="cerrarModalTractor()">Cancelar</button>
+                <button type="submit" class="btn-action-premium btn-action-primary"
+                    id="btn-submit-tractor">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>

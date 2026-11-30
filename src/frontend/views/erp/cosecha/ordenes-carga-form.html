@@ -1,0 +1,739 @@
+<!-- Header dinámico -->
+<div style="margin-bottom: 24px; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+    <div>
+        <h2 style="font-size: 1.5rem; color: var(--text-primary); margin-bottom: 4px; display: flex; align-items: center; gap: 12px;">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #d97706); display: flex; align-items: center; justify-content: center; color: white;">
+                <i class="fas fa-wheat-awn"></i>
+            </div>
+            <span id="oc-form-titulo">Orden de Carga</span>
+        </h2>
+        <p class="text-muted" style="margin: 0; font-size: .9rem;" id="oc-form-subtitulo">Completa los datos del formulario físico recibido del agrónomo.</p>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+        <!-- Badge estado -->
+        <span id="oc-badge-estado" style="display:none"></span>
+        <button class="btn-secondary" onclick="navigateTo('cosecha-oc-lista')">
+            <i class="fas fa-arrow-left"></i> Volver
+        </button>
+    </div>
+</div>
+
+<!-- ═══ N° ORDEN (cabecera) ═══════════════════════════════════════════ -->
+<div class="card" style="border-top: 4px solid #f59e0b; margin-bottom: 18px;">
+    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div class="form-group" style="margin: 0; flex: 1; min-width: 160px;">
+            <label><i class="fas fa-hashtag" style="color:#f59e0b"></i> N° Orden de Carga</label>
+            <input type="number" id="oc-nro-orden" placeholder="000151" min="1">
+            <small class="text-muted">Del formulario físico (esquina superior derecha).</small>
+        </div>
+        <div class="form-group" style="margin: 0; flex: 1; min-width: 150px;">
+            <label><i class="fas fa-calendar" style="color:#f59e0b"></i> Fecha despacho</label>
+            <input type="date" id="oc-fecha-despacho" required>
+        </div>
+        <div class="form-group" style="margin: 0; width: 130px;">
+            <label><i class="fas fa-clock" style="color:#f59e0b"></i> Hora despacho</label>
+            <input type="time" id="oc-hora-despacho">
+        </div>
+        <div class="form-group" style="margin: 0; flex: 1; min-width: 150px;">
+            <label><i class="fas fa-map-marker-alt" style="color:#f59e0b"></i> Origen</label>
+            <input type="text" id="oc-origen" placeholder="Río Verde" list="oc-list-origenes">
+            <datalist id="oc-list-origenes">
+                <option value="Río Verde">
+                <option value="La Sierra">
+            </datalist>
+        </div>
+        <div class="form-group" style="margin: 0; width: 90px;">
+            <label><i class="fas fa-tractor" style="color:#f59e0b"></i> N° Camión</label>
+            <input type="number" id="oc-nro-camion" placeholder="08" min="1">
+        </div>
+    </div>
+</div>
+
+<!-- ═══ DOS COLUMNAS: Salida | Detalle ═══════════════════════════════ -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px;">
+
+    <!-- SALIDA DEL PRODUCTO -->
+    <div class="card" style="border-top: 4px solid var(--primary-color);">
+        <h3 style="font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--primary-color); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-truck-loading"></i> Salida del Producto
+        </h3>
+
+        <!-- Camión del Transporte autorizado: completa transportadora, placa, chofer, C.I. y teléfono -->
+        <div class="form-group" id="oc-autorizado-grupo">
+            <label for="oc-autorizado">Camión autorizado <span style="font-weight:400;color:#94a3b8;">(completa los datos de abajo)</span></label>
+            <input type="text" id="oc-autorizado" list="oc-list-autorizados" placeholder="Escribe la placa o el chofer…" autocomplete="off"
+                oninput="ocElegirAutorizado(this.value)">
+            <datalist id="oc-list-autorizados"></datalist>
+            <div id="oc-autorizado-info" style="display:none;margin-top:6px;font-size:.82rem;border-radius:8px;padding:8px 10px;"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Transportadora</label>
+            <input type="text" id="oc-transportadora" placeholder="Ej: Rene Villca" list="oc-list-transportadoras" required>
+            <datalist id="oc-list-transportadoras">
+                <option value="Rene Villca">
+                <option value="Marlene Delgado">
+                <option value="Fisher">
+                <option value="Veruska">
+                <option value="Sebastian Sgarobotto">
+                <option value="Carlos Portugal">
+                <option value="Juan Carlos Portugal">
+                <option value="Eliseo Pozo">
+                <option value="Alcides Mamani">
+                <option value="Freddy Armurrio">
+                <option value="Sonia Vargas">
+            </datalist>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Tipo de Camión</label>
+                <select id="oc-tipo-camion">
+                    <option value="">— Seleccionar —</option>
+                    <option value="Trailer">Trailer</option>
+                    <option value="Pamper blanco">Pamper blanco</option>
+                    <option value="Camión">Camión</option>
+                    <option value="Volqueta">Volqueta</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Placa</label>
+                <input type="text" id="oc-placa" placeholder="1376-NDC" style="text-transform: uppercase;" required
+                    oninput="this.value = this.value.toUpperCase()" onchange="ocRevisarPlaca(this.value)">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Nombre del Chofer</label>
+            <input type="text" id="oc-chofer" placeholder="Ej: Daniel Guzmán Vaca" list="oc-list-choferes" required>
+            <datalist id="oc-list-choferes">
+                <option value="Daniel Guzmán Vaca">
+                <option value="Enrique Romero">
+                <option value="José Armando García">
+                <option value="Franklin Binacha">
+                <option value="Álvaro Portugal">
+                <option value="Rodolfo Pereira">
+                <option value="Mauro Copa">
+                <option value="Moises Mamani">
+                <option value="Juan Carlos Portugal">
+                <option value="Luis Enrique Gil">
+                <option value="Ervin Montero">
+                <option value="Roger Terán">
+                <option value="Orlando Ortuño">
+                <option value="Prudencio Condori">
+                <option value="Juan Carlos Baldivieso">
+                <option value="Marcelo Aparicio">
+                <option value="José Luis Ibáñez">
+                <option value="Juan Pablo Vargas">
+                <option value="Jesús García">
+                <option value="Ernesto Choque">
+                <option value="Arnulfo Farón">
+                <option value="José Daniel Marquina">
+            </datalist>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>C.I. del Chofer</label>
+                <input type="text" id="oc-ci-chofer" placeholder="459001 S.C.">
+            </div>
+            <div class="form-group">
+                <label>Teléfono del Chofer</label>
+                <input type="text" id="oc-tel-chofer" placeholder="78668881">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Código de Precinto</label>
+            <input type="text" id="oc-precinto" placeholder="Código de precinto">
+        </div>
+    </div>
+
+    <!-- DETALLE DE LA CARGA -->
+    <div class="card" style="border-top: 4px solid #10b981;">
+        <h3 style="font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #10b981; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-seedling"></i> Detalle de la Carga
+        </h3>
+
+        <div class="form-group">
+            <label>Cultivo / Variedad</label>
+            <input type="text" id="oc-cultivo" placeholder="Ej: Arroz IPAGRI / Soya 4864" list="oc-list-cultivos" required>
+            <datalist id="oc-list-cultivos">
+                <option value="Arroz IPAGRI">
+                <option value="Soya 4864">
+            </datalist>
+        </div>
+
+        <div class="form-group">
+            <label>Lotes Cosechados <small class="text-muted">(separados por coma)</small></label>
+            <input type="text" id="oc-lotes-cosechados" placeholder="Ej: Z10, Z11" required>
+            <small class="text-muted">Tal como aparece en el formulario físico.</small>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Ha. Cosechadas</label>
+                <input type="number" id="oc-ha-cosechadas" step="0.01" min="0" placeholder="10.15">
+            </div>
+            <div class="form-group">
+                <label>% Llenado camión</label>
+                <input type="number" id="oc-pct-llenado" step="1" min="0" max="100" placeholder="80">
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Peso de Tara (kg) <small class="text-muted">campo</small></label>
+                <input type="number" id="oc-peso-tara-campo" step="0.01" min="0" placeholder="16190">
+            </div>
+            <div class="form-group">
+                <label>% Humedad <small class="text-muted">campo</small></label>
+                <input type="number" id="oc-humedad" step="0.1" min="0" max="100" placeholder="14.5">
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Peso Neto (kg) <small class="text-muted">campo</small></label>
+                <input type="number" id="oc-peso-neto-campo" step="0.01" min="0" placeholder="37670">
+            </div>
+            <div class="form-group">
+                <label>% Impurezas</label>
+                <input type="number" id="oc-impurezas" step="0.1" min="0" max="100" placeholder="0.5">
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Uso propio (TN)</label>
+                <input type="number" id="oc-uso-propio" step="0.01" min="0" placeholder="0" oninput="ocUsoPropio()">
+            </div>
+            <div class="form-group">
+                <label>Uso propio para <small class="text-muted">semilla o industria</small></label>
+                <select id="oc-uso-propio-destino">
+                    <option value="">— Elegir —</option>
+                    <option value="semilla">Semilla</option>
+                    <option value="industria">Industria</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ DESTINO DEL PRODUCTO ══════════════════════════════════════════ -->
+<div class="card" style="border-top: 4px solid #6366f1; margin-bottom: 18px;">
+    <h3 style="font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #6366f1; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+        <i class="fas fa-industry"></i> Destino del Producto
+    </h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; flex-wrap: wrap;">
+        <div class="form-group" style="margin: 0;">
+            <label>Silo / Destino</label>
+            <input type="text" id="oc-silo-destino" placeholder="Ej: Nueva Sabrosa" list="oc-list-silos" required>
+            <datalist id="oc-list-silos">
+                <option value="Nueva Sabrosa">
+                <option value="Gravetal">
+                <option value="Cargill">
+                <option value="IOL">
+            </datalist>
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Cliente</label>
+            <input type="text" id="oc-cliente" placeholder="Nombre del cliente">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Nombre del Propietario</label>
+            <input type="text" id="oc-propietario" placeholder="Ing. Ricardo Limpias Matefe" list="oc-list-propietarios">
+            <datalist id="oc-list-propietarios">
+                <option value="Ing. Ricardo Limpias Matefe">
+            </datalist>
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Código de Propietario</label>
+            <input type="text" id="oc-cod-propietario" placeholder="Cód. propietario">
+        </div>
+        <div class="form-group" style="margin: 0; grid-column: span 2;">
+            <label>Nota</label>
+            <input type="text" id="oc-nota" placeholder="Ej: Interno:08">
+        </div>
+    </div>
+</div>
+
+<!-- ═══ BLOQUE MAYERLY: PESO BALANZA PLANCHADA ═══════════════════════ -->
+<div class="card" style="border-top: 4px solid #d97706; margin-bottom: 18px;" id="bloque-balanza">
+    <h3 style="font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #d97706; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+        <i class="fas fa-weight-hanging"></i> Peso Balanza Planchada
+        <span style="font-size:.7rem; font-weight:600; padding: 2px 8px; border-radius: 4px; background: #FEF3C7; color: #92400E; margin-left: 4px;">Completa Mayerly</span>
+    </h3>
+    <p class="text-muted" style="font-size: .82rem; margin-bottom: 16px;">Datos del pesaje oficial en la balanza. Se completa cuando llega el ticket de báscula.</p>
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; flex-wrap: wrap;">
+        <div class="form-group" style="margin: 0;">
+            <label>Fecha balanza</label>
+            <input type="date" id="oc-fecha-balanza">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Hora balanza</label>
+            <input type="time" id="oc-hora-balanza">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Peso Tara (kg)</label>
+            <input type="number" id="oc-peso-tara-balanza" step="0.01" min="0" placeholder="16190">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Peso Bruto (kg)</label>
+            <input type="number" id="oc-peso-bruto-balanza" step="0.01" min="0" placeholder="53860" oninput="ocCalcNetoBalanza()">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Peso Neto (kg)</label>
+            <input type="number" id="oc-peso-neto-balanza" step="0.01" min="0" placeholder="37670" style="font-weight: 700;">
+            <small class="text-muted">Auto = Bruto − Tara</small>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ BLOQUE MAYERLY: GUÍA DE RECEPCIÓN EN INDUSTRIA ══════════════ -->
+<div class="card" style="border-top: 4px solid #7c3aed; margin-bottom: 18px;" id="bloque-guia">
+    <h3 style="font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #7c3aed; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+        <i class="fas fa-file-invoice"></i> Guía de Recepción en Industria
+        <span style="font-size:.7rem; font-weight:600; padding: 2px 8px; border-radius: 4px; background: #EDE9FE; color: #5b21b6; margin-left: 4px;">Completa Mayerly</span>
+    </h3>
+    <p class="text-muted" style="font-size: .82rem; margin-bottom: 16px;">Datos de recepción en el silo / industria. Se completa cuando llega la guía.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px;">
+        <div class="form-group" style="margin: 0;">
+            <label>Fecha recepción</label>
+            <input type="date" id="oc-fecha-recepcion">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Hora llegada</label>
+            <input type="time" id="oc-hora-llegada">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>N° Guía Recepción</label>
+            <input type="text" id="oc-nro-guia" placeholder="N° de guía">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Peso Bruto industria (kg)</label>
+            <input type="number" id="oc-peso-bruto-industria" step="0.01" min="0" placeholder="65370" oninput="ocCalcNetoIndustria()">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Peso Neto industria (kg)</label>
+            <input type="number" id="oc-peso-neto-industria" step="0.01" min="0" placeholder="46610" style="font-weight: 700;" oninput="ocCalcLiquido()">
+        </div>
+        <div class="form-group" style="margin: 0;">
+            <label>Peso líquido (kg)</label>
+            <input type="number" id="oc-peso-liquido-industria" step="0.01" min="0" placeholder="45800" style="font-weight: 700;" oninput="ocCalcLiquido()">
+            <small class="text-muted" id="oc-liquido-info">Neto menos descuentos por humedad e impurezas</small>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ BOTONES DE ACCIÓN ═════════════════════════════════════════════ -->
+<div id="oc-acciones" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px;">
+    <button class="btn-secondary" onclick="navigateTo('cosecha-oc-lista')">
+        <i class="fas fa-times"></i> Cancelar
+    </button>
+    <button class="btn-warning" id="btn-preguardar" onclick="ocGuardar('borrador')">
+        <i class="fas fa-save"></i> Pre-guardar borrador
+    </button>
+    <button class="btn-success" id="btn-confirmar" onclick="ocConfirmarYCerrar()">
+        <i class="fas fa-lock"></i> Confirmar y cerrar
+    </button>
+</div>
+<!-- Orden confirmada: se puede corregir con "Editar" (queda registrado) -->
+<div id="oc-aviso-inmutable" style="display:none; margin-top: 16px;" class="card">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <p style="margin:0; color: var(--text-secondary); font-size: .88rem; display: flex; align-items: center; gap: 8px; flex: 1 1 320px;">
+            <i class="fas fa-lock" style="color: #6366f1;"></i>
+            <span><strong>Orden confirmada.</strong> Para corregir algo, use <b>Editar</b>: queda registrado quién la cambió, cuándo, por qué y qué datos cambiaron.</span>
+        </p>
+        <button class="btn-primary" id="btn-editar-oc" onclick="ocHabilitarEdicion()"><i class="fas fa-pen"></i> Editar orden</button>
+    </div>
+</div>
+<!-- Barra de corrección de una orden confirmada -->
+<div id="oc-barra-correccion" style="display:none; margin-top: 16px; border-top: 4px solid #6366f1;" class="card">
+    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+        <div class="form-group" style="margin:0; flex: 1 1 320px;">
+            <label for="oc-motivo-edicion"><i class="fas fa-pen" style="color:#6366f1"></i> Motivo de la corrección <span style="color:#b91c1c">*</span></label>
+            <input type="text" id="oc-motivo-edicion" maxlength="500" placeholder="Ej.: llegó la guía de la industria con el peso líquido">
+        </div>
+        <button class="btn-secondary" onclick="ocCancelarEdicion()"><i class="fas fa-times"></i> Cancelar</button>
+        <button class="btn-success" id="btn-guardar-correccion" onclick="ocGuardarCorreccion()"><i class="fas fa-check"></i> Guardar corrección</button>
+    </div>
+</div>
+<!-- Historial de correcciones -->
+<div id="oc-historial" style="display:none; margin-top: 16px;" class="card"></div>
+
+<script>
+// ── Calculos automáticos
+function ocCalcNetoBalanza() {
+    const bruto = parseFloat(document.getElementById('oc-peso-bruto-balanza').value) || 0;
+    const tara  = parseFloat(document.getElementById('oc-peso-tara-balanza').value)  || 0;
+    if (bruto > 0 && tara > 0) {
+        document.getElementById('oc-peso-neto-balanza').value = (bruto - tara).toFixed(2);
+    }
+}
+function ocCalcNetoIndustria() {
+    // bruto industria → neto: no se auto-calcula, lo trae la guía
+}
+
+// ── Cargar datos si es edición
+// ── Transporte autorizado: elegir el camión completa los datos del transporte ──
+// var y function (no let/const): este script se vuelve a ejecutar cada vez que se abre la vista
+var _ocAutorizados = [];
+function _ocPlacaClave(p) { return String(p || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function _ocEtiquetaAut(a) { return `${a.placa} · ${a.chofer} · ${a.empresa || 'sin empresa'}`; }
+
+async function ocCargarAutorizados() {
+    try {
+        const r = await fetch('/api/transporte/para-oc', { credentials: 'include' });
+        if (!r.ok) throw new Error();
+        _ocAutorizados = (await r.json()).data || [];
+    } catch (_) { _ocAutorizados = []; }
+    const grupo = document.getElementById('oc-autorizado-grupo');
+    if (!_ocAutorizados.length) { if (grupo) grupo.style.display = 'none'; return; }   // sin catálogo: el formulario sigue como antes
+    document.getElementById('oc-list-autorizados').innerHTML = _ocAutorizados.map(a => `<option value="${_ocEtiquetaAut(a).replace(/"/g, '&quot;')}">`).join('');
+}
+
+function _ocInfoAutorizado(html, tipo) {
+    const el = document.getElementById('oc-autorizado-info');
+    if (!el) return;
+    if (!html) { el.style.display = 'none'; return; }
+    const estilos = { ok: 'background:#f0fdf4;color:#166534;border:1px solid #bbf7d0', aviso: 'background:#fffbeb;color:#92400e;border:1px solid #fde68a', mal: 'background:#fef2f2;color:#991b1b;border:1px solid #fecaca' };
+    el.setAttribute('style', 'margin-top:6px;font-size:.82rem;border-radius:8px;padding:8px 10px;' + (estilos[tipo] || estilos.ok));
+    el.innerHTML = html;
+}
+
+function _ocMostrarAutorizado(a) {
+    const vence = a.hasta ? a.hasta.split('-').reverse().join('/') : '';
+    const docs = (a.alertas || []).map(x => `${x.doc} ${x.estado === 'vencido' ? 'VENCIDA/O' : 'vence'} ${x.vence.split('-').reverse().join('/')}`);
+    _ocInfoAutorizado(`<i class="fas fa-id-card"></i> Autorización <b>${a.codigo}</b> vigente hasta ${vence}` +
+        (docs.length ? `<br><i class="fas fa-exclamation-triangle"></i> ${docs.join(' · ')}` : ''),
+        (a.alertas || []).some(x => x.estado === 'vencido') ? 'mal' : docs.length ? 'aviso' : 'ok');
+}
+
+function ocElegirAutorizado(valor) {
+    const a = _ocAutorizados.find(x => _ocEtiquetaAut(x) === valor);
+    if (!a) return;
+    const set = (id, v) => { const el = document.getElementById(id); if (el && v != null && v !== '') el.value = v; };
+    set('oc-transportadora', a.empresa);
+    set('oc-placa', a.placa);
+    set('oc-chofer', a.chofer);
+    set('oc-ci-chofer', a.ci);
+    set('oc-tel-chofer', a.celular);
+    const tipo = document.getElementById('oc-tipo-camion');
+    if (tipo && a.tipo_camion && [...tipo.options].some(o => o.value === a.tipo_camion)) tipo.value = a.tipo_camion;
+    _ocMostrarAutorizado(a);
+}
+
+/** Placa escrita a mano: avisa si ese camión no tiene autorización vigente */
+function ocRevisarPlaca(placa) {
+    if (!_ocAutorizados.length || !placa) return _ocInfoAutorizado('');
+    const a = _ocAutorizados.find(x => _ocPlacaClave(x.placa) === _ocPlacaClave(placa));
+    if (a) _ocMostrarAutorizado(a);
+    else _ocInfoAutorizado(`<i class="fas fa-exclamation-triangle"></i> El camión <b>${placa}</b> no tiene autorización vigente en <b>Transporte autorizado</b>.`, 'aviso');
+}
+
+async function ocFormInit() {
+    const modo = window._ocModo || 'nueva';
+    const id   = window._ocId   || null;
+    ocCargarAutorizados().then(() => { const p = document.getElementById('oc-placa'); if (p && p.value) ocRevisarPlaca(p.value); });
+
+    if (modo === 'nueva') {
+        document.getElementById('oc-form-titulo').textContent = 'Nueva Orden de Carga';
+        document.getElementById('oc-form-subtitulo').textContent = 'Completa los datos del formulario físico recibido del agrónomo.';
+        // Fecha hoy por defecto
+        document.getElementById('oc-fecha-despacho').value = new Date().toISOString().slice(0, 10);
+        return;
+    }
+
+    // Modo editar: cargar datos
+    try {
+        const r = await fetch('/api/cosecha/ordenes-carga/' + id);
+        const d = await r.json();
+        const oc = d.orden;
+        if (!oc) { showToast('No se encontró la orden.', 'error'); return; }
+
+        document.getElementById('oc-form-titulo').textContent   = 'Orden de Carga N° ' + String(oc.nro_orden || id).padStart(6,'0');
+        document.getElementById('oc-form-subtitulo').textContent = oc.estado === 'completa'
+            ? 'Orden confirmada. Se puede corregir con "Editar orden" (queda registrado).'
+            : 'Borrador — puedes seguir editando hasta confirmar.';
+        ocPintarHistorial(d.cambios || []);
+
+        // Badge estado
+        const badge = document.getElementById('oc-badge-estado');
+        badge.style.display = '';
+        badge.innerHTML = oc.estado === 'completa'
+            ? '<span class="badge badge-success"><i class="fas fa-lock"></i> Completa</span>'
+            : '<span class="badge badge-warning"><i class="fas fa-pen"></i> Borrador</span>';
+
+        // Rellenar campos
+        const set = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.value = val; };
+        set('oc-nro-orden',            oc.nro_orden);
+        set('oc-fecha-despacho',       oc.fecha_despacho?.slice(0,10));
+        set('oc-hora-despacho',        oc.hora_despacho);
+        set('oc-origen',               oc.origen);
+        set('oc-nro-camion',           oc.nro_camion);
+        set('oc-transportadora',       oc.transportadora);
+        set('oc-tipo-camion',          oc.tipo_camion);
+        set('oc-placa',                oc.placa);
+        set('oc-chofer',               oc.nombre_chofer);
+        set('oc-ci-chofer',            oc.ci_chofer);
+        set('oc-tel-chofer',           oc.tel_chofer);
+        set('oc-precinto',             oc.codigo_precinto);
+        set('oc-cultivo',              oc.cultivo);
+        set('oc-lotes-cosechados',     oc.lotes_cosechados);
+        set('oc-ha-cosechadas',        oc.ha_cosechadas);
+        set('oc-pct-llenado',          oc.pct_llenado);
+        set('oc-peso-tara-campo',      oc.peso_tara_campo);
+        set('oc-humedad',              oc.humedad);
+        set('oc-peso-neto-campo',      oc.peso_neto_campo);
+        set('oc-impurezas',            oc.impurezas);
+        set('oc-uso-propio',           oc.uso_propio_tn);
+        set('oc-uso-propio-destino',   oc.uso_propio_destino);
+        set('oc-silo-destino',         oc.silo_destino);
+        set('oc-cliente',              oc.cliente);
+        set('oc-propietario',          oc.nombre_propietario);
+        set('oc-cod-propietario',      oc.codigo_propietario);
+        set('oc-nota',                 oc.nota);
+        set('oc-fecha-balanza',        oc.fecha_balanza?.slice(0,10));
+        set('oc-hora-balanza',         oc.hora_balanza);
+        set('oc-peso-tara-balanza',    oc.peso_tara_balanza);
+        set('oc-peso-bruto-balanza',   oc.peso_bruto_balanza);
+        set('oc-peso-neto-balanza',    oc.peso_neto_balanza);
+        set('oc-fecha-recepcion',      oc.fecha_recepcion_industria?.slice(0,10));
+        set('oc-hora-llegada',         oc.hora_llegada_industria);
+        set('oc-nro-guia',             oc.nro_guia_recepcion);
+        set('oc-peso-bruto-industria', oc.peso_bruto_industria);
+        set('oc-peso-neto-industria',  oc.peso_neto_industria);
+        set('oc-peso-liquido-industria', oc.peso_liquido_industria);
+        ocCalcLiquido();
+        ocUsoPropio();
+
+        // Confirmada → de solo lectura, con "Editar orden" para corregir
+        if (oc.estado === 'completa') ocModoLectura();
+    } catch(e) {
+        showToast('Error al cargar la orden: ' + e.message, 'error');
+    }
+}
+
+// ── Orden confirmada: lectura, y corrección con motivo ──────────────────────
+function ocCamposForm() {
+    return document.querySelectorAll('#app-content input:not(#oc-motivo-edicion), #app-content select, #app-content textarea');
+}
+
+function ocModoLectura() {
+    document.getElementById('oc-acciones').style.display = 'none';
+    document.getElementById('oc-barra-correccion').style.display = 'none';
+    document.getElementById('oc-aviso-inmutable').style.display = '';
+    ocCamposForm().forEach(function (el) { el.disabled = true; });
+}
+
+function ocHabilitarEdicion() {
+    document.getElementById('oc-aviso-inmutable').style.display = 'none';
+    document.getElementById('oc-barra-correccion').style.display = '';
+    ocCamposForm().forEach(function (el) { el.disabled = false; });
+    document.getElementById('oc-form-subtitulo').textContent = 'Corrigiendo una orden confirmada: cambie lo que haga falta, escriba el motivo y guarde.';
+    const motivo = document.getElementById('oc-motivo-edicion');
+    motivo.value = '';
+    document.getElementById('oc-barra-correccion').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { motivo.focus(); }, 300);
+}
+
+function ocCancelarEdicion() {
+    ocFormInit();   // vuelve a cargar la orden como estaba
+}
+
+async function ocGuardarCorreccion() {
+    const motivo = document.getElementById('oc-motivo-edicion').value.trim();
+    if (!motivo) { showToast('Escriba el motivo de la corrección (queda registrado).', 'warning'); document.getElementById('oc-motivo-edicion').focus(); return; }
+    const datos = ocRecolectarDatos();
+    datos.estado = 'completa';
+    datos.motivo_edicion = motivo;
+    const btn = document.getElementById('btn-guardar-correccion');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+    try {
+        const r = await fetch('/api/cosecha/ordenes-carga/' + window._ocId, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos)
+        });
+        const resp = await r.json();
+        if (!r.ok) throw new Error(resp.error || 'No se pudo guardar');
+        showToast('Corrección guardada: ' + resp.cambios + ' dato(s) cambiaron. Quedó registrado.', 'success');
+        await ocFormInit();
+    } catch (e) {
+        showToast('Error: ' + e.message, 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check"></i> Guardar corrección';
+    }
+}
+
+function ocPintarHistorial(cambios) {
+    const el = document.getElementById('oc-historial');
+    if (!el) return;
+    if (!cambios.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+    const esc = function (t) { return String(t == null || t === '' ? '—' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    el.style.display = '';
+    el.innerHTML = '<h3 style="font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#6366f1;margin:0 0 12px;display:flex;align-items:center;gap:8px">' +
+        '<i class="fas fa-clock-rotate-left"></i> Correcciones registradas (' + cambios.length + ')</h3>' +
+        cambios.map(function (c) {
+            return '<div style="border-left:3px solid #c7d2fe;padding:6px 0 6px 12px;margin-bottom:10px">' +
+                '<div style="font-size:.85rem"><b>' + esc(c.cuando) + '</b> · ' + esc(c.usuario) + ' · <i>' + esc(c.motivo) + '</i></div>' +
+                '<div style="font-size:.82rem;color:#475569;margin-top:4px">' + c.campos.map(function (x) {
+                    return esc(x.campo) + ': <s style="color:#94a3b8">' + esc(x.antes) + '</s> → <b>' + esc(x.despues) + '</b>';
+                }).join(' · ') + '</div></div>';
+        }).join('');
+}
+
+// ── Uso propio: si hay toneladas, hay que decir si es para semilla o industria
+function ocUsoPropio() {
+    const tn = parseFloat(document.getElementById('oc-uso-propio').value) || 0;
+    const sel = document.getElementById('oc-uso-propio-destino');
+    sel.required = tn > 0;
+    sel.style.borderColor = tn > 0 && !sel.value ? '#f59e0b' : '';
+}
+
+// ── Peso líquido: muestra el descuento de la industria sobre el neto
+function ocCalcLiquido() {
+    const neto = parseFloat(document.getElementById('oc-peso-neto-industria').value) || 0;
+    const liq = parseFloat(document.getElementById('oc-peso-liquido-industria').value) || 0;
+    const info = document.getElementById('oc-liquido-info');
+    if (!info) return;
+    if (neto > 0 && liq > 0) {
+        const desc = neto - liq;
+        info.innerHTML = liq > neto
+            ? '<span style="color:#b91c1c">El líquido no puede ser mayor que el neto</span>'
+            : 'Descuento de la industria: <b>' + desc.toLocaleString('es-BO') + ' kg</b> (' + (desc / neto * 100).toFixed(2) + ' %)';
+    } else {
+        info.textContent = 'Neto menos descuentos por humedad e impurezas';
+    }
+}
+
+// ── Recolectar datos del formulario
+function ocRecolectarDatos() {
+    const g = id => document.getElementById(id)?.value?.trim() || null;
+    const n = id => { const v = document.getElementById(id)?.value; return v !== '' && v != null ? parseFloat(v) : null; };
+    return {
+        nro_orden:              n('oc-nro-orden'),
+        fecha_despacho:         g('oc-fecha-despacho'),
+        hora_despacho:          g('oc-hora-despacho'),
+        origen:                 g('oc-origen'),
+        nro_camion:             n('oc-nro-camion'),
+        transportadora:         g('oc-transportadora'),
+        tipo_camion:            g('oc-tipo-camion'),
+        placa:                  g('oc-placa'),
+        nombre_chofer:          g('oc-chofer'),
+        ci_chofer:              g('oc-ci-chofer'),
+        tel_chofer:             g('oc-tel-chofer'),
+        codigo_precinto:        g('oc-precinto'),
+        cultivo:                g('oc-cultivo'),
+        lotes_cosechados:       g('oc-lotes-cosechados'),
+        ha_cosechadas:          n('oc-ha-cosechadas'),
+        pct_llenado:            n('oc-pct-llenado'),
+        peso_tara_campo:        n('oc-peso-tara-campo'),
+        humedad:                n('oc-humedad'),
+        peso_neto_campo:        n('oc-peso-neto-campo'),
+        impurezas:              n('oc-impurezas'),
+        uso_propio_tn:          n('oc-uso-propio'),
+        uso_propio_destino:     g('oc-uso-propio-destino'),
+        silo_destino:           g('oc-silo-destino'),
+        cliente:                g('oc-cliente'),
+        nombre_propietario:     g('oc-propietario'),
+        codigo_propietario:     g('oc-cod-propietario'),
+        nota:                   g('oc-nota'),
+        fecha_balanza:          g('oc-fecha-balanza'),
+        hora_balanza:           g('oc-hora-balanza'),
+        peso_tara_balanza:      n('oc-peso-tara-balanza'),
+        peso_bruto_balanza:     n('oc-peso-bruto-balanza'),
+        peso_neto_balanza:      n('oc-peso-neto-balanza'),
+        fecha_recepcion_industria: g('oc-fecha-recepcion'),
+        hora_llegada_industria: g('oc-hora-llegada'),
+        nro_guia_recepcion:     g('oc-nro-guia'),
+        peso_bruto_industria:   n('oc-peso-bruto-industria'),
+        peso_neto_industria:    n('oc-peso-neto-industria'),
+        peso_liquido_industria: n('oc-peso-liquido-industria'),
+    };
+}
+
+// ── Guardar borrador
+async function ocGuardar(estado) {
+    const datos = ocRecolectarDatos();
+    if (!datos.fecha_despacho) { showToast('La fecha de despacho es obligatoria.', 'warning'); return; }
+
+    datos.estado = estado;
+    const id     = window._ocId;
+    const url    = id ? `/api/cosecha/ordenes-carga/${id}` : '/api/cosecha/ordenes-carga';
+    const method = id ? 'PUT' : 'POST';
+
+    const btnP = document.getElementById('btn-preguardar');
+    btnP.disabled = true;
+    btnP.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+
+    try {
+        const r = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datos)
+        });
+        const resp = await r.json();
+        if (!r.ok) throw new Error(resp.error || 'Error al guardar');
+
+        if (!id) window._ocId = resp.id; // asignar id si fue creación
+        showToast('Borrador guardado correctamente.', 'success');
+    } catch(e) {
+        showToast('Error: ' + e.message, 'error');
+    } finally {
+        btnP.disabled = false;
+        btnP.innerHTML = '<i class="fas fa-save"></i> Pre-guardar borrador';
+    }
+}
+
+// ── Confirmar y cerrar (después se corrige con "Editar orden", con registro)
+async function ocConfirmarYCerrar() {
+    const datos = ocRecolectarDatos();
+    // Validar campos mínimos obligatorios
+    const faltantes = [];
+    if (!datos.fecha_despacho)    faltantes.push('Fecha despacho');
+    if (!datos.placa)             faltantes.push('Placa');
+    if (!datos.nombre_chofer)     faltantes.push('Chofer');
+    if (!datos.lotes_cosechados)  faltantes.push('Lotes cosechados');
+    if (!datos.cultivo)           faltantes.push('Cultivo');
+    if (!datos.silo_destino)      faltantes.push('Silo destino');
+    if (datos.uso_propio_tn && !datos.uso_propio_destino) faltantes.push('Uso propio: semilla o industria');
+
+    if (faltantes.length) {
+        showToast('Faltan campos obligatorios: ' + faltantes.join(', '), 'warning');
+        return;
+    }
+
+    if (!confirm('¿Confirmar y cerrar esta Orden de Carga? Después solo se podrá corregir con "Editar orden", indicando el motivo (queda registrado).')) return;
+
+    datos.estado = 'completa';
+    const id     = window._ocId;
+    const url    = id ? `/api/cosecha/ordenes-carga/${id}` : '/api/cosecha/ordenes-carga';
+    const method = id ? 'PUT' : 'POST';
+
+    const btnC = document.getElementById('btn-confirmar');
+    btnC.disabled = true;
+    btnC.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Confirmando...';
+
+    try {
+        const r = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datos)
+        });
+        const resp = await r.json();
+        if (!r.ok) throw new Error(resp.error || 'Error al confirmar');
+
+        showToast('Orden de Carga cerrada y guardada correctamente.', 'success');
+        setTimeout(() => navigateTo('cosecha-oc-lista'), 1200);
+    } catch(e) {
+        showToast('Error: ' + e.message, 'error');
+        btnC.disabled = false;
+        btnC.innerHTML = '<i class="fas fa-lock"></i> Confirmar y cerrar';
+    }
+}
+
+// ── Inicializar
+ocFormInit();
+</script>

@@ -1,0 +1,89 @@
+direction: down
+vars: { d2-config: { theme-id: 5 } }
+
+A: "Abrir app" { shape: oval }
+B: "Ya inicio sesion antes en este celular?" { shape: diamond }
+C: "Hay internet?" { shape: diamond }
+D: "Login contra el servidor"
+Ee: "Se guarda el hash de la sesion localmente"
+F: "No puede entrar - necesita internet la primera vez"
+G: "Hay internet ahora?" { shape: diamond }
+H: "Login offline: valida contra el hash guardado"
+I: "Home"
+J: "Restaura recorrido activo si la app se cerro a mitad de camino"
+K: "Elige accion" { shape: diamond }
+L: "Mis Tareas"
+L1: "Lista de tareas asignadas por Franklin"
+L2: "Abrir tarea"
+L3: "Un punto o varios?" { shape: diamond }
+M: "Navegar directo"
+M2: "Elegir punto en el mapa"
+N: "Nueva Evaluacion"
+O: "Mapa de Lotes"
+O1: "Ver mi ubicacion - pin verde"
+O2: "Que hace?" { shape: diamond }
+P: "Registrar analisis ahi - sin tarea asignada"
+Q: "Graba la ruta en verde"
+Q1: "Sigue grabando aunque salga del mapa"
+Q2: "Cada analisis deja un pin blanco con check"
+R: "Detener recorrido?" { shape: diamond }
+S: "Recorrido se guarda localmente"
+N1: "Formulario: evaluador, estadio, variedad, hallazgos"
+N2: "Hallazgos: plaga / enfermedad / maleza + foto + nivel"
+N3: "Nota de voz opcional"
+N4: "Guardar localmente - SQLite"
+N5: "Hay internet?" { shape: diamond }
+T: "Sube al servidor"
+U: "Cola de sincronizacion"
+S1: "Hay internet?" { shape: diamond }
+V: "Sube el recorrido"
+W: "SyncService detecta reconexion"
+X: "Aparece en Resumen de Analisis - web"
+Y: "Aparece en Trazabilidad - web"
+
+A -> B
+B -> C: "No, primera vez"
+C -> D: "Si"
+D -> Ee
+C -> F: "No"
+B -> G: "Si, ya inicio antes"
+G -> D: "Si"
+G -> H: "No"
+H -> Ee
+Ee -> I
+I -> J
+I -> K
+K -> L
+L -> L1
+L1 -> L2
+L2 -> L3
+L3 -> M: "Un punto"
+L3 -> M2: "Varios puntos"
+M -> N
+M2 -> N
+K -> O
+O -> O1
+O -> O2
+O2 -> P: "Tocar cualquier punto"
+P -> N
+O2 -> Q: "Activar mi recorrido"
+Q -> Q1
+Q1 -> Q2
+Q2 -> R
+R -> Q1: "No"
+R -> S: "Si"
+N -> N1
+N1 -> N2
+N2 -> N3
+N3 -> N4
+N4 -> N5
+N5 -> T: "Si"
+N5 -> U: "No"
+S -> S1
+S1 -> V: "Si"
+S1 -> U: "No"
+U -> W
+W -> T
+W -> V
+T -> X
+V -> Y

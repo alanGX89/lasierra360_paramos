@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar - LotMapper</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1b5e20;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #2e7d32;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .navbar-brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: #66bb6a;
+            text-decoration: none;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .navbar-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .navbar-menu a:hover {
+            background: #c62828;
+        }
+
+        .navbar-menu a.active {
+            background: #66bb6a;
+            color: #2e7d32;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #66bb6a;
+        }
+
+        /* Selector de proyecto */
+        .proyecto-selector {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .proyecto-selector select {
+            background: #2e7d32;
+            border: 1px solid #558b2f;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            min-width: 250px;
+            cursor: pointer;
+        }
+
+        .proyecto-selector select:focus {
+            outline: none;
+            border-color: #66bb6a;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #2e7d32;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #66bb6a;
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* Tabla */
+        .table-container {
+            background: #2e7d32;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px;
+            border-bottom: 1px solid #558b2f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            font-size: 18px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            background: #1b5e20;
+            border: 1px solid #558b2f;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: white;
+            width: 250px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #66bb6a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        th {
+            background: #1b5e20;
+            font-weight: 600;
+            color: #888;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr {
+            border-bottom: 1px solid #558b2f;
+            transition: background 0.2s;
+        }
+
+        tr:hover {
+            background: rgba(78, 204, 163, 0.1);
+        }
+
+        .lote-nombre {
+            font-weight: 600;
+            color: #66bb6a;
+        }
+
+        .lote-proyecto {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .lote-color {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            border: 2px solid white;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-size: 13px;
+        }
+
+        .btn-primary {
+            background: #66bb6a;
+            color: #2e7d32;
+        }
+
+        .btn-danger {
+            background: #c62828;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #558b2f;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #aaa;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #2e7d32;
+            padding: 30px;
+            border-radius: 12px;
+            width: 450px;
+            max-width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h3 {
+            color: #66bb6a;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: #1b5e20;
+            border: 1px solid #558b2f;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #66bb6a;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+            padding: 12px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #66bb6a;
+            color: #2e7d32;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: #c62828;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">LotMapper</a>
+        <div class="navbar-menu">
+            <a href="index.html">Proyectos</a>
+            <a href="admin.html" class="active">Administrar</a>
+        </div>
+    </nav>
+
+    <!-- Contenido -->
+    <div class="container">
+        <div class="header">
+            <h1>Administrar Lotes</h1>
+            <div class="proyecto-selector">
+                <select id="selector-proyecto">
+                    <option value="">Todos los proyectos</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number" id="total-proyectos">0</div>
+                <div class="label">Proyectos</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="total-lotes">0</div>
+                <div class="label">Lotes Totales</div>
+            </div>
+        </div>
+
+        <!-- Tabla de lotes -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Lista de Lotes</h2>
+                <div class="search-box">
+                    <input type="text" id="buscar" placeholder="Buscar por nombre...">
+                </div>
+            </div>
+
+            <div id="tabla-contenido">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Proyecto</th>
+                            <th>Color</th>
+                            <th>Puntos</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-lotes">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <h3>No hay lotes</h3>
+                <p>Selecciona un proyecto y usa el editor para dibujar lotes</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal editar -->
+    <div class="modal" id="modal-editar">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Lote</h3>
+                <button class="modal-close" onclick="cerrarModal()">&times;</button>
+            </div>
+            <form id="form-editar">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label>Nombre del Lote</label>
+                    <input type="text" id="edit-nombre" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Color del Borde</label>
+                        <input type="color" id="edit-color" value="#c62828">
+                    </div>
+                    <div class="form-group">
+                        <label>Color de Relleno</label>
+                        <input type="color" id="edit-color-relleno" value="#2d4769">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let proyectos = [];
+        let todosLosLotes = [];
+        let proyectoSeleccionado = '';
+
+        // Cargar datos iniciales
+        async function cargarDatos() {
+            try {
+                // Cargar proyectos
+                const resProyectos = await fetch('/api/mapas/proyectos');
+                proyectos = await resProyectos.json();
+
+                // Llenar selector de proyectos
+                const selector = document.getElementById('selector-proyecto');
+                selector.innerHTML = '<option value="">Todos los proyectos</option>' +
+                    proyectos.map(p => `<option value="${p.id}">${p.nombre}</option>`).join('');
+
+                document.getElementById('total-proyectos').textContent = proyectos.length;
+
+                // Cargar lotes de todos los proyectos
+                todosLosLotes = [];
+                for (const proyecto of proyectos) {
+                    const resLotes = await fetch(`/api/mapas/proyectos/${proyecto.id}/lotes`);
+                    const lotes = await resLotes.json();
+                    lotes.forEach(l => {
+                        l.proyecto_nombre = proyecto.nombre;
+                        l.proyecto_id = proyecto.id;
+                    });
+                    todosLosLotes = todosLosLotes.concat(lotes);
+                }
+
+                document.getElementById('total-lotes').textContent = todosLosLotes.length;
+                renderizarLotes();
+
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarToast('Error al cargar datos', 'error');
+            }
+        }
+
+        function renderizarLotes(filtro = '') {
+            const lista = document.getElementById('lista-lotes');
+            const emptyState = document.getElementById('empty-state');
+            const tablaContenido = document.getElementById('tabla-contenido');
+
+            let lotesFiltrados = todosLosLotes;
+
+            // Filtrar por proyecto seleccionado
+            if (proyectoSeleccionado) {
+                lotesFiltrados = lotesFiltrados.filter(l => l.proyecto_id == proyectoSeleccionado);
+            }
+
+            // Filtrar por búsqueda
+            if (filtro) {
+                lotesFiltrados = lotesFiltrados.filter(l =>
+                    l.nombre.toLowerCase().includes(filtro.toLowerCase())
+                );
+            }
+
+            if (lotesFiltrados.length === 0) {
+                tablaContenido.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            tablaContenido.style.display = 'block';
+            emptyState.style.display = 'none';
+
+            lista.innerHTML = lotesFiltrados.map(lote => `
+                <tr>
+                    <td>#${lote.id}</td>
+                    <td class="lote-nombre">${lote.nombre}</td>
+                    <td class="lote-proyecto">${lote.proyecto_nombre}</td>
+                    <td>
+                        <span class="lote-color" style="background: ${lote.color || '#c62828'}"></span>
+                    </td>
+                    <td>${lote.coordenadas.length} puntos</td>
+                    <td class="actions">
+                        <button class="btn btn-secondary" onclick="verEnMapa(${lote.proyecto_id}, ${lote.id})">Ver</button>
+                        <button class="btn btn-primary" onclick="editarLote(${lote.id})">Editar</button>
+                        <button class="btn btn-danger" onclick="eliminarLote(${lote.id})">Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Cambiar proyecto seleccionado
+        document.getElementById('selector-proyecto').addEventListener('change', function() {
+            proyectoSeleccionado = this.value;
+            renderizarLotes(document.getElementById('buscar').value);
+        });
+
+        // Buscar
+        document.getElementById('buscar').addEventListener('input', function() {
+            renderizarLotes(this.value);
+        });
+
+        // Ver en mapa
+        function verEnMapa(proyectoId, loteId) {
+            window.location.href = `mapa.html?id=${proyectoId}&lote=${loteId}`;
+        }
+
+        // Editar lote
+        function editarLote(id) {
+            const lote = todosLosLotes.find(l => l.id === id);
+            if (!lote) return;
+
+            document.getElementById('edit-id').value = lote.id;
+            document.getElementById('edit-nombre').value = lote.nombre;
+            document.getElementById('edit-color').value = lote.color || '#c62828';
+            document.getElementById('edit-color-relleno').value = lote.color_relleno || '#2d4769';
+
+            document.getElementById('modal-editar').classList.add('active');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-editar').classList.remove('active');
+        }
+
+        // Guardar edición
+        document.getElementById('form-editar').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('edit-id').value;
+            const datos = {
+                nombre: document.getElementById('edit-nombre').value,
+                color: document.getElementById('edit-color').value,
+                color_relleno: document.getElementById('edit-color-relleno').value
+            };
+
+            try {
+                const response = await fetch(`/api/mapas/lotes/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+
+                if (response.ok) {
+                    mostrarToast('Lote actualizado');
+                    cerrarModal();
+                    cargarDatos();
+                } else {
+                    mostrarToast('Error al actualizar', 'error');
+                }
+            } catch (error) {
+                mostrarToast('Error de conexión', 'error');
+            }
+        });
+
+        // Eliminar lote
+        async function eliminarLote(id) {
+            if (!confirm('¿Eliminar este lote?')) return;
+
+            try {
+                await fetch(`/api/mapas/lotes/${id}`, { method: 'DELETE' });
+                mostrarToast('Lote eliminado');
+                cargarDatos();
+            } catch (error) {
+                mostrarToast('Error al eliminar', 'error');
+            }
+        }
+
+        // Toast
+        function mostrarToast(mensaje, tipo = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensaje;
+            toast.className = 'toast show' + (tipo === 'error' ? ' error' : '');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Cerrar modal con Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') cerrarModal();
+        });
+
+        // Iniciar
+        cargarDatos();
+    </script>
+</body>
+</html>

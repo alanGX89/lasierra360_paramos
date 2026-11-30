@@ -1,0 +1,21 @@
+<!-- Header común para todas las vistas ERP -->
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h2 id="page-title">Dashboard</h2>
+    </div>
+    <div class="header-actions">
+        <!-- Toggle de Tema -->
+        <button id="theme-toggle" class="btn-action"
+            style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 1.1rem; padding: 6px 12px; border-radius: 8px;"
+            onclick="toggleTheme()" title="Cambiar a Modo Oscuro">
+            <i class="fas fa-moon"></i>
+        </button>
+        <span class="session-indicator">
+            <i class="fas fa-clock"></i>
+            <span id="session-time">--:--</span>
+        </span>
+    </div>
+</div>

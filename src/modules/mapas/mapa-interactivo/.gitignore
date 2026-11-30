@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Base de datos (se genera automáticamente)
+database/*.db
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

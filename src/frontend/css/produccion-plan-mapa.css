@@ -1,0 +1,76 @@
+.pm-mapa { background: #fff; border: 1px solid #dbe4dd; border-radius: 14px; padding: 18px; color: #1e293b; }
+.pm-mapa h3, .pm-mapa h4 { margin: 0 0 10px; }
+.pm-mapa h4 { font-size: .9rem; }
+.pm-mapa p { line-height: 1.5; }
+.pm-mapa-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.pm-mapa-cab p { max-width: 760px; margin: 0; color: #475569; font-size: .9rem; }
+.pm-mapa-acciones, .pm-mapa-tools, .pm-mapa-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.pm-mapa .pd-btn { min-height: 44px; touch-action: manipulation; white-space: normal; }
+.pm-mapa-estado { margin: 10px 0 16px; color: #475569; font-size: .85rem; }
+.pm-mapa-fichas { display: grid; gap: 8px; margin-bottom: 12px; }
+.pm-mapa-ficha { display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px; min-height: 58px; background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; color: #1e293b; }
+.pm-mapa-ficha.activa { border-color: var(--cultivo); background: #f1f5f9; }
+.pm-mapa-ficha small { display: block; color: #475569; margin-top: 3px; overflow-wrap: anywhere; }
+.pm-mapa-ficha strong { margin-left: auto; white-space: nowrap; font-size: .8rem; }
+.pm-mapa-color { width: 14px; height: 28px; border-radius: 4px; background: var(--cultivo); flex-shrink: 0; }
+.pm-mapa label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; }
+.pm-mapa textarea, .pm-mapa input, .pm-mapa select, .pm-mapa-popup select { box-sizing: border-box; max-width: 100%; min-height: 44px; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; background: #fff; color: #1e293b; }
+.pm-mapa-muted { color: #64748b; font-size: .82rem; }
+.pm-mapa-tools .activa { background: #166534; border-color: #166534; color: #fff; }
+.pm-mapa-opciones { margin-top: 12px; align-items: flex-end; }
+.pm-mapa-opciones input { width: 100px; }
+.pm-mapa-ayuda { background: #eff6ff; color: #1e40af; padding: 10px 12px; min-height: 44px; border-radius: 8px; font-size: .85rem; }
+.pm-mapa-popup { min-width: 200px; line-height: 1.5; }
+.pm-mapa-popup label { display: grid; gap: 6px; margin: 10px 0; }
+.pm-mapa-popup button { margin-top: 8px; min-height: 44px; }
+.pm-mapa-resumen { padding: 12px 0; font-size: .9rem; }
+.pm-mapa-aviso { display: block; color: #92400e; background: #fffbeb; padding: 10px; margin-top: 8px; border-radius: 8px; }
+.pm-mapa > details { border-top: 1px solid #e2e8f0; padding-top: 12px; }
+.pm-mapa summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.pm-mapa button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+/* ── Mapa a pantalla grande con paneles flotantes (mismo patrón que el visor de Mapas) ── */
+.pm-mapa-mapa-shell { position: relative; width: 100%; height: clamp(460px, 74vh, 880px); border-radius: 10px; overflow: hidden; isolation: isolate; background: #e9eee8; }
+.pm-mapa-lienzo { width: 100%; height: 100%; border-radius: inherit; }
+.pm-mapa-lienzo .pintado-lote-etiqueta { background: #ffffffdc; border: 0; box-shadow: none; color: #1e293b; font-weight: 700; font-size: 11px; padding: 2px 5px; pointer-events: none; }
+.pm-mapa-lienzo.ap-formas-pasivas .ap-forma { pointer-events: none !important; }
+.pm-mapa-lienzo.ap-cursor-cruz { cursor: crosshair; }
+
+/* Selectores con dos clases a propósito: ganan por especificidad a las reglas de
+   posicionamiento de .panel-capas en mapas.css (pensadas para el visor de Mapas a
+   pantalla completa), que si no quedan pisadas por `max-height: none` y rompen el
+   recorte dentro de este mapa, más chico. */
+.pm-mapa-mapa-shell .pm-panel-sembrar { top: 16px; left: 16px; width: 300px; max-height: calc(100% - 32px); }
+.pm-panel-sembrar .panel-section-header { padding: 10px 14px 4px; font-weight: 700; font-size: .78rem; color: #475569; text-transform: uppercase; letter-spacing: .03em; }
+.pm-panel-sembrar .seccion { padding: 0 14px 12px; }
+.pm-mapa-mapa-shell .pm-panel-capas { top: 16px; right: 16px; width: 300px; max-height: calc(100% - 32px); overflow-y: auto; }
+
+/* Ampliar: el lienzo (con sus paneles encima) pasa a cubrir toda la pantalla; el resto de
+   "Boceto de siembra" (cabecera, aviso, resumen, distribución por lote) se oculta mientras tanto. */
+.pm-mapa.ampliado .pm-mapa-mapa-shell { position: fixed; inset: 8px; z-index: 9700; height: auto; box-shadow: 0 0 0 2000px #0f172a80; }
+.pm-mapa.ampliado .pm-mapa-cab,
+.pm-mapa.ampliado .pm-mapa-estado,
+.pm-mapa.ampliado .pm-mapa-aviso,
+.pm-mapa.ampliado .pm-mapa-resumen,
+.pm-mapa.ampliado > details { display: none; }
+
+@media (max-width: 1100px) {
+    .pm-mapa-cab { flex-direction: column; }
+}
+@media (max-width: 900px) {
+    /* Sin arrastre: los paneles se apilan arriba del mapa, a todo lo ancho. */
+    .pm-mapa-mapa-shell { height: auto; display: flex; flex-direction: column; gap: 12px; overflow: visible; background: none; }
+    .pm-mapa-lienzo { height: 50vh; min-height: 320px; order: 3; border-radius: 10px; }
+    .pm-panel-sembrar, .pm-panel-capas { position: static !important; width: 100%; max-height: none; }
+    .pm-panel-sembrar { order: 1; }
+    .pm-panel-capas { order: 2; }
+    .mapas-controles { position: static; flex-direction: row; justify-content: center; order: 4; }
+    .pm-mapa.ampliado .pm-mapa-mapa-shell { position: static; inset: auto; box-shadow: none; }
+}
+@media (max-width: 600px) {
+    .pm-mapa { padding: 12px; }
+    .pm-mapa-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pm-mapa-fichas { grid-template-columns: 1fr 1fr; }
+    .pm-mapa-ficha { padding: 8px; gap: 6px; flex-wrap: wrap; }
+    .pm-mapa-ficha strong { width: 100%; }
+}

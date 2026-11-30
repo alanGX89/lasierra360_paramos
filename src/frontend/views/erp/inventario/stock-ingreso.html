@@ -1,0 +1,310 @@
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <button class="btn-back" onclick="navigateTo('inventario-analisis')" title="Volver al Inventario">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2><i class="fas fa-plus-square"></i> Registrar Ingreso Físico (Lote)</h2>
+    </div>
+</div>
+
+<div class="app-content">
+    <div class="card erp-card-premium" style="max-width: 800px; margin: 0 auto; border-top: 4px solid #1a472a;">
+        <div class="card-header-minimal" style="background: #f8fafc; padding: 25px; border-bottom: 1px solid #eee; border-radius: 12px 12px 0 0;">
+            <h3 style="color: #1a472a; margin: 0;"><i class="fas fa-boxes"></i> Ingreso de Agroquímicos a Bodega</h3>
+            <p style="color: #666; margin: 5px 0 0; font-size: 0.9rem;">Registra los detalles físicos del cargamento recibido. Contabilidad se encargará de valorizarlo posteriormente.</p>
+        </div>
+        
+        <div class="card-body" style="padding: 30px;">
+            <form id="form-stock-ingreso" class="erp-form-standard">
+                <div class="form-section">
+                    <h4 class="section-title"><i class="fas fa-search"></i> 1. Selección de Producto</h4>
+                    
+                    <div class="form-group" style="position: relative;">
+                        <label for="producto-search">Buscar Producto (Nombre o Ingrediente Activo)</label>
+                        <div class="search-container">
+                            <input type="text" id="producto-search" class="form-control" placeholder="Escribe al menos 3 letras..." autocomplete="off">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div id="search-results" class="search-results-dropdown" style="display: none;"></div>
+                        <input type="hidden" id="producto-id" required>
+                    </div>
+
+                    <div id="producto-info-card" class="info-card-premium" style="display: none; margin-top: 20px;">
+                        <div class="info-header">
+                            <span id="info-nombre" class="info-title">Nombre del Producto</span>
+                            <span id="info-categoria" class="badge-premium">Categoría</span>
+                        </div>
+                        <div class="info-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Stock Actual Consolidado:</span>
+                                <div class="stat-value-group">
+                                    <span id="info-stock" class="stat-value">0.00</span>
+                                    <span id="info-unidad" class="stat-unit">L</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Ingrediente:</span>
+                                <span id="info-ingrediente" class="stat-value">No especificado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" style="margin-top: 35px;">
+                    <h4 class="section-title"><i class="fas fa-truck-loading"></i> 2. Detalles del Lote Recibido</h4>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="cantidad-unidades">Cantidad de Envases / Bolsas <span class="required">*</span></label>
+                            <input type="number" id="cantidad-unidades" class="form-control" step="1" min="1" required placeholder="Ej: 100">
+                        </div>
+                        <div class="form-group">
+                            <label for="capacidad-envase">Capacidad por Envase <span class="required">*</span></label>
+                            <div class="input-with-unit-premium">
+                                <input type="number" id="capacidad-envase" class="form-control" step="0.01" min="0.01" required placeholder="Ej: 5.00">
+                                <span class="unit-text-premium" id="label-unidad-capacidad">L / kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="margin-top: 15px;">
+                        <div class="form-group">
+                            <label for="fecha-vencimiento">Fecha de Vencimiento <span class="required">*</span></label>
+                            <input type="date" id="fecha-vencimiento" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motivo">Motivo del Ingreso <span class="required">*</span></label>
+                            <select id="motivo" class="form-control" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Compra">Compra / Importación</option>
+                                <option value="Traspaso">Traspaso de Bodega</option>
+                                <option value="Devolución">Devolución de Campo</option>
+                                <option value="Ajuste">Ajuste de Inventario</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Calculador de volumen total premium -->
+                    <div id="volumen-calculado-card" class="calculo-card" style="display: none; margin-top: 25px;">
+                        <div class="calculo-content">
+                            <div class="calculo-icon"><i class="fas fa-calculator"></i></div>
+                            <div class="calculo-text">
+                                <span class="calculo-label">Volumen total a añadir al inventario:</span>
+                                <span id="volumen-total-display" class="calculo-value">0.00 L</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="observaciones">Observaciones Adicionales / Referencias</label>
+                        <textarea id="observaciones" class="form-control" rows="3" placeholder="Ej: Factura #1024, Lote de Proveedor XYZ, camión placa 123-ABC"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions-premium">
+                    <button type="button" class="btn-action secondary" onclick="navigateTo('inventario-analisis')">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn-action primary" id="btn-guardar-stock">
+                        <i class="fas fa-save"></i> Registrar Ingreso Físico
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .erp-card-premium {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    .section-title {
+        color: #1a472a;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .required { color: #ef4444; font-weight: bold; }
+    
+    .search-container { position: relative; }
+    .search-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.2s;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: #1a472a;
+        box-shadow: 0 0 0 3px rgba(26, 71, 42, 0.1);
+    }
+
+    .info-card-premium {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .info-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 10px;
+    }
+    .info-title { font-weight: 700; font-size: 1.1rem; color: #1e293b; }
+    .badge-premium {
+        background: #1a472a;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .input-with-unit-premium { position: relative; }
+    .unit-text-premium {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-weight: 700;
+        color: #1a472a;
+        pointer-events: none;
+    }
+
+    .calculo-card {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 10px;
+        padding: 15px 20px;
+    }
+    .calculo-content {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .calculo-icon {
+        background: #dcfce7;
+        color: #16a34a;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+    .calculo-text {
+        display: flex;
+        flex-direction: column;
+    }
+    .calculo-label {
+        font-size: 0.85rem;
+        color: #166534;
+    }
+    .calculo-value {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #14532d;
+    }
+
+    .form-actions-premium {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        margin-top: 40px;
+        padding-top: 25px;
+        border-top: 1px solid #eee;
+    }
+    .btn-back {
+        background: none;
+        border: none;
+        color: #64748b;
+        font-size: 1.1rem;
+        cursor: pointer;
+        padding: 8px;
+        margin-right: 10px;
+        border-radius: 50%;
+        transition: all 0.2s;
+    }
+    .btn-back:hover { background: #f1f5f9; color: #1a472a; }
+
+    .btn-action {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+    }
+    .btn-action.primary { background: #1a472a; color: white; }
+    .btn-action.primary:hover { background: #2e7d32; transform: translateY(-1px); }
+    .btn-action.secondary { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+    .btn-action.secondary:hover { background: #e2e8f0; }
+
+    .search-results-dropdown {
+        position: absolute;
+        width: 100%;
+        max-height: 250px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        overflow-y: auto;
+        top: 100%;
+        left: 0;
+    }
+    .search-result-item {
+        padding: 12px 15px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #f1f5f9;
+        transition: background 0.15s;
+    }
+    .search-result-item:hover {
+        background: #f8fafc;
+    }
+    .search-result-item .item-name {
+        font-weight: 600;
+        color: #1e293b;
+    }
+    .search-result-item .item-details {
+        font-size: 0.85rem;
+        color: #64748b;
+    }
+</style>
+
+<script>
+    if (window.InventarioModule) {
+        window.InventarioModule.initStockIngreso();
+    }
+</script>

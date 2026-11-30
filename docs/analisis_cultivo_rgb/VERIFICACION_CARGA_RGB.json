@@ -1,0 +1,4073 @@
+{
+  "ortofoto-analisis-de-cultivo-rgb-c15p-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C15P",
+    "archivo": "LOTE C15P SATELITE RECORTADO.rgb.tif",
+    "teselas": 349,
+    "bytes": 4497435,
+    "bounds": {
+      "west": -63.6507752,
+      "east": -63.6476846,
+      "south": -16.3104337,
+      "north": -16.3075949
+    },
+    "creado_en": "2026-11-06T20:27:35.572920+00:00",
+    "verificado_en": "2026-11-06T20:27:37.312931+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15p-z21/14/5295/8944.png",
+        "sha256": "98542100b5d81e33a383aece7ecd182f68ff85de860cfa9a08e057b5cf880a0a"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15p-z21/15/10590/17888.png",
+        "sha256": "48b1696705b1891c1f61d3fa718002ef1f93a71a4774e0a963857692cae87cbb"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15p-z21/16/21181/35777.png",
+        "sha256": "27b7c69717012a1346df359f39ce673dae7beb6941b7a4ca7072eedd9eb882be"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15p-z21/17/42362/71555.png",
+        "sha256": "abb284acbda979cceb60af3cb28c3e259ef066b84cc53eefa66171b54d0da9cb"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15p-z21/18/84724/143111.png",
+        "sha256": "9c92bc92b0d358acce4530ab606d01537f3164ea4076e14bcc5e88aa859eeac6"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15p-z21/19/169447/286223.png",
+        "sha256": "78902ddc35c09aebcd12790f3862242a0db08433176760c167ce844cdca7b9ec"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15p-z21/20/338897/572442.png",
+        "sha256": "94f5fc89c0b4fdf7fc5b8b9cbeed345ffc6057b0def3352007d651585c2fcac9"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15p-z21/21/677789/1144892.png",
+        "sha256": "69a1be889c499e34708ec180db0a0e1f07075c883d25427affead10dff54f997"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C15P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-e4-z21": {
+    "bloque": "E",
+    "lote": "analisis de cultivo rgb E4",
+    "archivo": "LOTE E4 SATELITE.rgb.tif",
+    "teselas": 360,
+    "bytes": 4640402,
+    "bounds": {
+      "west": -63.6419223,
+      "east": -63.6384569,
+      "south": -16.3336588,
+      "north": -16.3313628
+    },
+    "creado_en": "2026-11-06T20:27:47.525740+00:00",
+    "verificado_en": "2026-11-06T20:27:49.191721+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e4-z21/14/5295/8945.png",
+        "sha256": "023d53e714176e91bf1a216fb1e494f5641e1c33479efd07a64a361bee533729"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e4-z21/15/10591/17891.png",
+        "sha256": "0fd9d93f1bd271bbef16f5fdc865a77d47e2e55609bf1439989f99c192aa2ff1"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e4-z21/16/21182/35782.png",
+        "sha256": "d065131fd75ed5ae5ba5d2e4ce9f1609f9d89f2231c408f5103328b040260b13"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e4-z21/17/42365/71564.png",
+        "sha256": "eb1ad9f7f7c01901458ef51c89cd843018d2b38edbe0c69fb6fb2dd964ffb883"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e4-z21/18/84730/143129.png",
+        "sha256": "6d3112d220e6989c08e830ba46164cecd385282963a7ddf5221855db9d095a63"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e4-z21/19/169460/286258.png",
+        "sha256": "a7e51da1579506bdd83373d0cf23409ee00c21dc0dca22596fd4bf5c540bfcce"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e4-z21/20/338923/572520.png",
+        "sha256": "65faee03f6ac934656b0128a6a999331b4ccc7650065067284cbfac2e2879f0e"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e4-z21/21/677847/1145041.png",
+        "sha256": "4bb16c6171e0960049291e7d645a9aad502f233e8f275d01785e59acea504775"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "E4"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-er2-z21": {
+    "bloque": "ER",
+    "lote": "analisis de cultivo rgb ER2",
+    "archivo": "LOTE ER2 SATELITE.rgb.tif",
+    "teselas": 486,
+    "bytes": 6646173,
+    "bounds": {
+      "west": -63.6352232,
+      "east": -63.6314762,
+      "south": -16.3504669,
+      "north": -16.3473585
+    },
+    "creado_en": "2026-11-06T20:27:59.615844+00:00",
+    "verificado_en": "2026-11-06T20:28:01.556966+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-er2-z21/14/5295/8946.png",
+        "sha256": "a1a5e5f90deacc8e0e8187e11e253883a59cdd9516fd14bd63261429b61ffee6"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-er2-z21/15/10591/17892.png",
+        "sha256": "11c51dc900aa5d77612d63340b3cdf2ca9de905ecf36a4e9e18027f0fd77d77f"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-er2-z21/16/21183/35785.png",
+        "sha256": "25c166053ac287e38b3796c2640db2ef307da35323d5eefb5262776a403b577c"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-er2-z21/17/42367/71570.png",
+        "sha256": "431e31766a14ea73daf741ff178cf8e820a98a2d6a96144457803af367f2ad59"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-er2-z21/18/84735/143141.png",
+        "sha256": "693aef314843626fd105ff2447b174abf0acb38f9c6aefecc314578814116f3d"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-er2-z21/19/169470/286285.png",
+        "sha256": "d3f6667ed80d37b01b6b1985e4c22d16a800af0414777bd7279b252fd1c865c7"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-er2-z21/20/338939/572570.png",
+        "sha256": "76820f439d83fa0c336af82d82b908b3fe580985817d32ddc8f9b5ed6324a63e"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-er2-z21/21/677875/1145136.png",
+        "sha256": "2912033333280494a28fdf7d0df1634937e239edb74465cf0f9eb2e7fff7cbce"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "ER2"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c15n-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C15N",
+    "archivo": "LOTE C15N SATELITE RECORTADO.rgb.tif",
+    "teselas": 412,
+    "bytes": 6270729,
+    "bounds": {
+      "west": -63.6486219,
+      "east": -63.6454844,
+      "south": -16.3088972,
+      "north": -16.3059683
+    },
+    "creado_en": "2026-11-06T20:28:16.668292+00:00",
+    "verificado_en": "2026-11-06T20:28:18.325525+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15n-z21/14/5295/8944.png",
+        "sha256": "21661866fb8510c468bf07480d35a447676049edb4610501a10b8ec89593ef21"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15n-z21/15/10590/17888.png",
+        "sha256": "0e708b771d7145fdfde99951c3dffb8010e8b60aa548bf5e4ecca23c658b6ec3"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15n-z21/16/21181/35777.png",
+        "sha256": "efb829afe48a0b656fc211f494276f2e8d0959ac93bea34055d3c326c064407a"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15n-z21/17/42362/71555.png",
+        "sha256": "fdd3200dfc875957f17c93f599159fa8706a0cfa2fdce3c9f4a7ae505fb034cb"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15n-z21/18/84725/143110.png",
+        "sha256": "4c1a599cb8165f1d78ac48d84f9eb9282aa5a5d24040e7fdb93245838a40c25a"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15n-z21/19/169449/286220.png",
+        "sha256": "de874f673323ae8ae50f97acc34a165faf431c4d54e06270767350186161dcab"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15n-z21/20/338899/572442.png",
+        "sha256": "ace8fa4f914352140c2d83096ef3726251fa7859500d7ab299b72cec3bcb1f66"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c15n-z21/21/677798/1144885.png",
+        "sha256": "fea9898b026d65b55b53efefecf4886c4913dd143628375ad78bfa2a60f0f6a4"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C15N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-e6-z21": {
+    "bloque": "E",
+    "lote": "analisis de cultivo rgb E6",
+    "archivo": "LOTE E6 RECORTADO.rgb.tif",
+    "teselas": 489,
+    "bytes": 6188594,
+    "bounds": {
+      "west": -63.6450133,
+      "east": -63.6408928,
+      "south": -16.3300417,
+      "north": -16.3270249
+    },
+    "creado_en": "2026-11-06T20:28:28.622363+00:00",
+    "verificado_en": "2026-11-06T20:28:30.281471+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e6-z21/14/5295/8945.png",
+        "sha256": "65efb4ad4a701ccd87303b149ee04638a67e592fddfc705af730d03dbde6fb5f"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e6-z21/15/10591/17890.png",
+        "sha256": "c96bd865f0e5674981fca771849eab79c53d73e767c638098851aed4f9b1f76e"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e6-z21/16/21182/35781.png",
+        "sha256": "80b03932cb31b3c8a81f1c96d6a68a3336d18ca0efad70eec34df8fb0af71a3f"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e6-z21/17/42364/71563.png",
+        "sha256": "1859a41c770627bb398482eefd8181436af7945d953830b45750c09aacbb53f6"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e6-z21/18/84729/143126.png",
+        "sha256": "bd4450cad9c065a3d6ddcf5d49916083fdfce65a49cf67c5f604b2b0ad20f96c"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e6-z21/19/169459/286252.png",
+        "sha256": "448775a4bec875402d121eef81256d39ab0f221c9ec03d1396dff3f0f4993bda"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e6-z21/20/338918/572503.png",
+        "sha256": "275309b9652bda00810866ff16471207be2391ee5a6511565426a3389847ac0c"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e6-z21/21/677818/1145013.png",
+        "sha256": "7cb43251acd236f885a77acbc9eed95abca8f065923fd50edf2d316e2bbc404f"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "E6"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c2-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C2",
+    "archivo": "LOTE C2 SATELITE.rgb.tif",
+    "teselas": 529,
+    "bytes": 7112632,
+    "bounds": {
+      "west": -63.6364438,
+      "east": -63.6323225,
+      "south": -16.3365031,
+      "north": -16.3330347
+    },
+    "creado_en": "2026-11-06T20:28:40.504737+00:00",
+    "verificado_en": "2026-11-06T20:28:42.531854+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c2-z21/14/5295/8945.png",
+        "sha256": "3f3c7c85b478f2ccf5461aec97d0b958595807481b7ef41e001e84b2156d44ed"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c2-z21/15/10591/17891.png",
+        "sha256": "2eba5f8c6ecf1d0d1ed2de44657071e9f0883d3a55900c77e3c096e8f4ba05d0"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c2-z21/16/21183/35782.png",
+        "sha256": "dd464c38ef8d0b4255ef695c7b0b53a20ccc989114501a1d294a5b0fc78d3b16"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c2-z21/17/42367/71565.png",
+        "sha256": "62d87f4420fc4f3e64dc67e9c024895a2a5e13f99a58fa17edf9689401e51581"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c2-z21/18/84735/143131.png",
+        "sha256": "c9e7b557950223bd510a6621301e8247be42739ef2f034547311a936767eaedc"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c2-z21/19/169471/286262.png",
+        "sha256": "90f3df42d85c98021c2d93bc28f2e0ddf8e110967703ed6209f170591b0b7e43"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c2-z21/20/338935/572524.png",
+        "sha256": "4f2216fcdadb6ff80f2b18c3352fe0d8085d27d65783a4ca425dfe0a216a1839"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c2-z21/21/677871/1145058.png",
+        "sha256": "168dfa46db027cfb0ef026841b76285bf69f7fc35e3c77a3d65faa9af79259b8"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C2"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b18-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B18",
+    "archivo": "LOTE B18 SATELITE.rgb.tif",
+    "teselas": 815,
+    "bytes": 11546733,
+    "bounds": {
+      "west": -63.6467062,
+      "east": -63.6403863,
+      "south": -16.2874275,
+      "north": -16.2836467
+    },
+    "creado_en": "2026-11-06T20:28:57.602708+00:00",
+    "verificado_en": "2026-11-06T20:28:59.196510+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b18-z21/14/5295/8943.png",
+        "sha256": "65012c4ac1be9e5e88abe90934be194a43cc6993257d5aaec0a502a7a8139733"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b18-z21/15/10591/17886.png",
+        "sha256": "6b617747e980fe97f2c2a85876a16b7b7d6a652ae12593ceca9816603169a0e2"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b18-z21/16/21182/35773.png",
+        "sha256": "57798055faad46f584b02f07af1b3025ba57ae976d8668c57c4a995185b1a8df"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b18-z21/17/42364/71546.png",
+        "sha256": "9153856a8ff633241e7066df0bda749d63687d30e53c640b90bb243b96bd3c6e"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b18-z21/18/84727/143094.png",
+        "sha256": "a6345fa8349369d3280758d4c6c4dbcb4bbaa17a0e944e50a07cde32ff5bc344"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b18-z21/19/169452/286188.png",
+        "sha256": "ac119bf484da659b5eab243810afa949bffd2eb93b69aa9f34efb0c831f58090"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b18-z21/20/338918/572370.png",
+        "sha256": "a659c8b17f6cf42131ab8c1ba714a0a5e34cdb85756d27c509896a689b97e658"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b18-z21/21/677811/1144757.png",
+        "sha256": "489f568326595bcae0465152a1e4da76f6eb4465544622eef5135a0225d4eeb3"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B18"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b19-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B19",
+    "archivo": "LOTE B19 SATELITE.rgb.tif",
+    "teselas": 779,
+    "bytes": 10819504,
+    "bounds": {
+      "west": -63.6475492,
+      "east": -63.6417442,
+      "south": -16.2855299,
+      "north": -16.2813874
+    },
+    "creado_en": "2026-11-06T20:29:09.485065+00:00",
+    "verificado_en": "2026-11-06T20:29:10.990954+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b19-z21/14/5295/8943.png",
+        "sha256": "7301dbfb123510367302a2e89e07e9a8a2191d4574da72c313c4721bd9825845"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b19-z21/15/10590/17886.png",
+        "sha256": "73cc4aa323dac0989cded24eb3c5eb6851386d2dedfc3abd94aff01617df4c5f"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b19-z21/16/21181/35773.png",
+        "sha256": "958e705b5aa37b5d9b6ae4fbb0a2be31c34d571331be78eebbfa2676ebadd17c"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b19-z21/17/42363/71546.png",
+        "sha256": "966fc146b8e66b9c52a4ee2c908a5b0ba35d2e87d72b470ec14845b573ff72ca"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b19-z21/18/84726/143092.png",
+        "sha256": "bbb6f4fabc4e71184fd7b3946ad98bf52cca2ad0583bcd3ba71331d0b5228b0e"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b19-z21/19/169451/286186.png",
+        "sha256": "96600a3c402c92859d9b920538419bc0d2891a15c25fb75ac0bdcf7ed48abd05"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b19-z21/20/338903/572374.png",
+        "sha256": "902f51492106e5e574a5cfbc19cde8806116a8496c922a5eae0b0da64e1cd4dd"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b19-z21/21/677805/1144747.png",
+        "sha256": "53cffb6de00a1777f6185845a7d25bab6541e72b54606ef57aed747c4ed739b5"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B19"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a4n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A4N",
+    "archivo": "LOTE A4N SATELITE.rgb.tif",
+    "teselas": 777,
+    "bytes": 9497122,
+    "bounds": {
+      "west": -63.6089656,
+      "east": -63.6013796,
+      "south": -16.3172921,
+      "north": -16.3140988
+    },
+    "creado_en": "2026-11-06T20:29:21.395933+00:00",
+    "verificado_en": "2026-11-06T20:29:22.936309+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4n-z21/14/5297/8944.png",
+        "sha256": "6b0aeb236e943ba66b98bde8429f17bde8855e2885700a187f5e317c23b7f615"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4n-z21/15/10594/17889.png",
+        "sha256": "0eb4a978d408369fcdd379fd7d3c41fda4b42480fcb22ace7ca6d7fd66c69c86"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4n-z21/16/21188/35779.png",
+        "sha256": "ad2e11f81a6f4e5fa511eb284f67188197e0755b43702f00e53c1d595b5ca27f"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4n-z21/17/42377/71558.png",
+        "sha256": "a5ef7c0a15f02cb3dfaa47e2b64820e6d7fca88b742b3c9d8c20f5c2740d0af3"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4n-z21/18/84755/143116.png",
+        "sha256": "aff937ba405001eae4342fddf6b5cd0236ad0028621482335f3400afeeb4965d"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4n-z21/19/169508/286234.png",
+        "sha256": "bd6a097b4efaed32bb0d142f368579913dfab91ff5c27c4bd2b7d1e4882504ab"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4n-z21/20/339032/572465.png",
+        "sha256": "a262c745209d85a14376fc39b82db48c390b54ea2dc40657b38be6b80e131e81"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4n-z21/21/678064/1144931.png",
+        "sha256": "4f3709907c46850ec4e3094e23c0731f0dcae4582ebf6583bc070b3840091eee"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A4N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-e5-z21": {
+    "bloque": "E",
+    "lote": "analisis de cultivo rgb E5",
+    "archivo": "LOTE E5 SATELITE.rgb.tif",
+    "teselas": 701,
+    "bytes": 8974258,
+    "bounds": {
+      "west": -63.6466049,
+      "east": -63.6397679,
+      "south": -16.3329742,
+      "north": -16.3293745
+    },
+    "creado_en": "2026-11-06T20:29:33.227347+00:00",
+    "verificado_en": "2026-11-06T20:29:34.835130+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e5-z21/14/5295/8945.png",
+        "sha256": "8baa954d31aba5c640ee12e0edff912acda5f00dff60c78ceece625781a57e38"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e5-z21/15/10591/17891.png",
+        "sha256": "1a8c63542f4c0914a7ce1f366618d24d22c6490126bcb0b55da65c6955684c2e"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e5-z21/16/21182/35782.png",
+        "sha256": "8340163de2d117877623ee618d73904c934a120d8a5869e0472b91c4a8425cc8"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e5-z21/17/42364/71564.png",
+        "sha256": "42b1785e2d8202b719c86dbb5705dda24932aa54055a4ab496311058768310f9"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e5-z21/18/84728/143128.png",
+        "sha256": "416be65ebac557f6d7bedf3991d0d1c80a7308cf51b7617ceba0ea90ba33bfc1"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e5-z21/19/169456/286257.png",
+        "sha256": "0bb2fb60fa5925967ab76e3b285300f5d76ea0b40e82aac4eac7a5118a256a94"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e5-z21/20/338906/572518.png",
+        "sha256": "9f0b6de430694c44d7ae70b7f901e513642dc3dbbbf6fd127a7bc6de68304a1c"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-e5-z21/21/677826/1145025.png",
+        "sha256": "f50ac6e56b43c49cdee4da9943a5119b75054352b7bf8a1db50951080a000810"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "E5"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c3-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C3",
+    "archivo": "LOTE C3 SATELITE.rgb.tif",
+    "teselas": 823,
+    "bytes": 11507641,
+    "bounds": {
+      "west": -63.6377085,
+      "east": -63.6318077,
+      "south": -16.3347366,
+      "north": -16.3303235
+    },
+    "creado_en": "2026-11-06T20:29:45.338740+00:00",
+    "verificado_en": "2026-11-06T20:29:46.901811+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c3-z21/14/5295/8945.png",
+        "sha256": "eb27144b7760054f8888bafc40e0c7322cca833af4f7692f1a1d83f29588b81c"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c3-z21/15/10591/17891.png",
+        "sha256": "f81c9f309d6c9a5adf38711d5da4007d504f8159a201aff31900f97704f02989"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c3-z21/16/21183/35782.png",
+        "sha256": "436855cfd0b973026da0f57f07dc162487a0a6fcd52baaffcc2829a5c77f3716"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c3-z21/17/42367/71564.png",
+        "sha256": "5fa31ce1b40af40fdebc8e355c3cb9c9a27414490f5a1a0e2ae93628f2424643"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c3-z21/18/84735/143128.png",
+        "sha256": "1c8f7be24241e5b7c38a408ddd3da86256a15ac5a9636fa051add8f9ecd0a2f2"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c3-z21/19/169471/286256.png",
+        "sha256": "3894ed0b937e34be0edef55502dddd64c38ee9718b6e8064fd81702f660cb8e2"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c3-z21/20/338943/572513.png",
+        "sha256": "d8a3fbf617ea248eb19676edaff8cd141d80bac5dc8574886b9e37ca74599a38"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c3-z21/21/677862/1145043.png",
+        "sha256": "24ff3a5e1f036e0c5caecfea34a198352f5fbefcbc878109b4ffedef52eb4a06"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C3"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c19-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C19",
+    "archivo": "LOTE C19 SATELITE RECORTADO.rgb.tif",
+    "teselas": 1705,
+    "bytes": 23123170,
+    "bounds": {
+      "west": -63.6785373,
+      "east": -63.6706885,
+      "south": -16.3057657,
+      "north": -16.294578
+    },
+    "creado_en": "2026-11-06T20:30:03.867149+00:00",
+    "verificado_en": "2026-11-06T20:30:09.983102+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c19-z21/14/5294/8943.png",
+        "sha256": "3155ef53b4f29375e50c65b74646d0451b5cbf00e4de132302bad3706f4ca21c"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c19-z21/15/10588/17887.png",
+        "sha256": "3f10c9bad3e6be78c3ecc2f3801a333dc33574f46e6391946b24ca44cfc58fd0"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c19-z21/16/21176/35775.png",
+        "sha256": "6752429313a9e819dff6663e1799e87cc2eb69f4a5c1646c3372336759d86fe5"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c19-z21/17/42352/71552.png",
+        "sha256": "976d05623a5c2bdbdf017b6ff3bbca1b532b5bdb7f16dd16bcc297fd2f2444d0"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c19-z21/18/84704/143105.png",
+        "sha256": "37d838fdf5b2a4e5c160db3ddc954bf0bff8e6c36e75130a89c533bf0600bcc1"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c19-z21/19/169408/286211.png",
+        "sha256": "e50a0a92c9e14152adf09404ef2337c46278ee4ae831deabffc3c71db073dd78"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c19-z21/20/338821/572424.png",
+        "sha256": "95cb45933a6d1ae44394670b0c015cc9b739673193b27e5da19f48b2055cd243"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c19-z21/21/677627/1144870.png",
+        "sha256": "816b6038620a2cc48ec3a9d409b60b7df71e253e9acbb101cba0e45e334b40a8"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C19"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b20-satelital-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B20 satelital",
+    "archivo": "LOTE B20 SATELITE.rgb.tif",
+    "teselas": 1804,
+    "bytes": 24857150,
+    "bounds": {
+      "west": -63.654244,
+      "east": -63.6457876,
+      "south": -16.2853872,
+      "north": -16.2747899
+    },
+    "creado_en": "2026-11-06T20:31:43.026640+00:00",
+    "verificado_en": "2026-11-06T20:31:44.345717+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-satelital-z21/14/5295/8943.png",
+        "sha256": "909a6bfedb0ca8da01cba635fa3e47c01ab0ed42bf1f490ef6317cceff5f81f3"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-satelital-z21/15/10590/17886.png",
+        "sha256": "2827304bc1da6b0f26c29b140612d013978f25afcdd6856b827c895e40cff08b"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-satelital-z21/16/21180/35772.png",
+        "sha256": "e477c7ebd4076334dcff6f201d9e679797d6a9de00e1adf0f1de759178bbd284"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-satelital-z21/17/42361/71545.png",
+        "sha256": "2a1d850a289150af0f7ddd54f81559a0b7e1ff2bb1ad574be0403b76acf8ce08"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-satelital-z21/18/84723/143089.png",
+        "sha256": "9db8b8b4774fd9912ae426e90cb57ccda2cd3f2813cb903000c811a524d8c7df"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-satelital-z21/19/169447/286179.png",
+        "sha256": "9609d61c7ca5663ea4afcb588bc9accda87338237a0340d474e9106015c1096e"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-satelital-z21/20/338885/572373.png",
+        "sha256": "ec736e707d133d7ef4039ab332cb78a0f404b75be396af544a4e26d4a09e110b"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-satelital-z21/21/677789/1144716.png",
+        "sha256": "755d98b607839aba6160f09b202510c44347ce259fbfb0d0af31c99c9d7acda0"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B20 satelital"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c18-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C18",
+    "archivo": "LOTE C18 SATELITE RECORTADO.rgb.tif",
+    "teselas": 1999,
+    "bytes": 29427156,
+    "bounds": {
+      "west": -63.6768053,
+      "east": -63.6683449,
+      "south": -16.3073909,
+      "north": -16.2951658
+    },
+    "creado_en": "2026-11-06T20:32:00.020959+00:00",
+    "verificado_en": "2026-11-06T20:32:02.566174+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c18-z21/14/5294/8944.png",
+        "sha256": "312ea5ed08bcef186cb2f6199bb1feb75f808cff7210cef0f19b48d71009bb68"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c18-z21/15/10588/17888.png",
+        "sha256": "b649f90a3660ef34e3885f62512e43929076d9e938c8e692762f51662b449661"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c18-z21/16/21176/35776.png",
+        "sha256": "6b0efe955bf95b937b29051e1a00f3bd1e68eca1880ab5828fff6519a8767bfb"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c18-z21/17/42352/71554.png",
+        "sha256": "e925817e4b518ab2c0d5d83cdfd62c698eb0dbdfba4824c6596ba31da1588ede"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c18-z21/18/84706/143107.png",
+        "sha256": "98acdfc1803d4956144cad45f351ba27eb3e1685fcc683ecd0ca3845cbaea6a4"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c18-z21/19/169412/286211.png",
+        "sha256": "8c127d6ed4040afbb4796edbda46d815099915a0997345c9cca09612eb53cfed"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c18-z21/20/338818/572439.png",
+        "sha256": "08648bada76f49fe58fe4d6731569941a2f4e5c5afd17d174f0a7ed44faeab48"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c18-z21/21/677636/1144879.png",
+        "sha256": "fa35a6083cf98d4a6a19bcb6741c54866a701c7027eff1cfbc06f49d5bdab1ef"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C18"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a4p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A4P",
+    "archivo": "LOTE A4P SATELITE.rgb.tif",
+    "teselas": 2146,
+    "bytes": 28524306,
+    "bounds": {
+      "west": -63.6241341,
+      "east": -63.6071362,
+      "south": -16.3243132,
+      "north": -16.3164042
+    },
+    "creado_en": "2026-11-06T20:32:22.425575+00:00",
+    "verificado_en": "2026-11-06T20:32:28.246121+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4p-z21/14/5296/8945.png",
+        "sha256": "5d426c5cc6236340e05b1e04e2a142d4de782e5efa1177fb4781100e10083e7c"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4p-z21/15/10593/17890.png",
+        "sha256": "0b436c860364387a96aba488b8ef4e4af3afac1734fa84d4eede674432c3fd25"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4p-z21/16/21186/35780.png",
+        "sha256": "4af81452d7b02df388106bdfe1d9373b2c16d261d586f09516face454c4e10e4"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4p-z21/17/42375/71559.png",
+        "sha256": "1a6ac207073f3f2f0093f7de7dbf5529dd7700d39a840d8417bc84b897fe8cd3"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4p-z21/18/84743/143122.png",
+        "sha256": "567679b11d329b584024420ad93cf385c0dabb5b83449dadb857e556851ccf46"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4p-z21/19/169507/286236.png",
+        "sha256": "b4936ffdcae393633c4a583573c39212ee637fcecf171d2cfd1ccbe7eeb171f6"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4p-z21/20/338975/572485.png",
+        "sha256": "3fd75fb43d019fdbfd855a17959a444c58a226ce35efca191cff7843104ff159"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a4p-z21/21/677950/1144970.png",
+        "sha256": "888a41b97c5aa32f0960a8cf24c9dc0e722c0f3fde9ac322fb8be3fc3d602e48"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A4P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b20-recortado-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B20 recortado",
+    "archivo": "LOTE B20 RECORTADO.rgb.tif",
+    "teselas": 2594,
+    "bytes": 36030402,
+    "bounds": {
+      "west": -63.6553206,
+      "east": -63.6433023,
+      "south": -16.2863577,
+      "north": -16.2747898
+    },
+    "creado_en": "2026-11-06T20:32:44.955768+00:00",
+    "verificado_en": "2026-11-06T20:32:50.857330+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-recortado-z21/14/5295/8943.png",
+        "sha256": "0c56c4d26ed7ed5e2eb596f63a3ce081ad4ca240994cc34889ec8e7744ad3e72"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-recortado-z21/15/10590/17886.png",
+        "sha256": "cf3b74262f0e15f2a03e0990578eda0fd1291b26c7db43b004f238d828176986"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-recortado-z21/16/21181/35772.png",
+        "sha256": "b4539ab0c6a27237019ef17e4f1565d8afa6fd433ebe4fb9f371feaeee47fa94"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-recortado-z21/17/42361/71545.png",
+        "sha256": "a189d24ebaa15dd987a4cc17f61441564cde9bb7d9588e8b9b6f4e32b74bc24c"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-recortado-z21/18/84722/143091.png",
+        "sha256": "c2b199806163e112b9ef7e9340848e8625484b68ef9c3a3ad719e694ee572f8a"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-recortado-z21/19/169445/286183.png",
+        "sha256": "47f47417111d545a48915a4420931e56a76b750dd6e8ff6729376f761f584407"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-recortado-z21/20/338898/572359.png",
+        "sha256": "26dd5bbe8355d86d6cbbd0f6fd39605dd393a9ace9b74f45c319c1065f923eaa"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b20-recortado-z21/21/677804/1144686.png",
+        "sha256": "29f4e1db64995c9eddc4a0cb5a376eb67e83ee45a6b060374a1a1ee1f50a1cdc"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B20 recortado"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b12-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B12",
+    "archivo": "LOTE B12 RECORTADO.rgb.tif",
+    "teselas": 404,
+    "bytes": 36017532,
+    "bounds": {
+      "west": -63.6481665,
+      "east": -63.642155,
+      "south": -16.3078462,
+      "north": -16.3044397
+    },
+    "creado_en": "2026-11-06T20:33:20.603551+00:00",
+    "verificado_en": "2026-11-06T20:33:22.122328+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b12-z21/14/5295/8944.png",
+        "sha256": "31dd088ed54eb3262c3962d64cf856884999c4960ccd4c57cc4670ddda9a43a7"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b12-z21/15/10590/17888.png",
+        "sha256": "28cebe327f5e3843ab743395473191d42e6c721d3f396e739e2269c7566cf216"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b12-z21/16/21181/35777.png",
+        "sha256": "017ddbad3bfc35667458e4147fc8154817eb1c7b0d94decc022715813b458694"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b12-z21/17/42363/71554.png",
+        "sha256": "e1db2490573470837044ae1192f46f65e8567a1556ca9307e60dc39e6c294c8b"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b12-z21/18/84727/143109.png",
+        "sha256": "6d86c42da250cd1982f774fe10755147df113f7260aead21327224e9aee7b365"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b12-z21/19/169453/286218.png",
+        "sha256": "9fd578173e8272451e6be793992cb01933e9b173ca4f82ac134e90a2f9a079fb"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b12-z21/20/338900/572433.png",
+        "sha256": "087787646995a9232c8420abef85a5a68a5439bae9f9cf6958328925ba4df246"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b12-z21/21/677828/1144881.png",
+        "sha256": "b7e6285c8db92ddee8ff8b04918bb1b528369d6b557ab543216159dd1997cc2a"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B12"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a3n-1-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A3N_1",
+    "archivo": "LOTE A3N_1 RECORTADO.rgb.tif",
+    "teselas": 329,
+    "bytes": 33443888,
+    "bounds": {
+      "west": -63.6063759,
+      "east": -63.6002973,
+      "south": -16.317998,
+      "north": -16.3151355
+    },
+    "creado_en": "2026-11-06T20:33:47.674926+00:00",
+    "verificado_en": "2026-11-06T20:33:49.321330+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-1-z21/14/5297/8944.png",
+        "sha256": "f3290c20d38efa93c37b2db4750539af000fc771ba893a851a882bf2007499d8"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-1-z21/15/10594/17889.png",
+        "sha256": "dc5cbc3dd0aaac28fba5f5319f7e9687b9879a9f0d6660c9c106d0d7c975fcaf"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-1-z21/16/21189/35779.png",
+        "sha256": "3e7338ff197280dca411f3d89fe7b2d256fbb50c92fd377ea33036dcdfd39e3a"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-1-z21/17/42378/71558.png",
+        "sha256": "7328102580e09f06367dc4546697621e17d984b4f572f19d8286e5ea3b7a91b0"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-1-z21/18/84757/143117.png",
+        "sha256": "bdd4d89b0fa623ff7b3f3f0b2054950aab7000b3040ba9aca4205b9d0971b047"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-1-z21/19/169513/286235.png",
+        "sha256": "3313eb38e35316729733dcb5d4973ce55d7176bb07b0d58d7a6fc4a4d2f6e22c"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-1-z21/20/339026/572470.png",
+        "sha256": "0971d3acd0b977722f10441bfe60c7e47b9851b87e76aba75e17a94fa959ba7e"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-1-z21/21/678052/1144940.png",
+        "sha256": "c81e4a3ee5a06ed38036a665e6dab234d3db3aef9380b20892bad67681772238"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A3N_1"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a2c-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A2C",
+    "archivo": "LOTE A2C.rgb.tif",
+    "teselas": 334,
+    "bytes": 35405669,
+    "bounds": {
+      "west": -63.6064832,
+      "east": -63.6027636,
+      "south": -16.3213278,
+      "north": -16.3182169
+    },
+    "creado_en": "2026-11-06T20:34:04.642936+00:00",
+    "verificado_en": "2026-11-06T20:34:06.267861+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2c-z21/14/5297/8944.png",
+        "sha256": "9fb6b0a36f24eb06e7fea692c2f764dafe53f59355d8c97841388e174b1fc66b"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2c-z21/15/10594/17889.png",
+        "sha256": "a902541ccd114b41c849dd22894f75b468efaeb1d5808aa9c7499760515bc805"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2c-z21/16/21189/35780.png",
+        "sha256": "0fa1ab928720470cd4c0339c7c50bfec5bfcf8cfcae735ac44ae71dd9aa47bcc"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2c-z21/17/42378/71560.png",
+        "sha256": "e5043987ffbd99f4b87347adf0883a6be0fb30479f0ce9fd07453f7e386a9280"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2c-z21/18/84756/143119.png",
+        "sha256": "4f10e7702f1c8da8e326bf80912e322124108fc63cb24bb38ef426fd747ed48e"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2c-z21/19/169514/286240.png",
+        "sha256": "add3d6959631b7dbb10b1559eb34c1cc64122ae4adf1b99c0fb9e56bba324a29"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2c-z21/20/339021/572476.png",
+        "sha256": "e1b38595abdbaa146f6cd0074a1fe64d51613f177dc40f512789fbcb8b0d3b43"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2c-z21/21/678044/1144956.png",
+        "sha256": "6ebd5db18ec6198f1b691dc6bcd23246a969d8d7b90077f23ac20c5fc8f1996d"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A2C"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a3c-2-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A3C_2",
+    "archivo": "LOTE A3C_2 RECORTADO.rgb.tif",
+    "teselas": 492,
+    "bytes": 43876757,
+    "bounds": {
+      "west": -63.6139508,
+      "east": -63.6055582,
+      "south": -16.3216428,
+      "north": -16.3175866
+    },
+    "creado_en": "2026-11-06T20:34:26.988776+00:00",
+    "verificado_en": "2026-11-06T20:34:28.543509+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-2-z21/14/5297/8944.png",
+        "sha256": "11adee4ca6148c61d881cbf27f03c8ddd365a8ec041d3e6e32560b575468eed7"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-2-z21/15/10594/17889.png",
+        "sha256": "df3d9deadc471b94244170403a0032d6a22120542286b7a2f523cf2ed20b1886"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-2-z21/16/21188/35779.png",
+        "sha256": "8a03e6f2e0e831ff380884d674afe71ce1ff601bcd89c660c43005067510d39e"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-2-z21/17/42376/71559.png",
+        "sha256": "0ad32ce3d31306d875d481d8497e5abca40caaa8566f0acb826e2fef586e7cfb"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-2-z21/18/84750/143120.png",
+        "sha256": "0b8c8318bd2c0f5d7b43e255cd1672f39f26206d27e411f66eb0caeb872d2ba2"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-2-z21/19/169506/286238.png",
+        "sha256": "d9d9b6ef1bd699907c909dece83173e9dcd1f54427a4fd2e800de40c69ad85e7"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-2-z21/20/339017/572474.png",
+        "sha256": "8cfea2da86230f3978825a34aaf709bb0ec39779f909aef602e0999668731d6e"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-2-z21/21/678040/1144945.png",
+        "sha256": "0469970f9b2b6637418b93b98e06385591fe87c86cae386b36140698cb78e744"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A3C_2"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a3c-1-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A3C_1",
+    "archivo": "LOTE A3C_1 RECORTADO.rgb.tif",
+    "teselas": 518,
+    "bytes": 50759179,
+    "bounds": {
+      "west": -63.6134625,
+      "east": -63.6060422,
+      "south": -16.3229376,
+      "north": -16.3188357
+    },
+    "creado_en": "2026-11-06T20:34:54.271963+00:00",
+    "verificado_en": "2026-11-06T20:34:55.370674+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-1-z21/14/5296/8945.png",
+        "sha256": "2d386674b03da54011f63d48bd82828f90a6ea19dfcf5212f35609ff10dd665c"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-1-z21/15/10593/17890.png",
+        "sha256": "8eef02dc2715eb2b5c16f2f306d19556240cf2d1c9669303d5ffac5a08e065d6"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-1-z21/16/21187/35780.png",
+        "sha256": "d24f6e8f660e32c32bd55e631556d6f1bcf6446220be11e5a0e1945e1b33d62c"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-1-z21/17/42375/71560.png",
+        "sha256": "3fcbeadc0a670187e963b362889ac7fd6b3e06f58312e54a200ef2756766bcb4"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-1-z21/18/84752/143120.png",
+        "sha256": "9b8d8489a444b07964d8a89a8df6a062f5dbee16b4874e36382e80043f3b8c49"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-1-z21/19/169504/286241.png",
+        "sha256": "cedcebec4de5e04a1f91cf0ac588d22231b13ebda788ee20755c7a1f55fb237f"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-1-z21/20/339011/572482.png",
+        "sha256": "884cc2707bb4a784791e982efbf7d4f91dabef589f1c368ea1ec317fa6da0eb1"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3c-1-z21/21/678003/1144974.png",
+        "sha256": "22c6c0ad8f8c98033926b4a8d45230dd30ae29ddbdd5cf2922d9aa903bc5dd7c"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A3C_1"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b5-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B5",
+    "archivo": "LOTE B5 RECORTADO.rgb.tif",
+    "teselas": 498,
+    "bytes": 51730323,
+    "bounds": {
+      "west": -63.630561,
+      "east": -63.6246199,
+      "south": -16.3238448,
+      "north": -16.3206638
+    },
+    "creado_en": "2026-11-06T20:35:15.971203+00:00",
+    "verificado_en": "2026-11-06T20:35:17.443469+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b5-z21/14/5296/8945.png",
+        "sha256": "d1d7dc18fb79a33786e7658495c7f5316ac98ff6d48cf498e6dde83115509505"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b5-z21/15/10592/17890.png",
+        "sha256": "2c3122f478f298c6395e525e916bd66abbd0e379f2e81a76eb251c32d13a69d4"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b5-z21/16/21185/35780.png",
+        "sha256": "c1cb2aad01bebed548a43d8573e82399014b1fcb6046d05c9f65e7436499c05f"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b5-z21/17/42370/71560.png",
+        "sha256": "30e2befa3ec44f4615d00dc929b1e3a60dfe401672f9ffb7cf9350f2f2046caf"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b5-z21/18/84740/143121.png",
+        "sha256": "fcbae9d22846be1fba34ef201fb3a053c422249c2cdd5a020ef7e361a9f25054"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b5-z21/19/169478/286243.png",
+        "sha256": "c9f300b57927443a27da3d46bab588857b416a5c9a87573e7fed33dff31cd3e9"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b5-z21/20/338958/572485.png",
+        "sha256": "628baac88bda0464f58abd8068950a829e940fb756c3a85957e4d95bbf6e3070"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b5-z21/21/677919/1144969.png",
+        "sha256": "fd52338e4f1147b66f04543b3a3c33e0c681f11c4f4759b734f8406edf4d9438"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B5"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a3n-2-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A3N_2",
+    "archivo": "LOTE A3N_2 RECORTADO.rgb.tif",
+    "teselas": 435,
+    "bytes": 47983879,
+    "bounds": {
+      "west": -63.6052288,
+      "east": -63.5987666,
+      "south": -16.3190659,
+      "north": -16.3158096
+    },
+    "creado_en": "2026-11-06T20:35:38.837356+00:00",
+    "verificado_en": "2026-11-06T20:35:44.308427+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-2-z21/14/5297/8944.png",
+        "sha256": "c7201a3bc5da4a0ef1e73896c16d5aeda2e13d2ba198d2ba69a2944cc6a586c3"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-2-z21/15/10594/17889.png",
+        "sha256": "aafd98803eac402866582499fb066b97a9bdf9c4deab3c9c1cfaf67e1b6e51fd"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-2-z21/16/21189/35779.png",
+        "sha256": "f09fc3a3eb5de7fd760670bfb271a7b176be897c6b49f223b2b0e3b7ed7182ba"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-2-z21/17/42379/71558.png",
+        "sha256": "b1505c11a635205cdf600cd8cc3555901e4f8a7cbf6908186388c9fe256dc67c"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-2-z21/18/84759/143117.png",
+        "sha256": "e8f929074e2e7c6d62655145aac2a5b789b29f34f55f6b4b3a43d032940d12ab"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-2-z21/19/169514/286236.png",
+        "sha256": "5119cdb20f0d84d061b98252203d82c4ad571334f04d2bfc9ca1150887ff62ba"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-2-z21/20/339028/572472.png",
+        "sha256": "0c7b8217c1e34790c91208038b44fb3f142d4f6fe13d85196a266a9fbaca3880"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3n-2-z21/21/678067/1144939.png",
+        "sha256": "812d9567214b6ea518e8d31ec102463461a10198e3780fe97854dc94ffd9076c"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A3N_2"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a11p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A11P",
+    "archivo": "LOTE A11P RECORTADO.rgb.tif",
+    "teselas": 448,
+    "bytes": 49156910,
+    "bounds": {
+      "west": -63.6353071,
+      "east": -63.6299185,
+      "south": -16.3112717,
+      "north": -16.3082064
+    },
+    "creado_en": "2026-11-06T20:36:04.715978+00:00",
+    "verificado_en": "2026-11-06T20:36:06.294432+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11p-z21/14/5296/8944.png",
+        "sha256": "1aae993a5d626b07be3117d113e4ef86d043ded280e7128f6f05af81792d67e3"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11p-z21/15/10592/17888.png",
+        "sha256": "e6265788a5065e58d694e75efc94dfbe9ecb234c2de59928ec149257e9167e82"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11p-z21/16/21184/35777.png",
+        "sha256": "bc415bfe2adc13912afd50e7e75b75f6ccf8cb00154c53951bf818509a862212"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11p-z21/17/42368/71555.png",
+        "sha256": "9215bb885d27e41b5c053b3e82e714e25c8ba98753cab9488a36fbbe9851a51f"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11p-z21/18/84736/143111.png",
+        "sha256": "aa366623456ebc273cc18e0619887bbbba23ac2cd544598511baa572996e80bb"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11p-z21/19/169471/286225.png",
+        "sha256": "03146a8f17cff7f6e8980b0326ada2b9f883649008987d5ac07a55ca56f73ce3"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11p-z21/20/338943/572445.png",
+        "sha256": "e089f2e1e48f14549784c968e14ca2c4a29da9a240ac31bf2c8bcde0782ea0f9"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11p-z21/21/677886/1144890.png",
+        "sha256": "bc0d591133214d4143fc27f52a9ddef7839d1e755398f0e3788dcdef1de66b59"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A11P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a5n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A5N",
+    "archivo": "LOTE A5N RECORTADO.rgb.tif",
+    "teselas": 568,
+    "bytes": 59864051,
+    "bounds": {
+      "west": -63.6117478,
+      "east": -63.605061,
+      "south": -16.3161582,
+      "north": -16.3127146
+    },
+    "creado_en": "2026-11-06T20:36:32.182735+00:00",
+    "verificado_en": "2026-11-06T20:36:33.513652+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5n-z21/14/5297/8944.png",
+        "sha256": "cc1dfb6d0baed199ace6cde248422296809ab057ce962a6a2dc5049ab34b9d05"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5n-z21/15/10594/17889.png",
+        "sha256": "ae04d804498fdf08b98a5a1ebce30bbb8cae082f79b29642397a27c206250a6c"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5n-z21/16/21188/35778.png",
+        "sha256": "89e334503220ccd6ae07c2e6c3fa17bac6111ca449a5172924c722db028e06a4"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5n-z21/17/42377/71557.png",
+        "sha256": "6e666e52668747a6269a05c493bab7d0e950fb69beba7ad0e041968186e3e60c"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5n-z21/18/84752/143116.png",
+        "sha256": "28e0855e1ef54a427527557d8e8d6285164c80d5d41d19ada25410d3cae07234"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5n-z21/19/169504/286232.png",
+        "sha256": "842c8d9d01ab41a5ad5391540e105499381ba3bba992019350b648f3b90ac926"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5n-z21/20/339009/572466.png",
+        "sha256": "5a99f99718408aacc85426e8f98d8c3aa4f37c22937905e92a6050bb17c1f6c5"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5n-z21/21/678022/1144934.png",
+        "sha256": "e1590cb01cb00823b6e6b88c97bf9b5a5b02801340860689721c6f6fcb8c8b1f"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A5N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b11-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B11",
+    "archivo": "LOTE B11 RECORTADO.rgb.tif",
+    "teselas": 592,
+    "bytes": 63476284,
+    "bounds": {
+      "west": -63.6440818,
+      "east": -63.6368277,
+      "south": -16.3099693,
+      "north": -16.3070365
+    },
+    "creado_en": "2026-11-06T20:37:00.004816+00:00",
+    "verificado_en": "2026-11-06T20:37:05.505188+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b11-z21/14/5295/8944.png",
+        "sha256": "d46fc231af1f4de1c99c7fbdd615abf68d6208bb1a989cb9ce53a9756683e855"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b11-z21/15/10591/17888.png",
+        "sha256": "63cd1e17dc60052ccf91aec87e230863db8d71f884d0f97e8c12f2d0721cbbf4"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b11-z21/16/21182/35777.png",
+        "sha256": "f0f7da0cd1b2345dc68e4a6526ba5c697edbb380810fede0c937897722ef1382"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b11-z21/17/42364/71555.png",
+        "sha256": "bf097906ba9219dc13b8dfab35523eed59dc40ad5784925efefeb302686f970e"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b11-z21/18/84731/143111.png",
+        "sha256": "09b0ffe7baa60bee14c5f39bac28cc263f7517b9277c7f842379461c374e1ad2"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b11-z21/19/169462/286223.png",
+        "sha256": "abbb8081500669b6c8fa50126a4cbb79e8ff70936402932661935a74276ae114"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b11-z21/20/338923/572446.png",
+        "sha256": "8b7cf2e696f659ae844d7b900bbf472c887f8b51adae3ede0c736d4ea27ecd96"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b11-z21/21/677846/1144893.png",
+        "sha256": "a203960c879979a40873dd31a55b841c8f2138d3e86e228c709009f65f25d7d3"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B11"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b4-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B4",
+    "archivo": "LOTE B4 RECORTADO.rgb.tif",
+    "teselas": 1001,
+    "bytes": 106732198,
+    "bounds": {
+      "west": -63.6307439,
+      "east": -63.6214313,
+      "south": -16.330179,
+      "north": -16.3248288
+    },
+    "creado_en": "2026-11-06T20:37:43.168462+00:00",
+    "verificado_en": "2026-11-06T20:37:47.651369+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b4-z21/14/5296/8945.png",
+        "sha256": "6adf1063bf539edae466737faceacedbd1bef7923405a98cd6e63962ad528539"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b4-z21/15/10592/17890.png",
+        "sha256": "22e63ab5fb7c8d768e0b8e25d9b34e79ee0275a2105ee94f892d6436b964f257"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b4-z21/16/21185/35781.png",
+        "sha256": "b0a27fb8c5179eedcba80336e301ddc1ec5549a429838d7be1786942e49c8538"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b4-z21/17/42371/71562.png",
+        "sha256": "dda41e9c1bef81cdd16bd3cdfe2938218dd895a76238a330a9a7e8007705188b"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b4-z21/18/84740/143125.png",
+        "sha256": "84e9fe68b046d9e37f72d672ae2d8e5a10c27ae567e7ac01bd859155b5678dab"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b4-z21/19/169481/286250.png",
+        "sha256": "375f49ecfb62c721ec76ac5dc4fdc879a3e47f0ca6ea142d78bd65b9efe03a62"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b4-z21/20/338959/572501.png",
+        "sha256": "65f0fb41b64ed10aaa909f5d7ca6d27abeff353d4fb9674535714b4a0dd51b88"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b4-z21/21/677930/1145008.png",
+        "sha256": "0736b1275f0c45c3fce2b8456959d07409b4e3447f28dc18cad88adc8337153e"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B4"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b7-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B7",
+    "archivo": "LOTE B7 RECORTADO.rgb.tif",
+    "teselas": 697,
+    "bytes": 77637537,
+    "bounds": {
+      "west": -63.6341424,
+      "east": -63.62752,
+      "south": -16.3210663,
+      "north": -16.3170796
+    },
+    "creado_en": "2026-11-06T20:38:23.386005+00:00",
+    "verificado_en": "2026-11-06T20:38:24.621056+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b7-z21/14/5296/8944.png",
+        "sha256": "5218fcf71a8db5388d63e0ea4c7ffc0ef10b3234f08ab4c89a623e2c1cb66a68"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b7-z21/15/10592/17889.png",
+        "sha256": "27315d7e91629d37e9747e4e45a2fdb970100eff799cd3228a064a34178fe0d3"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b7-z21/16/21184/35779.png",
+        "sha256": "27e96e890fdd103b9a23b628b9fd7e4ec5e95f04f869ea88fb5ca7c38e2321fd"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b7-z21/17/42368/71559.png",
+        "sha256": "05df4bf8655c78b6917a8339699523644f4bc053fb9a37b6c61b47e755879797"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b7-z21/18/84736/143119.png",
+        "sha256": "f60d7ec57a9fe6f1f08d693ea56a8d5af0632f33e61e6030a2ccdbd08bd77f5b"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b7-z21/19/169472/286238.png",
+        "sha256": "c57ccda471e52aa1900044efb5f567046125d4e5996912a203651ec57b102002"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b7-z21/20/338952/572477.png",
+        "sha256": "fabdba8804fdf732e65b4f79088468f2a484486938bc58cbd2528aafd96da3ef"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b7-z21/21/677898/1144953.png",
+        "sha256": "7a6e1b2d19bf0ea31bfb628fd68f6c7bd076c988906a5aa8347687023ece437f"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B7"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a10p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A10P",
+    "archivo": "LOTE A10P RECORTADO.rgb.tif",
+    "teselas": 592,
+    "bytes": 67703417,
+    "bounds": {
+      "west": -63.6331221,
+      "east": -63.6261074,
+      "south": -16.3129073,
+      "north": -16.3096508
+    },
+    "creado_en": "2026-11-06T20:39:01.267060+00:00",
+    "verificado_en": "2026-11-06T20:39:06.607032+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10p-z21/14/5296/8944.png",
+        "sha256": "03ea8da449785d079500b64f41f3cf33c2fdc32391f0aa33516f82c9ce9ad8f7"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10p-z21/15/10592/17889.png",
+        "sha256": "4322baf8998054704383dcfc93aebaed17f0124fe2c8a5527fbff77e002b6316"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10p-z21/16/21184/35778.png",
+        "sha256": "a99191fb13e6e7ebeae3668f4717af1c4f69a9a2b6e9ca53291ec755acf480b7"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10p-z21/17/42369/71556.png",
+        "sha256": "aef8656b1b6fcb43a3b787a18c94d3207a4077c6a992ffcc794f4f210ab93f3b"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10p-z21/18/84737/143113.png",
+        "sha256": "43e606af0bd6ee1013ed157002e127cbb387d6c7cbba17f977c9c9304e1bb578"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10p-z21/19/169473/286226.png",
+        "sha256": "7f36191e6e05c1d2cab6a189d134270d2446784a40dd19a1ac13d962c714ae55"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10p-z21/20/338957/572452.png",
+        "sha256": "c35e74f9a066b73f7140427fb4eb36e1346a611d08c582cb4966114488d0748a"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10p-z21/21/677922/1144902.png",
+        "sha256": "147afdd490e36c9f7b833e7a8226632030d2d006338e6b34fbc8c76407e2378f"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A10P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b6-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B6",
+    "archivo": "LOTE B6 RECORTADO.rgb.tif",
+    "teselas": 723,
+    "bytes": 79114929,
+    "bounds": {
+      "west": -63.6338655,
+      "east": -63.6260402,
+      "south": -16.3231242,
+      "north": -16.3188293
+    },
+    "creado_en": "2026-11-06T20:39:38.641834+00:00",
+    "verificado_en": "2026-11-06T20:39:43.633370+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b6-z21/14/5296/8945.png",
+        "sha256": "0d5f19502e81f8e7ffb0f47bd06be348a2abdb970e60c5e2128475665f36e3b9"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b6-z21/15/10592/17890.png",
+        "sha256": "ccd443e3af04182a6813d4739591f38a3806b7aad1022d6b8c1bb358aec147ee"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b6-z21/16/21184/35780.png",
+        "sha256": "001b23688d5afe1d3fafa50cd5a79554de430aab10ec335399b1a555dff52b99"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b6-z21/17/42368/71560.png",
+        "sha256": "635a074af06b4bf46adfb7c68f5082e4edc0bf8693a02491f0d7458ec3ca1d78"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b6-z21/18/84738/143120.png",
+        "sha256": "b6c342d217c2800c9b6c29dcd3213ecafc472d390333d2e2f28a823a8ca2083f"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b6-z21/19/169474/286241.png",
+        "sha256": "00e5ef70a6e560d8375e275e35b217406e761b049aace8683c41150b1f0921bb"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b6-z21/20/338960/572478.png",
+        "sha256": "0b12a2f9fd6e895264743e28ffdebbec34f5a72600c4674c5250a3ccc76d9930"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b6-z21/21/677899/1144963.png",
+        "sha256": "6de313d78f488a52949dd38b180d4d2cedfff086a5745ff15bd7a667ea9815dd"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B6"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b3-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B3",
+    "archivo": "LOTE B3 RECORTADO.rgb.tif",
+    "teselas": 1049,
+    "bytes": 114468908,
+    "bounds": {
+      "west": -63.6297635,
+      "east": -63.6199527,
+      "south": -16.3320182,
+      "north": -16.3265749
+    },
+    "creado_en": "2026-11-06T20:40:26.201219+00:00",
+    "verificado_en": "2026-11-06T20:40:31.125334+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b3-z21/14/5296/8945.png",
+        "sha256": "e8710036488aa33e81e56f04d7c973ca910bd8e2eb3d184eeffdef1671f90886"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b3-z21/15/10592/17890.png",
+        "sha256": "d0e514ef920910ed68b176658cb2c222f24e86424451dc38c859a171a48f568a"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b3-z21/16/21185/35781.png",
+        "sha256": "2c8a742d3b19d08b5f09a3b5cb2bf4c6e983f13b2986c250cedcc172d8d5ccd7"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b3-z21/17/42370/71563.png",
+        "sha256": "1aec64e174161668c217231f73dff989ac39373f6a476e0fb729fd6bd3d017a5"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b3-z21/18/84742/143126.png",
+        "sha256": "caf498bf3a123506f7839ea1c0d5588f8828ff545a3f5f8bc9301882a7cc750f"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b3-z21/19/169489/286251.png",
+        "sha256": "a32280fe993c826a17b2390afd06864155897bed3d963974423121c94ca9552c"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b3-z21/20/338978/572501.png",
+        "sha256": "cebf3517ea81b36b75fe0270ea3ec39dbfb4068ae849a2c13782d69824f8382f"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b3-z21/21/677957/1145010.png",
+        "sha256": "ae9242c6ea102b3ff373d0bcde5d05d94b29c4ee8bb5fe0a6effca3e86f34097"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B3"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a3p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A3P",
+    "archivo": "LOTE A3P RECORTADO.rgb.tif",
+    "teselas": 729,
+    "bytes": 82417023,
+    "bounds": {
+      "west": -63.6227382,
+      "east": -63.6161835,
+      "south": -16.3263201,
+      "north": -16.3222363
+    },
+    "creado_en": "2026-11-06T20:41:18.428165+00:00",
+    "verificado_en": "2026-11-06T20:41:23.013966+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3p-z21/14/5296/8945.png",
+        "sha256": "ff1f1d66c7e864073c4fade08b83162d69cf2661c32d6f530574622f73794a69"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3p-z21/15/10593/17890.png",
+        "sha256": "236df49a3b33c3c0915fdbaaa430b369a4326e6cc240a090a2c457dd48246015"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3p-z21/16/21186/35780.png",
+        "sha256": "860ec45ff4a757f430fc3319efec5b790dd98cf68a9d4cd2caf07d8c101c8899"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3p-z21/17/42373/71561.png",
+        "sha256": "667bbc1e409e3912a08c1533c0d2f99ce37191235922aefbd6f3fd712235af09"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3p-z21/18/84744/143123.png",
+        "sha256": "4ad8b608f571804d525f61d3b446312fe96508b9398b8cff5da20a10c852f07d"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3p-z21/19/169489/286246.png",
+        "sha256": "46c502b2637e9e67339c47273b275a7fe167046249eb40f0682eda16a5f675c0"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3p-z21/20/338986/572494.png",
+        "sha256": "e3e9df8b34088a05b8ddf0e2640e5efb8da96cd3935a555cee532ad4347beeab"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a3p-z21/21/677973/1144989.png",
+        "sha256": "7b81dcea1632b0c1c64c566dc370bf3fb26fdf4834f8f4657bb29180afa21ad6"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A3P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a6n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A6N",
+    "archivo": "LOTE A6N RECORTADO.rgb.tif",
+    "teselas": 593,
+    "bytes": 68338640,
+    "bounds": {
+      "west": -63.6138133,
+      "east": -63.6075175,
+      "south": -16.31455,
+      "north": -16.3108759
+    },
+    "creado_en": "2026-11-06T20:41:53.748196+00:00",
+    "verificado_en": "2026-11-06T20:41:54.937457+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6n-z21/14/5297/8944.png",
+        "sha256": "8dded7d1474e9b0e7bec750a51d5deb64830b8af8e4b38b71028313b9ecaafb7"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6n-z21/15/10594/17889.png",
+        "sha256": "cf469f08ec33747a1597d9a47c3507841d0af435325a6cb432d282b1d53622e5"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6n-z21/16/21188/35778.png",
+        "sha256": "31469aea41e48d6fc10460a0f2012a8fa1aacd568dfe9b2f0d5450bede525969"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6n-z21/17/42375/71557.png",
+        "sha256": "45af9373e5a85bbdca2fc8b70d90d6d409002fc390ccdc2b58ff3bef1f31df7c"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6n-z21/18/84752/143114.png",
+        "sha256": "b9d35c376ea6ad44f8b82f84c54532973cb6045f29615fe9fe14ab984b78a6bc"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6n-z21/19/169505/286227.png",
+        "sha256": "f9a5a1ef852cc384147e510b5e06cffa1d9594bc4c48c8d5fb18e6963ce25eba"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6n-z21/20/339010/572454.png",
+        "sha256": "1aee4e1c26728c38b2924d73aef1191060879593252e185e82fa379edb4bc3ee"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6n-z21/21/678018/1144920.png",
+        "sha256": "74e0761b3049a8956848a7bcaa2b5b0dc0dfc499841bb13039dfa726005034b4"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A6N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b9-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B9",
+    "archivo": "LOTE B9 RECORTADO.rgb.tif",
+    "teselas": 735,
+    "bytes": 86805383,
+    "bounds": {
+      "west": -63.6377544,
+      "east": -63.6329297,
+      "south": -16.3156754,
+      "north": -16.3097914
+    },
+    "creado_en": "2026-11-06T20:42:35.793729+00:00",
+    "verificado_en": "2026-11-06T20:42:37.005374+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b9-z21/14/5295/8944.png",
+        "sha256": "50e45b42d1c54d25cfd29f2fb8b1b4d8b74e58c67db7257ced8fde69304bf738"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b9-z21/15/10591/17889.png",
+        "sha256": "3a4e686b886c854742c790acc9d2f59843d599deae306e82f30cb30eb2ea7bf8"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b9-z21/16/21183/35778.png",
+        "sha256": "9acb3491f4a6c3cae6b89f6ae2dbe74ac632d525fdb0cbc524a12e2e353becde"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b9-z21/17/42367/71557.png",
+        "sha256": "330b87ea1a5c57a4ce4581c98fde9fed766792996f4a4de6b816e90b17445735"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b9-z21/18/84734/143114.png",
+        "sha256": "36bf7a3bf40419ff95576572cc6998ad86dee8f81c7de1240e34c94124ac0186"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b9-z21/19/169467/286229.png",
+        "sha256": "fa4ce60215f57c2da73979827766f34c4285a15b26c43bff0dfbcec409e48793"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b9-z21/20/338941/572454.png",
+        "sha256": "66ef0297b7e3e547daba50ed2f218f2534d589883ce8ff808225d1e8a04d024d"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b9-z21/21/677882/1144914.png",
+        "sha256": "e5188d2591da61770d57b673df9a1a93d72b82d3e60e02652a3db56242d6a3d7"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B9"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b13n-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B13N",
+    "archivo": "LOTE B13N RECORTADO.rgb.tif",
+    "teselas": 937,
+    "bytes": 111323357,
+    "bounds": {
+      "west": -63.6342361,
+      "east": -63.627725,
+      "south": -16.3079027,
+      "north": -16.3031724
+    },
+    "creado_en": "2026-11-06T20:43:18.444328+00:00",
+    "verificado_en": "2026-11-06T20:43:24.602983+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13n-z21/14/5296/8944.png",
+        "sha256": "4e6b9ca45a16fc45506c8bc64c4ccd3d2f23f936e9371a216db86fe61b2a3bb9"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13n-z21/15/10592/17888.png",
+        "sha256": "06f6a3a59a70d409920450c3249e902db2aec812637d7a092772c812deca07ec"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13n-z21/16/21184/35777.png",
+        "sha256": "2c969744cc86af492da3cb1364c853fa5b6f8c5f24916426cbc1ae5a8c863edf"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13n-z21/17/42368/71554.png",
+        "sha256": "6d85d762d28787ba5c99526037a0a2a6f92aaf9773d9c791f85232d3dc6b8ad2"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13n-z21/18/84738/143108.png",
+        "sha256": "d78c575e3ea31b74b5cd20f957a15ab28d9884171c4029827235dab378339d61"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13n-z21/19/169476/286217.png",
+        "sha256": "3bc3cd9b4f58253bf44f34538613140c8bc067e136f3700f8ca9259ee4b6e292"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13n-z21/20/338949/572438.png",
+        "sha256": "41feb83ecac21a0ba3e2fcadbc214dc3c8b8fddd71526b468303ce472184e61a"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13n-z21/21/677913/1144876.png",
+        "sha256": "5cc95cc840868c7e39d2166652eafc716a38c2f2a3127df184f038bc1fcea407"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B13N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b16-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B16",
+    "archivo": "LOTE B16 RECORTADO.rgb.tif",
+    "teselas": 912,
+    "bytes": 108786842,
+    "bounds": {
+      "west": -63.6412415,
+      "east": -63.6346097,
+      "south": -16.2971434,
+      "north": -16.2925216
+    },
+    "creado_en": "2026-11-06T20:44:15.331758+00:00",
+    "verificado_en": "2026-11-06T20:44:16.571010+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b16-z21/14/5295/8943.png",
+        "sha256": "30793a616d12d988d4634d70e174efe30812f9d39100f6de1c3a43b6e6f4eb89"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b16-z21/15/10591/17887.png",
+        "sha256": "c77d3461dbd576a8f9420eefe498f3a34c9a01f9153703fdde4b23b62936ca82"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b16-z21/16/21183/35775.png",
+        "sha256": "5304b27d7cf33a116109461639726fbee9a9a70fa00682d7126d9cdf2e3a8947"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b16-z21/17/42366/71550.png",
+        "sha256": "7066e43a997c80b703a78f64c916b6dc3606ad67fe61d6cff267dd512ac010bf"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b16-z21/18/84731/143100.png",
+        "sha256": "d8f130597f50cdb383b09974b8e6a4e7dc4ff392ef7c64fac26f5334a036fd13"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b16-z21/19/169464/286203.png",
+        "sha256": "259d70d3bcd3e692ba536262a01aef3775b63e2670d4a3ce57d7c2e7c6c01374"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b16-z21/20/338923/572401.png",
+        "sha256": "6ad0b824b341350030dcbad5d0157748dd490f3414162e7a902dae5bd574b17a"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b16-z21/21/677872/1144809.png",
+        "sha256": "d0272040864f460e60992d9e0faa946955c121aec860a97348350386d5f9b144"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B16"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a7n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A7N",
+    "archivo": "LOTE A7N RECORTADO.rgb.tif",
+    "teselas": 703,
+    "bytes": 87914534,
+    "bounds": {
+      "west": -63.6173958,
+      "east": -63.6096469,
+      "south": -16.3130084,
+      "north": -16.3093819
+    },
+    "creado_en": "2026-11-06T20:44:52.550381+00:00",
+    "verificado_en": "2026-11-06T20:44:53.832317+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7n-z21/14/5296/8944.png",
+        "sha256": "0134f0db25d3f3f23e6f1925dac1ba3b18d6f29af59354eab74daf92d0457223"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7n-z21/15/10593/17889.png",
+        "sha256": "57ec1e532494565a8c354c38b646ec905b5d72913a66846a8199485a6ff2bec1"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7n-z21/16/21187/35778.png",
+        "sha256": "3e2f0cb72728dca1b68432523b80064e00dad3a4726ecd3b66bb0b90ea175d39"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7n-z21/17/42375/71556.png",
+        "sha256": "b7ce5b8abfacdcca336f231ac61318bec6d2bdc1e5dd20f0efcd6e71e023f414"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7n-z21/18/84750/143113.png",
+        "sha256": "23608e480384d4edcd47c1ed5ca25021450462642b1c1ed7b9ba89cefe67ae79"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7n-z21/19/169504/286225.png",
+        "sha256": "5c897174245fbf281d19b55a149ecf86815ecbf958ecdd226ca21646b3ba0f7e"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7n-z21/20/339010/572451.png",
+        "sha256": "b024f5fd96309f861f876b84bf630510e2f4db07456491d6d5435dedfed7e56b"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7n-z21/21/678011/1144908.png",
+        "sha256": "b061d11bbd57380bd28cf1a8b930f3b7322e91590c0a53fab3426aba55564a4b"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A7N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b13p-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B13P",
+    "archivo": "LOTE B13P RECORTADO.rgb.tif",
+    "teselas": 989,
+    "bytes": 111720969,
+    "bounds": {
+      "west": -63.6403291,
+      "east": -63.6322013,
+      "south": -16.3094677,
+      "north": -16.3052015
+    },
+    "creado_en": "2026-11-06T20:45:34.576702+00:00",
+    "verificado_en": "2026-11-06T20:45:35.931997+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13p-z21/14/5295/8944.png",
+        "sha256": "1d33097b826d0c000e9bd52c843ef2efe09c5b43b9a1c6195be348aecc8311ae"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13p-z21/15/10591/17888.png",
+        "sha256": "e9a29193ecf20f01b0fa80e9c6d3e3cb50df111b853761fa26fa7d032c1061ee"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13p-z21/16/21183/35777.png",
+        "sha256": "29622f9b912b195a14fd3c31e735d5257d314f3db1fb3f8c76816d16d7ac126f"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13p-z21/17/42366/71555.png",
+        "sha256": "22f808edc1a6190544c02705a807d1255ec4a8f85677c1ed279b2125dd9ea768"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13p-z21/18/84734/143109.png",
+        "sha256": "cb4bb60b9b0c72f4265f5905477183ed2eac84b9af72bb50c02476a83fbcb9bb"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13p-z21/19/169468/286218.png",
+        "sha256": "0e853ff620c86c8a0c94e24fed85623ffbf73287eee2a20b14131fd703c4af08"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13p-z21/20/338942/572439.png",
+        "sha256": "3f10cf58d0073d01caa21dbad7c9bcbd3496c9e971c3ee3a592987db70006d67"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b13p-z21/21/677877/1144870.png",
+        "sha256": "d8c3ccfe3e46200a318189f89f943ab550af1a7a1773e2cb36bbfac3abc11304"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B13P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a8n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A8N",
+    "archivo": "LOTE A8N RECORTADO.rgb.tif",
+    "teselas": 846,
+    "bytes": 96660336,
+    "bounds": {
+      "west": -63.6213456,
+      "east": -63.6121946,
+      "south": -16.3121123,
+      "north": -16.3080231
+    },
+    "creado_en": "2026-11-06T20:46:11.448489+00:00",
+    "verificado_en": "2026-11-06T20:46:12.807890+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8n-z21/14/5296/8944.png",
+        "sha256": "3c57edb32bc801418e221c41d2afcc4a6f60535e6a6f5eeed5cc6123d3f5674e"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8n-z21/15/10593/17889.png",
+        "sha256": "04decb18f8c4673323f60cb9692b9a3fbff4cb2fd4175323445f593402217895"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8n-z21/16/21186/35778.png",
+        "sha256": "3e48c326b2cb56bf93d09269fc1194fbea77ea1fe077288f2bcf584143af5c5b"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8n-z21/17/42373/71556.png",
+        "sha256": "e2091feccdf3f4ae0730f344967012fecfcee25351c392b134f34c05d8f664fc"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8n-z21/18/84747/143112.png",
+        "sha256": "702e1990092c34b1beef1063af6f836a40b88b0a01fd034743607159bce1fdbf"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8n-z21/19/169498/286222.png",
+        "sha256": "d3e5e6870bc4bd54a7089d1aeb803a1621e663bbe1949901bac394b72dfda286"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8n-z21/20/338996/572444.png",
+        "sha256": "170c4d1b3a2ae1176cc4e80454f1ca2ac754a4e872c502cb9a273022bf48385a"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8n-z21/21/677990/1144902.png",
+        "sha256": "8922cf6f2dc7852252670b81cd16ac791c0169209c20168707c555053063b145"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A8N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a9p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A9P",
+    "archivo": "LOTE A9P RECORTADO.rgb.tif",
+    "teselas": 888,
+    "bytes": 99166552,
+    "bounds": {
+      "west": -63.631628,
+      "east": -63.6224253,
+      "south": -16.3149591,
+      "north": -16.3105321
+    },
+    "creado_en": "2026-11-06T20:46:49.037350+00:00",
+    "verificado_en": "2026-11-06T20:46:50.107908+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9p-z21/14/5296/8944.png",
+        "sha256": "dabac43180a1f04f54b8cc4323f30921358c5e8f135fa54ff1525af7d38da7de"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9p-z21/15/10592/17889.png",
+        "sha256": "9ce0a0b26fb663749541a020fee7dcf2ed3486b6b9a2b872d3815a6fd7f421bf"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9p-z21/16/21184/35778.png",
+        "sha256": "4b189331fb1d2fee3664cb387abe933b57a91e4f597deb008be7659ee03675cd"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9p-z21/17/42369/71557.png",
+        "sha256": "2a4e0aa4d5bc63a4033a164609279f07ebe74c317bd262371da8609e123061bf"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9p-z21/18/84739/143114.png",
+        "sha256": "3cc98745baed395f82395dbd812bf03e554aaf1c7c76efd9fcc3a55d21063830"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9p-z21/19/169481/286228.png",
+        "sha256": "d87cc9f2979e8bd47e6053e115fd180292cec9fc407b2ed3fd245fe2fa988440"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9p-z21/20/338963/572457.png",
+        "sha256": "e61595c7a84373225be4497a33df89f154f3fbefd2f019f4667dd9f27215fd47"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9p-z21/21/677920/1144918.png",
+        "sha256": "dad9560a44c2fb75cee482c1bc822679f20d4801463ce63a8527c6ecba36326e"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A9P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b15-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B15",
+    "archivo": "LOTE B15 RECORTADO.rgb.tif",
+    "teselas": 1081,
+    "bytes": 123064400,
+    "bounds": {
+      "west": -63.6410927,
+      "east": -63.6329918,
+      "south": -16.3000612,
+      "north": -16.2951678
+    },
+    "creado_en": "2026-11-06T20:47:41.365541+00:00",
+    "verificado_en": "2026-11-06T20:47:42.431964+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b15-z21/14/5295/8943.png",
+        "sha256": "6d11b3580a1e3361509491f9244b71032ac02122486e0b47f5f1e0cd01b096a2"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b15-z21/15/10591/17887.png",
+        "sha256": "e1195d2af5fb7110408646a850a8e8b1a7c7cf1e1e6cf6043e27400a7167107d"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b15-z21/16/21183/35775.png",
+        "sha256": "80eda9afc59a9230cd3a9e75cc12bc90a687d9bc86c5622d450a9169a4d4dcb5"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b15-z21/17/42366/71551.png",
+        "sha256": "fbcedab78ca709bbfb20206e219157d8a71bede12f1ea75f127333e34b006ca7"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b15-z21/18/84732/143103.png",
+        "sha256": "4ca2778a78acd6f4bb8db87f89d1be963e4a1edfc659b16df200bca26f47c79f"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b15-z21/19/169465/286206.png",
+        "sha256": "fea2a58eae7c5fbbfdd72423a2b8dc86f1276ca3011375720dd30a5d8a417ba9"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b15-z21/20/338931/572413.png",
+        "sha256": "c899b95697d5a2d8b277b88f5e5c69c5549c0ac30000e7b5359bfb6702b227e8"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b15-z21/21/677857/1144827.png",
+        "sha256": "2ffb41d3214a6184213426c7de4a1165d6ca5b82b7ac1b08c6d603e9f3226005"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B15"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b2-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B2",
+    "archivo": "LOTE B2 RECORTADO.rgb.tif",
+    "teselas": 1830,
+    "bytes": 201961293,
+    "bounds": {
+      "west": -63.6289736,
+      "east": -63.6176413,
+      "south": -16.3353305,
+      "north": -16.3282102
+    },
+    "creado_en": "2026-11-06T20:49:13.867448+00:00",
+    "verificado_en": "2026-11-06T20:49:19.543025+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b2-z21/14/5296/8945.png",
+        "sha256": "7b4629a712cf2b47ed5559e0d7dae3442110bb55656cb7e84789b38c5556b13c"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b2-z21/15/10592/17891.png",
+        "sha256": "dac8ed73e8bcbb7ce45b3b63238003d580f0930e28ba62ffe7212012bc4ab559"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b2-z21/16/21185/35782.png",
+        "sha256": "6ea1031d2328971d2d6009485c04a2c8eb3b2780a81fa746a3618dc765f38ae9"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b2-z21/17/42371/71564.png",
+        "sha256": "c516ca519727f933cfafc71a220668894e2fc6639d4c620be9da85c0e29419d0"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b2-z21/18/84745/143127.png",
+        "sha256": "43f6edc8a6bed3df2295c7bdab9380785f1482a967134008ecf3daa1c135e5fb"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b2-z21/19/169490/286253.png",
+        "sha256": "ba07afd2f10d911bd511b4870baacf7e91840b78da3079f350b651140acb91c8"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b2-z21/20/338982/572506.png",
+        "sha256": "01fb38726ee131578b9b612e7db0d8bed60074323fe5559d56088da907aadb8d"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b2-z21/21/677912/1145041.png",
+        "sha256": "3b5b4c410fb2692d744c4dff888707770dcd4f2e36fb784fbe26df21d57e79af"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B2"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a16p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A16P",
+    "archivo": "LOTE B16P RECORTADO.rgb.tif",
+    "teselas": 1141,
+    "bytes": 138736892,
+    "bounds": {
+      "west": -63.6429596,
+      "east": -63.6355661,
+      "south": -16.2860191,
+      "north": -16.2801991
+    },
+    "creado_en": "2026-11-06T20:50:10.637560+00:00",
+    "verificado_en": "2026-11-06T20:50:11.694454+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16p-z21/14/5295/8943.png",
+        "sha256": "1237230511466764b13f49a69adf314526e37899eadc7cb09d7baeb1757ec8b1"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16p-z21/15/10591/17886.png",
+        "sha256": "d8f046bd34a2f317495c9883085732fcac1f64863fb0b2ee4e92722296ef4885"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16p-z21/16/21182/35772.png",
+        "sha256": "ffdc90693dd1c846daf652dd622d2545bf8ed5915cc6ac3a1b2c0a3fe95d93db"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16p-z21/17/42365/71545.png",
+        "sha256": "b23a1186525bd2844c8ee1817500d54399584009661c2364b4f7ff600f6b9342"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16p-z21/18/84732/143091.png",
+        "sha256": "5ba151ed716e2b4c9717f39e8bc570583f5e106387581267016bb7d7fd62b61e"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16p-z21/19/169465/286184.png",
+        "sha256": "2dbe6b5db8bbec11f4a65238f16a8d20f6aabeb0a98e7c838395a901cc128efd"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16p-z21/20/338920/572370.png",
+        "sha256": "89872d13c9fdba2cea46ba2d29e584ccf99a001d5dd4dae59ca6133d74a3a10a"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16p-z21/21/677853/1144747.png",
+        "sha256": "aa85936d2cc4352fd61551dfd9b91278aeb39a4860d08cb5ea9c904ae71bad1c"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A16P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b1-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B1",
+    "archivo": "LOTE B1 RECORTADO.rgb.tif",
+    "teselas": 2051,
+    "bytes": 223945730,
+    "bounds": {
+      "west": -63.6273967,
+      "east": -63.6153817,
+      "south": -16.3391538,
+      "north": -16.3311315
+    },
+    "creado_en": "2026-11-06T20:51:18.302541+00:00",
+    "verificado_en": "2026-11-06T20:51:23.759849+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b1-z21/14/5296/8945.png",
+        "sha256": "b35d7f58d5765154f8a8b78e265d10a2e2ca2b1dd88c4856acf52128444a86bf"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b1-z21/15/10592/17891.png",
+        "sha256": "4ac0cb5b4c1449eb854767ada601c54f578e7912933cc1aa0e80db5c508361c9"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b1-z21/16/21186/35782.png",
+        "sha256": "32e4d8331796a4356e8f41065ed0a4d884e46fe63ad72d758eb3ddf691b35c35"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b1-z21/17/42372/71565.png",
+        "sha256": "78e0f48a136312b5255ae852094bd78b7d74a43ae160747d3edc5d2fa59ae1cc"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b1-z21/18/84747/143129.png",
+        "sha256": "c39001925ca8c7b385b9ac921c17563424ae36256d6246ab3264dc10a8efc52a"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b1-z21/19/169485/286263.png",
+        "sha256": "b47771dcb03dc3c0821e6b704e97374fe67d5657d5f9f8421bc011ba25bb38ee"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b1-z21/20/338989/572515.png",
+        "sha256": "ceafb6f44a234721902ca31a46777e9e109420d1b1eb0768eb3448e8b55f776c"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b1-z21/21/677959/1145047.png",
+        "sha256": "d23820f1af98e4c3d4c5f1600d4789f049f074a4da44ba1096794797aba83919"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B1"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a9n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A9N",
+    "archivo": "LOTE A9N RECORTADO.rgb.tif",
+    "teselas": 1000,
+    "bytes": 118076290,
+    "bounds": {
+      "west": -63.6249258,
+      "east": -63.6146516,
+      "south": -16.3111886,
+      "north": -16.3064068
+    },
+    "creado_en": "2026-11-06T20:52:19.805078+00:00",
+    "verificado_en": "2026-11-06T20:52:21.158302+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9n-z21/14/5296/8944.png",
+        "sha256": "6f7ef1d0054b27102127570531d875cfbe4a259a79a2142876a14828102dcace"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9n-z21/15/10593/17888.png",
+        "sha256": "4b5e3847bd9cc818885ccbccd16ce7cc1ec399c3b7303ac84528d7528c422f8b"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9n-z21/16/21186/35777.png",
+        "sha256": "d750a352a3182a85efe49e5db1e4f033a3b097133ddb81681743117753392091"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9n-z21/17/42373/71555.png",
+        "sha256": "c18589e366be84fc660785f904a14364f82e6c9b2ad05bf751625df9a1b8e6c2"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9n-z21/18/84743/143112.png",
+        "sha256": "558453f7dba23664b4ab9ab191a3957ebecbff3dde35b12c1ffd0af3fb66312a"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9n-z21/19/169486/286224.png",
+        "sha256": "b457f16a2ab35bea1514d754a9e9677e08364ccdcb5a00a4cea37f0c4505005a"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9n-z21/20/338972/572448.png",
+        "sha256": "92e6487c6f7bfce8fa39f6c64c16b098772f5a3554a6ab057e1adb837844a37c"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a9n-z21/21/677971/1144895.png",
+        "sha256": "ddadc1ccdbf947ec928c25e5512688c5d2c6acba2a53d55cdabe5edf971859c4"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A9N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c20-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C20",
+    "archivo": "LOTE C20 RECORTADO.rgb.tif",
+    "teselas": 1587,
+    "bytes": 180529171,
+    "bounds": {
+      "west": -63.6812458,
+      "east": -63.672888,
+      "south": -16.3046868,
+      "north": -16.2928825
+    },
+    "creado_en": "2026-11-06T20:53:37.737401+00:00",
+    "verificado_en": "2026-11-06T20:53:43.427929+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c20-z21/14/5294/8943.png",
+        "sha256": "82eacb88c5313f2fee284cef1ee5fc6cfbc2ac0752e28fe05dbec42bc52bf02a"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c20-z21/15/10588/17887.png",
+        "sha256": "9452a02964bc2d397ef2c4f00647eb0e3bdb4c9b5bbab5200d500f7b6acfaf56"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c20-z21/16/21176/35775.png",
+        "sha256": "febcae5c91c4f99df569e04f643f0c3aa222c327345c2c775f0c73d6a4fb1038"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c20-z21/17/42352/71550.png",
+        "sha256": "dad14fe9299711ce49ff24bdf21c8ec74b7ddfcd529b5b9d4d14524f8339b721"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c20-z21/18/84705/143101.png",
+        "sha256": "1551c21841bbca6e24d934b994fe8cfec88adffff2ed340b037eeee3a8d31e54"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c20-z21/19/169412/286201.png",
+        "sha256": "dabcb2c8dbd58a1c8d0d5fb0c252ffd9cb0e616c11d8f75b94a4adeb0afb3f09"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c20-z21/20/338815/572409.png",
+        "sha256": "a6be8376ae008cf8dc99b6c322f07c38ed0d01e51657961d6bf57d2b96077cdd"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c20-z21/21/677634/1144810.png",
+        "sha256": "0b1e39dde83f3a6b74aa087be66387cf20075fe17f25f43d760a4d6bb6c48ae3"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C20"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a8p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A8P",
+    "archivo": "LOTE A8P RECORTADO.rgb.tif",
+    "teselas": 1168,
+    "bytes": 138792743,
+    "bounds": {
+      "west": -63.6299788,
+      "east": -63.6184842,
+      "south": -16.3166202,
+      "north": -16.3114351
+    },
+    "creado_en": "2026-11-06T20:54:59.874575+00:00",
+    "verificado_en": "2026-11-06T20:55:06.192769+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8p-z21/14/5296/8944.png",
+        "sha256": "a18b7973d56205cefbf8d29946833a87012db0679562a6dfd0b9d650925b69dd"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8p-z21/15/10592/17889.png",
+        "sha256": "4e9661f95a1eda1147196f04810e7530d7449c478cd0c6b57f9c394241429c09"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8p-z21/16/21185/35778.png",
+        "sha256": "2c9a49acc9a9d39e7b7319130eb90ce16026c3d67c8b8194ada78316129183aa"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8p-z21/17/42371/71557.png",
+        "sha256": "45953bf92e460de58a42264f965df4d92d4efbd394201e1441e1471facbefa37"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8p-z21/18/84741/143115.png",
+        "sha256": "17c7fe51d42bae652660f39e314a59961c21cedfc24d166a1a0cae6fc1b3b44b"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8p-z21/19/169481/286230.png",
+        "sha256": "fe32df94c8946e26f95293124ad55fd2b9dd1e921e6d36749007533b2379f8b3"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8p-z21/20/338954/572466.png",
+        "sha256": "2de52c73eb24a96807f92e46add162cca9e9ea5d7f0609b04f6a3dd5c017114e"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a8p-z21/21/677944/1144923.png",
+        "sha256": "364eaeeaadda6a4d5ad9c8b460394437e8b2a0e6eaa7bd07f501552ee414e484"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A8P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a10n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A10N",
+    "archivo": "LOTE A10N RECORTADO.rgb.tif",
+    "teselas": 1272,
+    "bytes": 143819798,
+    "bounds": {
+      "west": -63.6288746,
+      "east": -63.6163721,
+      "south": -16.3103419,
+      "north": -16.304356
+    },
+    "creado_en": "2026-11-06T20:55:57.076151+00:00",
+    "verificado_en": "2026-11-06T20:55:58.135852+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10n-z21/14/5296/8944.png",
+        "sha256": "e247da44b590d3603ce3da62bc68717f98e4f8c7dda5eb7e7c24330ccc3deeca"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10n-z21/15/10593/17888.png",
+        "sha256": "8774417502f8cb837cfec139c7b98120818d6a19fdb93217c3c1d517bf9442f1"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10n-z21/16/21186/35777.png",
+        "sha256": "face79810a64f651096b9c0bd3364b0de55c1f54d82e87ff713df9d454e54f2c"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10n-z21/17/42371/71555.png",
+        "sha256": "e3a00d21872555b70b4a3ccc13417e147b63dd851081924af2da5fd44b30332f"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10n-z21/18/84746/143109.png",
+        "sha256": "7057bb35fe20568cef78c2cef6952f1632bf0be40ed8dabe950b6db5cf9e8a8e"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10n-z21/19/169493/286219.png",
+        "sha256": "2674042174f3771b5f7a3eb3824e29e2c4b2ddb5a16b2bc278f2176fd8191ea1"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10n-z21/20/338966/572448.png",
+        "sha256": "4590e869c874b4eae0ef1c01d9a509f5475ba228fead76c1b98fd5b5ce90794a"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a10n-z21/21/677940/1144894.png",
+        "sha256": "70c162b88ae3a74eb61ad9e67c23e246501c7ebde151c02061dedabeca322112"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A10N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c16-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C16",
+    "archivo": "LOTE C16 RECORTADO.rgb.tif",
+    "teselas": 1725,
+    "bytes": 207618491,
+    "bounds": {
+      "west": -63.6553203,
+      "east": -63.6485075,
+      "south": -16.3107658,
+      "north": -16.3016874
+    },
+    "creado_en": "2026-11-06T20:57:15.456969+00:00",
+    "verificado_en": "2026-11-06T20:57:20.658588+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c16-z21/14/5295/8944.png",
+        "sha256": "3fdb9ae974714f19b2a10cb8a73dae22181024f14eb95ac4ed320f7e9e340269"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c16-z21/15/10590/17888.png",
+        "sha256": "ba3ed33fbab270c74329009c30f8b2ef83d5432d26918f6e2af40727e5ed49ad"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c16-z21/16/21180/35777.png",
+        "sha256": "ecc5a8c64890303d2b39de6866e73ce50f6ea6bd11dec4c1053c37641ccdf965"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c16-z21/17/42361/71554.png",
+        "sha256": "aa41165079a6995d73ac63727489ae8869c07fba8ec32c06dfebb5efd8bb2b2e"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c16-z21/18/84721/143108.png",
+        "sha256": "22c1d893bf45d3a7bd428dad961fe5050caa613c6afaedc599e8531715e8c980"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c16-z21/19/169444/286216.png",
+        "sha256": "2987711d99a96334fa5b2d8549cb9b73f00dd4d6acb8cdda51a8936b746f603a"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c16-z21/20/338881/572439.png",
+        "sha256": "5e7746f147cdfb0d080a5a5eedfc86e2d127e52441ab037b494ea461559bdaf3"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c16-z21/21/677786/1144883.png",
+        "sha256": "821b226e52a0b45e1932454f22329fc1808d6971992dfee4f564afa0f133c3a0"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C16"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b14n-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B14N",
+    "archivo": "LOTE B14N RECORTADO.rgb.tif",
+    "teselas": 1970,
+    "bytes": 222694986,
+    "bounds": {
+      "west": -63.6387962,
+      "east": -63.6294547,
+      "south": -16.305111,
+      "north": -16.297534
+    },
+    "creado_en": "2026-11-06T20:58:42.804749+00:00",
+    "verificado_en": "2026-11-06T20:58:48.318282+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14n-z21/14/5295/8944.png",
+        "sha256": "45d6eb68406d0bbdb2dbe20a943039560adc462a79b623eb5da075e766c03dec"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14n-z21/15/10591/17888.png",
+        "sha256": "5afd86e12f127b362305677db901990ef90e19291b30927004cca352f9f842da"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14n-z21/16/21183/35776.png",
+        "sha256": "43c3e7fe84fe28563ecb975145c0d8e0bd3426435a4e16db25f7b345472e3d78"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14n-z21/17/42367/71553.png",
+        "sha256": "1a49a23cfd6f0f89de2c1c50b3fc4492117d56f408386edf4dd5a2cac8218de7"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14n-z21/18/84734/143106.png",
+        "sha256": "29bb615d30fb4251e5646b171d17391826afce692634d8d3d3c78e01586c0d36"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14n-z21/19/169468/286214.png",
+        "sha256": "89db5f5c3fa7b888bf4a18dc0781002318d44167d7282b2fe06fce1403ffebb6"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14n-z21/20/338943/572412.png",
+        "sha256": "9500c3737a7a93bc9022111ec44d44e1f7821a88e7f9924fde782537fc5d8bf2"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14n-z21/21/677887/1144824.png",
+        "sha256": "3110e32466da9e77919f04ba1899938f78b06f1ae3843de158c16c454f58148c"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B14N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c21-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C21",
+    "archivo": "LOTE C21 RECORTADO.rgb.tif",
+    "teselas": 1709,
+    "bytes": 203105488,
+    "bounds": {
+      "west": -63.684123,
+      "east": -63.6749324,
+      "south": -16.3042475,
+      "north": -16.2916714
+    },
+    "creado_en": "2026-11-06T21:00:16.319596+00:00",
+    "verificado_en": "2026-11-06T21:00:21.116596+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c21-z21/14/5293/8943.png",
+        "sha256": "900c92eb7cabf180f71271037b395d4a2912718925ab306c0567bf783e10939a"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c21-z21/15/10587/17887.png",
+        "sha256": "e0b7f43d9f64146775cf602bc05e6b64c9ae933c4286813f5fcac210d6c94003"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c21-z21/16/21175/35775.png",
+        "sha256": "59a77276d7154d08edc3e9ec8e054027f579a6740b2da3d7650e243b235827c4"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c21-z21/17/42351/71550.png",
+        "sha256": "89031301685748b56da75386cbebd0a976498715582109e112f9e8f66ebb7f35"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c21-z21/18/84703/143101.png",
+        "sha256": "af39061189028d66a0ece9ca58648966795dec9cfb12bad195fc97e47c215c3f"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c21-z21/19/169405/286206.png",
+        "sha256": "a96e0b3fa8c71b369a6b97265eb12d5ba04f28dfc8e84c33851e2cac77360ed8"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c21-z21/20/338811/572413.png",
+        "sha256": "15c2b0e298b216ffcae7d75cb59f1f3d5a0fe490daae30b12b63bb48316ad9dc"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c21-z21/21/677641/1144795.png",
+        "sha256": "b589b8c20e1e28eccc16dc1652ba2884ac02dcd7237243252c1fd780cd072911"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C21"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a2p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A2P",
+    "archivo": "LOTE A2P RECORTADO.rgb.tif",
+    "teselas": 1888,
+    "bytes": 186506280,
+    "bounds": {
+      "west": -63.6209299,
+      "east": -63.604081,
+      "south": -16.3281021,
+      "north": -16.3197769
+    },
+    "creado_en": "2026-11-06T21:01:37.685713+00:00",
+    "verificado_en": "2026-11-06T21:01:43.380592+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2p-z21/14/5296/8945.png",
+        "sha256": "599121029c5e3988e89946c6c293c24aaf3e6427e6f0a7d2d11e8b3f57466359"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2p-z21/15/10593/17890.png",
+        "sha256": "17dca072428f9ae91ae59a66aa0710d3b8ec9b26d417bc7c901bc5e44dfb6896"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2p-z21/16/21188/35780.png",
+        "sha256": "9c826729e905defa17e4bd76b9d281a74da5882f70f922834ed0191bd1c6520f"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2p-z21/17/42377/71560.png",
+        "sha256": "d5cba4c524b994619160c863858024f5c11520f08ba0ca6cdbdb9efede98f50e"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2p-z21/18/84746/143124.png",
+        "sha256": "5d139f219f36e30e5435fa8556d75e9d40260e2966d78bbc7bc2d09191eb5f0c"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2p-z21/19/169501/286244.png",
+        "sha256": "c6b64b3243b4c821ba41d9f6c5f5ce1a9695ec61d128bda464389f4425627b58"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2p-z21/20/339002/572488.png",
+        "sha256": "18cf09bf4b927f4e97f78e5117608c9754f3cac849bde15bd8ed13fe725da8c8"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a2p-z21/21/678044/1144959.png",
+        "sha256": "28c05f40426824c96a7b4066f93daf79f2498f9da6be9649e362849130361335"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A2P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a5p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A5P",
+    "archivo": "LOTE A5P RECORTADO.rgb.tif",
+    "teselas": 1678,
+    "bytes": 189726903,
+    "bounds": {
+      "west": -63.6256629,
+      "east": -63.6099988,
+      "south": -16.3226706,
+      "north": -16.3146798
+    },
+    "creado_en": "2026-11-06T21:02:54.864690+00:00",
+    "verificado_en": "2026-11-06T21:03:01.167964+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5p-z21/14/5296/8944.png",
+        "sha256": "faba00fb0a1ff0e634ddccf01db7ce2a3cd2a5d15037ca336ad8952abcd184d0"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5p-z21/15/10593/17889.png",
+        "sha256": "ed18b1f55850caea42152c083e855f8d5452763a2e78cba05b80be0f590769c6"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5p-z21/16/21187/35779.png",
+        "sha256": "8329ed5ed57c3cc76e0aea2a542e8f36d44da7536c28b1e9b9012a990d50fa25"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5p-z21/17/42375/71558.png",
+        "sha256": "d4448b25e737cecb59cf13165767d57df12d09df8b87f96a3c1ebea6e7eb308f"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5p-z21/18/84742/143120.png",
+        "sha256": "f043818724fa72403c2580b2a5ddf1bbb966041f94f05231bd462259ee5780ef"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5p-z21/19/169484/286240.png",
+        "sha256": "a65463a26c6773bddce5775d51b587366a02f9ce6477a9f32014f1bf45ebcbe5"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5p-z21/20/339005/572465.png",
+        "sha256": "c9d74a128deef3a13e4547ee4137c92093321f13c0da722b7958d6b0bfb78b44"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a5p-z21/21/678006/1144930.png",
+        "sha256": "71d3cbd7042bd5c9e730b8c4e0ae3f2627bc401021fb9f1dc8099e3487366109"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A5P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a7p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A7P",
+    "archivo": "LOTE A7P RECORTADO.rgb.tif",
+    "teselas": 1423,
+    "bytes": 173808167,
+    "bounds": {
+      "west": -63.6286783,
+      "east": -63.6148012,
+      "south": -16.3188498,
+      "north": -16.3123364
+    },
+    "creado_en": "2026-11-06T21:04:22.130342+00:00",
+    "verificado_en": "2026-11-06T21:04:28.045391+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7p-z21/14/5296/8944.png",
+        "sha256": "19bd3a32a065035bba75702a2b5c3dd0640ba2587c5e8904647025e87ab2ec2a"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7p-z21/15/10592/17889.png",
+        "sha256": "38e0a1628dbcde366bcc77b0954293b6efe364624f27cccc8dfffe9a3521fb69"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7p-z21/16/21185/35779.png",
+        "sha256": "953d7f8a11dd922bf5cdad4f5ed8dcfe3b9ad787dfa0ef2942429ebe35095f78"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7p-z21/17/42373/71557.png",
+        "sha256": "fa55a20352fecb1adea210d14d98e24781ba371d630f8f22409bc06fe2b99a35"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7p-z21/18/84740/143117.png",
+        "sha256": "cbd295750ec7a70bde764687ff5166c5c735877e4c95ecc4d0e12b655ce75cfd"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7p-z21/19/169496/286229.png",
+        "sha256": "db071973c912391f66ea80e50f1636396dfc4b145622aa524b9765ddcf9c1f84"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7p-z21/20/338957/572471.png",
+        "sha256": "5a26c5c9e5f554450f414effa860e34b62ebf2cf740ec9b4b351c2c07d7ef5cf"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a7p-z21/21/677921/1144937.png",
+        "sha256": "4b6c8c4079b562046afe46443551037056a8277354c4d52f4a2d836a0105313f"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A7P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a6p-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A6P",
+    "archivo": "LOTE A6P RECORTADO.rgb.tif",
+    "teselas": 1552,
+    "bytes": 181825265,
+    "bounds": {
+      "west": -63.6272598,
+      "east": -63.6121838,
+      "south": -16.3207706,
+      "north": -16.313281
+    },
+    "creado_en": "2026-11-06T21:05:24.880581+00:00",
+    "verificado_en": "2026-11-06T21:05:30.815321+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6p-z21/14/5296/8944.png",
+        "sha256": "5a6a341f9d865c7aa879ac4825ad819b20cd3a62aecb5aa057f2b5579f6b7bd7"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6p-z21/15/10593/17889.png",
+        "sha256": "28b4d83a5ac01f46d88ad1eb9f79eaba591a898b2fd6ebf0e095266d9a540b6f"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6p-z21/16/21186/35779.png",
+        "sha256": "7cafc91030d23f8e533dcafae9112de29f786584aed4d132c1475aa29c8b4ce8"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6p-z21/17/42373/71558.png",
+        "sha256": "6d7dee5ca58a189913a57b8f7ff7dc16b1c9fc85cf252c08470700259637eec8"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6p-z21/18/84743/143118.png",
+        "sha256": "53625385bcfe9cf66751ce731fb175925a802e8edc5a104a492b4cd02a2b0964"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6p-z21/19/169498/286232.png",
+        "sha256": "6ca489f2ae6852d3f237ef8d013d340ff5db46dec49b15596a1cbd3c4fca9e64"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6p-z21/20/338994/572466.png",
+        "sha256": "7f3dc109b4e1687d86385e23fa1f3567a3bcb6e3ba9b1c36800c1b6406e100c6"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a6p-z21/21/677989/1144933.png",
+        "sha256": "ea9e63545497d7ae8551c88edd87d2a0e8b18f2f0a82197e1c3bed77eb6e0f4a"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A6P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c22-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C22",
+    "archivo": "LOTE C22 RECORTADO.rgb.tif",
+    "teselas": 1844,
+    "bytes": 225869146,
+    "bounds": {
+      "west": -63.6866692,
+      "east": -63.6770689,
+      "south": -16.304242,
+      "north": -16.2905473
+    },
+    "creado_en": "2026-11-06T21:07:03.064152+00:00",
+    "verificado_en": "2026-11-06T21:07:08.102308+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c22-z21/14/5293/8943.png",
+        "sha256": "12f9d59e31c64c5f66ac164908b25588e19ac72120d9ae0fda2948ccd8f7b09b"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c22-z21/15/10587/17887.png",
+        "sha256": "51b396c75b2308185fcf5f6ec0786a3e784a56f90b03173d7467cb7595f4de49"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c22-z21/16/21174/35776.png",
+        "sha256": "4f4639f9fc4b799a49b165fe4b914c4e6526c4e1015debbd402fe8f16740bca2"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c22-z21/17/42350/71550.png",
+        "sha256": "0f0fe8971bc89f31d0ed8ebeb97aa16f34b36bf0c2d96f9e4dc84d351a9f88d9"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c22-z21/18/84702/143099.png",
+        "sha256": "b8551ca9e4ae63da1a2021832fd3684bb6d95a4ac50feaf0ee1221f198048926"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c22-z21/19/169401/286202.png",
+        "sha256": "47ad8e9d21c1704f3ed1d4f635a0961921872de76e1900042941de2b395b83c3"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c22-z21/20/338802/572404.png",
+        "sha256": "8cbf3c1afd4ab9e6b83a2accb95f896733e882763f7eeaf06463b6e2dcb66a5f"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c22-z21/21/677610/1144795.png",
+        "sha256": "b032f6ac17ef79df9fc511469e50d33b8a2fa06880973143161c812afbdc3906"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C22"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c23-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C23",
+    "archivo": "LOTE C23 RECORTADO.rgb.tif",
+    "teselas": 2005,
+    "bytes": 234468249,
+    "bounds": {
+      "west": -63.6894802,
+      "east": -63.6792395,
+      "south": -16.3042825,
+      "north": -16.2888854
+    },
+    "creado_en": "2026-11-06T21:08:25.017964+00:00",
+    "verificado_en": "2026-11-06T21:08:30.450141+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c23-z21/14/5293/8943.png",
+        "sha256": "5b8a521a8039d4e16314845678990c4e073b59a1552e6bf29ed2971aa0458d88"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c23-z21/15/10587/17887.png",
+        "sha256": "250abfd2b061b8febc94216e5f33d0a5503045297f56d1566c86ddce939818c8"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c23-z21/16/21174/35775.png",
+        "sha256": "cb5e2e6efd1e6aa48addfb4eb0025d8a9b7d2973d76c79fc77c30686d55b698e"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c23-z21/17/42348/71552.png",
+        "sha256": "61f7d01029d19c5701ccf176273be5d64fe504c41f91ee23a518a19cd07ee0fa"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c23-z21/18/84696/143106.png",
+        "sha256": "f219b670e0a19e20b5db2ddea7f166222299f331c00ce5e9517f9c90a38ef6e5"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c23-z21/19/169393/286209.png",
+        "sha256": "09ae53d7305fe9cab1447fada3c82a58d935a91bf1475c8e4600d20dc893c008"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c23-z21/20/338801/572390.png",
+        "sha256": "3b5cb8e53a32b4ac970ff47217cb5a227db182aa1faf5c33f97bb52433b75154"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c23-z21/21/677607/1144797.png",
+        "sha256": "2afbb893668f38cfd1bb5c7dce649d2f353f541ad51639d4c198c01b4185e295"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C23"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b17-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B17",
+    "archivo": "LOTE B17 RECORTADO.rgb.tif",
+    "teselas": 2348,
+    "bytes": 277793575,
+    "bounds": {
+      "west": -63.6455296,
+      "east": -63.6360735,
+      "south": -16.2946038,
+      "north": -16.285564
+    },
+    "creado_en": "2026-11-06T21:10:07.815281+00:00",
+    "verificado_en": "2026-11-06T21:10:12.874202+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b17-z21/14/5295/8943.png",
+        "sha256": "345d435c5462aaa87c79a7b64a2e271e837bcccd3256815bc51c22cae17cf2c9"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b17-z21/15/10591/17887.png",
+        "sha256": "a6d9e0457ee9715157bfa6c5b1f8d807e22f8569880a7bfe21c4a17da7a2886a"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b17-z21/16/21182/35774.png",
+        "sha256": "61b556e42910c09b0eb7ccc388477fdb0db423f3fe4ebc290e90854fb21d6c55"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b17-z21/17/42364/71548.png",
+        "sha256": "4dbab95e572915a648b8472273a66cbdd5963e49472d311c85ea4c1e810f84b9"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b17-z21/18/84728/143097.png",
+        "sha256": "75a577d5f96df106e67209e1ebb115adc4baaa19de03d6663e25ccfe03f75299"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b17-z21/19/169457/286196.png",
+        "sha256": "7f71c45b897b5f6b38c0c91404b5474e9725d0257a7980d0f2beb768e456a40d"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b17-z21/20/338924/572380.png",
+        "sha256": "99f924fd2bc1681382d211ef466f9514919d162aae4d4cfb08585f6a42ea1a28"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b17-z21/21/677849/1144760.png",
+        "sha256": "d31cc21efb91e8e0156e1dd553a5cbda5510fb66473972b0119b0f5757958af4"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B17"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a11n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A11N",
+    "archivo": "LOTE A11N RECORTADO.rgb.tif",
+    "teselas": 1668,
+    "bytes": 205853699,
+    "bounds": {
+      "west": -63.631911,
+      "east": -63.6172775,
+      "south": -16.3094591,
+      "north": -16.3024583
+    },
+    "creado_en": "2026-11-06T21:11:29.791133+00:00",
+    "verificado_en": "2026-11-06T21:11:35.385600+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11n-z21/14/5296/8944.png",
+        "sha256": "303940e62de65dc98e1b7a687b43a85a03a139957e91a313742928c71249c9fc"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11n-z21/15/10592/17888.png",
+        "sha256": "53cf2c8a6433d9b4c2b2178841d724734356668ff17f87ac7df9247805d3d75b"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11n-z21/16/21185/35777.png",
+        "sha256": "9cda32737af7fb13dcc0eb9a4d5c3d1914c2ea7f9c9a5be57b1c2d42eab0131b"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11n-z21/17/42371/71554.png",
+        "sha256": "25d66bbb8f7fc113274d0efe22a2df066ccfa60332ddbbe30043c0ecae67efe6"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11n-z21/18/84744/143108.png",
+        "sha256": "46fd5d72fa11d71142ddc54d45f830df3aadce419e9854f901a87a6dc125f91f"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11n-z21/19/169482/286220.png",
+        "sha256": "ccc868488f337c8dc1fd72d52cafd3281dd5abe3b8522bc35c16b279d398561f"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11n-z21/20/338983/572428.png",
+        "sha256": "b897ad3ce06a6e98ce4cab1f364a7b38a8b5d38acf7248e55eaf55fdd9dbf0f5"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a11n-z21/21/677971/1144866.png",
+        "sha256": "622726a8dd65306781a2f8e111892d2aaeade9f7ed15348d41f11967b6030732"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A11N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a15-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A15",
+    "archivo": "LOTE A15 RECORTADO.rgb.tif",
+    "teselas": 2121,
+    "bytes": 277781699,
+    "bounds": {
+      "west": -63.6396943,
+      "east": -63.6306875,
+      "south": -16.290014,
+      "north": -16.2807957
+    },
+    "creado_en": "2026-11-06T21:13:22.731500+00:00",
+    "verificado_en": "2026-11-06T21:13:28.066699+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a15-z21/14/5295/8943.png",
+        "sha256": "920c59d0c4bfc21df04a6ccb7be0b67cea3236efb15b3c3c5d2e16fa12b4f741"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a15-z21/15/10591/17886.png",
+        "sha256": "b691a3fcfee6a34fa6fd4b8ba3be572ccf732272e49e23ca6644ed8016d25349"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a15-z21/16/21183/35773.png",
+        "sha256": "afd38f06eebe85497705d25d0207f2fa7afa3de2600895da9bd7c9a1ebaf7d3c"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a15-z21/17/42367/71546.png",
+        "sha256": "4d91d6d0e6efcaf055e373feefb59dcd3df9377b6cfd4603d3158eb36b1e2b3b"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a15-z21/18/84735/143092.png",
+        "sha256": "e8330c454c38ae9332296289345f461287e60035404c654cbcbcb1350dfe2ec7"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a15-z21/19/169469/286183.png",
+        "sha256": "b93bd1d86094e455834462400680df83ed074ddf6e72f966265efbb39967abb5"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a15-z21/20/338930/572372.png",
+        "sha256": "32d18014d6961f5606ccbae0cbb8728ec238ff4784c3d233ab0312dd068f3714"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a15-z21/21/677877/1144730.png",
+        "sha256": "4277ce8d440105b4291ac7119b571ce4e6d5e798f13fd4a65f1c0be4f21de158"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A15"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a12-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A12",
+    "archivo": "LOTE A 12 - LOTE A12 RECORTADO.rgb.tif",
+    "teselas": 1837,
+    "bytes": 225041035,
+    "bounds": {
+      "west": -63.6292655,
+      "east": -63.6181652,
+      "south": -16.3060947,
+      "north": -16.2993569
+    },
+    "creado_en": "2026-11-06T21:14:34.718852+00:00",
+    "verificado_en": "2026-11-06T21:14:40.400336+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a12-z21/14/5296/8944.png",
+        "sha256": "76952e50d3e702c44a7f8034bf9cdeeb6f44a80b2097fdb265b56090d5b66c0d"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a12-z21/15/10592/17888.png",
+        "sha256": "ffc3c1ad3a1c53c9c5e0780cf276c8e472883cd040612bce1f4a6f0295f247e5"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a12-z21/16/21185/35776.png",
+        "sha256": "c11557e5e7a2b70c8234e74153b14930671dcde84a7b02c3d3bb3a5b7bb6ded9"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a12-z21/17/42371/71553.png",
+        "sha256": "e75e4f1e025b2ecec7121966ef8a25b739c49f6d9af10226f23c5898e1c360e0"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a12-z21/18/84739/143107.png",
+        "sha256": "5161aa2984e2b250ef35db05fd1510602ee3a3e39acf6ac937b43f05716528d7"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a12-z21/19/169483/286216.png",
+        "sha256": "2d10c4b6214acd831b2241e34394fea373b51084f2784b2673b323f26d07f76c"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a12-z21/20/338967/572433.png",
+        "sha256": "04de24e089e0e0c6f3b5f00a0d3f8b64d1155fa8ca7c1fe635f935ed849c15e1"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a12-z21/21/677922/1144851.png",
+        "sha256": "1a9c3bddb93271fb5c79f33086ef2eaba8ea71eadbdd62065cd882480f00cc3e"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A12"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-b14p-z21": {
+    "bloque": "B",
+    "lote": "analisis de cultivo rgb B14P",
+    "archivo": "LOTE B14P RECORTADO.rgb.tif",
+    "teselas": 2665,
+    "bytes": 300625242,
+    "bounds": {
+      "west": -63.6481502,
+      "east": -63.6344703,
+      "south": -16.3076032,
+      "north": -16.3002586
+    },
+    "creado_en": "2026-11-06T21:16:27.430855+00:00",
+    "verificado_en": "2026-11-06T21:16:32.843047+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14p-z21/14/5295/8944.png",
+        "sha256": "2e52f9af87c69cd3c3a6242327467e26fd1cd3a006ef159b14fea3e9a70dde16"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14p-z21/15/10591/17888.png",
+        "sha256": "a976c5b398f61e1e487cc7f3ce2cb4488106c9bdcb97382989e12f1f9591bb3e"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14p-z21/16/21182/35776.png",
+        "sha256": "abdf3e11972f92626cc7a8eefd4a4410c33c474c2ffbcfdc1839ab2d0541523a"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14p-z21/17/42365/71554.png",
+        "sha256": "ff7291ee03f976cde663750b2d6f6e9f202ab052ae99a19e1ec9daab4be7fd4d"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14p-z21/18/84727/143108.png",
+        "sha256": "24cf68351ebfd2686e2413abcea069640d041fda042e2b4b86850cb723c05721"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14p-z21/19/169460/286211.png",
+        "sha256": "b2656734200845d9996fa4a8525feed8652601b1e8401f99fbb066a498cf21c6"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14p-z21/20/338925/572420.png",
+        "sha256": "b14359b4be08dd63ca4ec3cfa87f0d30a54ee116269ac4ae2bc06d32f4193530"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-b14p-z21/21/677799/1144863.png",
+        "sha256": "28ad22826a5ba6afa36fa4412a5a6324c592693619523d55cfd0f666cd72cb7c"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "B14P"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c24-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C24",
+    "archivo": "LOTE C24 RECORTADO.rgb.tif",
+    "teselas": 2253,
+    "bytes": 265417384,
+    "bounds": {
+      "west": -63.6918289,
+      "east": -63.6809807,
+      "south": -16.3041115,
+      "north": -16.2868433
+    },
+    "creado_en": "2026-11-06T21:17:59.684949+00:00",
+    "verificado_en": "2026-11-06T21:18:05.150309+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c24-z21/14/5293/8943.png",
+        "sha256": "374bac297b1d1aa3280a13a047277b63457b27097f88f5c21810847d44ccd674"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c24-z21/15/10587/17887.png",
+        "sha256": "e2a4178e098bd068436b8a8786375e9892748ef9520156c6a44e82fa8b90bee5"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c24-z21/16/21174/35774.png",
+        "sha256": "857b8718c3a2b2048932683fb4aa5da55dcb074ff8bb306570a4676fbce44184"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c24-z21/17/42347/71552.png",
+        "sha256": "860529da31280d3be3e273a84383158140a5f9cd443d90ac93e1230337e3f72b"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c24-z21/18/84699/143097.png",
+        "sha256": "6f2faa83a61bb03a19b5bcc2f13388093adae26b37233c63e24b7875d9e08fa0"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c24-z21/19/169394/286200.png",
+        "sha256": "19373c42cfe7b222d334898971b10b077dbf408a3fdd29c0ef7741d22e8b4f6b"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c24-z21/20/338785/572406.png",
+        "sha256": "3ca0928f6cbedf372941268af4b1f84d93485c7f46a34dfb25c58c8f89501837"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c24-z21/21/677604/1144774.png",
+        "sha256": "41e49489e92e767b262c78847dd915ccf9bfb487ed58dcc0c76c79de348093cd"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C24"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c25-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C25",
+    "archivo": "LOTE C25 RECORTADO.rgb.tif",
+    "teselas": 2461,
+    "bytes": 310694062,
+    "bounds": {
+      "west": -63.6947723,
+      "east": -63.682349,
+      "south": -16.3033122,
+      "north": -16.2856815
+    },
+    "creado_en": "2026-11-06T21:19:42.426952+00:00",
+    "verificado_en": "2026-11-06T21:19:47.528656+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c25-z21/14/5293/8943.png",
+        "sha256": "bbaba7178f424f28b3767d000e2cf1a552307cab076f5842c767d30a7e97fbab"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c25-z21/15/10586/17887.png",
+        "sha256": "7580ccfbc8de43a184e635800fcc67a9108843b9c936dda183d53a09a2327868"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c25-z21/16/21173/35775.png",
+        "sha256": "db1c74050b389ffc5f1f75b4e4530095fdf147a6a538e65a325d2639ba340ae6"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c25-z21/17/42346/71552.png",
+        "sha256": "07eef8059fb1730ac1804c863c1f78ec44d18c00034f95b2b45b3866fe9cb701"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c25-z21/18/84695/143101.png",
+        "sha256": "33d2f0ba19cf7ce91a89592b98a0fde1c109d6521d8c82a4a135420affb556a8"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c25-z21/19/169389/286201.png",
+        "sha256": "3adf191339acccfdee24e45abad3c372f2c7af41b3009d4611627d11bcfbd1b3"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c25-z21/20/338779/572401.png",
+        "sha256": "b65872c857f3e09a5f7eaba81abec59725c73658162101d53d46d61504be561b"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c25-z21/21/677564/1144814.png",
+        "sha256": "fa53e0a0a3330afa128617c87a0876a4e3f8a4e0c69b92c211cc1c9bc1681740"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C25"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-c17-z21": {
+    "bloque": "C",
+    "lote": "analisis de cultivo rgb C17",
+    "archivo": "LOTE C17 RECORTADO.rgb.tif",
+    "teselas": 5219,
+    "bytes": 586688732,
+    "bounds": {
+      "west": -63.6750764,
+      "east": -63.6528952,
+      "south": -16.3087691,
+      "north": -16.2959803
+    },
+    "creado_en": "2026-11-06T21:22:42.522432+00:00",
+    "verificado_en": "2026-11-06T21:22:45.561376+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c17-z21/14/5294/8944.png",
+        "sha256": "56e460753d247d5a39f972ca1bf73d93887e5f0942e246b65700757695a6085f"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c17-z21/15/10588/17888.png",
+        "sha256": "6f59f5989ea1836b37b32719febc7c7ea4115bff22bc3e89485d4045088b36d7"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c17-z21/16/21177/35776.png",
+        "sha256": "ddd9c4c0d68c567cc3eca496cde33301f120bb7ad093e4f413f6a2bd6ddb9d44"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c17-z21/17/42355/71552.png",
+        "sha256": "8be0b3e613d63787ec5947bb887a1101be35efeabcf5c9bc830b78c0f77545fa"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c17-z21/18/84710/143102.png",
+        "sha256": "9ebb338b8ed7281a0bc97a837319c2fa1865a44f785fd5f8320e8b305e8e93e8"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c17-z21/19/169416/286211.png",
+        "sha256": "7520995dfbd7804fd6956a9d8cacb3912f62d975bb568bcba6edb6bdf021ea16"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c17-z21/20/338843/572408.png",
+        "sha256": "70b2a1aa37504b1e8806acbbc189459eb2026295542393097236966e8fc0bd8a"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-c17-z21/21/677666/1144841.png",
+        "sha256": "291ff08ddb2013c1c66d48f352ee6414bccabce3d50598a1f7e265fd843c5e8a"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "C17"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a14-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A14",
+    "archivo": "LOTE A14 RECORTADO.rgb.tif",
+    "teselas": 3460,
+    "bytes": 489702431,
+    "bounds": {
+      "west": -63.6373402,
+      "east": -63.625466,
+      "south": -16.2968244,
+      "north": -16.2853819
+    },
+    "creado_en": "2026-11-06T21:25:18.716570+00:00",
+    "verificado_en": "2026-11-06T21:25:22.879656+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a14-z21/14/5296/8943.png",
+        "sha256": "7754145deb93295fd004b99efeddbf44f8e6794185b0213896376e9ff7f4ab1a"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a14-z21/15/10592/17887.png",
+        "sha256": "fd0285dd50ea1968c61e6aef7b60556be54731f48f4f7cb91fd4f628321dbe87"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a14-z21/16/21184/35774.png",
+        "sha256": "319c39865d45dc15a518ea974395f23a31235fe772544466cc5555189da51406"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a14-z21/17/42368/71548.png",
+        "sha256": "378b096ce573833e35112242d3ca48ea6b52789ecdb5d81a8f0d683f5c0dc7fb"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a14-z21/18/84736/143096.png",
+        "sha256": "d17b698d74f07e5ca3467b990679961f87a32123f453e3d4ba112ce45080690d"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a14-z21/19/169480/286195.png",
+        "sha256": "be6d229746f61c277af05c5eb24dc26ce163878c7b0116216928919e70d73509"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a14-z21/20/338944/572407.png",
+        "sha256": "faf8fde0bcb02c50496992f13123f74dc9bff835c24e4e0307f7d5ebaed83570"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a14-z21/21/677910/1144800.png",
+        "sha256": "f9108fbe513a0ee10402fb9b2109b4d3b8278279bd652c17a2e62b7c0405223f"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A14"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a16n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A16N",
+    "archivo": "LOTE A16N RECORTADO.rgb.tif",
+    "teselas": 5356,
+    "bytes": 668615251,
+    "bounds": {
+      "west": -63.6463539,
+      "east": -63.6328336,
+      "south": -16.2826752,
+      "north": -16.2688419
+    },
+    "creado_en": "2026-11-06T21:28:57.556965+00:00",
+    "verificado_en": "2026-11-06T21:29:00.982739+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16n-z21/14/5295/8942.png",
+        "sha256": "0dd20ae3b6f15bba67132e0f53dfb7d0c02d1d66c335a6c3cc0cc09249511382"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16n-z21/15/10591/17885.png",
+        "sha256": "84cdfa47f8acb598a9efb9c463951e80bf565e2fc0cd5e7c177f366ace257eb4"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16n-z21/16/21182/35771.png",
+        "sha256": "8b89ff2eaa59739526a58a843ef89ea7fc2f18433596947fc86f28c5bac659c1"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16n-z21/17/42365/71543.png",
+        "sha256": "b648e21d9c1e1da3b19a0234059e8e674cde92ca0f6b7bf49edfab2e88c54589"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16n-z21/18/84732/143086.png",
+        "sha256": "d0b1a260d7b33925cca2cfa4ed9e2c458e2cb37de05b2656ec4a2885cc638729"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16n-z21/19/169465/286173.png",
+        "sha256": "45719528948ab4a9fc9383ef6b69dc86ecf796ea834c0c46c11126b0589f49a9"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16n-z21/20/338936/572365.png",
+        "sha256": "10d32935fab02064659cd27ba8e598f98b9f3d67c1eec54f691aa2311c3f7ec0"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a16n-z21/21/677879/1144726.png",
+        "sha256": "defec16c0f9376b5e15c874c6411f2f8c02e3d0b3df3f59261e97a72b0958523"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A16N"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a13-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A13",
+    "archivo": "LOTE A13 RECORTADO.rgb.tif",
+    "teselas": 3992,
+    "bytes": 589045873,
+    "bounds": {
+      "west": -63.633037,
+      "east": -63.6203468,
+      "south": -16.3030166,
+      "north": -16.2917625
+    },
+    "creado_en": "2026-11-06T21:32:09.360471+00:00",
+    "verificado_en": "2026-11-06T21:32:13.109990+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a13-z21/14/5296/8943.png",
+        "sha256": "9e98e4e633871038158cb78825138ac2480db6aa24b26af2cf7a4c3c11776702"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a13-z21/15/10592/17887.png",
+        "sha256": "2455981c2c88f0d43c93024a8fdec4928f46a5d52c59df2f45b027b43b0e91fe"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a13-z21/16/21185/35775.png",
+        "sha256": "39135de3173a336f2088f32a60444f2d5d9c68aedb11ec811291ccd7b148f457"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a13-z21/17/42371/71551.png",
+        "sha256": "8da4306c7b477f2b5fd978759a4556c2b7c203b3ad642927f131f0fe4e57012c"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a13-z21/18/84740/143105.png",
+        "sha256": "869436bd9a4daed6734e8e89fa89b20590ba5e8821b94e1afadf2728fb39b11f"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a13-z21/19/169474/286208.png",
+        "sha256": "f84f1488ddde0d1ff279af60b4ff99a721a739062b05c85ca925c8ff214b7a25"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a13-z21/20/338948/572417.png",
+        "sha256": "0911880afd084aacf91bd4da0e90273648cc98bc10abfd228e2d623f85c20db5"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a13-z21/21/677952/1144836.png",
+        "sha256": "8770e251c5e6ff35fe9b9e6eaff657c9486b80805f5a3ef20864720f11756013"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A13"
+  },
+  "ortofoto-analisis-de-cultivo-rgb-a1n-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb A1N",
+    "archivo": "LOTE A1N.rgb.tif",
+    "teselas": 5717,
+    "bytes": 746190734,
+    "bounds": {
+      "west": -63.6020342,
+      "east": -63.5756607,
+      "south": -16.3244002,
+      "north": -16.3143443
+    },
+    "creado_en": "2026-11-06T21:35:52.662642+00:00",
+    "verificado_en": "2026-11-06T21:35:55.518404+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a1n-z21/14/5298/8944.png",
+        "sha256": "b48b725cd72e3a95b8d96833cb558332858da009dee91ad32329b8540b942735"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a1n-z21/15/10596/17889.png",
+        "sha256": "4bd6eae3d0c680356960f2c2d998821249324fd3d13b9d3c75ae00cbfde44d2b"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a1n-z21/16/21192/35779.png",
+        "sha256": "412bcec1940c8d348c448261e36cdd9e3ad09c4779bb5d1dec2abdcfdfed80fa"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a1n-z21/17/42382/71560.png",
+        "sha256": "e7451dcb33063cca3607d81a2d8f5aabd32285861d3c24717d678efbf6349015"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a1n-z21/18/84759/143120.png",
+        "sha256": "4e28d7071d34578844c80a8939ef70fc23cdf163c0db9964467b25626dba28e6"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a1n-z21/19/169527/286245.png",
+        "sha256": "bcb8f1142e0c9ec637c4a5bc8f683e12256c179b2433f67f027f063b73f227e6"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a1n-z21/20/339054/572491.png",
+        "sha256": "3e532acd8d3db28a256ec844ba928b59f8c6ee1f39821ebd75839201fbc1aa34"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-a1n-z21/21/678192/1144936.png",
+        "sha256": "60006e039900139552c4e381345c4d60338b8d53ef58709a3092c5530b927d67"
+      }
+    ],
+    "categoria": "analisis de cultivo rgb",
+    "lote_origen": "A1N"
+  }
+}

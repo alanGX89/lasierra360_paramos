@@ -1,0 +1,420 @@
+<!-- ═══ NUEVA ORDEN DE APLICACIÓN — Wizard 3 pasos ══════════════════════════ -->
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+        <button class="btn-back" onclick="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+        <h2><i class="fas fa-plus-circle"></i> Nueva Orden de Aplicación</h2>
+    </div>
+    <div class="header-actions">
+        <span id="oa-numero-display" style="font-weight:700;color:#2e7d32;font-size:0.9rem;"></span>
+    </div>
+</div>
+
+<div class="app-content">
+<div class="oa-wizard-wrap">
+
+    <!-- ═══ EDITANDO UN BORRADOR GUARDADO ════════════════════════════════════ -->
+    <div class="oa-editando" id="oa-editando-banner" style="display:none;">
+        <i class="fas fa-edit"></i>
+        <div class="oa-editando-texto">
+            Editando el borrador <b id="oa-editando-numero"></b>.
+            Al emitirlo recibe el siguiente número de la campaña.
+        </div>
+        <button type="button" class="oa-btn oa-btn-secondary" onclick="OrdenNuevaModule.salirEdicion()">
+            <i class="fas fa-times"></i> Salir sin guardar
+        </button>
+    </div>
+
+    <!-- ═══ BORRADORES GUARDADOS (solo en una orden nueva) ═══════════════════ -->
+    <div class="oa-borradores" id="oa-borradores-guardados" style="display:none;"></div>
+
+    <!-- ═══ STEPPER ══════════════════════════════════════════════════════════ -->
+    <div class="oa-stepper">
+        <div class="oa-step active" id="step-ind-1">
+            <div class="oa-step-num">1</div>
+            <div class="oa-step-label">Lotes</div>
+        </div>
+        <div class="oa-step-sep"></div>
+        <div class="oa-step" id="step-ind-2">
+            <div class="oa-step-num">2</div>
+            <div class="oa-step-label">Datos generales</div>
+        </div>
+        <div class="oa-step-sep"></div>
+        <div class="oa-step" id="step-ind-3">
+            <div class="oa-step-num">3</div>
+            <div class="oa-step-label">Productos y dosis</div>
+        </div>
+    </div>
+
+    <!-- ═══ PASO 2 — DATOS GENERALES ═════════════════════════════════════════ -->
+    <div class="oa-panel" id="oa-step-2">
+        <div class="oa-panel-title"><i class="fas fa-clipboard-list"></i> Datos de la Orden</div>
+
+        <div class="oa-grid">
+            <div class="oa-field">
+                <label class="oa-label">N° de Orden (se asigna al emitir)</label>
+                <div class="oa-num-badge" id="oa-numero-badge">Cargando…</div>
+            </div>
+            <div class="oa-field">
+                <label class="oa-label">Tipo de proceso <span class="req">*</span></label>
+                <select class="oa-select" id="oa-tipo-proceso">
+                    <option value="fumigacion">🌿 Fumigación / Aplicación</option>
+                    <option value="siembra">🌱 Siembra</option>
+                    <option value="cosecha">🌾 Cosecha</option>
+                </select>
+            </div>
+            <div class="oa-field" id="oa-auxiliar-field" style="display:none;">
+                <label class="oa-label">Ejecuta la orden</label>
+                <select class="oa-select" id="oa-auxiliar-id">
+                    <option value="">Yo mismo</option>
+                </select>
+            </div>
+            <div class="oa-field">
+                <label class="oa-label">Campaña <span class="req">*</span></label>
+                <select class="oa-select" id="oa-campania">
+                    <option value="">— Seleccionar —</option>
+                    <option value="VERANO">Verano</option>
+                    <option value="INVIERNO">Invierno</option>
+                </select>
+            </div>
+            <div class="oa-field">
+                <label class="oa-label">Cultivo <span class="req">*</span></label>
+                <select class="oa-select" id="oa-cultivo">
+                    <option value="">— Seleccionar —</option>
+                    <option value="soya">Soya</option>
+                    <option value="maiz">Maíz</option>
+                    <option value="girasol">Girasol</option>
+                    <option value="sorgo">Sorgo</option>
+                    <option value="trigo">Trigo</option>
+                    <option value="arroz">Arroz</option>
+                    <option value="caña">Caña de Azúcar</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+            <div class="oa-field">
+                <label class="oa-label">Variedad</label>
+                <input class="oa-input" type="text" id="oa-variedad" placeholder="Ej: DM 6.8i">
+            </div>
+            <div class="oa-field">
+                <label class="oa-label">Fecha de ejecución <span class="req">*</span></label>
+                <input class="oa-input" type="date" id="oa-fecha-ejecucion">
+            </div>
+            <div class="oa-field">
+                <label class="oa-label">Días estimados</label>
+                <input class="oa-input" type="number" id="oa-dias" value="1" min="1" max="30">
+            </div>
+            <div class="oa-field">
+                <label class="oa-label">Turno recomendado</label>
+                <select class="oa-select" id="oa-turno">
+                    <option value="">— Cualquier turno —</option>
+                    <option value="mañana">Mañana</option>
+                    <option value="tarde">Tarde</option>
+                    <option value="noche">Noche</option>
+                    <option value="madrugada">Madrugada</option>
+                </select>
+            </div>
+            <div class="oa-field">
+                <label class="oa-label">N° Operadores</label>
+                <input class="oa-input" type="number" id="oa-num-operadores" value="1" min="1" max="20">
+            </div>
+            <div class="oa-field" style="grid-column:1/-1;">
+                <label class="oa-label">Observaciones del supervisor</label>
+                <textarea class="oa-textarea" id="oa-observaciones" placeholder="Condiciones especiales, precauciones, etc."></textarea>
+            </div>
+        </div>
+
+        <!-- Campos dinámicos según tipo de proceso -->
+        <div id="oa-campos-proceso" class="oa-campos-especificos"></div>
+
+        <div class="oa-nav">
+            <button class="oa-btn oa-btn-secondary" onclick="OrdenNuevaModule.irPaso(1)">
+                <i class="fas fa-arrow-left"></i> Lotes
+            </button>
+            <button class="oa-btn oa-btn-primary" onclick="OrdenNuevaModule.irPaso(3)">
+                Agregar Productos <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══ PASO 1 — LOTES: escribiendo, con casillas o en el mapa ═════════════ -->
+    <div class="oa-panel active" id="oa-step-1">
+        <div class="oa-panel-title"><i class="fas fa-map-marked-alt"></i> ¿Dónde se aplica?</div>
+
+        <!-- Atajos: escribir la lista como en el papel, o ir al mapa -->
+        <div class="oa-lotes-atajos">
+            <div class="oa-lotes-texto">
+                <label class="oa-label" for="oa-lotes-texto">Escribe los lotes</label>
+                <div class="oa-lotes-texto-row">
+                    <input class="oa-input" type="text" id="oa-lotes-texto"
+                           placeholder="Ej: A3P-B3 al B7, Z1-2-6-7"
+                           onkeydown="if(event.key==='Enter'){event.preventDefault();OrdenNuevaModule.agregarLotesDesdeTexto();}">
+                    <button class="oa-btn oa-btn-primary" type="button" onclick="OrdenNuevaModule.agregarLotesDesdeTexto()">
+                        <i class="fas fa-plus"></i> Agregar
+                    </button>
+                </div>
+                <small class="oa-ayuda">Separa con coma o guion. «al» marca un rango: <b>B3 al B7</b> = B3, B4, B5, B6, B7. <b>Z1-2-6</b> = Z1, Z2, Z6.</small>
+            </div>
+            <button class="oa-btn oa-btn-secondary oa-btn-mapa" type="button" onclick="OrdenNuevaModule.elegirEnMapa()">
+                <i class="fas fa-map"></i> Elegir en el mapa
+            </button>
+        </div>
+
+        <!-- Buscador -->
+        <div class="oa-lotes-buscar">
+            <i class="fas fa-search"></i>
+            <input type="search" id="oa-lotes-buscar" placeholder="Buscar lote por nombre…"
+                   oninput="OrdenNuevaModule.buscarLotes(this.value)">
+        </div>
+
+        <!-- Pills de bloques -->
+        <div id="oa-bloque-tabs" class="oa-bloque-tabs">
+            <div class="cal-loading"><i class="fas fa-spinner fa-spin"></i> Cargando lotes…</div>
+        </div>
+
+        <!-- Lista de lotes del bloque activo -->
+        <div class="oa-lotes-panel">
+            <div class="oa-lotes-header">
+                <div class="oa-lotes-header-left" id="oa-bloque-label">Selecciona un bloque</div>
+                <div class="oa-lotes-header-actions">
+                    <button class="oa-btn-sm" onclick="OrdenNuevaModule.seleccionarTodoBloque()">
+                        <i class="fas fa-check-square"></i> Seleccionar todos
+                    </button>
+                    <button class="oa-btn-sm danger" onclick="OrdenNuevaModule.deseleccionarTodoBloque()">
+                        <i class="fas fa-times"></i> Deseleccionar todos
+                    </button>
+                </div>
+            </div>
+            <div class="oa-lote-list" id="oa-lote-list">
+                <div style="padding:20px;text-align:center;color:#94a3b8;font-size:0.85rem;">
+                    Haz clic en un bloque para ver sus lotes
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen de selección -->
+        <div class="oa-lotes-summary">
+            <div class="oa-summary-stat">
+                <div class="oa-summary-stat-val" id="oa-total-lotes">0</div>
+                <div class="oa-summary-stat-lbl">Lotes seleccionados</div>
+            </div>
+            <div class="oa-summary-stat">
+                <div class="oa-summary-stat-val" id="oa-total-ha">0.00</div>
+                <div class="oa-summary-stat-lbl">Hectáreas totales</div>
+            </div>
+            <div class="oa-summary-stat">
+                <div class="oa-summary-stat-val" id="oa-total-bloques">0</div>
+                <div class="oa-summary-stat-lbl">Bloques cubiertos</div>
+            </div>
+            <div class="oa-lotes-chips" id="oa-lotes-chips" style="flex:1;justify-content:flex-end;">
+                <!-- chips de lotes seleccionados -->
+            </div>
+        </div>
+
+        <div class="oa-nav">
+            <div></div>
+            <button class="oa-btn oa-btn-primary" onclick="OrdenNuevaModule.irPaso(2)">
+                Datos de la orden <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══ PASO 3 — PRODUCTOS Y DOSIS ════════════════════════════════════════ -->
+    <div class="oa-panel" id="oa-step-3">
+        <div class="oa-panel-title"><i class="fas fa-flask"></i> Productos Agroquímicos y Dosis</div>
+
+        <!-- Mini-resumen de lotes -->
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:0.85rem;color:#166534;">
+            <i class="fas fa-map-marked-alt" style="margin-right:6px;"></i>
+            <strong id="p3-total-lotes">0 lotes</strong> seleccionados —
+            <strong id="p3-total-ha">0.00 ha</strong> totales
+        </div>
+
+        <!-- Lista de productos agregados -->
+        <div id="oa-productos-lista"></div>
+
+        <!-- Botón agregar producto -->
+        <button class="oa-add-producto-btn" onclick="OrdenNuevaModule.abrirModalProducto()">
+            <i class="fas fa-plus-circle"></i> Agregar Producto Agroquímico
+        </button>
+
+        <div class="oa-nav">
+            <button class="oa-btn oa-btn-secondary" onclick="OrdenNuevaModule.irPaso(2)">
+                <i class="fas fa-arrow-left"></i> Atrás
+            </button>
+            <div style="display:flex;gap:10px;">
+                <button class="oa-btn oa-btn-secondary" onclick="OrdenNuevaModule.guardar('borrador')">
+                    <i class="fas fa-save"></i> Guardar borrador
+                </button>
+                <button class="oa-btn oa-btn-submit" onclick="OrdenNuevaModule.guardar('pendiente')">
+                    <i class="fas fa-paper-plane"></i> Emitir orden
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /.oa-wizard-wrap -->
+</div><!-- /.app-content -->
+
+<!-- ═══ MODAL SELECCIONAR PRODUCTO ═══════════════════════════════════════════ -->
+<div class="oa-prod-modal-overlay" id="oa-prod-modal-overlay"
+     onclick="event.target===this && OrdenNuevaModule.cerrarModalProducto()">
+    <div class="oa-prod-modal">
+        <div class="oa-prod-modal-header">
+            <div class="oa-prod-modal-title"><i class="fas fa-flask" style="color:#2e7d32;margin-right:6px;"></i> Seleccionar Producto</div>
+            <button class="cal-modal-close" onclick="OrdenNuevaModule.cerrarModalProducto()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="oa-prod-modal-body">
+            <input class="oa-prod-search" type="text" placeholder="Buscar por nombre o principio activo…"
+                   oninput="OrdenNuevaModule.filtrarProductosModal(this.value)">
+            <div id="oa-prod-modal-lista"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ MODAL ORDEN SIN TERMINAR (borrador guardado en el navegador) ═════════ -->
+<div class="oa-prod-modal-overlay" id="oa-borrador-overlay">
+    <div class="oa-prod-modal oa-borrador-modal" role="dialog" aria-modal="true" aria-labelledby="oa-borrador-titulo">
+        <div class="oa-prod-modal-header">
+            <div class="oa-prod-modal-title" id="oa-borrador-titulo">
+                <i class="fas fa-file-signature" style="color:#2e7d32;margin-right:6px;"></i> Tienes una orden sin terminar
+            </div>
+        </div>
+        <div class="oa-prod-modal-body">
+            <p class="oa-borrador-cuando"><i class="fas fa-clock"></i> Guardada automáticamente <span id="oa-borrador-hace"></span></p>
+            <div class="oa-borrador-datos" id="oa-borrador-datos"></div>
+            <p class="oa-borrador-pregunta">¿Continuar la orden que estabas armando?</p>
+            <div class="oa-borrador-botones">
+                <button type="button" class="oa-btn oa-btn-secondary" id="oa-borrador-nueva">
+                    <i class="fas fa-eraser"></i> Empezar de nuevo
+                </button>
+                <button type="button" class="oa-btn oa-btn-primary" id="oa-borrador-continuar">
+                    <i class="fas fa-play"></i> Continuar la orden
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ MODAL ORDEN RECUPERADA ═══════════════════════════════════════════════ -->
+<div class="oa-prod-modal-overlay" id="oa-recuperado-overlay">
+    <div class="oa-prod-modal oa-borrador-modal" role="dialog" aria-modal="true" aria-labelledby="oa-recuperado-titulo">
+        <div class="oa-prod-modal-body oa-recuperado-body">
+            <div class="oa-recuperado-icono"><i class="fas fa-check"></i></div>
+            <div class="oa-recuperado-titulo" id="oa-recuperado-titulo">Se recuperó tu orden</div>
+            <p class="oa-recuperado-texto">Todo lo que habías armado está de vuelta en el formulario.</p>
+            <div class="oa-borrador-datos" id="oa-recuperado-datos"></div>
+            <div class="oa-recuperado-aviso" id="oa-recuperado-aviso" style="display:none;"></div>
+            <div class="oa-borrador-botones" style="justify-content:center;margin-top:16px;">
+                <button type="button" class="oa-btn oa-btn-primary" id="oa-recuperado-ok">
+                    Seguir con la orden <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ TEMPLATES DINÁMICOS ══════════════════════════════════════════════════ -->
+<template id="tmpl-siembra">
+    <div class="oa-panel-title sub"><i class="fas fa-seedling"></i> Detalles de Siembra</div>
+    <div class="oa-grid">
+        <div class="oa-field">
+            <label class="oa-label">Población (semillas/ha) <span class="req">*</span></label>
+            <input class="oa-input" type="number" id="oa-siembra-poblacion" placeholder="Ej: 65000">
+        </div>
+        <div class="oa-field">
+            <label class="oa-label">Tratamiento de semilla</label>
+            <input class="oa-input" type="text" id="oa-siembra-tratamiento" placeholder="Ej: Curasemilla X">
+        </div>
+    </div>
+</template>
+
+<template id="tmpl-cosecha">
+    <div class="oa-panel-title sub"><i class="fas fa-wheat-awn"></i> Detalles de Cosecha</div>
+    <div class="oa-grid">
+        <div class="oa-field">
+            <label class="oa-label">Humedad (%) <span class="req">*</span></label>
+            <input class="oa-input" type="number" id="oa-cosecha-humedad" step="0.1" placeholder="Ej: 14.5">
+        </div>
+        <div class="oa-field">
+            <label class="oa-label">Rendimiento Estimado (kg/ha)</label>
+            <input class="oa-input" type="number" id="oa-cosecha-rendimiento" placeholder="Ej: 3200">
+        </div>
+    </div>
+</template>
+
+<style>
+.btn-back {
+    background: transparent;
+    border: none;
+    color: #666;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 6px 10px;
+    margin-right: 6px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.btn-back:hover {
+    background: #f0fdf4;
+    color: #2e7d32;
+}
+
+/* Paso 1: atajos para elegir lotes */
+.oa-lotes-atajos { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
+.oa-lotes-texto { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.oa-lotes-texto-row { display: flex; gap: 8px; }
+.oa-lotes-texto-row .oa-input { flex: 1; min-width: 0; }
+.oa-ayuda { color: #64748b; font-size: 0.78rem; line-height: 1.4; }
+.oa-btn-mapa { white-space: nowrap; }
+.oa-lotes-buscar { display: flex; align-items: center; gap: 8px; border: 1px solid #e2e8f0; border-radius: 8px;
+                   padding: 8px 12px; margin-bottom: 12px; background: #fff; }
+.oa-lotes-buscar i { color: #94a3b8; }
+.oa-lotes-buscar input { border: none; outline: none; flex: 1; font-size: 0.9rem; min-width: 0; background: transparent; }
+.oa-lotes-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.oa-chip { display: inline-flex; align-items: center; gap: 6px; background: #e8f5e9; color: #1b5e20;
+           border: 1px solid #c8e6c9; border-radius: 99px; padding: 2px 4px 2px 10px; font-size: 0.78rem; font-weight: 600; }
+.oa-chip button { border: none; background: transparent; color: #2e7d32; cursor: pointer; font-size: 0.85rem;
+                  width: 20px; height: 20px; border-radius: 50%; line-height: 1; }
+.oa-chip button:hover { background: #c8e6c9; }
+.oa-chip-limpiar { border: none; background: transparent; color: #dc2626; cursor: pointer; font-size: 0.78rem; text-decoration: underline; }
+
+/* En tablet/celular, deslizar hacia abajo no recarga la página mientras se arma la orden */
+html:has(.oa-wizard-wrap), body:has(.oa-wizard-wrap), .app-main:has(.oa-wizard-wrap) { overscroll-behavior-y: contain; }
+
+/* Editando un borrador guardado / lista de borradores */
+.oa-editando { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #fffbeb; border: 1px solid #fde68a;
+               color: #78350f; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+.oa-editando > i { font-size: 1.1rem; color: #b45309; }
+.oa-editando-texto { flex: 1 1 260px; min-width: 0; }
+.oa-borradores { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+.oa-borradores-titulo { font-weight: 700; color: #0f172a; font-size: 0.88rem; margin-bottom: 6px; }
+.oa-borradores-titulo i { color: #b45309; margin-right: 6px; }
+.oa-borradores-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+                      padding: 6px 0; border-top: 1px solid #f1f5f9; font-size: 0.86rem; color: #334155; }
+.oa-borradores-fila small { color: #94a3b8; }
+.oa-borradores-fila .oa-btn { padding: 6px 12px; font-size: 0.82rem; }
+
+/* Modal: orden sin terminar */
+.oa-borrador-modal { max-width: 460px; }
+.oa-borrador-cuando { margin: 0 0 12px; color: #64748b; font-size: 0.82rem; }
+.oa-borrador-cuando i { margin-right: 4px; }
+.oa-borrador-datos { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; background: #f0fdf4;
+                     border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 14px; font-size: 0.86rem; color: #14532d; }
+.oa-borrador-datos dt { font-weight: 700; white-space: nowrap; }
+.oa-borrador-datos dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.oa-borrador-pregunta { margin: 16px 0 14px; font-weight: 600; color: #0f172a; }
+.oa-borrador-botones { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 480px) { .oa-borrador-botones .oa-btn { flex: 1 1 100%; justify-content: center; } }
+.oa-recuperado-body { text-align: center; padding-top: 24px; max-height: none; }
+.oa-recuperado-icono { width: 52px; height: 52px; border-radius: 50%; background: #dcfce7; color: #15803d; font-size: 1.4rem;
+                       display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+.oa-recuperado-titulo { font-size: 1.05rem; font-weight: 700; color: #0f172a; }
+.oa-recuperado-texto { margin: 6px 0 14px; color: #475569; font-size: 0.86rem; }
+.oa-recuperado-body .oa-borrador-datos { text-align: left; }
+.oa-recuperado-aviso { margin-top: 10px; text-align: left; background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+                       border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; }
+
+/* Paso 3: stock del producto */
+.oa-stock-info { font-size: 0.78rem; color: #64748b; margin-top: 6px; }
+.oa-stock-info.falta { color: #b91c1c; font-weight: 600; }
+</style>

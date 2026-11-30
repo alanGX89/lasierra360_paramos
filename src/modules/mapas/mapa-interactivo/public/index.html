@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Lotes - Seleccionar Proyecto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #2c3e50;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #2c3e50;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: #5dade2;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .navbar-menu a {
+            color: #bdc3c7;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .navbar-menu a:hover {
+            background: #3d566e;
+            color: white;
+        }
+
+        .navbar-menu a.active {
+            background: #5b8def;
+            color: white;
+        }
+
+        .navbar-menu a.btn-volver {
+            background: #7f8c8d;
+            color: white;
+        }
+
+        .navbar-menu a.btn-volver:hover {
+            background: #95a5a6;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        /* Grid de proyectos */
+        .proyectos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .proyecto-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .proyecto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .proyecto-preview {
+            height: 180px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .proyecto-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .proyecto-preview .placeholder {
+            font-size: 48px;
+            color: #bdc3c7;
+        }
+
+        .proyecto-info {
+            padding: 20px;
+        }
+
+        .proyecto-nombre {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .proyecto-descripcion {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .proyecto-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .proyecto-lotes {
+            background: #ebf5fb;
+            color: #2980b9;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .proyecto-acciones {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .btn-ver {
+            background: #5b8def;
+            color: white;
+        }
+
+        .btn-editar {
+            background: #1abc9c;
+            color: white;
+        }
+
+        .btn-eliminar {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Card nuevo proyecto */
+        .proyecto-card.nuevo {
+            border: 2px dashed #bdc3c7;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+            box-shadow: none;
+        }
+
+        .proyecto-card.nuevo:hover {
+            background: rgba(91, 141, 239, 0.05);
+            border-color: #5b8def;
+        }
+
+        .nuevo-icon {
+            font-size: 48px;
+            color: #bdc3c7;
+            margin-bottom: 15px;
+        }
+
+        .nuevo-texto {
+            font-size: 16px;
+            color: #7f8c8d;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 500px;
+            max-width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h2 {
+            color: #2c3e50;
+            font-size: 22px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #95a5a6;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: #e74c3c;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #f8f9fa;
+            border: 2px solid #dce1e8;
+            border-radius: 8px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #5b8def;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #5b8def;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #4a7bd4;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #5b8def;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: #95a5a6;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">LotMapper</div>
+        <div class="navbar-menu">
+            <a href="/erp" class="btn-volver">Volver al ERP</a>
+            <a href="index.html" class="active">Proyectos</a>
+            <a href="admin.html">Administrar</a>
+        </div>
+    </nav>
+
+    <!-- Contenido -->
+    <div class="container">
+        <div class="header">
+            <h1>Mis Proyectos</h1>
+            <p>Selecciona un mapa para ver o editar sus lotes</p>
+        </div>
+
+        <div class="proyectos-grid" id="proyectos-grid">
+            <!-- Proyectos se cargan dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Modal nuevo proyecto -->
+    <div class="modal" id="modal-nuevo">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nuevo Proyecto</h2>
+                <button class="modal-close" onclick="cerrarModal()">&times;</button>
+            </div>
+            <form id="form-proyecto">
+                <div class="form-group">
+                    <label>Nombre del Proyecto *</label>
+                    <input type="text" id="nombre" required placeholder="Ej: Rio Verde Bloque A">
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="descripcion" placeholder="Descripción opcional del proyecto"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Archivo SVG del Plano *</label>
+
+                    <!-- Opcion 1: Subir nuevo -->
+                    <div
+                        style="display: flex; gap: 10px; margin-bottom: 10px; padding: 10px; background: #ebf5fb; border-radius: 8px; border: 1px dashed #5b8def;">
+                        <input type="file" id="archivo-upload" accept=".svg"
+                            style="flex: 1; padding: 8px; font-size: 13px;">
+                        <button type="button" class="btn btn-primary" style="width: auto; padding: 8px 15px;"
+                            onclick="uploadSvg()">
+                            <i class="fas fa-upload"></i> Subir
+                        </button>
+                    </div>
+
+                    <div style="text-align: center; color: #7f8c8d; margin-bottom: 10px; font-size: 13px;">— O
+                        selecciona uno ya existente —</div>
+
+                    <!-- Opcion 2: Seleccionar existente -->
+                    <select id="archivo-svg" required>
+                        <option value="">-- Selecciona un archivo SVG --</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ancho (px)</label>
+                        <input type="number" id="ancho" value="816" placeholder="816">
+                    </div>
+                    <div class="form-group">
+                        <label>Alto (px)</label>
+                        <input type="number" id="alto" value="1056" placeholder="1056">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Crear Proyecto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let proyectos = [];
+        let archivosDisponibles = [];
+
+        // Cargar proyectos
+        async function cargarProyectos() {
+            try {
+                const response = await fetch('/api/mapas/proyectos');
+                proyectos = await response.json();
+            } catch (error) {
+                console.error('Error cargando proyectos:', error);
+                proyectos = [];
+                mostrarToast('Error al cargar proyectos', 'error');
+            }
+            renderizarProyectos();
+        }
+
+        // Cargar archivos SVG disponibles
+        async function cargarArchivosDisponibles() {
+            try {
+                const response = await fetch('/api/mapas/svg-disponibles');
+                archivosDisponibles = await response.json();
+                actualizarSelectArchivos();
+            } catch (error) {
+                console.error('Error cargando archivos:', error);
+            }
+        }
+
+        function actualizarSelectArchivos() {
+            const select = document.getElementById('archivo-svg');
+            select.innerHTML = '<option value="">-- Selecciona un archivo SVG --</option>';
+
+            archivosDisponibles.forEach(archivo => {
+                const option = document.createElement('option');
+                option.value = archivo.nombre;
+                option.textContent = archivo.nombre;
+                select.appendChild(option);
+            });
+
+            if (archivosDisponibles.length === 0) {
+                const option = document.createElement('option');
+                option.value = "";
+                option.textContent = "No hay archivos SVG subidos aún";
+                option.disabled = true;
+                select.appendChild(option);
+            }
+        }
+
+        async function uploadSvg() {
+            const input = document.getElementById('archivo-upload');
+            if (!input.files || input.files.length === 0) {
+                mostrarToast('Por favor selecciona un archivo primero', 'error');
+                return;
+            }
+
+            const file = input.files[0];
+            if (!file.name.toLowerCase().endsWith('.svg') && file.type !== 'image/svg+xml') {
+                mostrarToast('Solo se permiten archivos SVG', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('archivo', file);
+
+            try {
+                const response = await fetch('/api/mapas/upload-svg', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    mostrarToast('Archivo subido correctamente');
+                    input.value = ''; // Limpiar el input
+                    // Recargar lista y seleccionar el nuevo
+                    await cargarArchivosDisponibles();
+                    document.getElementById('archivo-svg').value = result.nombre;
+                } else {
+                    mostrarToast(result.error || 'Error al subir', 'error');
+                }
+            } catch (error) {
+                mostrarToast('Error de conexión', 'error');
+            }
+        }
+
+        function renderizarProyectos() {
+            const grid = document.getElementById('proyectos-grid');
+
+            let html = proyectos.map(p => `
+                <div class="proyecto-card" onclick="verProyecto(${p.id})">
+                    <div class="proyecto-preview">
+                        <img src="img/${p.archivo_svg}" alt="${p.nombre}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'placeholder\\'>🗺️</div>'">
+                    </div>
+                    <div class="proyecto-info">
+                        <div class="proyecto-nombre">${p.nombre}</div>
+                        <div class="proyecto-descripcion">${p.descripcion || 'Sin descripción'}</div>
+                        <div class="proyecto-stats">
+                            <span class="proyecto-lotes">${p.total_lotes} lotes</span>
+                            <div class="proyecto-acciones">
+                                <button class="btn-icon btn-ver" onclick="event.stopPropagation(); verProyecto(${p.id})" title="Ver mapa">👁</button>
+                                <button class="btn-icon btn-editar" onclick="event.stopPropagation(); editarProyecto(${p.id})" title="Editar lotes">✏️</button>
+                                <button class="btn-icon btn-eliminar" onclick="event.stopPropagation(); eliminarProyecto(${p.id})" title="Eliminar">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Agregar card de nuevo proyecto
+            html += `
+                <div class="proyecto-card nuevo" onclick="abrirModal()">
+                    <div class="nuevo-icon">+</div>
+                    <div class="nuevo-texto">Nuevo Proyecto</div>
+                </div>
+            `;
+
+            grid.innerHTML = html;
+        }
+
+        // Navegación
+        function verProyecto(id) {
+            window.location.href = `mapa.html?id=${id}`;
+        }
+
+        function editarProyecto(id) {
+            window.location.href = `editor.html?id=${id}`;
+        }
+
+        // Eliminar proyecto
+        async function eliminarProyecto(id) {
+            if (!confirm('¿Eliminar este proyecto y todos sus lotes?')) return;
+
+            try {
+                await fetch(`/api/mapas/proyectos/${id}`, { method: 'DELETE' });
+                mostrarToast('Proyecto eliminado');
+                cargarProyectos();
+            } catch (error) {
+                mostrarToast('Error al eliminar', 'error');
+            }
+        }
+
+        // Modal
+        function abrirModal() {
+            cargarArchivosDisponibles();
+            document.getElementById('modal-nuevo').classList.add('active');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-nuevo').classList.remove('active');
+            document.getElementById('form-proyecto').reset();
+        }
+
+        // Crear proyecto
+        document.getElementById('form-proyecto').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const datos = {
+                nombre: document.getElementById('nombre').value,
+                descripcion: document.getElementById('descripcion').value,
+                archivo_svg: document.getElementById('archivo-svg').value,
+                ancho: parseInt(document.getElementById('ancho').value) || 816,
+                alto: parseInt(document.getElementById('alto').value) || 1056
+            };
+
+            if (!datos.archivo_svg) {
+                mostrarToast('Selecciona un archivo SVG', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/mapas/proyectos', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    mostrarToast('Proyecto creado');
+                    cerrarModal();
+                    cargarProyectos();
+
+                    // Ir directamente al editor
+                    setTimeout(() => {
+                        window.location.href = `editor.html?id=${result.id}`;
+                    }, 500);
+                } else {
+                    const error = await response.json();
+                    mostrarToast(error.error || 'Error al crear', 'error');
+                }
+            } catch (error) {
+                mostrarToast('Error de conexión', 'error');
+            }
+        });
+
+        // Toast
+        function mostrarToast(mensaje, tipo = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensaje;
+            toast.className = 'toast show' + (tipo === 'error' ? ' error' : '');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Cerrar modal con Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') cerrarModal();
+        });
+
+        // Iniciar
+        cargarProyectos();
+
+        // Mostrar botón inmediatamente mientras carga
+        renderizarProyectos();
+    </script>
+</body>
+
+</html>

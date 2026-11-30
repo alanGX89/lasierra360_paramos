@@ -1,0 +1,3992 @@
+{
+  "ndvi-e4-z21": {
+    "bloque": "E",
+    "lote": "E4",
+    "archivo": "NDVI LOTE E4.rgb.tif",
+    "teselas": 360,
+    "bytes": 351432,
+    "bounds": {
+      "west": -63.6419223,
+      "east": -63.6384569,
+      "south": -16.3336588,
+      "north": -16.3313628
+    },
+    "creado_en": "2026-11-05T16:26:46.098633+00:00",
+    "verificado_en": "2026-11-05T16:32:31.908366+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e4-z21/14/5295/8945.png",
+        "sha256": "9dc09675256f71ab376556a44ea82fbc47a3fb0142d17eb0a7ecf3d5f6a4b1e3"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e4-z21/15/10591/17891.png",
+        "sha256": "d4abf9feae09341fd247963addf306a42075ba9dfb59136c5c491f8842b1d1bb"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e4-z21/16/21182/35782.png",
+        "sha256": "8c8266303817d8ce90ff3c4b4ffb19ce1fafd59d91813bf614ac06ac550c063e"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e4-z21/17/42365/71564.png",
+        "sha256": "43c007b45cb7d4d6356644d1df5af7b13adecb4a593e9a27a58ffa19aa3dddf9"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e4-z21/18/84731/143129.png",
+        "sha256": "0f5a2c70e758fe308251fd001ade1219a60095c77b342335f32d763b643f972c"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e4-z21/19/169462/286257.png",
+        "sha256": "9b206e1b1eef6a9550362798a467e86d2a3763ddab350d836c8697f755242cbd"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e4-z21/20/338925/572515.png",
+        "sha256": "ccf12083c4ba6c345e249254ea880e5801c57026efec602cf21f24f38ba53828"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e4-z21/21/677851/1145033.png",
+        "sha256": "2b1a0532b96d00d394b94727ba2fb30929d2f8d66b80f5940c9205e8703a7af6"
+      }
+    ]
+  },
+  "ndvi-c15p-z21": {
+    "bloque": "C",
+    "lote": "C15P",
+    "archivo": "NDVI LOTE C15P.rgb.tif",
+    "teselas": 349,
+    "bytes": 379734,
+    "bounds": {
+      "west": -63.6507752,
+      "east": -63.6476846,
+      "south": -16.3104337,
+      "north": -16.3075949
+    },
+    "creado_en": "2026-11-05T16:33:33.811191+00:00",
+    "verificado_en": "2026-11-05T16:33:35.513743+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15p-z21/14/5295/8944.png",
+        "sha256": "b7500f3155b990452fb80be752bee9f98a8bc67bd2d48cc4c12fdbf5a3232e6e"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15p-z21/15/10590/17888.png",
+        "sha256": "e9e3e7b0ee4492eee6d788519346044a941d3f126ac25fbc9ad61e32b2f96311"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15p-z21/16/21181/35777.png",
+        "sha256": "5fc71af0069f91e24c996b545c31b3e005d5ad86bf640588e02cfb35e13d3e4e"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15p-z21/17/42362/71555.png",
+        "sha256": "45a09baca9fa7576e31893c0b5412e85845bd23f25c7b76f4767d7f88a90f4e6"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15p-z21/18/84724/143111.png",
+        "sha256": "d9a1ae4163a11ce8b8150c18e7c2b4139f9c38accd1906245ad06cc8a6fe227f"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15p-z21/19/169448/286221.png",
+        "sha256": "31d29b1ba2fe197c358a4ac7435469a4a772d4b0d0cf9b621c3a746b485e88e2"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15p-z21/20/338896/572443.png",
+        "sha256": "5f43c515eef7e8c3e4bec5d9f219e60e7df52be487081ce52d69668f0f45fb02"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15p-z21/21/677798/1144892.png",
+        "sha256": "7438db2f2ec7d13bb69c55d7ca73f2d814d9132ce7f40016e32882f14675ede4"
+      }
+    ]
+  },
+  "ndvi-e6-z21": {
+    "bloque": "E",
+    "lote": "E6",
+    "archivo": "NDVI LOTE E6.rgb.tif",
+    "teselas": 489,
+    "bytes": 509945,
+    "bounds": {
+      "west": -63.6450133,
+      "east": -63.6408928,
+      "south": -16.3300417,
+      "north": -16.3270249
+    },
+    "creado_en": "2026-11-05T16:33:40.535802+00:00",
+    "verificado_en": "2026-11-05T16:33:42.095839+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e6-z21/14/5295/8945.png",
+        "sha256": "09191e8f681cce5beb9a66026aad1af13a9ffd8781928c5215546da80d7e4403"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e6-z21/15/10591/17890.png",
+        "sha256": "bb174f6007280fd0e617534b16068efde3fc27f039444b99f5d9f4d79527695b"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e6-z21/16/21182/35781.png",
+        "sha256": "b74623aaf6e9095c26ba0bbae72ed5b1e17c080fa59cad6dcacea0457d26c020"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e6-z21/17/42364/71563.png",
+        "sha256": "f5be0cd9cb95da52c0ece3214ad5f32dd0b88f5e7364eb1950454b648297aa11"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e6-z21/18/84729/143126.png",
+        "sha256": "8ff40c0d05ed6c5479631edfaf83b157529f0879a902a027684793e0f9349fe5"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e6-z21/19/169459/286252.png",
+        "sha256": "b7e9dce1692c21fa4dbf213c2372c897876231c429002925fd3aa74a54c53648"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e6-z21/20/338909/572505.png",
+        "sha256": "ac792863fac05ae03a695c66161f3328ddf1b159437462bac2c08f7911794134"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e6-z21/21/677834/1145003.png",
+        "sha256": "f23317978a9ebdb7dadb180188ee68a48434fc71768937718e954799d422ce64"
+      }
+    ]
+  },
+  "ndvi-er2-z21": {
+    "bloque": "ER",
+    "lote": "ER2",
+    "archivo": "NDVI LOTE ER2.rgb.tif",
+    "teselas": 486,
+    "bytes": 526455,
+    "bounds": {
+      "west": -63.6352232,
+      "east": -63.6314762,
+      "south": -16.3504669,
+      "north": -16.3473585
+    },
+    "creado_en": "2026-11-05T16:33:47.262842+00:00",
+    "verificado_en": "2026-11-05T16:33:48.795630+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-er2-z21/14/5295/8946.png",
+        "sha256": "071756db01afe8e01bdd084757c1f74169d38d4a4eadfef32366cc5dd90c4bfa"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-er2-z21/15/10591/17892.png",
+        "sha256": "f4a05f47433bbac8074111e7027516890bc43c98be42b3898b0907be2801fb8e"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-er2-z21/16/21183/35785.png",
+        "sha256": "9b6b7da0bcc8ecda01fb6dcb2f385527c0cb2b85187c3bf68694d0d81c16c8a2"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-er2-z21/17/42367/71570.png",
+        "sha256": "0cabef15519379c54d69de94ae280364428d75dbb46e897a51ed7204517cc1ed"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-er2-z21/18/84735/143141.png",
+        "sha256": "9dc14ad280aba1e24151d04c89fcebe5d39cbd2206aaa32ee42641cb185b1d5c"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-er2-z21/19/169469/286283.png",
+        "sha256": "425a18ca4904f7264393d72c5bcdbecd4afafc528ff485e12747cad9929d495f"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-er2-z21/20/338939/572570.png",
+        "sha256": "b9a87571f5d7747b838d98baef0685c1ed611e365726e449aeccfd91f1fd5099"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-er2-z21/21/677875/1145134.png",
+        "sha256": "c5294ad734d6a182b8b82e1763081e7f700694580ef17303a57f1367dacff2ad"
+      }
+    ]
+  },
+  "ndvi-c15n-z21": {
+    "bloque": "C",
+    "lote": "C15N",
+    "archivo": "NDVI LOTE C15N.rgb.tif",
+    "teselas": 412,
+    "bytes": 456884,
+    "bounds": {
+      "west": -63.6486219,
+      "east": -63.6454844,
+      "south": -16.3088972,
+      "north": -16.3059683
+    },
+    "creado_en": "2026-11-05T16:33:53.995075+00:00",
+    "verificado_en": "2026-11-05T16:33:55.582462+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15n-z21/14/5295/8944.png",
+        "sha256": "a3e736dfc2c406688d94224e7d6352a8ba999956c28d81bb0c2ccc00ba830042"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15n-z21/15/10590/17888.png",
+        "sha256": "9ccc88272c3b63fec3ca6032ea593448d866112fcec498759ae36336b016ca4c"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15n-z21/16/21181/35777.png",
+        "sha256": "330faada17437733f7b183957ec6e8e2010a438f59fccf6c6523beccd5ade9ff"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15n-z21/17/42362/71555.png",
+        "sha256": "2a85fc05e82f233263bfa4cbaf2cd1b7866ad32697c3c7d53fd568bfd21e1c08"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15n-z21/18/84725/143110.png",
+        "sha256": "7fcd080e42e7de6b0d3d145329c28cd5e515ebdff2996b5f2143a3fdbd935614"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15n-z21/19/169449/286220.png",
+        "sha256": "c29cb16dd42e69e156773c4f829e76786236efa06752b00be5af091a1ee9bc9d"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15n-z21/20/338899/572443.png",
+        "sha256": "da5645beb39cf39da1d274775f009f84306483c354806c7902fec9c7ef2015ba"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c15n-z21/21/677807/1144878.png",
+        "sha256": "3620644f76dae548c18aa1ff1ddbc840b3af1d6c0a61926349ec3f3aac9a48e5"
+      }
+    ]
+  },
+  "ndvi-c2-z21": {
+    "bloque": "C",
+    "lote": "C2",
+    "archivo": "NDVI LOTE C2.rgb.tif",
+    "teselas": 529,
+    "bytes": 575642,
+    "bounds": {
+      "west": -63.6364438,
+      "east": -63.6323225,
+      "south": -16.3365031,
+      "north": -16.3330347
+    },
+    "creado_en": "2026-11-05T16:34:00.857459+00:00",
+    "verificado_en": "2026-11-05T16:34:02.593686+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c2-z21/14/5295/8945.png",
+        "sha256": "008bb2d147b007880a3fc5444bde0fad1e49a1584afe5f477a881fa2d29a50b6"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c2-z21/15/10591/17891.png",
+        "sha256": "0507a6803bb7dfdb02a11baaff8dc3f2026d16f72096f199e809311cf838192e"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c2-z21/16/21183/35782.png",
+        "sha256": "0247853674cab64b8bb7c48dc8c89fa1fbd6345c8ab3f50855b54fef2159a27d"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c2-z21/17/42367/71565.png",
+        "sha256": "e11b08deb30bb6b8b91da5fa4672cf01830d0080a71eaedb2c91d62f7e187e79"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c2-z21/18/84735/143131.png",
+        "sha256": "9f1973d3f69b90dfe2b0ed92876468771a8d00f0bdacc18c6107946b8412a059"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c2-z21/19/169471/286262.png",
+        "sha256": "8d4169856dc4b6de99b2d2fec3cb161eb5f6b98fb3b28af514888b5d851a106e"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c2-z21/20/338939/572522.png",
+        "sha256": "aef8e8b1ce27bc4293f35ac85e4c5576cef49676a1abe9001516de69b2b6f16c"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c2-z21/21/677882/1145044.png",
+        "sha256": "1883c000eb6527f9c6efe5e0da53372fd3cc854332b8f7a9100ebab8bc66bf34"
+      }
+    ]
+  },
+  "ndvi-a4n-z21": {
+    "bloque": "A",
+    "lote": "A4N",
+    "archivo": "NDVI LOTE A4N.rgb.tif",
+    "teselas": 777,
+    "bytes": 780318,
+    "bounds": {
+      "west": -63.6089656,
+      "east": -63.6013796,
+      "south": -16.3172921,
+      "north": -16.3140988
+    },
+    "creado_en": "2026-11-05T16:34:12.411773+00:00",
+    "verificado_en": "2026-11-05T16:34:13.824791+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4n-z21/14/5297/8944.png",
+        "sha256": "03f7bdaa7cfc5bcdede7499ddf83f3539945d62ec2a0e34ddacf545988783f08"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4n-z21/15/10594/17889.png",
+        "sha256": "d781ac5d78fa6f83d0408c738962eb3a17806a9a327dab3f17d40ae47867b2f7"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4n-z21/16/21188/35779.png",
+        "sha256": "c7b392c139f910139ac8eca957f1ad3590881d0853e92da8ae62984a02666cb3"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4n-z21/17/42377/71558.png",
+        "sha256": "70d25fa4511eeedf12c742eb50aaa57272d88281adc322c1fb57141a8e58eb73"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4n-z21/18/84757/143116.png",
+        "sha256": "3ec17d56319beffc05ea3a8a0a1c529f7e6f3199db3a9f8328eba674b49cb26b"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4n-z21/19/169514/286231.png",
+        "sha256": "a272904451a9f47223377638eed49deb376711af71a12b2aaf7ba31a88b2ce32"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4n-z21/20/339018/572470.png",
+        "sha256": "d0fd31ee93c687e28a3233c4b2a8c70b90e2d29d320d1b91e7e900d40671265c"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4n-z21/21/678043/1144941.png",
+        "sha256": "3895ab6a83fdac489d2834ff9a1d56ed04279aadd6b011a86f67dcdca1024d07"
+      }
+    ]
+  },
+  "ndvi-e5-z21": {
+    "bloque": "E",
+    "lote": "E5",
+    "archivo": "NDVI LOTE E5.rgb.tif",
+    "teselas": 701,
+    "bytes": 761682,
+    "bounds": {
+      "west": -63.6466049,
+      "east": -63.6397679,
+      "south": -16.3329742,
+      "north": -16.3293745
+    },
+    "creado_en": "2026-11-05T16:34:19.075348+00:00",
+    "verificado_en": "2026-11-05T16:34:20.538053+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e5-z21/14/5295/8945.png",
+        "sha256": "a99dc88d57827f1bcb118ece4355fb36c4432157ac3e55ed6fad9051969c2d79"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e5-z21/15/10591/17891.png",
+        "sha256": "1ce2d30b30b4bd887051aa2107df5a412be7cb6b3a7564ba1899f1bc23bf5d0e"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e5-z21/16/21182/35782.png",
+        "sha256": "54545623e8232ccce78eb4bb85a126e7683edf289d146f01dc39c541d1cb1a06"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e5-z21/17/42364/71564.png",
+        "sha256": "4e42ee6676a5e852712e4bc8c61d076e3357ee5e27585861cdc4270646003781"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e5-z21/18/84728/143128.png",
+        "sha256": "814b33e85a40a07cfa1cab4094395e23f212d3f34288013ebce452eefde5b3e6"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e5-z21/19/169456/286257.png",
+        "sha256": "6dec930554816258718450d7cf18f0ae9548765d03ca804d313286c697cd40f1"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e5-z21/20/338913/572515.png",
+        "sha256": "893ad8bdcc0a18b2dc71f7e0d64f239287d30ec35be034b266ba33a35d89dc87"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-e5-z21/21/677843/1145019.png",
+        "sha256": "19916bf794be3c81dcfff869091416dd92202a0c0bc0f5f89dac7d28c014f501"
+      }
+    ]
+  },
+  "ndvi-b18-z21": {
+    "bloque": "B",
+    "lote": "B18",
+    "archivo": "NDVI LOTE B18.rgb.tif",
+    "teselas": 815,
+    "bytes": 884816,
+    "bounds": {
+      "west": -63.6467062,
+      "east": -63.6403863,
+      "south": -16.2874275,
+      "north": -16.2836467
+    },
+    "creado_en": "2026-11-05T16:34:25.910828+00:00",
+    "verificado_en": "2026-11-05T16:34:27.184434+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b18-z21/14/5295/8943.png",
+        "sha256": "b05875d30a2c0164db0acdbf7c2f6bc763533ec8e7b1e4db4390c060abad2e53"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b18-z21/15/10591/17886.png",
+        "sha256": "ae37179dc9478139fdd68ac648b23303e233e517205a06bf2f72b5d47870fd3f"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b18-z21/16/21182/35773.png",
+        "sha256": "584414e550a09cdf1eff4004ddf918035589373917a02241cbca9da6213558d4"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b18-z21/17/42364/71546.png",
+        "sha256": "753f17ec10af88e878ddcd43b5adda9adaf72b178b7259504bcdbd2a504f7b21"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b18-z21/18/84729/143093.png",
+        "sha256": "246265ffe75f4936d50d57c9f7cfc9597ef38ec97c329f4a56e3b3834300311c"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b18-z21/19/169460/286187.png",
+        "sha256": "0d2f077fdaca1eba6f93672a4b3ca2a9b06a2fff9da1517805011767b7d9855a"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b18-z21/20/338920/572375.png",
+        "sha256": "7d0ee1207585abd0352d66f328036274257d1cf87ca28488174691656e88e863"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b18-z21/21/677808/1144753.png",
+        "sha256": "bc3084eb8009e37958340f6a5d7172eb225df8bcde7e1ec6da21c71adfe4c14b"
+      }
+    ]
+  },
+  "ndvi-b19-z21": {
+    "bloque": "B",
+    "lote": "B19",
+    "archivo": "NDVI LOTE B19.rgb.tif",
+    "teselas": 779,
+    "bytes": 854915,
+    "bounds": {
+      "west": -63.6475492,
+      "east": -63.6417442,
+      "south": -16.2855299,
+      "north": -16.2813874
+    },
+    "creado_en": "2026-11-05T16:35:55.755277+00:00",
+    "verificado_en": "2026-11-05T16:35:57.260430+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b19-z21/14/5295/8943.png",
+        "sha256": "8373226261562aced1d124e2b1d9be2166724b7388142a866f166814c52cf75b"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b19-z21/15/10590/17886.png",
+        "sha256": "dce6239a21fe9019f871a8ce749914145109f1375bdbd67036629b4692898c10"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b19-z21/16/21181/35773.png",
+        "sha256": "56802244c278dbf126f75cff1fac56285aaf66c2fb540da009aef797e95aa1f0"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b19-z21/17/42363/71546.png",
+        "sha256": "42e0543d31c53069f50eb5abe4780fff7519748322724bbfa232f7d5cf1ff202"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b19-z21/18/84727/143091.png",
+        "sha256": "8a30f0c2c0a82cce60b83bee2cb95b0386964cd330c86c3f1f5ddd05aed64fea"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b19-z21/19/169455/286182.png",
+        "sha256": "9c1fa851e6780b6982bc5a058ff3ea2bf8bc884873eb75268659bd181e80b4bf"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b19-z21/20/338917/572368.png",
+        "sha256": "3bbf5295f52595ff000b9b3c0dde8f3ab904dd76013a02146a2ea2724f0bb366"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b19-z21/21/677811/1144747.png",
+        "sha256": "42e7c8ff6a61246ddd41cb16d685bd6f28340a558e8be439502e738978dbd5f2"
+      }
+    ]
+  },
+  "ndvi-c3-z21": {
+    "bloque": "C",
+    "lote": "C3",
+    "archivo": "NDVI LOTE C3.rgb.tif",
+    "teselas": 823,
+    "bytes": 903562,
+    "bounds": {
+      "west": -63.6377085,
+      "east": -63.6318077,
+      "south": -16.3347366,
+      "north": -16.3303235
+    },
+    "creado_en": "2026-11-05T16:36:02.794596+00:00",
+    "verificado_en": "2026-11-05T16:36:04.227325+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c3-z21/14/5295/8945.png",
+        "sha256": "444162e80e5d9e26f0eeacc1ff1f08f56c46474f65d55ff250fd5430a6a22623"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c3-z21/15/10591/17891.png",
+        "sha256": "26c7fece018a724c257f00480522df8283d0cb5452b347f85de79df3217316e7"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c3-z21/16/21183/35782.png",
+        "sha256": "469cec593b532958bc6527c475605b652e58e7b1b868513e1b6e5d8d23febab1"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c3-z21/17/42367/71564.png",
+        "sha256": "a5ad9728a7b9fcea36ca277a14f39b6185f0a1ccd43283930cfede400fa48adc"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c3-z21/18/84735/143128.png",
+        "sha256": "2247c2796e2bf8bd2af351577c17b95cfe34baaa74ed77be3d4bd409be83accb"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c3-z21/19/169471/286256.png",
+        "sha256": "03304a6016f1b069bb57a2992fe0d2f604080ce646618c43aebec61258291980"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c3-z21/20/338938/572515.png",
+        "sha256": "99ee8de0824697576408ee79e8369dd0562313a5d50cc1f96632c95e1a366c01"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c3-z21/21/677891/1145033.png",
+        "sha256": "f7409720e8b30d4176b423817b4b076d0577f112adbc0d6f9ad7c2053c07f115"
+      }
+    ]
+  },
+  "ndvi-c19-z21": {
+    "bloque": "C",
+    "lote": "C19",
+    "archivo": "NDVI LOTE C19.rgb.tif",
+    "teselas": 1705,
+    "bytes": 1743661,
+    "bounds": {
+      "west": -63.6785373,
+      "east": -63.6706885,
+      "south": -16.3057657,
+      "north": -16.294578
+    },
+    "creado_en": "2026-11-05T16:36:09.754542+00:00",
+    "verificado_en": "2026-11-05T16:36:10.729472+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c19-z21/14/5294/8943.png",
+        "sha256": "0cf23e95e654e7f0153675bbd6786c2c89771b3740fa48d52dbba014e853b690"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c19-z21/15/10588/17887.png",
+        "sha256": "cf613e0dffb6f4c4f8fe030192b15b5a67907b9321b106c83ba0ecb56dac4105"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c19-z21/16/21176/35775.png",
+        "sha256": "184dd4502c3a8549d0fad91e81c71c141eba395300a3f98e47106baf883f3656"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c19-z21/17/42353/71551.png",
+        "sha256": "8a45bf91a1504400e34416e26132547f1d677cdc386ea6d414cd4bc149d38fef"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c19-z21/18/84706/143103.png",
+        "sha256": "384bca53f4e63067672b4c40a74d0b2c2e1d9ebd971f3190cccbf634edc44b0e"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c19-z21/19/169412/286209.png",
+        "sha256": "cfcced27c722345e6140245fe88b3a11628d5c4a103264e6d694c79006e3cfa1"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c19-z21/20/338824/572419.png",
+        "sha256": "3dcb5ca4b33a7df1eba47181678b05b65bc80012b883736e8580ff0d95beeb4b"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c19-z21/21/677642/1144828.png",
+        "sha256": "c2ab71a1a162f95a771585893f7d39047ad2f574d10c0c5319acb78b9c51d7a3"
+      }
+    ]
+  },
+  "ndvi-a4p-z21": {
+    "bloque": "A",
+    "lote": "A4P",
+    "archivo": "NDVI LOTE A4P.rgb.tif",
+    "teselas": 2146,
+    "bytes": 2278087,
+    "bounds": {
+      "west": -63.6241341,
+      "east": -63.6071362,
+      "south": -16.3243132,
+      "north": -16.3164042
+    },
+    "creado_en": "2026-11-05T16:36:16.161291+00:00",
+    "verificado_en": "2026-11-05T16:36:17.433361+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4p-z21/14/5296/8945.png",
+        "sha256": "1806f4735c768626e71f8d8aee21f1bb81570af7e07e02855ca916855e340f16"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4p-z21/15/10593/17890.png",
+        "sha256": "ec9fc279e865675a35a5140b483749eb71fe39167f0ca411b80a2ff55c2ddf3f"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4p-z21/16/21186/35780.png",
+        "sha256": "be241ddd9324bf673589c6485752e4d64d3afc269add3036d991ab093398e587"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4p-z21/17/42375/71559.png",
+        "sha256": "f8aa28f63bedb12b3b843fff7fac77fa0d4fa124e6e7186834bf5b4d5bfda58f"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4p-z21/18/84750/143119.png",
+        "sha256": "6c9d403fc272e764b9fbacaf9c2f636780248bc82b07bb108d397060dd5a9100"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4p-z21/19/169493/286242.png",
+        "sha256": "bd1d3d47a009df2ac8e4a264aa8277f6f9f45189f20f4b947b66632da90403ae"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4p-z21/20/339011/572474.png",
+        "sha256": "7f63cacd5e9727ddc75f861338077037669b29c0217e10a31258905db26605a3"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a4p-z21/21/678007/1144945.png",
+        "sha256": "1a56da3f22e3aadf8e3a47455be291b4729b4115a9faec0ee8a598b9a8e7bae5"
+      }
+    ]
+  },
+  "ndvi-c18-z21": {
+    "bloque": "C",
+    "lote": "C18",
+    "archivo": "NDVI LOTE C18.rgb.tif",
+    "teselas": 1999,
+    "bytes": 2148890,
+    "bounds": {
+      "west": -63.6768053,
+      "east": -63.6683449,
+      "south": -16.3073909,
+      "north": -16.2951658
+    },
+    "creado_en": "2026-11-05T16:36:22.987762+00:00",
+    "verificado_en": "2026-11-05T16:36:24.137946+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c18-z21/14/5294/8944.png",
+        "sha256": "21e64aeca295e22a66be788838d5090c1a86c9c4460e353d424f306a89f21db2"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c18-z21/15/10588/17888.png",
+        "sha256": "bdb4773f84fcb3a5b38841392171cf7f17d7e37bc385ab85c0f6bdfad62182ca"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c18-z21/16/21176/35776.png",
+        "sha256": "2693d07eb801f338e8cb09146fcbdd0b273eba1f2ced7559fd4669ba24f95364"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c18-z21/17/42353/71552.png",
+        "sha256": "1ed1e97defa05b07403de9d68a9a601306960c834a6775f9f2db75b52f395600"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c18-z21/18/84708/143102.png",
+        "sha256": "c123697fa83449e56860b0953c44e34b8e16f70a6493712b0e3345d5dae8224b"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c18-z21/19/169419/286204.png",
+        "sha256": "9bded6a0afc2be0e49b9963dff084fe0a7e774ee7582d644cac8fb75ee521355"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c18-z21/20/338827/572429.png",
+        "sha256": "bb5ba15ca49d6e367f97007db419e2bf915edc41882445ba71d406c62e23f57d"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c18-z21/21/677675/1144824.png",
+        "sha256": "e6fa88459af039fc5534bf3942e9a85a686d5ed4b0366fae4e6f294b3828c1e7"
+      }
+    ]
+  },
+  "ndvi-b20-z21": {
+    "bloque": "B",
+    "lote": "B20",
+    "archivo": "NDVI LOTE B20.rgb.tif",
+    "teselas": 2594,
+    "bytes": 2822506,
+    "bounds": {
+      "west": -63.6553206,
+      "east": -63.6433023,
+      "south": -16.2863577,
+      "north": -16.2747898
+    },
+    "creado_en": "2026-11-05T16:36:29.851728+00:00",
+    "verificado_en": "2026-11-05T16:36:30.936313+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b20-z21/14/5295/8943.png",
+        "sha256": "f2882d123dcc4afd918cb283e997f48b757207b12aaa6764e0e5950dc2ab4c31"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b20-z21/15/10590/17886.png",
+        "sha256": "b332a86afef265dbd161b1748aef5c710744e54092a28851f1a931da434faf45"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b20-z21/16/21181/35772.png",
+        "sha256": "af429cab6db959465f562b332d9df313ecb73f24c526823b20ffb59a832f3571"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b20-z21/17/42362/71544.png",
+        "sha256": "66d7d73751ef6d8759fb8494748bd96c020c0cd8a1451b485d354efc97fd32a0"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b20-z21/18/84724/143089.png",
+        "sha256": "31d21893da1b6cf8f41b191213703161e697a6a74f37b9014e6b6111fbf7b320"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b20-z21/19/169440/286187.png",
+        "sha256": "07c1c01be68d5785717775df79078bd343854657429387196bb8745d7dea2630"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b20-z21/20/338881/572375.png",
+        "sha256": "d4e7998f26d2f7670e5165c14268e0884728c688c86a7f5c25f6491cc50f0a68"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b20-z21/21/677792/1144722.png",
+        "sha256": "0cbe8bbdd7881a4d99cb0cdea8a2170dd4e8d0105ac1dcb356e9cf21a783bc7a"
+      }
+    ]
+  },
+  "ndvi-b12-z21": {
+    "bloque": "B",
+    "lote": "B12",
+    "archivo": "NDVI LOTE B12.rgb.tif",
+    "teselas": 403,
+    "bytes": 17639638,
+    "bounds": {
+      "west": -63.6481665,
+      "east": -63.642155,
+      "south": -16.3078462,
+      "north": -16.3044397
+    },
+    "creado_en": "2026-11-05T16:36:41.196195+00:00",
+    "verificado_en": "2026-11-05T16:36:42.576909+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b12-z21/14/5295/8944.png",
+        "sha256": "fffe2e820cab3c020075fa567842278cdf35536eb29ed5456e65090ce0ff9ec9"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b12-z21/15/10590/17888.png",
+        "sha256": "3a8e6a4a074a2ce05a189f7cd5b7c99ada5c5752ec3461e753c9f28b4983b51e"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b12-z21/16/21181/35777.png",
+        "sha256": "82efb1cfffd21c9eb3764067c3deebcbdd59a3455c1d559ad539e6f8cfac6d0d"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b12-z21/17/42363/71554.png",
+        "sha256": "335c8dcccda008f6d70167ed801b8dfe45aad59b216f2312b81eaadcd3288fd2"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b12-z21/18/84726/143109.png",
+        "sha256": "86a6c6ea4ea32e60eecc0041a259e76c89b1a6d060aed61ca1e8b69c535791e4"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b12-z21/19/169451/286217.png",
+        "sha256": "a1a2cc5582688f957afb7d48767f35b1621c46d7de66bea54af2b0c23694f1ea"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b12-z21/20/338912/572438.png",
+        "sha256": "96e9e843d6c63481d8ae5f582a6b1d293af7f041a029652fffc9bde3677a0208"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b12-z21/21/677800/1144867.png",
+        "sha256": "ccfa56b2e6803c5ae72edb6d5268568cc33ddb35cc89d3f78032ef7816e66987"
+      }
+    ]
+  },
+  "ndvi-a3c-1-z21": {
+    "bloque": "A",
+    "lote": "A3C_1",
+    "archivo": "NDVI LOTE A3C_1.rgb.tif",
+    "teselas": 517,
+    "bytes": 18376585,
+    "bounds": {
+      "west": -63.6134625,
+      "east": -63.6060422,
+      "south": -16.3229376,
+      "north": -16.3188357
+    },
+    "creado_en": "2026-11-05T16:36:52.724452+00:00",
+    "verificado_en": "2026-11-05T16:36:54.119640+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-1-z21/14/5297/8945.png",
+        "sha256": "f9d4983765788f600c0afb940d749a603287db74ae7a7d27f4f8d33559b211d2"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-1-z21/15/10594/17890.png",
+        "sha256": "df879bddd89d7d66dc66db75bcc12798834b2cfe7c195de947b74804276ff1d3"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-1-z21/16/21188/35780.png",
+        "sha256": "b95e6490080ad1a7592c72bfabf948a99b26191ca95c5c297dff9eb6dcc2e4b8"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-1-z21/17/42376/71560.png",
+        "sha256": "e0c9fa8b4c1514165bda2a5e67b7aff8d2a929f504353f3b43ac699a34a14d70"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-1-z21/18/84752/143120.png",
+        "sha256": "ddd93e761e511fb0a4ce8185b43ea532a6b4c1ca1e90c10c4230373210a78ffd"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-1-z21/19/169504/286241.png",
+        "sha256": "723da896d9f666607c2725e34fe368842fb4b412174fb91c2ee4a9b683a008e7"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-1-z21/20/339009/572483.png",
+        "sha256": "f8f38d285382a215d9be71dfd9617d1033406b8843bf05685a4b94866ba0e72a"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-1-z21/21/678040/1144953.png",
+        "sha256": "ee33d04a2963063b2a651c0d1747ee5f8e4637fe716df8edd0e36e7cbc0d11aa"
+      }
+    ]
+  },
+  "ndvi-a3n-1-z21": {
+    "bloque": "A",
+    "lote": "A3N_1",
+    "archivo": "NDVI LOTE A3N_1.rgb.tif",
+    "teselas": 329,
+    "bytes": 18270244,
+    "bounds": {
+      "west": -63.6063759,
+      "east": -63.6002973,
+      "south": -16.317998,
+      "north": -16.3151355
+    },
+    "creado_en": "2026-11-05T16:37:09.382701+00:00",
+    "verificado_en": "2026-11-05T16:37:10.982599+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-1-z21/14/5297/8944.png",
+        "sha256": "19295f3dba578b81b47d71eb4eaef405fab08f57b90f6041d50181c36c0fe6d0"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-1-z21/15/10594/17889.png",
+        "sha256": "9a28f7373f0aa76eec2a07492a65116de3d785ed34e359dafcc332a0cd707303"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-1-z21/16/21189/35779.png",
+        "sha256": "b65450bbec2048fb5139dfc4289183fd334b301732a581fdcada69b89d45a01b"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-1-z21/17/42378/71558.png",
+        "sha256": "1565ba7a3da28ce0a56935f97b0f7bf16259b52f939d9a60eb78e703d28c26d3"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-1-z21/18/84757/143117.png",
+        "sha256": "82d3ff7c59c4e4f7476cfccc837b825684dfda21062d14b11d07b4e247ce6710"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-1-z21/19/169513/286235.png",
+        "sha256": "dec3cafadcc3592752404a962fb2649cc8f45c23b56bfba8e7bab582d4dacc67"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-1-z21/20/339026/572471.png",
+        "sha256": "2642533a9c083b085dec20e02d2fa1aa544a8eb70d532e0ecdc5cd6851293cac"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-1-z21/21/678052/1144942.png",
+        "sha256": "68494e2fb007703c979b2e2998b533e113170e1c8592ad2a9020ac43f456345b"
+      }
+    ]
+  },
+  "ndvi-a3c-2-z21": {
+    "bloque": "A",
+    "lote": "A3C_2",
+    "archivo": "NDVI LOTE A3C_2.rgb.tif",
+    "teselas": 492,
+    "bytes": 18656730,
+    "bounds": {
+      "west": -63.6139508,
+      "east": -63.6055582,
+      "south": -16.3216428,
+      "north": -16.3175866
+    },
+    "creado_en": "2026-11-05T16:37:26.284668+00:00",
+    "verificado_en": "2026-11-05T16:37:27.643232+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-2-z21/14/5297/8944.png",
+        "sha256": "30f8516a89385bacf413743679f658a27d907d06077662beb443b1b811e80c27"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-2-z21/15/10594/17889.png",
+        "sha256": "8313c5c363756c0e926e2830ddfca5113cf2d25846226de995a055b5a43c0de3"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-2-z21/16/21188/35779.png",
+        "sha256": "8cfe27d97b2c7a95973f45a08ae491f8e8836a5f86f61dce0b58545df64b9413"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-2-z21/17/42377/71559.png",
+        "sha256": "9bf7ea870bce07e65b469d6713a22d898ba7bfc8b83371726bc5d231cdaa84b0"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-2-z21/18/84754/143118.png",
+        "sha256": "d0f1ecd07bec0c62bb7c73728a2af3aed3aff425a918c70a97874547a2071b0c"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-2-z21/19/169510/286236.png",
+        "sha256": "2cec18aae43517b96406be2c36a3eb57440df59ddabe9bd393296dfb9c3ead7b"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-2-z21/20/339018/572475.png",
+        "sha256": "545daca23081bbab9d67084768afef5e4e2626d30788f8db91f43ebf1ef3c354"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3c-2-z21/21/678040/1144945.png",
+        "sha256": "79fed25200125b1410385756d4b85acf366fac7e93c35ef5400dde1dbb0e59ba"
+      }
+    ]
+  },
+  "ndvi-b5-z21": {
+    "bloque": "B",
+    "lote": "B5",
+    "archivo": "NDVI LOTE B5.rgb.tif",
+    "teselas": 498,
+    "bytes": 27063993,
+    "bounds": {
+      "west": -63.630561,
+      "east": -63.6246199,
+      "south": -16.3238448,
+      "north": -16.3206638
+    },
+    "creado_en": "2026-11-05T16:41:38.577035+00:00",
+    "verificado_en": "2026-11-05T16:41:40.062204+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b5-z21/14/5296/8945.png",
+        "sha256": "970d46087fa4c403ffad6de05437020cf5c69fb7e29ec2395eb221964fc5e29f"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b5-z21/15/10592/17890.png",
+        "sha256": "b01d31071d9aa1868213cd310dde180c8eae945a4759f9752cb22cb70bd16461"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b5-z21/16/21185/35780.png",
+        "sha256": "7bb67b291aa9a2f89e50ea64a37a7c962bf362b57b98a738d3a3de0772c71ef5"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b5-z21/17/42370/71560.png",
+        "sha256": "1b9d9e6f262154ac5100edfaf4a4e4f9039528dea01a8790e73a76a4e0ba9394"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b5-z21/18/84740/143121.png",
+        "sha256": "fa0161370bd28a06afc60efcf42ac77368a219551580939f9f918b259b8f6b70"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b5-z21/19/169479/286243.png",
+        "sha256": "b2d817a79b94fd54418a9b71cf0dcc1c0c135bd192678d3ae45e72ef46aec1ea"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b5-z21/20/338955/572489.png",
+        "sha256": "a777b83c456b4bba412c814f15d72221799585749669ceb19ee1cca9ef984dec"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b5-z21/21/677915/1144977.png",
+        "sha256": "2a63c9e860829ee0dba1234573c85b34de9ced7bb5f979dab270d1bfda86df96"
+      }
+    ]
+  },
+  "ndvi-a5n-z21": {
+    "bloque": "A",
+    "lote": "A5N",
+    "archivo": "NDVI LOTE A5N.rgb.tif",
+    "teselas": 568,
+    "bytes": 29251879,
+    "bounds": {
+      "west": -63.6117478,
+      "east": -63.605061,
+      "south": -16.3161582,
+      "north": -16.3127146
+    },
+    "creado_en": "2026-11-05T16:41:55.420366+00:00",
+    "verificado_en": "2026-11-05T16:41:56.835908+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5n-z21/14/5297/8944.png",
+        "sha256": "d322598aea2504d75d11af9f03e1d6324dfc3c7bde597458c6f61188814b7c3e"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5n-z21/15/10594/17889.png",
+        "sha256": "3c5d3e7fdf9bd02db3bd4593a91cf85e6acc49cacbdf83f3ee5fcbabd75e2b15"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5n-z21/16/21188/35778.png",
+        "sha256": "f94b565bb9a81a7566289e340cbfc72f5ff7e2d3e740f90deffcbd867801d726"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5n-z21/17/42377/71557.png",
+        "sha256": "64bcdcd7f1e926203f8264b54c69d67e36493aa18917b1ebdf9c1b55961b6df0"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5n-z21/18/84752/143116.png",
+        "sha256": "5a3a8d4bf588610a4c97ead0ee24fc1aad20b980e9741f35caf9cc0b68386f0c"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5n-z21/19/169504/286232.png",
+        "sha256": "b20abf71da6f484d6947cefbfc75137807712b730e0eb61a440d7b6d04141efe"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5n-z21/20/339008/572465.png",
+        "sha256": "a22311c28193aeade1e11c5306e558ca0c5be3eb81dc10764ed08fa236c63496"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5n-z21/21/678041/1144921.png",
+        "sha256": "c3241b95e70111760aa709f09663a23301890140b31e11d5fc00aa34a52e6f73"
+      }
+    ]
+  },
+  "ndvi-b4-z21": {
+    "bloque": "B",
+    "lote": "B4",
+    "archivo": "NDVI LOTE B4.rgb.tif",
+    "teselas": 1000,
+    "bytes": 38230650,
+    "bounds": {
+      "west": -63.6307439,
+      "east": -63.6214313,
+      "south": -16.330179,
+      "north": -16.3248288
+    },
+    "creado_en": "2026-11-05T16:42:18.000391+00:00",
+    "verificado_en": "2026-11-05T16:42:23.737583+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b4-z21/14/5296/8945.png",
+        "sha256": "c29725f6a169da38c96daa81661bc90fc21204a0add1c5f1908e3f801b8f8919"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b4-z21/15/10592/17890.png",
+        "sha256": "34fa80ac084c4cfe80df561a55242e2005a5d2443b09b3d368b700790edcf4f6"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b4-z21/16/21185/35781.png",
+        "sha256": "7d68c2342cd38287d3d832b438ca3ebab63b1578b852f4a724552713ff0b0802"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b4-z21/17/42370/71562.png",
+        "sha256": "6bdcd06bd9181f08f88e99e7d1231265a2221c9e7826aa374f6d347f5c5d66d5"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b4-z21/18/84740/143125.png",
+        "sha256": "71c754e61881e937e704e74c7f5cce841534836fe6be970e907fbcaf0cac11c0"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b4-z21/19/169481/286251.png",
+        "sha256": "ace77d056888c2756f63d2ffc2b0fcad024c9323db5e23dcfc01582a2dad1328"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b4-z21/20/338963/572504.png",
+        "sha256": "f1782e21a91795cd54fa92e5bc955c262b05315cbaf91328299c53b6668b59f1"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b4-z21/21/677949/1144992.png",
+        "sha256": "c22269b95aa853eb295e3d21719d11a1cb34b5d7328c0507f4beacc3150a2ed6"
+      }
+    ]
+  },
+  "ndvi-b11-z21": {
+    "bloque": "B",
+    "lote": "B11",
+    "archivo": "NDVI LOTE B11.rgb.tif",
+    "teselas": 591,
+    "bytes": 32366547,
+    "bounds": {
+      "west": -63.6440818,
+      "east": -63.6368277,
+      "south": -16.3099693,
+      "north": -16.3070365
+    },
+    "creado_en": "2026-11-05T16:42:49.264624+00:00",
+    "verificado_en": "2026-11-05T16:42:50.614139+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b11-z21/14/5295/8944.png",
+        "sha256": "65e0ed8965d7a1b8bba8b3ca48e4e40feb9e0c0aae0e5943bbdda03e979963a8"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b11-z21/15/10591/17888.png",
+        "sha256": "003e964b5e2d168a734f2e49501da26c5b5669e8ce9fa2c02f1dd2264a362a8f"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b11-z21/16/21182/35777.png",
+        "sha256": "055fd13e916a9a6385b46dfc466350485c2fa6fae81f864ed390426be58c3a75"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b11-z21/17/42365/71555.png",
+        "sha256": "ffaca7f2a41638f2a44f6fefd866d0c951bbd489cd24c51518ca85ec09ad5164"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b11-z21/18/84731/143111.png",
+        "sha256": "fdbd341673f8c1adc3dbfb85189b6a7fe238db7af61e84f7a62a166aa1780d9b"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b11-z21/19/169460/286222.png",
+        "sha256": "271eb216ec442071c9d0d630e47fc5ca301bbc404cdc6b1124f1713fe99138fb"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b11-z21/20/338928/572445.png",
+        "sha256": "2b1888c3b2f7d10d3a291af53ec9e76037247bea49b47c53b8908258a439600f"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b11-z21/21/677849/1144889.png",
+        "sha256": "a765c1a613b96ae76ad0043e3abbb8d5bd66bac9abf50b0a9c9878e8cb7ca5a0"
+      }
+    ]
+  },
+  "ndvi-a2c-z21": {
+    "bloque": "A",
+    "lote": "A2C",
+    "archivo": "NDVI LOTE A2C.rgb.tif",
+    "teselas": 333,
+    "bytes": 23491558,
+    "bounds": {
+      "west": -63.6064832,
+      "east": -63.6027636,
+      "south": -16.3213278,
+      "north": -16.3182169
+    },
+    "creado_en": "2026-11-05T16:43:16.081596+00:00",
+    "verificado_en": "2026-11-05T16:43:17.288220+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2c-z21/14/5297/8944.png",
+        "sha256": "d00605d6a7429283876283c8bd827fb722fd0f87a6df7f4fae01ed8977885627"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2c-z21/15/10594/17889.png",
+        "sha256": "a43fb925da4fcc046f56a89afc4b250e862402403de9612f4efd76accf13ce10"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2c-z21/16/21189/35780.png",
+        "sha256": "057fbea25ae1d2d44ee52f5c78b19a2240c7354f23357103319d1174e0d6d8a7"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2c-z21/17/42378/71560.png",
+        "sha256": "65d4a6bb1070faefbab3bc00d09e01d15e42b69b2b35f1a2898acc6f5befc925"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2c-z21/18/84756/143119.png",
+        "sha256": "3a49a3950fc12f72d7b6c26897d144ea75d95d3e86d8b14dccf034031b693b69"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2c-z21/19/169511/286238.png",
+        "sha256": "5bed891fb94aab8fe39389a3edf94804aa8ef0e0cd7283a46d213f054cd0e14e"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2c-z21/20/339024/572478.png",
+        "sha256": "e4efb364c545f27d26e7407a46dbc672affe73aaa68e99026509f445e1236b88"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2c-z21/21/678044/1144956.png",
+        "sha256": "79d0ac12ad39a0b62d8bb84e98346871e89b18bdad82bd542ecb16e1c2d3a8e7"
+      }
+    ]
+  },
+  "ndvi-a3n-2-z21": {
+    "bloque": "A",
+    "lote": "A3N_2",
+    "archivo": "NDVI LOTE A3N_2.rgb.tif",
+    "teselas": 435,
+    "bytes": 30389612,
+    "bounds": {
+      "west": -63.6052288,
+      "east": -63.5987666,
+      "south": -16.3190659,
+      "north": -16.3158096
+    },
+    "creado_en": "2026-11-05T16:43:37.741338+00:00",
+    "verificado_en": "2026-11-05T16:43:39.241822+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-2-z21/14/5297/8944.png",
+        "sha256": "5d114faed2ccf748929239b5a3223379970166cb7828a30a3ac993576f29d747"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-2-z21/15/10594/17889.png",
+        "sha256": "bd95c4ce1163e41c67f66a1aef64f1dae06edc8c1296760771656bf05f14e33a"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-2-z21/16/21189/35779.png",
+        "sha256": "0448b0b4ce020b1cd608d64100365130c77740dd8479980139fc2a3d3e041aa2"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-2-z21/17/42379/71558.png",
+        "sha256": "2e14550d1a3614818712fda9568de86fbbf0bbb45176ccd5ef8b1103821b861f"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-2-z21/18/84759/143117.png",
+        "sha256": "e23c367fc594147e0bd647e8a2cb62e8a982fedddd7f60dd02efc5bf002cc7d1"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-2-z21/19/169514/286236.png",
+        "sha256": "b72c3ed3075056ddf6d58a90a09b8feff7c50cc69fc16abe57c6df0386039b1c"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-2-z21/20/339028/572472.png",
+        "sha256": "c4277f6e83a37f0940b51f37de0e2fd9bc31f51267537cfc0c246a790609ab9c"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3n-2-z21/21/678061/1144948.png",
+        "sha256": "10bfca7843e0d154e9da259a357eb4fe1c7a1d75a9a8329bc372d26d1f98f7af"
+      }
+    ]
+  },
+  "ndvi-b3-z21": {
+    "bloque": "B",
+    "lote": "B3",
+    "archivo": "NDVI LOTE B3.rgb.tif",
+    "teselas": 1046,
+    "bytes": 48565445,
+    "bounds": {
+      "west": -63.6297635,
+      "east": -63.6199527,
+      "south": -16.3320182,
+      "north": -16.3265749
+    },
+    "creado_en": "2026-11-05T16:44:04.938581+00:00",
+    "verificado_en": "2026-11-05T16:44:06.007289+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b3-z21/14/5296/8945.png",
+        "sha256": "cf9aa7d5baab7db8067b13475bd2a9e3ce74a0b65bb35753b0d5996ba2bb4a1c"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b3-z21/15/10592/17890.png",
+        "sha256": "f4570249c7b7897eeb0bab81494df962549d7ba9295b513b1ce7bbeecc87b8cb"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b3-z21/16/21185/35781.png",
+        "sha256": "877b1ba7be37ea5a907b3ed3b4fec0b116e145fca5a777f859e3e1cabcad5949"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b3-z21/17/42371/71563.png",
+        "sha256": "8f96f6d9e20fdb8004a567f9f390e293bb65948fbf4e41a7433706179fe20d15"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b3-z21/18/84742/143126.png",
+        "sha256": "8be80d579a024e3cdffb55e79d0a949bcb1ec0aec6c7e2e960146056acc4f5e9"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b3-z21/19/169489/286251.png",
+        "sha256": "498c477eb0bdabde84616b676311966d8a7da141775cd51c6d8df46d07bdb63f"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b3-z21/20/338978/572502.png",
+        "sha256": "febad584bfd1742d8980b103a037decc63a208c67038673c307d09ff0731117b"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b3-z21/21/677957/1145010.png",
+        "sha256": "cd884437827b62f66ccdd75d962b593ffac45e42479328ff3bd60086a98aac2f"
+      }
+    ]
+  },
+  "ndvi-b7-z21": {
+    "bloque": "B",
+    "lote": "B7",
+    "archivo": "NDVI LOTE B7.rgb.tif",
+    "teselas": 697,
+    "bytes": 57959044,
+    "bounds": {
+      "west": -63.6341424,
+      "east": -63.62752,
+      "south": -16.3210663,
+      "north": -16.3170796
+    },
+    "creado_en": "2026-11-05T16:44:36.548141+00:00",
+    "verificado_en": "2026-11-05T16:44:37.814787+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b7-z21/14/5296/8944.png",
+        "sha256": "d38ed0d3035980693a35ae4a654452f5fb82d8056682bf76d2a0bea11681b316"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b7-z21/15/10592/17889.png",
+        "sha256": "e1a7c706e8998b01cccf5f61eae8570422601a96e84dfd00632910201f88d411"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b7-z21/16/21184/35779.png",
+        "sha256": "1b6d04c94c93948fe1b3c625add5292640cbcaf444d1268001fc0949d5efbf1f"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b7-z21/17/42368/71559.png",
+        "sha256": "f95db1ae5c0a0a13d8f1321d56b6583a6026ac50c2051b7e3d4f4cff5b850f6b"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b7-z21/18/84738/143118.png",
+        "sha256": "bace43215370d210338f8ae2070c99f180ff8eb5e771bb2521a3d01845575458"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b7-z21/19/169473/286238.png",
+        "sha256": "be85c60c1d8ba75b540ea5ce57bfb469f25e199c3f163896c6ff142accf24cc4"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b7-z21/20/338945/572477.png",
+        "sha256": "df8dc76f34fdcdb0bc1a3a2e545f62ebc7aefb795723f634c0855268316fb82b"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b7-z21/21/677891/1144954.png",
+        "sha256": "0f0740a53e356a161e2be56ca380c3f1c34d3247db975ea8c44eeb160988a3ab"
+      }
+    ]
+  },
+  "ndvi-b6-z21": {
+    "bloque": "B",
+    "lote": "B6",
+    "archivo": "NDVI LOTE B6.rgb.tif",
+    "teselas": 723,
+    "bytes": 43996578,
+    "bounds": {
+      "west": -63.6338655,
+      "east": -63.6260402,
+      "south": -16.3231242,
+      "north": -16.3188293
+    },
+    "creado_en": "2026-11-05T16:44:58.633036+00:00",
+    "verificado_en": "2026-11-05T16:44:59.848125+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b6-z21/14/5296/8945.png",
+        "sha256": "a34d629a7109323bd29b9d8c7dd5e7ad659468e59341081210e9721131b47405"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b6-z21/15/10592/17890.png",
+        "sha256": "8e7e0aa212406afeb2c287a550b896aab857e5db65f1ee0d902e9da944cf9a14"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b6-z21/16/21184/35780.png",
+        "sha256": "9c2e4e72e33bca8de521c97c71404ce20e667b5f00005d77bb51b586037d31d5"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b6-z21/17/42368/71560.png",
+        "sha256": "f5fbb3250cc32e57d316415b61dba95fed8d2a53db770dbcfcd78c01fdc092e2"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b6-z21/18/84736/143121.png",
+        "sha256": "0597b647156cef10e2ce4e41cd0f3814c3b7df31391772df798219d7a66b523d"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b6-z21/19/169474/286241.png",
+        "sha256": "80f67f54d414eb591b50c16c525044ae7e0aa3c4760b43b5446b480773532f14"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b6-z21/20/338960/572478.png",
+        "sha256": "ba41497a3796f5d6b49ffadc4227a24b07ccce3d5ee4a50eedb06c3d50cfc0ae"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b6-z21/21/677920/1144955.png",
+        "sha256": "d0c8475607f8420ffed93ac9828376c0235bd8f7e6ef7806aa15b13bb20deb66"
+      }
+    ]
+  },
+  "ndvi-a11p-z21": {
+    "bloque": "A",
+    "lote": "A11P",
+    "archivo": "NDVI LOTE A11P.rgb.tif",
+    "teselas": 448,
+    "bytes": 41862594,
+    "bounds": {
+      "west": -63.6353071,
+      "east": -63.6299185,
+      "south": -16.3112717,
+      "north": -16.3082064
+    },
+    "creado_en": "2026-11-05T16:45:21.448678+00:00",
+    "verificado_en": "2026-11-05T16:45:26.866426+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11p-z21/14/5295/8944.png",
+        "sha256": "448dab9e59153f7cb9ab566618900b36f37212d7851f6b6397cd2820d889d3ae"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11p-z21/15/10591/17889.png",
+        "sha256": "c02c5588c1b6dac61e03d8512f890586caa2a144c47d5d51b4a20dda9331b700"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11p-z21/16/21183/35778.png",
+        "sha256": "32ea7efeac5fbe0f46c8a8fb346158cabec33347753c42a020a534d4592f4f33"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11p-z21/17/42367/71556.png",
+        "sha256": "224a51a2d0c9c426197ce2d1f3f6e2abe2a6f46367f6bad49a806c4207a8260b"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11p-z21/18/84735/143112.png",
+        "sha256": "d5349462edfd243dd3addd42556902c04fc2487f6e5b1583ba6793313bf6015f"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11p-z21/19/169471/286225.png",
+        "sha256": "a90de320a6e2c2ee873b3d6df7c5a714a211a84cf3a8069099042c78c38bd6ad"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11p-z21/20/338943/572451.png",
+        "sha256": "262dee6a2932800d2a06cd167badfd28042e8a7e06b4edc3e577380c4a3e4848"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11p-z21/21/677883/1144901.png",
+        "sha256": "d05c33b75d1ef7e479a7f7285c4741f042cd416e36fe4571e8018ec9e9b12b84"
+      }
+    ]
+  },
+  "ndvi-b1-z21": {
+    "bloque": "B",
+    "lote": "B1",
+    "archivo": "NDVI LOTE B1.rgb.tif",
+    "teselas": 2051,
+    "bytes": 73328216,
+    "bounds": {
+      "west": -63.6273967,
+      "east": -63.6153817,
+      "south": -16.3391538,
+      "north": -16.3311315
+    },
+    "creado_en": "2026-11-05T16:47:28.883186+00:00",
+    "verificado_en": "2026-11-05T16:47:34.257116+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b1-z21/14/5296/8945.png",
+        "sha256": "b2da8d26e41d12521bfba8d953fcff46af31e29cc7457da57e61a9eb5b7878e4"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b1-z21/15/10593/17891.png",
+        "sha256": "d7e8b58342f1c86df662dd9cd8a98077440ef49d8b300b377073fddbd40a8542"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b1-z21/16/21186/35782.png",
+        "sha256": "c24d9bc72b07015fe99677cdde119e131ace90e8a0c911c46e35457c87bdc2bf"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b1-z21/17/42372/71565.png",
+        "sha256": "34632b5b99157c84f9c57110c82a0eaeffae5e572a50747dae5e31a50ac0d48f"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b1-z21/18/84747/143129.png",
+        "sha256": "2b332b30e384967507878122f4dde7255fdd841b8c710533fa8b8166adf57c70"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b1-z21/19/169495/286258.png",
+        "sha256": "058338a8259148991202838a1e88014a1c621ffb8ad181711b6c3e87f0f18bbd"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b1-z21/20/338990/572516.png",
+        "sha256": "de5c4a79a3e3201fd6303ae2ceecfba26e6672d6fbeee32d21538767cd45e585"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b1-z21/21/677979/1145030.png",
+        "sha256": "15d7aea879f7d67a153264c94e45094ecb33f7736990a83e26d1035d19ad2331"
+      }
+    ]
+  },
+  "ndvi-b2-z21": {
+    "bloque": "B",
+    "lote": "B2",
+    "archivo": "NDVI LOTE B2.rgb.tif",
+    "teselas": 1830,
+    "bytes": 85044453,
+    "bounds": {
+      "west": -63.6289736,
+      "east": -63.6176413,
+      "south": -16.3353305,
+      "north": -16.3282102
+    },
+    "creado_en": "2026-11-05T16:48:01.436845+00:00",
+    "verificado_en": "2026-11-05T16:48:06.233572+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b2-z21/14/5296/8945.png",
+        "sha256": "6e429162f696a71e731280963762062c9b400cd12dcc13f0d6f0590587eb7ada"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b2-z21/15/10592/17891.png",
+        "sha256": "373e3e5cdcd6d42424a1574414e257963ce6088cbb6db151da1bb923513e859a"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b2-z21/16/21185/35782.png",
+        "sha256": "f5d44a754063459c259655460c6692658cdc052fb5e0fd9c785a421c80c42806"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b2-z21/17/42371/71564.png",
+        "sha256": "66c0a0e0e905098d4695b128e2f9d3010b656ab1a71cc408ed3a9ff41579e6e0"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b2-z21/18/84739/143130.png",
+        "sha256": "76c19467dcceb2335e58560f065d18654c67bf10d302388cac81b8c5a6250aef"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b2-z21/19/169479/286260.png",
+        "sha256": "029236846754c6ddb25d287d05e16346bfb850e90a47c4db1304953de2e46783"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b2-z21/20/338956/572520.png",
+        "sha256": "cc62d73c601a94f868f4f33f15e9c9b9ba98a7fea86e158f834f2de4b288ddb2"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b2-z21/21/677968/1145016.png",
+        "sha256": "f08af585ed1f1c74c5dec2d5075be9c6f8cf6e778ac6a2c55f227227afac304d"
+      }
+    ]
+  },
+  "ndvi-a3p-z21": {
+    "bloque": "A",
+    "lote": "A3P",
+    "archivo": "NDVI LOTE A3P.rgb.tif",
+    "teselas": 728,
+    "bytes": 62314761,
+    "bounds": {
+      "west": -63.6227382,
+      "east": -63.6161835,
+      "south": -16.3263201,
+      "north": -16.3222363
+    },
+    "creado_en": "2026-11-05T16:48:32.818669+00:00",
+    "verificado_en": "2026-11-05T16:48:37.904485+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3p-z21/14/5296/8945.png",
+        "sha256": "c73a0beff8d5c536743d7b97ff15fa40b8eef833bc985854437c982e93348ca3"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3p-z21/15/10593/17890.png",
+        "sha256": "2eecdb883c57f4c97d9b3df5a9026d42d0bf45a2d0484191b4723e84b3525338"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3p-z21/16/21186/35780.png",
+        "sha256": "cbe24fc72c1b929fa81d0a152505a8cba5969474a7cf1d72e3d9ff1e051033e6"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3p-z21/17/42373/71561.png",
+        "sha256": "70c22b952a11b77ab7b67476d51fd6c062d94f5a234dd0b81241324cb152827b"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3p-z21/18/84744/143123.png",
+        "sha256": "d2a30a84797b26523c1c797ce63f0d65688a3c496f424210b85c1b4598f16104"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3p-z21/19/169489/286246.png",
+        "sha256": "8a74a15c02a1bcb9ff07e651c07d047f3eb48afe080c1527765e93a60cbba1f6"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3p-z21/20/338978/572492.png",
+        "sha256": "4ce32e48ed9f6c91d1dcff8bbd7877e7c94e0f2dff1c15af6502482ad2009cb9"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a3p-z21/21/677966/1144992.png",
+        "sha256": "b98993f2763dfff29ed07308b837b7c3568eb4ddf9fbce873e5f36c53fbdd16a"
+      }
+    ]
+  },
+  "ndvi-a10p-z21": {
+    "bloque": "A",
+    "lote": "A10P",
+    "archivo": "NDVI LOTE A10P.rgb.tif",
+    "teselas": 592,
+    "bytes": 59384354,
+    "bounds": {
+      "west": -63.6331221,
+      "east": -63.6261074,
+      "south": -16.3129073,
+      "north": -16.3096508
+    },
+    "creado_en": "2026-11-05T16:48:58.280133+00:00",
+    "verificado_en": "2026-11-05T16:48:59.591093+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10p-z21/14/5296/8944.png",
+        "sha256": "c5226e4ebd6cc62f11d6df57dcd99ac223bacd72b901bdb4932a32eb3170e951"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10p-z21/15/10592/17889.png",
+        "sha256": "e641f6da28c4ba052e7cb2e09b674ed4b9835859cffe445554780881ea30dce2"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10p-z21/16/21184/35778.png",
+        "sha256": "8225c3a285815bc825fcc4d5e26a145de0c433c8b06ca17701eeaa026243a684"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10p-z21/17/42369/71556.png",
+        "sha256": "144ca2134674b2fe2eb79bc5f2e2cb02426859e2b0c57f95336fe6a53fef69b9"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10p-z21/18/84737/143113.png",
+        "sha256": "244a7399da201d336780a28d87e5f74973505357f48143b009ebdd4139e07e31"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10p-z21/19/169477/286226.png",
+        "sha256": "cc8c9990659bc053cb4e1a5b7e273f036c2b3b32197f2c8b98c41b8b54bbb882"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10p-z21/20/338957/572452.png",
+        "sha256": "c938a1a8914829dc364a6e30c0c9f2615d23334aa1de82023b96bbeb6f6527e2"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10p-z21/21/677922/1144902.png",
+        "sha256": "dcf27b4e949d7290a2d977c7caa7cc4d630f19e339f2c3084eb9b62bc3f6becd"
+      }
+    ]
+  },
+  "ndvi-b9-z21": {
+    "bloque": "B",
+    "lote": "B9",
+    "archivo": "NDVI LOTE B9.rgb.tif",
+    "teselas": 735,
+    "bytes": 60425961,
+    "bounds": {
+      "west": -63.6377544,
+      "east": -63.6329297,
+      "south": -16.3156754,
+      "north": -16.3097914
+    },
+    "creado_en": "2026-11-05T16:49:21.699968+00:00",
+    "verificado_en": "2026-11-05T16:49:26.794149+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b9-z21/14/5295/8944.png",
+        "sha256": "edb58eb252b163dbf92d8ed2926923c9c4512ded0fae81cd0130ae0e9117a867"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b9-z21/15/10591/17889.png",
+        "sha256": "26ab9a431c6e0b595cba1590cf7c254dae37ad56372bfbdfce019a4b72dec19d"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b9-z21/16/21183/35778.png",
+        "sha256": "2b53948e056101bb531bb81d827aadcd272ec84baafe16d59a275868cc058b3e"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b9-z21/17/42367/71557.png",
+        "sha256": "6c71643f1c7fb63847703907611038dca14e29fcd53e997358983e001aecd58c"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b9-z21/18/84734/143115.png",
+        "sha256": "9919da4847c373aaaf25095ecc916973f32d0e235e2c820fd2310da2b4f5038d"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b9-z21/19/169467/286229.png",
+        "sha256": "fcf28a1f78117d2ecfcbdf194b7ecd2eee7ecff92638ddf8139ffada95ae3574"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b9-z21/20/338938/572451.png",
+        "sha256": "0f2090019f0bd4509ce78528b0cb00cb0112429bbc9e5ed730cd4920e0b01295"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b9-z21/21/677868/1144899.png",
+        "sha256": "3c1f4cdedb2ac5bac7a9c1637f7233a84e222efc7fc558e692e3c159ed1c400b"
+      }
+    ]
+  },
+  "ndvi-a6n-z21": {
+    "bloque": "A",
+    "lote": "A6N",
+    "archivo": "NDVI LOTE A6N.rgb.tif",
+    "teselas": 593,
+    "bytes": 51722606,
+    "bounds": {
+      "west": -63.6138133,
+      "east": -63.6075175,
+      "south": -16.31455,
+      "north": -16.3108759
+    },
+    "creado_en": "2026-11-05T16:49:47.135068+00:00",
+    "verificado_en": "2026-11-05T16:49:48.535583+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6n-z21/14/5297/8944.png",
+        "sha256": "f82762a84f9da8956f1ab65f070a64a97333783f2720fafd958b604bc0889f27"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6n-z21/15/10594/17889.png",
+        "sha256": "74ceb581ff3f281ad89cbb60a20ee3226ef893a40402be93e8ac63e6a30e680c"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6n-z21/16/21188/35778.png",
+        "sha256": "9badfa541db3b5a3be7f0eba216acfcada19d469ffd75f8a0883936c9b5705fd"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6n-z21/17/42375/71557.png",
+        "sha256": "0223758569b9f04cc9c005198ca2313598516fbe652a7661fb8d790fe018e987"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6n-z21/18/84751/143114.png",
+        "sha256": "a97c562f69b172a980b51cb28e556c9e6ef33ee3eea4ca5920326766f657c794"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6n-z21/19/169501/286230.png",
+        "sha256": "b22fff1feece7ab1faa6a8817e23a7cb9c5796bab18eaa1c997d779097fe0fbb"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6n-z21/20/339003/572459.png",
+        "sha256": "8d4d4f6d5632e9343a686bde320883a59320d7487b4595c95c585b4f5a2041a8"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6n-z21/21/678007/1144914.png",
+        "sha256": "2ec9ea9eab11efcfd794d98784c403df79134362cba5203b12dc6a114d973d02"
+      }
+    ]
+  },
+  "ndvi-c16-z21": {
+    "bloque": "C",
+    "lote": "C16",
+    "archivo": "NDVI LOTE C16.rgb.tif",
+    "teselas": 1723,
+    "bytes": 82970936,
+    "bounds": {
+      "west": -63.6553203,
+      "east": -63.6485075,
+      "south": -16.3107658,
+      "north": -16.3016874
+    },
+    "creado_en": "2026-11-05T16:50:16.583810+00:00",
+    "verificado_en": "2026-11-05T16:50:20.422291+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c16-z21/14/5295/8944.png",
+        "sha256": "1645712338a2a37a2d9e6d673589af76013d519e9d3e2157441a3bea1fa9337b"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c16-z21/15/10590/17888.png",
+        "sha256": "381192490e834e7053e353a9cf0c50b5541ad45dd56d45ff5550774a5f2fc518"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c16-z21/16/21180/35777.png",
+        "sha256": "b2b4b639a8f8939fe43e75deb789e9a9ed9f3455c467c748c2bd855d75d36e42"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c16-z21/17/42361/71554.png",
+        "sha256": "3d7160a70529cf57af1ab890e50b4a39ca203a0d6d3fadced7c48fb06104e483"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c16-z21/18/84722/143108.png",
+        "sha256": "c3dbc14c70954f5f2bfc9992697fcc8646552ec1b864376663b7b0914a6a3c56"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c16-z21/19/169447/286215.png",
+        "sha256": "8c4191d0b55017cfbc12bd88c077549bb8a2f25b7e44e13f3b8f3412cf00153e"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c16-z21/20/338890/572432.png",
+        "sha256": "9ec3b0c3d4b24e5bd35b65ba77bfb481720d5dbac9e4f4ac040e231de69791db"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c16-z21/21/677778/1144851.png",
+        "sha256": "e5e3134f249208df8d1abaec2dde5b348621cdf5e2f167d254a8c2c035d49cc7"
+      }
+    ]
+  },
+  "ndvi-b13p-z21": {
+    "bloque": "B",
+    "lote": "B13P",
+    "archivo": "NDVI LOTE B13P.rgb.tif",
+    "teselas": 989,
+    "bytes": 73465906,
+    "bounds": {
+      "west": -63.6403291,
+      "east": -63.6322013,
+      "south": -16.3094677,
+      "north": -16.3052015
+    },
+    "creado_en": "2026-11-05T16:50:46.656512+00:00",
+    "verificado_en": "2026-11-05T16:50:52.357098+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13p-z21/14/5295/8944.png",
+        "sha256": "1f14805b7bdea874d37ffb9e8037942542163c0e0e4f699bb0a3590c30579bf7"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13p-z21/15/10591/17888.png",
+        "sha256": "1c19071986eaf6b6d729de1c6787fdcc99b737b0ab2dc23aab84260ba11a0152"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13p-z21/16/21183/35777.png",
+        "sha256": "c05ad20dcfbc70e0d1966bf3406a648b6f95a3c866ca0a8327ded2e717438abd"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13p-z21/17/42367/71555.png",
+        "sha256": "2511c21550e7bb4b61ebf58a20b800d6fec2c3530ff5a65961a1872efe756939"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13p-z21/18/84735/143110.png",
+        "sha256": "1b17581a1cd1f0757772fac62ef0f4de77ee7247f3c9c91eca8572ca93591720"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13p-z21/19/169471/286221.png",
+        "sha256": "8d232aab70565e1d8d1cdb1a7da0ed0ce8b475cdd3918310b57530191afa3d20"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13p-z21/20/338936/572436.png",
+        "sha256": "515f685b4421e292116102f684296f05a00cee7b76b09a78dab11d27805731ca"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13p-z21/21/677881/1144873.png",
+        "sha256": "de28b2c44e2a4dbb6635a9af87aa427e812a8a20f0c6bc0026c4084e15a3abfe"
+      }
+    ]
+  },
+  "ndvi-a8n-z21": {
+    "bloque": "A",
+    "lote": "A8N",
+    "archivo": "NDVI LOTE A8N.rgb.tif",
+    "teselas": 844,
+    "bytes": 57677613,
+    "bounds": {
+      "west": -63.6213456,
+      "east": -63.6121946,
+      "south": -16.3121123,
+      "north": -16.3080231
+    },
+    "creado_en": "2026-11-05T16:51:13.531351+00:00",
+    "verificado_en": "2026-11-05T16:51:19.597625+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8n-z21/14/5296/8944.png",
+        "sha256": "7a60dda07cefda05459b6611e7a935fdf889c29ea7fc60b54943eee54bfdf660"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8n-z21/15/10593/17889.png",
+        "sha256": "58b8838afa87a9e3b1d99d985f8f0bb17414d07a3e52668c0db0185bde0bf0f4"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8n-z21/16/21186/35778.png",
+        "sha256": "90660287a78d451296335e44d14e6507b026ee6cf9ee88a0ec18c9d7fd32d92f"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8n-z21/17/42373/71556.png",
+        "sha256": "3e83db4c7bb34c0cb77a3602b9064af47e6672bcbfd62b178d8383bcfbb98101"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8n-z21/18/84749/143111.png",
+        "sha256": "3fb3614cdf8ea22799b29fb896b61c6a48e68dbd776340ae26f280872eb60edb"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8n-z21/19/169490/286226.png",
+        "sha256": "782cd288dbce9f8e7ebf629049594c2eca1d31b2bde35dab67b951a6cc732d3a"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8n-z21/20/338987/572454.png",
+        "sha256": "7a4308c255830d8a935fe443775aab99daf2fb60d6ee1460bf4d48c626f5098b"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8n-z21/21/677963/1144903.png",
+        "sha256": "3b8f8e8df55ff6d9198b28836a7a611c5a25e318fae5e99e5b4f9503fc72a40f"
+      }
+    ]
+  },
+  "ndvi-b15-z21": {
+    "bloque": "B",
+    "lote": "B15",
+    "archivo": "NDVI LOTE B15.rgb.tif",
+    "teselas": 1081,
+    "bytes": 75095666,
+    "bounds": {
+      "west": -63.6410927,
+      "east": -63.6329918,
+      "south": -16.3000612,
+      "north": -16.2951678
+    },
+    "creado_en": "2026-11-05T16:51:45.191795+00:00",
+    "verificado_en": "2026-11-05T16:51:46.385944+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b15-z21/14/5295/8943.png",
+        "sha256": "66cee870b896636ddd6ac300355044d225e8436dee859043b7d5e007186eda30"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b15-z21/15/10591/17887.png",
+        "sha256": "48c078a321b09854f2b2ef1dc3f77b3a18d8e31aa94352abf6e81a12ffd19cf2"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b15-z21/16/21183/35775.png",
+        "sha256": "76cb91614c571ab25df6b2592c219257ace60cac62eef582e9fa6ca757d7e4fe"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b15-z21/17/42366/71551.png",
+        "sha256": "b1c4dfeeacd31605e7e6d56ea060caba361401aea5f7f9af052a1be6a97b0352"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b15-z21/18/84732/143102.png",
+        "sha256": "643832276de49d70731e2eb7841f045514a7831652afe7575d45fbfb42133a24"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b15-z21/19/169470/286205.png",
+        "sha256": "64b3d4eedb3161dfefd3be3ab7487b1a9699afa2c82dffb2b6e24c8dff1c16b4"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b15-z21/20/338928/572409.png",
+        "sha256": "771f0fa9b854b060a012e2d4c05014d1b5228d1b61c0520b120f3042e14907ce"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b15-z21/21/677885/1144821.png",
+        "sha256": "21d1dd2cb664cd61a07d6900b9d99979b51b22c91d2624e4ac584242c5081edb"
+      }
+    ]
+  },
+  "ndvi-a7n-z21": {
+    "bloque": "A",
+    "lote": "A7N",
+    "archivo": "NDVI LOTE A7N.rgb.tif",
+    "teselas": 703,
+    "bytes": 59701576,
+    "bounds": {
+      "west": -63.6173958,
+      "east": -63.6096469,
+      "south": -16.3130084,
+      "north": -16.3093819
+    },
+    "creado_en": "2026-11-05T16:52:12.597095+00:00",
+    "verificado_en": "2026-11-05T16:52:18.342945+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7n-z21/14/5296/8944.png",
+        "sha256": "93a965fb3c7e54f243e3794f70ff37f6d3395624aecf9f20ebb2c48451178fc8"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7n-z21/15/10593/17889.png",
+        "sha256": "c8deab8d64bbbcaece3c771b6b9d88ad1fc481e5f41035b70bf08f000dde3349"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7n-z21/16/21187/35778.png",
+        "sha256": "046ca5ce7b733d69d1714bfd72000573fb6d23010eed097263bcb19e1db7f6d0"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7n-z21/17/42375/71556.png",
+        "sha256": "6bbf0d94db56ad2777ebab4331db683406bb5559042ce74f8a19e13cd026294e"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7n-z21/18/84750/143113.png",
+        "sha256": "7bdc2dcbb50b56fee63c7a5d30210f04ff51ae8feca35353b9a67b0c0d6f1358"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7n-z21/19/169504/286225.png",
+        "sha256": "6bf674b1bf6ddec08138d78f78ce8821ec319c906f03d3d13abb7b459188d620"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7n-z21/20/339010/572451.png",
+        "sha256": "2e62c9ac3edf30db7e83e79714c1a17d0ad5b909c55812d85c46d4b22629fff5"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7n-z21/21/678002/1144912.png",
+        "sha256": "5b6279950419090a773d69ce769acc373b204a99834d81beb93f1b804b70afa3"
+      }
+    ]
+  },
+  "ndvi-b16-z21": {
+    "bloque": "B",
+    "lote": "B16",
+    "archivo": "NDVI LOTE B16.rgb.tif",
+    "teselas": 911,
+    "bytes": 80574945,
+    "bounds": {
+      "west": -63.6412415,
+      "east": -63.6346097,
+      "south": -16.2971434,
+      "north": -16.2925216
+    },
+    "creado_en": "2026-11-05T16:52:46.384494+00:00",
+    "verificado_en": "2026-11-05T16:52:50.096888+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b16-z21/14/5295/8943.png",
+        "sha256": "cfc7be0a79988bec2a1a87b1f957db57721c2679bc2406402371be100ddea31f"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b16-z21/15/10591/17887.png",
+        "sha256": "fbba268b99ec931aeabb8ae32a28f9dce2fee11619e5fd9558a862a39fd36db4"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b16-z21/16/21183/35775.png",
+        "sha256": "a69ff75956c0b4cafadf4d197a7fc0265b074f876a3418e2d26aff1717305e04"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b16-z21/17/42366/71550.png",
+        "sha256": "5adc0ff4db2ae558f36c23569db7a8946217255b3ff81db5e9718abd4769d7c9"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b16-z21/18/84731/143101.png",
+        "sha256": "659884362ceda4ede655dc54bc3d9da23fc4486b6e522cb083e94e094227e63f"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b16-z21/19/169467/286199.png",
+        "sha256": "7cd0ae0e99f9b747e798fb2e53f53e52c70f4e2ac07b8aea879dca9f5382c987"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b16-z21/20/338931/572398.png",
+        "sha256": "80de95a4e301efc1123e18030ef6387b21bd221d0cbb8a4cff9f6961ae00b088"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b16-z21/21/677863/1144795.png",
+        "sha256": "92a2b8c6bd9d5802ba3a5867b80c438c16eb0139749179b1addef8d2f8b8f926"
+      }
+    ]
+  },
+  "ndvi-a2p-z21": {
+    "bloque": "A",
+    "lote": "A2P",
+    "archivo": "NDVI LOTE A2P.rgb.tif",
+    "teselas": 1884,
+    "bytes": 86478837,
+    "bounds": {
+      "west": -63.6209299,
+      "east": -63.604081,
+      "south": -16.3281021,
+      "north": -16.3197769
+    },
+    "creado_en": "2026-11-05T16:53:21.527289+00:00",
+    "verificado_en": "2026-11-05T16:53:26.913094+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2p-z21/14/5296/8945.png",
+        "sha256": "610a5932376e2428e00e8f5faad3a22db86eca01371e0616938f9bba7a0be70c"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2p-z21/15/10593/17890.png",
+        "sha256": "0c049aa70a09c6e92c4d8adeae96a775408c1f73e66d542b77de6775530ede98"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2p-z21/16/21188/35780.png",
+        "sha256": "9c32b8239ec4fbc3994ce8b3d5256195782bbcf190a58f13066859a66f405420"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2p-z21/17/42377/71560.png",
+        "sha256": "c0a4c01d6c567585f9e43392fbc89bfb200ae8508e70e1924d7f9767bc641352"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2p-z21/18/84750/143122.png",
+        "sha256": "c30a62e3273e31f47c23fa125d5d6be8ec76506c549703d6d2c250573f2123d3"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2p-z21/19/169501/286244.png",
+        "sha256": "28cc51a7538a085adc9d9ec6b4550687c8738c94be86c6e991eefd929c17806d"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2p-z21/20/338981/572501.png",
+        "sha256": "6d5817a66332ddccf9a077ca16c5ed641d049adc80491ef11901a0f5c73bea38"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2p-z21/21/677973/1144991.png",
+        "sha256": "c92d1bf96dc9baa3251bbac27b48402ceffc44f9a4b32d5a86b1f1bbe8c92f5a"
+      }
+    ]
+  },
+  "ndvi-a16p-z21": {
+    "bloque": "A",
+    "lote": "A16P",
+    "archivo": "NDVI LOTE A16P.rgb.tif",
+    "teselas": 1141,
+    "bytes": 86305313,
+    "bounds": {
+      "west": -63.6429596,
+      "east": -63.6355661,
+      "south": -16.2860191,
+      "north": -16.2801991
+    },
+    "creado_en": "2026-11-05T16:53:57.794791+00:00",
+    "verificado_en": "2026-11-05T16:54:04.082582+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16p-z21/14/5295/8943.png",
+        "sha256": "63040e7e6941f94b6e543d0a80f91ff818d69beb441a6238a06def8609fa6970"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16p-z21/15/10591/17886.png",
+        "sha256": "95196b3185884f834d5531a147bd0aea787c4d555332417b24cbb7ed90632549"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16p-z21/16/21182/35772.png",
+        "sha256": "207edcfbe0440ff0eb21962d29d4bed5f97ab1a1d84caf28c228ccbe31077f9e"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16p-z21/17/42365/71545.png",
+        "sha256": "ac2a2e9b7d45b4101a18db76113de958891f36d5a90aae5281943bcc32708857"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16p-z21/18/84730/143091.png",
+        "sha256": "934202fe2ac10cf03c566dd9fc63c2d1b76d9332397b508dd3666e433356f98d"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16p-z21/19/169462/286181.png",
+        "sha256": "fe85512f521baa04de48ede89e168f33f0bd69f3620fd1ac7195b4a0e976e867"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16p-z21/20/338924/572363.png",
+        "sha256": "8df06f0daafa26ff4700aa92f0d47fe235c11fe5a79b537e3ca1662a409a676b"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16p-z21/21/677830/1144724.png",
+        "sha256": "2b90d2410c79a12f1dd6cd75de7afc620d31134c3f0d0d628666b777f182832c"
+      }
+    ]
+  },
+  "ndvi-b13n-z21": {
+    "bloque": "B",
+    "lote": "B13N",
+    "archivo": "NDVI LOTE B13N.rgb.tif",
+    "teselas": 935,
+    "bytes": 87367464,
+    "bounds": {
+      "west": -63.6342361,
+      "east": -63.627725,
+      "south": -16.3079027,
+      "north": -16.3031724
+    },
+    "creado_en": "2026-11-05T16:54:40.511844+00:00",
+    "verificado_en": "2026-11-05T16:54:45.669996+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13n-z21/14/5296/8944.png",
+        "sha256": "65b0eb5cd64292ac6fae608f9d7da7518f4745ade73f81b9765636beca00565b"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13n-z21/15/10592/17888.png",
+        "sha256": "b6168fcee98166305c9e97da01d9954d51fbf4524a7073e37e53559bec636dff"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13n-z21/16/21184/35777.png",
+        "sha256": "ca5b99ef8adcbf664a0974727a25fb31c277d0d0d60d7a565d5b8a5a67ee4f5e"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13n-z21/17/42368/71554.png",
+        "sha256": "c61911558d3d769de7447fe104dd0bb42ae4be2b336333b9177c7e91ddb5cf55"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13n-z21/18/84736/143108.png",
+        "sha256": "f3cecc1dd40e91295d72663c12d777eea758a10b929b5325bd2323f3c4adf5d4"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13n-z21/19/169476/286219.png",
+        "sha256": "4f530463fecddb6e008b110207cb1b298d5a75254f21fcff21170e48220dddb7"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13n-z21/20/338943/572434.png",
+        "sha256": "6d464c21f479b2dd2ac41ae592a2c15679100741556da5fe5dd9d154aa803137"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b13n-z21/21/677916/1144873.png",
+        "sha256": "39c8772feeaf312ceba1722efeb3e24815db423454c7efb1d4abd9c3d9b1aaac"
+      }
+    ]
+  },
+  "ndvi-a5p-z21": {
+    "bloque": "A",
+    "lote": "A5P",
+    "archivo": "NDVI LOTE A5P.rgb.tif",
+    "teselas": 1678,
+    "bytes": 96839930,
+    "bounds": {
+      "west": -63.6256629,
+      "east": -63.6099988,
+      "south": -16.3226706,
+      "north": -16.3146798
+    },
+    "creado_en": "2026-11-05T16:55:17.740176+00:00",
+    "verificado_en": "2026-11-05T16:55:22.482479+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5p-z21/14/5296/8944.png",
+        "sha256": "115b63ba198d2c570d8aaffa6a490a3c38c6898d04d4fbe00c051458684caa36"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5p-z21/15/10593/17889.png",
+        "sha256": "d0cd456e16738566f148d0771bcd42378bf0c9f410807c4df5bfe6d83d9e30cd"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5p-z21/16/21187/35779.png",
+        "sha256": "60df078ffe4bc6d8fae00da84274e992036ae7e24c4790cbfc8bba3a665d4abd"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5p-z21/17/42375/71558.png",
+        "sha256": "3187b26841384e079e1f9ebbde12b9a5a3ea5e655339e1653dcfd82d142d099b"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5p-z21/18/84742/143120.png",
+        "sha256": "fb6325830e554f030b9921d7b73363ea3fdbd359f061d19f814e8c27a9315c6d"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5p-z21/19/169485/286240.png",
+        "sha256": "02f86dbe4eb9b2ae95ff975484259da8b15266ae782b135516d04c987114eca3"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5p-z21/20/338967/572484.png",
+        "sha256": "a14ae7c2a31595cf3e5b92ac300f3e55abde0207bf51343af57d7e9915d3d5a6"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a5p-z21/21/677945/1144957.png",
+        "sha256": "0fc6e3cdd99db67169965878bc7d1256143d681bc2d16356b7894ab432b293eb"
+      }
+    ]
+  },
+  "ndvi-a10n-z21": {
+    "bloque": "A",
+    "lote": "A10N",
+    "archivo": "NDVI LOTE A10N.rgb.tif",
+    "teselas": 1266,
+    "bytes": 84497133,
+    "bounds": {
+      "west": -63.6288746,
+      "east": -63.6163721,
+      "south": -16.3103419,
+      "north": -16.304356
+    },
+    "creado_en": "2026-11-05T16:55:58.140519+00:00",
+    "verificado_en": "2026-11-05T16:55:59.129368+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10n-z21/14/5296/8944.png",
+        "sha256": "091859ab0c9b17dac797db6b4600dd833481e28e290db224a3bad2314a6a3f66"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10n-z21/15/10593/17888.png",
+        "sha256": "82a1d2e4ec3fa2f0523226a663700a9b5450c6d97e5c26630133c5507bc7f3e9"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10n-z21/16/21186/35777.png",
+        "sha256": "0d31533444bc0ae99a31c8e6f632838f8eebc506bc25707fa9372b8fa27714c6"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10n-z21/17/42373/71554.png",
+        "sha256": "ef98eee2f293dd6896c65bfe4d6ac59de4553b3e3139fbd65a5fea7f3ad0e40c"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10n-z21/18/84746/143109.png",
+        "sha256": "d6ec3c5c609f13afffaa04f44dd0c78e509bbb09cf4c4a74f465b09f1ad29cba"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10n-z21/19/169494/286218.png",
+        "sha256": "cb436a2136cd94f4a2b9f6d5e3b4c04cc2c1f40d8bebe7e9ec8c25a8a9aa56e8"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10n-z21/20/338988/572436.png",
+        "sha256": "61ef9822b65bf64d23ed3de073a9fa673990a22b14047c83aa9c443c5dec33d1"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a10n-z21/21/677919/1144892.png",
+        "sha256": "3dd379e0ac0f87179be6f19ede612364c376c25c1eea4872f2208b8f541d59a2"
+      }
+    ]
+  },
+  "ndvi-c20-z21": {
+    "bloque": "C",
+    "lote": "C20",
+    "archivo": "NDVI LOTE C20.rgb.tif",
+    "teselas": 1587,
+    "bytes": 104260533,
+    "bounds": {
+      "west": -63.6812458,
+      "east": -63.672888,
+      "south": -16.3046868,
+      "north": -16.2928825
+    },
+    "creado_en": "2026-11-05T16:56:30.436008+00:00",
+    "verificado_en": "2026-11-05T16:56:36.171303+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c20-z21/14/5294/8943.png",
+        "sha256": "af9a3cb3f084939791da9d899eadb661ad786fa802acece54259d0b3d9e67acb"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c20-z21/15/10588/17887.png",
+        "sha256": "4430a75fe06459626009e77b9a68eaa6564b4b746e19bc141962f2024810bbbf"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c20-z21/16/21176/35775.png",
+        "sha256": "6744bbfda6a56b47ba0b188f7475864bdf6ca41535009693548b9ce126d3891a"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c20-z21/17/42352/71550.png",
+        "sha256": "68c0a4d877592a5be725f596a769dd3f3b12274d9591e967cf4b29209590b927"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c20-z21/18/84705/143101.png",
+        "sha256": "dc88b7c136f3dd3c1d54dd18acb6680411885ae303273625543d43c01debab80"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c20-z21/19/169410/286204.png",
+        "sha256": "34c5fdb65dcb858791a63d0a28e832c05e90b9b507d6bc2c524e8383208579d9"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c20-z21/20/338821/572398.png",
+        "sha256": "643414a4467cfe79ba7944b562cac7627e7a8de2ea201609994241ef8bd3fe91"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c20-z21/21/677653/1144802.png",
+        "sha256": "a204c8f04ef96d1f7013d4c3fc4717a6b2f8b8c2877f53b53077ed1abf37cfd6"
+      }
+    ]
+  },
+  "ndvi-a9p-z21": {
+    "bloque": "A",
+    "lote": "A9P",
+    "archivo": "NDVI LOTE A9P.rgb.tif",
+    "teselas": 888,
+    "bytes": 86603742,
+    "bounds": {
+      "west": -63.631628,
+      "east": -63.6224253,
+      "south": -16.3149585,
+      "north": -16.3105321
+    },
+    "creado_en": "2026-11-05T16:57:06.689512+00:00",
+    "verificado_en": "2026-11-05T16:57:07.851226+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9p-z21/14/5296/8944.png",
+        "sha256": "4b4e30d1dc6e76118bc4526c8aae33de80623ac4a569bf05973f133f2ba691e4"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9p-z21/15/10592/17889.png",
+        "sha256": "dac55b8e5f10ef16b1079131d2b1391de1bc8f2846570036d6aecfbbabd5e7a7"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9p-z21/16/21184/35778.png",
+        "sha256": "803b3c26830817f12a9cb4cdff885e1a034c44086e55a6fd8a66b75a063e42aa"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9p-z21/17/42369/71557.png",
+        "sha256": "c7145deaf605d11854a1695cfd793871bfe3a35c1e5be71667ea0b04a7c4a1c0"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9p-z21/18/84739/143114.png",
+        "sha256": "0fe39842d137c662c6233b093370ed8d9535e28a3ab4922a35810c6cd4960f4e"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9p-z21/19/169481/286228.png",
+        "sha256": "6215a6972a15b43c96f9f32e399991dd512f0dedfac79ddc8e2bd98b85d2c591"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9p-z21/20/338965/572456.png",
+        "sha256": "0e83b31b0f2142db7589360a9ad17754dac7a12944048ab8faf00ce2b04e3349"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9p-z21/21/677922/1144917.png",
+        "sha256": "1a9258061f0ef0f9c7f91c28c05c185a5399989ddfd34c88d467fe64257de45a"
+      }
+    ]
+  },
+  "ndvi-a2n-z21": {
+    "bloque": "A",
+    "lote": "A2N",
+    "archivo": "NDVI LOTE A2N.rgb.tif",
+    "teselas": 1596,
+    "bytes": 80172139,
+    "bounds": {
+      "west": -63.6044223,
+      "east": -63.5883539,
+      "south": -16.3207975,
+      "north": -16.3139084
+    },
+    "creado_en": "2026-11-05T16:57:38.711676+00:00",
+    "verificado_en": "2026-11-05T16:57:44.691805+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2n-z21/14/5297/8944.png",
+        "sha256": "21b765aebe4b80925b35ad9ce01330cb1ba0711310668631053388351e541d39"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2n-z21/15/10595/17889.png",
+        "sha256": "9232c7bff09f854eb0b95e8bdbc0cf641b1c1d6c7bd76aee05add1ed6e7faf7d"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2n-z21/16/21189/35779.png",
+        "sha256": "5f4aa8ae9694e612de0f824817e8e0db323583350e97102c56c2f70c1cf5d889"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2n-z21/17/42379/71559.png",
+        "sha256": "fec3bf04e106984a83f82bb3b6a02adbcf180c90bdaf904ffc74e690f5518344"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2n-z21/18/84758/143119.png",
+        "sha256": "8c73b5a330b272c8818d05a4eecf81d9b9a2aa08ac3bde4900d84f51021c0b97"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2n-z21/19/169517/286239.png",
+        "sha256": "5a8596dc4b82d9f3d9f03587a4768c4323b2446eddf35fcdcabaa6a3bc9df2d3"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2n-z21/20/339033/572474.png",
+        "sha256": "c6df0d72b837f92a46ca3970d64f9a83982af3023e9dcda70501f9f77882747e"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a2n-z21/21/678068/1144947.png",
+        "sha256": "a3444bc96e3bdb1a90fb670e5bc0dfddbea695b18d4233ae34d2a1946dd19fe7"
+      }
+    ]
+  },
+  "ndvi-a9n-z21": {
+    "bloque": "A",
+    "lote": "A9N",
+    "archivo": "NDVI LOTE A9N.rgb.tif",
+    "teselas": 1000,
+    "bytes": 94874073,
+    "bounds": {
+      "west": -63.6249258,
+      "east": -63.6146522,
+      "south": -16.3111886,
+      "north": -16.3064068
+    },
+    "creado_en": "2026-11-05T16:58:15.204553+00:00",
+    "verificado_en": "2026-11-05T16:58:16.486147+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9n-z21/14/5296/8944.png",
+        "sha256": "e6921aac12c5019c81869b86025054696b1615b3a46b9b01f842c4774fd5284a"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9n-z21/15/10593/17888.png",
+        "sha256": "ea2eb2effaa58ee825a4119d00dfc14d5e99ce36e6aa571ca9aee760060b6a8c"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9n-z21/16/21186/35777.png",
+        "sha256": "27146c88a4d409e639009cb3e7c8fc7bfa9c3c937b26c30264eb0adbcfaa5541"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9n-z21/17/42373/71555.png",
+        "sha256": "e70f7a569b26db7a24ed9dbaf31609f9f7c0c59fa8995140d93f15e3cfe20c53"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9n-z21/18/84743/143112.png",
+        "sha256": "a87558b2e33b2a77265036ae4f11a0e24979a786b84eee6162806ff78eae013c"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9n-z21/19/169486/286224.png",
+        "sha256": "dc6278f65491e424ccab2d854b5fc1207218d4541e9d5c55d916a61b36b5c5b7"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9n-z21/20/338988/572441.png",
+        "sha256": "a52e23c63b986318c47a4ab508db55552f5b5ffb1425aa9cec58a8a3e6e5b003"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a9n-z21/21/677986/1144880.png",
+        "sha256": "6d52e351b0f64ec28ba2499cd9d2f5b05e8a884d6ccef3d53a6e7d469a27a498"
+      }
+    ]
+  },
+  "ndvi-c21-z21": {
+    "bloque": "C",
+    "lote": "C21",
+    "archivo": "NDVI LOTE C21.rgb.tif",
+    "teselas": 1709,
+    "bytes": 123570924,
+    "bounds": {
+      "west": -63.684123,
+      "east": -63.6749324,
+      "south": -16.3042475,
+      "north": -16.2916714
+    },
+    "creado_en": "2026-11-05T16:58:57.388569+00:00",
+    "verificado_en": "2026-11-05T16:59:03.835349+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c21-z21/14/5293/8943.png",
+        "sha256": "2407097275e94220dddecabbf0440778ca8a28e42b26b198fb6f8b6af5fee4cf"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c21-z21/15/10587/17887.png",
+        "sha256": "6f0521ebd9b65f482c89b010e399e9b4cf7e3a0b97516ed2d2bfb150affc721b"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c21-z21/16/21175/35775.png",
+        "sha256": "8014c5c375048982881bc83e52bdae82c595f742b8053d14c505824af68911e4"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c21-z21/17/42351/71550.png",
+        "sha256": "a4d97857c07123414b864801637763cf3244c4bb94d0cb2162e8791bfdf1b446"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c21-z21/18/84704/143099.png",
+        "sha256": "22ef38ee707d08498f96f1e250bbfd78b90d9a528b2a031e52a6effae8c62d37"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c21-z21/19/169409/286199.png",
+        "sha256": "716a4ff37eade747c1c96804107ecd114bea1cdb09943c48de264bdcf70b279a"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c21-z21/20/338819/572399.png",
+        "sha256": "fa3e1cf3a8eb53798e2cca5601b730a683c89469261aeeb83985a0b48f97990a"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c21-z21/21/677637/1144802.png",
+        "sha256": "bed5df2d97734f7d09edec3aa0f76e985883a5da2d68359aec4c85bfe2b70801"
+      }
+    ]
+  },
+  "ndvi-a8p-z21": {
+    "bloque": "A",
+    "lote": "A8P",
+    "archivo": "NDVI LOTE A8P.rgb.tif",
+    "teselas": 1168,
+    "bytes": 105974787,
+    "bounds": {
+      "west": -63.6299788,
+      "east": -63.6184842,
+      "south": -16.3166202,
+      "north": -16.3114351
+    },
+    "creado_en": "2026-11-05T16:59:39.088535+00:00",
+    "verificado_en": "2026-11-05T16:59:40.060763+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8p-z21/14/5296/8944.png",
+        "sha256": "32923ed02770fd18736f81f324a28b436b2e2b717634f82588f58911705930ec"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8p-z21/15/10592/17889.png",
+        "sha256": "53c48b4b295c14b82d63f5a05ac0028e36b121b95fc7a2714832d9e197e0cdae"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8p-z21/16/21185/35778.png",
+        "sha256": "9837ed91d2d4482f745d0c7d1b26b81fb69c99a389181526a69c33fc012ad43e"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8p-z21/17/42371/71557.png",
+        "sha256": "9518627c136b8c9723ac49620259e0c4ee3ee543c911b889ffba25f3fa704c06"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8p-z21/18/84739/143116.png",
+        "sha256": "5eb358e150ffb378126504273da048cdae37031d32fb9a80a01c913df8c27b32"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8p-z21/19/169488/286229.png",
+        "sha256": "052ab222a149b872a916c2afe5cd9a6020a5fadad91d7cea9925ccaccc0414ed"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8p-z21/20/338976/572459.png",
+        "sha256": "69e776b34a237b493b1a1537e7be46043ad6f0fb038d3b059d29c4400acf059d"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a8p-z21/21/677908/1144933.png",
+        "sha256": "e82edadcd49b768f869930101ee6cb90343694060640e87a0c1e9c0fe5537273"
+      }
+    ]
+  },
+  "ndvi-b14n-z21": {
+    "bloque": "B",
+    "lote": "B14N",
+    "archivo": "NDVI LOTE B14N.rgb.tif",
+    "teselas": 1970,
+    "bytes": 130792977,
+    "bounds": {
+      "west": -63.6387962,
+      "east": -63.6294547,
+      "south": -16.305111,
+      "north": -16.297534
+    },
+    "creado_en": "2026-11-05T17:00:21.773976+00:00",
+    "verificado_en": "2026-11-05T17:00:27.554073+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14n-z21/14/5295/8944.png",
+        "sha256": "b0c6462dd467717526f030e056c1e5d435e06620864dd01fbaf89afe972c216c"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14n-z21/15/10591/17888.png",
+        "sha256": "539afbe05ffc083a057607ba01ad76131e4edbb49e3d023b59e61c200c9df2b1"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14n-z21/16/21183/35776.png",
+        "sha256": "5dbf482eb5e168e3e5d6a87e642602e2bcdb3c9291467cf1151c64fca6966867"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14n-z21/17/42367/71553.png",
+        "sha256": "716b29cc19c8f7e9a3b5d9d5d067969faaff7fb6dbd59c6b6497a5a074d42142"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14n-z21/18/84736/143107.png",
+        "sha256": "ca4698c1921aede0e8fb5999e7db2962c3f37642097308d7a252fa654f811e6a"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14n-z21/19/169472/286215.png",
+        "sha256": "7d7391424c8e612858dc1e2f231343960105b3d0a5d53c6538529b78685b12d4"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14n-z21/20/338939/572433.png",
+        "sha256": "616eacdc8ac8ca97250c594531ab978720827c4583a731cd6ec3e4c0ac6f1f20"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14n-z21/21/677890/1144863.png",
+        "sha256": "3055d0a9b73dad46bca56a6d3f9f8e52c2bb9c16559fee6ef904164e13d3e882"
+      }
+    ]
+  },
+  "ndvi-a15-z21": {
+    "bloque": "A",
+    "lote": "A15",
+    "archivo": "NDVI LOTE A15.rgb.tif",
+    "teselas": 2119,
+    "bytes": 163436823,
+    "bounds": {
+      "west": -63.6396943,
+      "east": -63.6306875,
+      "south": -16.290014,
+      "north": -16.2807957
+    },
+    "creado_en": "2026-11-05T17:01:23.288831+00:00",
+    "verificado_en": "2026-11-05T17:01:29.242843+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a15-z21/14/5295/8943.png",
+        "sha256": "f51f7fec6ae65ef806768364959820724c14a73c047eadf05afd8d3845cf9f15"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a15-z21/15/10591/17886.png",
+        "sha256": "48bc6ed268e5d7775128f31dedad2ab27341bc113e01d1e6195c0676750fdbbe"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a15-z21/16/21183/35773.png",
+        "sha256": "bfccdd95c0d6ae030e5a41cb0ad1a2afd034a78dcefe1e8d8e72c982aa0c8a47"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a15-z21/17/42367/71546.png",
+        "sha256": "36add7fb976c41eb4836172386031126e2a9f8bc40b8e3c6c1f1128bf065ef96"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a15-z21/18/84735/143092.png",
+        "sha256": "d6522b8ee4591cf0ea2f96a4cf7a525e09ddb174611cf0f76f35e7da4d845638"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a15-z21/19/169471/286186.png",
+        "sha256": "6a8a7edabf2ee30e875c62048a2f34a0fbf8d5e317780b4bf2d1f7e91ea49106"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a15-z21/20/338942/572372.png",
+        "sha256": "aa22697f18a3257edf60ded435ec3081993926bdd48f529ec7363fd101ee0e6e"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a15-z21/21/677875/1144736.png",
+        "sha256": "8592278263ad1ee76d9bbcb6a3e3c6a2d282a5b26a99127f1822b74799e24910"
+      }
+    ]
+  },
+  "ndvi-c23-z21": {
+    "bloque": "C",
+    "lote": "C23",
+    "archivo": "NDVI LOTE C23.rgb.tif",
+    "teselas": 2003,
+    "bytes": 166271341,
+    "bounds": {
+      "west": -63.6894802,
+      "east": -63.6792395,
+      "south": -16.3042825,
+      "north": -16.2888854
+    },
+    "creado_en": "2026-11-05T17:02:20.336949+00:00",
+    "verificado_en": "2026-11-05T17:02:25.961310+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c23-z21/14/5293/8943.png",
+        "sha256": "350663f26d5a9c25a04d912e93ce4532e8683bb3aa39a6790329bda0766d30fd"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c23-z21/15/10587/17887.png",
+        "sha256": "01e92c559838c94903c21c9cd8e6c45c29b35bc1bce02e554dcd345574d24648"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c23-z21/16/21174/35775.png",
+        "sha256": "7aa6629f4f6a5d5bd02b37ccacf8a28111e310ecc4114b0a2add9584ad37e7b0"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c23-z21/17/42349/71550.png",
+        "sha256": "d514956e9d0ea57d24ae2ec0c8e269aec2770b9a8d7e19eb25f5b0d2b64e3284"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c23-z21/18/84699/143100.png",
+        "sha256": "a5ff3f713690a9600bb31ce5a82b4b3cefbda1ed7d7d3588fb758df7a7600993"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c23-z21/19/169401/286194.png",
+        "sha256": "92e30bfd83e33ff977c00507269664cb9b401b1e9f8b37623e16a756a2437232"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c23-z21/20/338802/572388.png",
+        "sha256": "1c2ab5e3c76dcfc422416609e34d2b46c2e53cd19c22465b9d09f4ec0e51ea85"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c23-z21/21/677616/1144780.png",
+        "sha256": "cce062b3a68c4e27628d93a5960ee7358d107f2d81ef0d77fac72d957a5dfa88"
+      }
+    ]
+  },
+  "ndvi-c22-z21": {
+    "bloque": "C",
+    "lote": "C22",
+    "archivo": "NDVI LOTE C22.rgb.tif",
+    "teselas": 1844,
+    "bytes": 158461568,
+    "bounds": {
+      "west": -63.6866692,
+      "east": -63.6770689,
+      "south": -16.304242,
+      "north": -16.2905473
+    },
+    "creado_en": "2026-11-05T17:03:21.904964+00:00",
+    "verificado_en": "2026-11-05T17:03:27.843845+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c22-z21/14/5293/8943.png",
+        "sha256": "e033fb55f708089de4055dfcb34f42ed66e7cea3f1bbaf24e4566062b2e2f70c"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c22-z21/15/10587/17887.png",
+        "sha256": "af86820f9900e6d26daf7aabb299095f6e3b1ae66472c89983b8b6d14f61f499"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c22-z21/16/21175/35775.png",
+        "sha256": "eba1b5e313d2a61c74add5e5b086c1c71321884c0e76966d7f99c4cd6645c35a"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c22-z21/17/42351/71549.png",
+        "sha256": "d194e53873806241781ee6715e94eb13b3c4362d815106b0e375fb28be5db681"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c22-z21/18/84702/143098.png",
+        "sha256": "0a16b6613b4021666fa8dd4fcc155ebded189d282123d3b63886f564bb3c5bfb"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c22-z21/19/169404/286196.png",
+        "sha256": "fc20529879f0e93a10e64f018730ec159ee4541d4c714fdad3075f0ce5fcf8fa"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c22-z21/20/338802/572404.png",
+        "sha256": "399f2cf06b921d20c420f184348aa49250856f0b1c947d95c21dd3deba30d00d"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c22-z21/21/677627/1144786.png",
+        "sha256": "d69592e0768b7f2be5bc29fac6fb3b1cd9c963c801b0bf0e528e0044f54c9757"
+      }
+    ]
+  },
+  "ndvi-b14p-z21": {
+    "bloque": "B",
+    "lote": "B14P",
+    "archivo": "NDVI LOTE B14P.rgb.tif",
+    "teselas": 2660,
+    "bytes": 172525835,
+    "bounds": {
+      "west": -63.6481502,
+      "east": -63.6344703,
+      "south": -16.3076032,
+      "north": -16.3002586
+    },
+    "creado_en": "2026-11-05T17:04:28.932306+00:00",
+    "verificado_en": "2026-11-05T17:04:34.682950+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14p-z21/14/5295/8944.png",
+        "sha256": "79671a76cfb0a74e9f8eb17307b5dd5af8d3da11ac15a976e4f4889e136b303e"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14p-z21/15/10591/17888.png",
+        "sha256": "cbeec2216bc650702c0355951ff09d2f28dffd47f5c68428cfb2d0356e15bc23"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14p-z21/16/21182/35777.png",
+        "sha256": "1af79f85d658b7e177a5d3639af7f01b31fd8beba4577423bda8095f27696368"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14p-z21/17/42365/71554.png",
+        "sha256": "61f64db606edcd234bfa207018d3fee95a88bc91701cd030af8e9dc165296006"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14p-z21/18/84733/143108.png",
+        "sha256": "1022e718d1a5dd78771638a47644e9a002851bcc5acaa282c0aedaaf98b3e4e4"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14p-z21/19/169467/286217.png",
+        "sha256": "36b8d88d9f934cbf5b2f9d4b2ba393c071c4b3c7955b2480b6a10595bfab7f74"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14p-z21/20/338910/572436.png",
+        "sha256": "d61dd7064aea68e60e5be456bfa5da76a244a142f4fd6c7babfb9da3074904d3"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b14p-z21/21/677821/1144873.png",
+        "sha256": "18e008392f7fdfe630dcfbe44af46a746d04a4a5ee6e62587015313e2196ec53"
+      }
+    ]
+  },
+  "ndvi-a11n-z21": {
+    "bloque": "A",
+    "lote": "A11N",
+    "archivo": "NDVI LOTE A11N.rgb.tif",
+    "teselas": 1666,
+    "bytes": 154933623,
+    "bounds": {
+      "west": -63.631911,
+      "east": -63.6172782,
+      "south": -16.3094591,
+      "north": -16.3024583
+    },
+    "creado_en": "2026-11-05T17:05:25.514732+00:00",
+    "verificado_en": "2026-11-05T17:05:31.473337+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11n-z21/14/5296/8944.png",
+        "sha256": "ffaf6ea93a8a5fac9cf7a865b948aaf1c919972420b5cac1d5700826ce26e7fc"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11n-z21/15/10592/17888.png",
+        "sha256": "eadb993344dd4ff6f5f94208feae4030100d9645e308d70a2d52c873f8dbac06"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11n-z21/16/21185/35777.png",
+        "sha256": "ca766652d5edf3a0b858682a50c6f1cbf0044d24f95d8241ce5947cb3f6c9611"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11n-z21/17/42369/71555.png",
+        "sha256": "9f79b894ccffbe953e03f9dfdbc1c72fc9f995f690545da831e43a16df2ecdeb"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11n-z21/18/84740/143110.png",
+        "sha256": "43b3051a3a2aaedfb2a0580698a4630af39477870c665ddb00495539f6d70fba"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11n-z21/19/169478/286221.png",
+        "sha256": "05cec9c6687253a4b3a044f382957db0d0da89fc46b8a145cf113ea3e126ba11"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11n-z21/20/338956/572445.png",
+        "sha256": "cefb7c7bfc04effaaf3ef033da0f0221e3a0cc8f770a7a41fa87c14356e21501"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a11n-z21/21/677917/1144889.png",
+        "sha256": "11a692459043fb43abde92d5662ff1c2f3ad538227b05dd14043fdd85b887706"
+      }
+    ]
+  },
+  "ndvi-a7p-z21": {
+    "bloque": "A",
+    "lote": "A7P",
+    "archivo": "NDVI LOTE A7P.rgb.tif",
+    "teselas": 1421,
+    "bytes": 141069018,
+    "bounds": {
+      "west": -63.6286783,
+      "east": -63.6148012,
+      "south": -16.3188498,
+      "north": -16.3123364
+    },
+    "creado_en": "2026-11-05T17:06:12.520365+00:00",
+    "verificado_en": "2026-11-05T17:06:18.451029+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7p-z21/14/5296/8944.png",
+        "sha256": "0bcd693815df1ec0b8bf34f81c6a5216632fe344d71d5657df533fc8b15759ea"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7p-z21/15/10592/17889.png",
+        "sha256": "776b9761948ffdb83303c1f70e4aac867ea121732f648982177a8fb44696707a"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7p-z21/16/21185/35779.png",
+        "sha256": "193bc42c70df971a4233f6ceadfd606ccd0f9fcba6cd874d831491ba6bac5118"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7p-z21/17/42371/71558.png",
+        "sha256": "55eded4738c1c19d9c2aef8eb8665a8be29d085b5fd9abed061d53e63a18393a"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7p-z21/18/84740/143117.png",
+        "sha256": "1de0e23935e8dba84e96a1123c26233fb564013198d315870bb63aba5321ed7e"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7p-z21/19/169483/286233.png",
+        "sha256": "967b066ce19816baad787d0fe61c7223cb76c01a11b103f695e144f1587b77fd"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7p-z21/20/338975/572462.png",
+        "sha256": "e79a8a63393c9d7a65fae69b61232f91da2cdea32f4448cec74700274d7c83c1"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a7p-z21/21/677926/1144935.png",
+        "sha256": "4a49ec27d57dc230283712826b4045b598f95b100fc8c897730aca903a09796e"
+      }
+    ]
+  },
+  "ndvi-a6p-z21": {
+    "bloque": "A",
+    "lote": "A6P",
+    "archivo": "NDVI LOTE A6P.rgb.tif",
+    "teselas": 1552,
+    "bytes": 151826851,
+    "bounds": {
+      "west": -63.6272598,
+      "east": -63.6121838,
+      "south": -16.3207706,
+      "north": -16.313281
+    },
+    "creado_en": "2026-11-05T17:07:09.465233+00:00",
+    "verificado_en": "2026-11-05T17:07:15.212038+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6p-z21/14/5296/8944.png",
+        "sha256": "893f5c7dfb35776f526c4b27e0824e76396426b81d38f608553fc8121bbac7d7"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6p-z21/15/10593/17889.png",
+        "sha256": "acb76e4b91c90d164ac004c229756712076ef39ef4c3e17d9ad7536b86fd888b"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6p-z21/16/21186/35779.png",
+        "sha256": "3919c703c938f8aec6c8f4b9544b1237b8dd9073cf754b552a5b3c12cd1aeeba"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6p-z21/17/42373/71558.png",
+        "sha256": "4b33bf5f36702e884fdf1b8550d9adccca2b66e5fb8f6d58cde6d8f349e5cc96"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6p-z21/18/84745/143117.png",
+        "sha256": "8f1a2277c4bcaccea52400f659a555390ed25c9f29f0dffb98a5da1e4076789d"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6p-z21/19/169494/286232.png",
+        "sha256": "48ab0a46d65ed809f2e719fa367df565e0dbb23fb1f12ab24f34172c5bf21882"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6p-z21/20/338977/572469.png",
+        "sha256": "423214fdee54c424d311e813ee0fc2ad5c41d5d686fe068730693be2b8243f01"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a6p-z21/21/677961/1144935.png",
+        "sha256": "e7aeed43e317b00097cccfe70610db0be31f643794a474c5042f27695e863d91"
+      }
+    ]
+  },
+  "ndvi-b17-z21": {
+    "bloque": "B",
+    "lote": "B17",
+    "archivo": "NDVI LOTE B17.rgb.tif",
+    "teselas": 2348,
+    "bytes": 181227016,
+    "bounds": {
+      "west": -63.6455296,
+      "east": -63.6360735,
+      "south": -16.2946038,
+      "north": -16.285564
+    },
+    "creado_en": "2026-11-05T17:08:11.407479+00:00",
+    "verificado_en": "2026-11-05T17:08:16.955723+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b17-z21/14/5295/8943.png",
+        "sha256": "828e208781cb2e326833b6afbd6acc94d75fc06fbef8f5238940b79724fbd8a2"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b17-z21/15/10591/17887.png",
+        "sha256": "9587ff93a6861141c4b9258db981f0e27795e36c73743a30f42573e9b626e988"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b17-z21/16/21182/35774.png",
+        "sha256": "8f80b491f0f239a3c112bb2b894dc7bf49327d1b4801cd0b6811e0c57438d407"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b17-z21/17/42365/71548.png",
+        "sha256": "24a2bad12c575155fe191d6e1ffb1560995fc1530104ee1acbd5216e1a84506d"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b17-z21/18/84732/143098.png",
+        "sha256": "2b256a4b632e7b4d1d2fbff76084b772b3e91e43ba7848c2350653ddd5b2ce13"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b17-z21/19/169465/286196.png",
+        "sha256": "6b80b1379977b493895fe461fdc955763f4d5cd7eb569b4c6c954f55c56f4ab4"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b17-z21/20/338929/572393.png",
+        "sha256": "1d012ffb76f643c529f9bc21d055c0b3a83ef109f21ba6593fd7b3b365c8fe30"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-b17-z21/21/677860/1144779.png",
+        "sha256": "5cf65eac1e4589b46771a3cd37b8ed8c99a65ffb975b6ba03ea851ff31270344"
+      }
+    ]
+  },
+  "ndvi-c24-z21": {
+    "bloque": "C",
+    "lote": "C24",
+    "archivo": "NDVI LOTE C24.rgb.tif",
+    "teselas": 2250,
+    "bytes": 183254244,
+    "bounds": {
+      "west": -63.6918289,
+      "east": -63.6809807,
+      "south": -16.3041115,
+      "north": -16.2868433
+    },
+    "creado_en": "2026-11-05T17:09:08.202017+00:00",
+    "verificado_en": "2026-11-05T17:09:13.884304+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c24-z21/14/5293/8943.png",
+        "sha256": "c8c3f7a32bcf69823dc3995b8d8e91baf8234bfb7955e8d6fe69b7606bbf0f79"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c24-z21/15/10587/17887.png",
+        "sha256": "5a9ca9bb1890a3c468a53503e76657f5da1687a9da3c980cf114de5555fe9888"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c24-z21/16/21174/35774.png",
+        "sha256": "d3fd8b834d9e96a30d96d0e708cfdd425579591cfd10d37fd2ed25c791d5141f"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c24-z21/17/42349/71548.png",
+        "sha256": "705c048a5610115c37e938d5c29d943adc6a3083ebe29176ab02954b1d1ab3cc"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c24-z21/18/84699/143096.png",
+        "sha256": "d4fc30f586761823fdf38184464221f221e62f06eef4b7d38903437c0a8c5147"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c24-z21/19/169400/286191.png",
+        "sha256": "79da51a30238c3416977cde0c8265ebf2c8b7f313f9146dfedee30fc9c24c975"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c24-z21/20/338799/572391.png",
+        "sha256": "6df8b56dcf2aae3a4011d61b901d1aba1e84150c2602b64d3eef90731c3623e6"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c24-z21/21/677604/1144766.png",
+        "sha256": "e6041aa59a8b1c330512b2da87080b8fbcb443ed8d8f76ef6e0ab35f994a2a4c"
+      }
+    ]
+  },
+  "ndvi-a16n-z21": {
+    "bloque": "A",
+    "lote": "A16N",
+    "archivo": "NDVI LOTE A16N.rgb.tif",
+    "teselas": 5353,
+    "bytes": 273287374,
+    "bounds": {
+      "west": -63.6463539,
+      "east": -63.6328336,
+      "south": -16.2826752,
+      "north": -16.2688419
+    },
+    "creado_en": "2026-11-05T17:10:31.405431+00:00",
+    "verificado_en": "2026-11-05T17:10:35.926585+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16n-z21/14/5295/8942.png",
+        "sha256": "4dbbf9ac37ef85e83fedb28da02356d352da01f3826bc2028193e076d33ce007"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16n-z21/15/10591/17885.png",
+        "sha256": "be7e34a24163330658f4a9dc6658511516e6784c2ff4836c1e1d3c408ac31f9d"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16n-z21/16/21182/35771.png",
+        "sha256": "34dd9fe0e70a6be53df486a08aff533612a11ba8495d6d880c40e1cbcf335c4a"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16n-z21/17/42365/71543.png",
+        "sha256": "027d51e5d079dc424245152187de9c556aa1649934bc5b05b24c0875bb86562d"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16n-z21/18/84732/143086.png",
+        "sha256": "9978d591b2c7076b832c2fcbbb3fc12fb36a1dd0ae04c404e0794c74f99f4a00"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16n-z21/19/169465/286173.png",
+        "sha256": "1232422610fd9d0f8da4367107efae9a13efdd811957343339b03b22c873bf71"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16n-z21/20/338926/572354.png",
+        "sha256": "5711e69f0b82875d38c077d37c303a115c5c5068f805b2ff6d20e16eb212edaa"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a16n-z21/21/677867/1144729.png",
+        "sha256": "5e3601ffcad25318b5ac9efc8844150569a93d980c03d8f3b4dd2c7c3823b73a"
+      }
+    ]
+  },
+  "ndvi-a12-z21": {
+    "bloque": "A",
+    "lote": "A12",
+    "archivo": "NDVI LOTE A12.rgb.tif",
+    "teselas": 1837,
+    "bytes": 197270315,
+    "bounds": {
+      "west": -63.6292655,
+      "east": -63.6181652,
+      "south": -16.3060947,
+      "north": -16.2993569
+    },
+    "creado_en": "2026-11-05T17:11:32.228289+00:00",
+    "verificado_en": "2026-11-05T17:11:37.756466+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a12-z21/14/5296/8944.png",
+        "sha256": "16ddb08c370ed3f21b051dd22e1ead828b8556cf04a735165824171cdc863e53"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a12-z21/15/10592/17888.png",
+        "sha256": "b7360553735f2968ee48bc97ea4bc839bd9054ddf87a83c28b0da9bca67533b8"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a12-z21/16/21185/35776.png",
+        "sha256": "08fc21d831c7216d1518c14d583b37f5cb2ee99d6575975e785c678d35f39dfa"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a12-z21/17/42371/71553.png",
+        "sha256": "9f87df06e528e47279895bd5613a1001298942c363f28c6116c761961dc32054"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a12-z21/18/84745/143106.png",
+        "sha256": "2e742df074d9de0aab0b2d5fac2e5a7690f9c4dc5bef18370bf8b7d307effdca"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a12-z21/19/169488/286214.png",
+        "sha256": "c7bd05a465783f34256349b119fd11295dbb011543428be785b2d14de8b694b6"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a12-z21/20/338974/572430.png",
+        "sha256": "8194f741796a46b2e8e904d9ccd4174353f447afd1619bd45377b7510b18b53c"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a12-z21/21/677949/1144861.png",
+        "sha256": "43de04db147c44eb61825b3df07f249f7dca395e3f62f100763ecc0006f11d77"
+      }
+    ]
+  },
+  "ndvi-c17-z21": {
+    "bloque": "C",
+    "lote": "C17",
+    "archivo": "NDVI LOTE C17.rgb.tif",
+    "teselas": 5218,
+    "bytes": 293852491,
+    "bounds": {
+      "west": -63.6750764,
+      "east": -63.6528952,
+      "south": -16.3087691,
+      "north": -16.2959803
+    },
+    "creado_en": "2026-11-05T17:13:05.188050+00:00",
+    "verificado_en": "2026-11-05T17:13:09.620856+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c17-z21/14/5294/8944.png",
+        "sha256": "159ed2fa29b44852cd7ea99098b05412d33f7f62e9b879054d61b3d936aa3a4f"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c17-z21/15/10588/17888.png",
+        "sha256": "3050d2e80e5cfcd0317f61363f45cc82df06d2f12555d81076ca9d29b1cafc6a"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c17-z21/16/21177/35776.png",
+        "sha256": "3f3cbc2c47cb75add769002032e4c81a179b9ae979757152a3b2d09d5825fc7a"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c17-z21/17/42355/71551.png",
+        "sha256": "b949bdffb6fb7df26377868ee4de3fc8fe1a2e938cb6fa0c109720dcab2e50e5"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c17-z21/18/84710/143102.png",
+        "sha256": "89021817b251b075e581e4938e69a8f1f4517aa2bafb2228360e4626f90cb0f1"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c17-z21/19/169421/286204.png",
+        "sha256": "cd3b85dd7ca9d0c7662d2a5b5f21cc026290545263b613a3caa3bf6420ca319e"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c17-z21/20/338843/572408.png",
+        "sha256": "3c89e17aedbfc1b6af73a7c9993c1a32062c2392fa99ecc4fc15343b816c944b"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c17-z21/21/677687/1144816.png",
+        "sha256": "d4cad93834e5903c605ecdd8318942ff82e9f93b7f288b3bb89aa582a89c5b72"
+      }
+    ]
+  },
+  "ndvi-c25-z21": {
+    "bloque": "C",
+    "lote": "C25",
+    "archivo": "NDVI LOTE C25.rgb.tif",
+    "teselas": 2458,
+    "bytes": 209884474,
+    "bounds": {
+      "west": -63.6947723,
+      "east": -63.682349,
+      "south": -16.3033122,
+      "north": -16.2856815
+    },
+    "creado_en": "2026-11-05T17:14:20.791301+00:00",
+    "verificado_en": "2026-11-05T17:14:26.701927+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c25-z21/14/5293/8943.png",
+        "sha256": "200b04ca2c5be9d5d82be73ccbab2a5cc5a47aa6cce206a130059d43bd795021"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c25-z21/15/10586/17887.png",
+        "sha256": "a4762e366e34ed255aa5dbdca7a3c5177aba9bfef2206a29a6763d98b7d6b341"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c25-z21/16/21173/35775.png",
+        "sha256": "b7e5417d96b01bf0999966ad59f4b739a2d0b83ea78c00814048e2de6089677d"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c25-z21/17/42346/71552.png",
+        "sha256": "b3c5221247548abb800cb68059bbdf5b922c5c2206d1ab05f8388fbb993f7a6c"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c25-z21/18/84696/143099.png",
+        "sha256": "1587659a099ae61994af4ab92beaa51b23929435ea5a8151ed00d1b23cf412b7"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c25-z21/19/169394/286197.png",
+        "sha256": "80d1b97bbf90e393518a61c35ffadc1310a1fd2cb2bf4f92e57d57c3ec4ac9da"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c25-z21/20/338784/572404.png",
+        "sha256": "309d5870fbea4f73c0d8d64f00071fb27c7e07e29bb071d31043ce1f92a772ee"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-c25-z21/21/677536/1144833.png",
+        "sha256": "19c05ad320c604d87b28a2401f8d01f6d471d47d6af77d8ad8b43a942e28f6f4"
+      }
+    ]
+  },
+  "ndvi-a14-z21": {
+    "bloque": "A",
+    "lote": "A14",
+    "archivo": "NDVI LOTE A14.rgb.tif",
+    "teselas": 3458,
+    "bytes": 366216278,
+    "bounds": {
+      "west": -63.6373402,
+      "east": -63.625466,
+      "south": -16.2968244,
+      "north": -16.2853819
+    },
+    "creado_en": "2026-11-05T17:16:13.958240+00:00",
+    "verificado_en": "2026-11-05T17:16:18.278181+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a14-z21/14/5296/8943.png",
+        "sha256": "930a5d35673fd21edb9786c188a0e9f7b6c6cd2eab448229cd50acd0df2f80a0"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a14-z21/15/10592/17887.png",
+        "sha256": "017894832aa6fcbbc9eb8b3ba0d1852e2f1f1e9c17a2e216cba247aae8772aec"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a14-z21/16/21184/35774.png",
+        "sha256": "ada70bf311921559adcd51b274b38c0564da1f19addf207987590f6f9a9d3903"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a14-z21/17/42368/71549.png",
+        "sha256": "316669605b13f122c3f75d9ea7b3c5e891d3266e5b9ca9a2edaf06bc227979fa"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a14-z21/18/84739/143097.png",
+        "sha256": "909ac1f767eb0e6e909ce6a140bffe904c7aa441c5a67e6c661954147c771bb4"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a14-z21/19/169478/286195.png",
+        "sha256": "2249956de05ea4190b3fed45094f9e94244ac26a552c3e8076e9199658a6837b"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a14-z21/20/338956/572391.png",
+        "sha256": "5d6c79f749ea98eac3f6d09e71e2e8dd0eb7727f805b02482db0e523225901c6"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a14-z21/21/677878/1144805.png",
+        "sha256": "94497fef1de6599109a0c036626dcd7d85739fbe29dcf2aedccc934678b5eb1a"
+      }
+    ]
+  },
+  "ndvi-a1n-z21": {
+    "bloque": "A",
+    "lote": "A1N",
+    "archivo": "NDVI LOTE A1N.rgb.tif",
+    "teselas": 5714,
+    "bytes": 431351138,
+    "bounds": {
+      "west": -63.6020342,
+      "east": -63.5756607,
+      "south": -16.3244002,
+      "north": -16.3143443
+    },
+    "creado_en": "2026-11-05T17:18:26.481040+00:00",
+    "verificado_en": "2026-11-05T17:18:30.408249+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1n-z21/14/5297/8945.png",
+        "sha256": "858c01aad9b889d94d766100bb8450e9702f60b407f10a04111808495fe0afa0"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1n-z21/15/10595/17890.png",
+        "sha256": "b0ee2c78ab10b6c03034b88334f02b265d638f36f38f1f114a01b7971e2f62ab"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1n-z21/16/21191/35779.png",
+        "sha256": "39eb3e31752efc527cf756264a3dc658f05e75815ac6b7554676bc9a7e97051a"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1n-z21/17/42382/71559.png",
+        "sha256": "8e2a95c787c33fbdb0b495b65f19a819adc6575bf268d1c37cd4e37c9fdc1175"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1n-z21/18/84764/143119.png",
+        "sha256": "b951c2953ecada9c7d3d5f30e3848bca8980496436e303635508f273ed37f098"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1n-z21/19/169529/286240.png",
+        "sha256": "51a536bbf753316095a9e2ab8ca44edcf008a6d1689b6eb558d1bb5f457e3dd1"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1n-z21/20/339058/572480.png",
+        "sha256": "d5148295836fb92db996e9b044edec8bc1f4fa0f2d321f40db6e72664c521a18"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1n-z21/21/678118/1144969.png",
+        "sha256": "c1d81b027728243fa7b950728cd9dcb046a873f740d66092381e50f608b2fb85"
+      }
+    ]
+  },
+  "ndvi-a13-z21": {
+    "bloque": "A",
+    "lote": "A13",
+    "archivo": "NDVI LOTE A13.rgb.tif",
+    "teselas": 3992,
+    "bytes": 459492992,
+    "bounds": {
+      "west": -63.633037,
+      "east": -63.6203468,
+      "south": -16.3030166,
+      "north": -16.2917625
+    },
+    "creado_en": "2026-11-05T17:20:38.579682+00:00",
+    "verificado_en": "2026-11-05T17:20:42.133276+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a13-z21/14/5296/8943.png",
+        "sha256": "00774b6b855ae164c9bfd5f8c06a9b3e00fd3ff4e99632cbc3d5825e360796e4"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a13-z21/15/10592/17887.png",
+        "sha256": "50965f4674b8fdcc4c52c000f61691ecd3f05cce8d1d2d205d1ef002f7d94da1"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a13-z21/16/21185/35775.png",
+        "sha256": "3108a7359ab938a85ad75ed1edee2a9a78bef2792584b1ab10a85e4f9014b8e1"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a13-z21/17/42371/71551.png",
+        "sha256": "a7261296716851d2f8e2adb129d7feefa716eebf2d6cd2e30abdc850300ad3e2"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a13-z21/18/84741/143099.png",
+        "sha256": "31b1cf04b4f6e5c9ee7f69093b0690f48fc3cd68ec3e47642156949b8a5020f1"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a13-z21/19/169477/286201.png",
+        "sha256": "0b7bb29d892bca8a161d9ee8c1e9fc4e5f1879ff275af9a0a0e65d6de7b82632"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a13-z21/20/338944/572409.png",
+        "sha256": "21493d89e33044a26f94988401c2a34b331387e0c4cb834dd1d556beb5f862f5"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a13-z21/21/677906/1144852.png",
+        "sha256": "7af54983424439a0eb56a56097615b8939c81e7362c344af518601d93e9ae644"
+      }
+    ]
+  },
+  "ndvi-a1p-z21": {
+    "bloque": "A",
+    "lote": "A1P",
+    "archivo": "NDVI LOTE A1P.rgb.tif",
+    "teselas": 6780,
+    "bytes": 675424579,
+    "bounds": {
+      "west": -63.6194159,
+      "east": -63.59482,
+      "south": -16.3336753,
+      "north": -16.3209415
+    },
+    "creado_en": "2026-11-05T17:23:47.297745+00:00",
+    "verificado_en": "2026-11-05T17:23:49.466057+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1p-z21/14/5297/8945.png",
+        "sha256": "ff4129520a078f1037d9e0921a3342380f989d363110f0835f4d78886f7d74fb"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1p-z21/15/10594/17890.png",
+        "sha256": "2a80ac4aa6fbe61f0a0cfb651919ade432c59db56badc81ff5c4c1c99eab5548"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1p-z21/16/21188/35781.png",
+        "sha256": "62cc42bad27f07fa7db1aca82457c89e5c70ecb06402b58edbfb544be4f40365"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1p-z21/17/42376/71563.png",
+        "sha256": "3703b40f59cdd24618d410dbbc819d404162b21fcfd4268a277a2ba16f2943f6"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1p-z21/18/84753/143127.png",
+        "sha256": "6fbd3dfda9c3d80a73c2eb441627588b6a84e1962ca96d0737a4e8cc88f3acc0"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1p-z21/19/169515/286246.png",
+        "sha256": "6419a3502fb4b1d670a8f5cfc58622573112b609ba37d164269fcdf019920cad"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1p-z21/20/339044/572488.png",
+        "sha256": "f25fa31e658c4d99de40f7a8a12230d36719a5f0656957e9a6a6550b0cd1cab6"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ndvi-a1p-z21/21/677992/1145023.png",
+        "sha256": "726cc51727804e945cee1b0739873ae59aeeec4867988a610f408434d9dab2b6"
+      }
+    ]
+  }
+}

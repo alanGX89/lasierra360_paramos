@@ -1,0 +1,100 @@
+# ═══════════════════════════════════════════════════════════════════════
+# DOCKER COMPOSE - Desarrollo
+# ═══════════════════════════════════════════════════════════════════════
+#
+# Configuracion para desarrollo local con hot-reload
+#
+# Uso:
+#   docker-compose -f docker-compose.dev.yml up
+#   docker-compose -f docker-compose.dev.yml down
+#   docker-compose -f docker-compose.dev.yml down -v  (reset DB)
+#
+# ═══════════════════════════════════════════════════════════════════════
+
+services:
+  # ─────────────────────────────────────────────────────────────────────
+  # Base de datos: PostgreSQL 17
+  # ─────────────────────────────────────────────────────────────────────
+  db:
+    container_name: lasierra360-db-dev
+    image: postgis/postgis:17-3.4-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: LaSierra360
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin1234.
+
+    volumes:
+      - lasierra360-pgdata-dev:/var/lib/postgresql/data
+      - ./database/postgresql/:/docker-entrypoint-initdb.d/:ro
+
+    ports:
+      - "5436:5432"   # Usa 5433 para no chocar con PostgreSQL nativo si está instalado
+
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d LaSierra360" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+    networks:
+      - lasierra360-dev-network
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Aplicacion: Node.js (desarrollo con codigo fuente montado)
+  # ─────────────────────────────────────────────────────────────────────
+  app:
+    container_name: lasierra360-dev
+    image: node:20-alpine
+    working_dir: /app
+
+    # Instalar dependencias y arrancar servidor
+    command: sh -c "npm install && npm run dev"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=LaSierra360
+      - DB_USER=postgres
+      - DB_PASSWORD=admin1234.
+      - SESSION_SECRET=dev-session-secret-local
+      - CORS_ORIGIN=http://localhost:3000
+
+    ports:
+      - "3000:3000"
+
+    # Monta codigo fuente para desarrollo (cambios en vivo)
+    volumes:
+      - .:/app
+      - lasierra360-node-modules:/app/node_modules
+      - lasierra360-uploads-dev:/app/public/uploads
+      - lasierra360-map-imgs-dev:/app/src/modules/mapas/mapa-interactivo/public/img
+
+    restart: unless-stopped
+
+    networks:
+      - lasierra360-dev-network
+
+# Volumenes
+volumes:
+  lasierra360-pgdata-dev:
+    driver: local
+  lasierra360-node-modules:
+    driver: local
+  lasierra360-uploads-dev:
+    driver: local
+  lasierra360-map-imgs-dev:
+    driver: local
+
+# Redes
+networks:
+  lasierra360-dev-network:
+    driver: bridge

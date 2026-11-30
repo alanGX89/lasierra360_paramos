@@ -1,0 +1,632 @@
+[
+  {
+    "capa": "ndvi-e4-z21",
+    "archivo": "LOTE E4/NDVI LOTE E4.rgb.tif",
+    "archivo_origen": "NDVI LOTE E4.rgb.tif",
+    "lote": "E4",
+    "bloque": "E",
+    "bytes": 14159,
+    "numero": 1
+  },
+  {
+    "capa": "ndvi-c15p-z21",
+    "archivo": "LOTE C15P/NDVI LOTE C15P.rgb.tif",
+    "archivo_origen": "NDVI LOTE C15P.rgb.tif",
+    "lote": "C15P",
+    "bloque": "C",
+    "bytes": 14815,
+    "numero": 2
+  },
+  {
+    "capa": "ndvi-e6-z21",
+    "archivo": "LOTE E6/NDVI LOTE E6.rgb.tif",
+    "archivo_origen": "NDVI LOTE E6.rgb.tif",
+    "lote": "E6",
+    "bloque": "E",
+    "bytes": 15552,
+    "numero": 3
+  },
+  {
+    "capa": "ndvi-er2-z21",
+    "archivo": "LOTE ER2/NDVI LOTE ER2.rgb.tif",
+    "archivo_origen": "NDVI LOTE ER2.rgb.tif",
+    "lote": "ER2",
+    "bloque": "ER",
+    "bytes": 16375,
+    "numero": 4
+  },
+  {
+    "capa": "ndvi-c15n-z21",
+    "archivo": "LOTE C15N/NDVI LOTE C15N.rgb.tif",
+    "archivo_origen": "NDVI LOTE C15N.rgb.tif",
+    "lote": "C15N",
+    "bloque": "C",
+    "bytes": 16389,
+    "numero": 5
+  },
+  {
+    "capa": "ndvi-c2-z21",
+    "archivo": "LOTE C2/NDVI LOTE C2.rgb.tif",
+    "archivo_origen": "NDVI LOTE C2.rgb.tif",
+    "lote": "C2",
+    "bloque": "C",
+    "bytes": 17129,
+    "numero": 6
+  },
+  {
+    "capa": "ndvi-a4n-z21",
+    "archivo": "LOTE A4N/NDVI LOTE A4N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A4N.rgb.tif",
+    "lote": "A4N",
+    "bloque": "A",
+    "bytes": 18418,
+    "numero": 7
+  },
+  {
+    "capa": "ndvi-e5-z21",
+    "archivo": "LOTE E5/NDVI LOTE E5.rgb.tif",
+    "archivo_origen": "NDVI LOTE E5.rgb.tif",
+    "lote": "E5",
+    "bloque": "E",
+    "bytes": 19588,
+    "numero": 8
+  },
+  {
+    "capa": "ndvi-b18-z21",
+    "archivo": "LOTE B18/NDVI LOTE B18.rgb.tif",
+    "archivo_origen": "NDVI LOTE B18.rgb.tif",
+    "lote": "B18",
+    "bloque": "B",
+    "bytes": 19779,
+    "numero": 9
+  },
+  {
+    "capa": "ndvi-b19-z21",
+    "archivo": "LOTE B19/NDVI LOTE B19.rgb.tif",
+    "archivo_origen": "NDVI LOTE B19.rgb.tif",
+    "lote": "B19",
+    "bloque": "B",
+    "bytes": 20296,
+    "numero": 10
+  },
+  {
+    "capa": "ndvi-c3-z21",
+    "archivo": "LOTE C3/NDVI LOTE C3.rgb.tif",
+    "archivo_origen": "NDVI LOTE C3.rgb.tif",
+    "lote": "C3",
+    "bloque": "C",
+    "bytes": 20950,
+    "numero": 11
+  },
+  {
+    "capa": "ndvi-c19-z21",
+    "archivo": "LOTE C19/NDVI LOTE C19.rgb.tif",
+    "archivo_origen": "NDVI LOTE C19.rgb.tif",
+    "lote": "C19",
+    "bloque": "C",
+    "bytes": 25023,
+    "numero": 12
+  },
+  {
+    "capa": "ndvi-a4p-z21",
+    "archivo": "LOTE A4P/NDVI LOTE A4P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A4P.rgb.tif",
+    "lote": "A4P",
+    "bloque": "A",
+    "bytes": 32667,
+    "numero": 13
+  },
+  {
+    "capa": "ndvi-c18-z21",
+    "archivo": "LOTE C18/NDVI LOTE C18.rgb.tif",
+    "archivo_origen": "NDVI LOTE C18.rgb.tif",
+    "lote": "C18",
+    "bloque": "C",
+    "bytes": 32734,
+    "numero": 14
+  },
+  {
+    "capa": "ndvi-b20-z21",
+    "archivo": "LOTE B20/NDVI LOTE B20.rgb.tif",
+    "archivo_origen": "NDVI LOTE B20.rgb.tif",
+    "lote": "B20",
+    "bloque": "B",
+    "bytes": 37003,
+    "numero": 15
+  },
+  {
+    "capa": "ndvi-b12-z21",
+    "archivo": "LOTE B12/NDVI LOTE B12.rgb.tif",
+    "archivo_origen": "NDVI LOTE B12.rgb.tif",
+    "lote": "B12",
+    "bloque": "B",
+    "bytes": 18437005,
+    "numero": 16
+  },
+  {
+    "capa": "ndvi-a3c-1-z21",
+    "archivo": "LOTE A3C_1/NDVI LOTE A3C_1.rgb.tif",
+    "archivo_origen": "NDVI LOTE A3C_1.rgb.tif",
+    "lote": "A3C_1",
+    "bloque": "A",
+    "bytes": 22947338,
+    "numero": 17
+  },
+  {
+    "capa": "ndvi-a3n-1-z21",
+    "archivo": "LOTE A3N_1/NDVI LOTE A3N_1.rgb.tif",
+    "archivo_origen": "NDVI LOTE A3N_1.rgb.tif",
+    "lote": "A3N_1",
+    "bloque": "A",
+    "bytes": 24476900,
+    "numero": 18
+  },
+  {
+    "capa": "ndvi-a3c-2-z21",
+    "archivo": "LOTE A3C_2/NDVI LOTE A3C_2.rgb.tif",
+    "archivo_origen": "NDVI LOTE A3C_2.rgb.tif",
+    "lote": "A3C_2",
+    "bloque": "A",
+    "bytes": 26156467,
+    "numero": 19
+  },
+  {
+    "capa": "ndvi-b5-z21",
+    "archivo": "LOTE B5/NDVI LOTE B5.rgb.tif",
+    "archivo_origen": "NDVI LOTE B5.rgb.tif",
+    "lote": "B5",
+    "bloque": "B",
+    "bytes": 29235985,
+    "numero": 20
+  },
+  {
+    "capa": "ndvi-a5n-z21",
+    "archivo": "LOTE A5N/NDVI LOTE A5N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A5N.rgb.tif",
+    "lote": "A5N",
+    "bloque": "A",
+    "bytes": 34442493,
+    "numero": 21
+  },
+  {
+    "capa": "ndvi-b4-z21",
+    "archivo": "LOTE B4/NDVI LOTE B4.rgb.tif",
+    "archivo_origen": "NDVI LOTE B4.rgb.tif",
+    "lote": "B4",
+    "bloque": "B",
+    "bytes": 35410415,
+    "numero": 22
+  },
+  {
+    "capa": "ndvi-b11-z21",
+    "archivo": "LOTE B11/NDVI LOTE B11.rgb.tif",
+    "archivo_origen": "NDVI LOTE B11.rgb.tif",
+    "lote": "B11",
+    "bloque": "B",
+    "bytes": 35938402,
+    "numero": 23
+  },
+  {
+    "capa": "ndvi-a2c-z21",
+    "archivo": "LOTE A2C/NDVI LOTE A2C.rgb.tif",
+    "archivo_origen": "NDVI LOTE A2C.rgb.tif",
+    "lote": "A2C",
+    "bloque": "A",
+    "bytes": 38184642,
+    "numero": 24
+  },
+  {
+    "capa": "ndvi-a3n-2-z21",
+    "archivo": "LOTE A3N_2/NDVI LOTE A3N_2.rgb.tif",
+    "archivo_origen": "NDVI LOTE A3N_2.rgb.tif",
+    "lote": "A3N_2",
+    "bloque": "A",
+    "bytes": 40625277,
+    "numero": 25
+  },
+  {
+    "capa": "ndvi-b3-z21",
+    "archivo": "LOTE B3/NDVI LOTE B3.rgb.tif",
+    "archivo_origen": "NDVI LOTE B3.rgb.tif",
+    "lote": "B3",
+    "bloque": "B",
+    "bytes": 45952327,
+    "numero": 26
+  },
+  {
+    "capa": "ndvi-b7-z21",
+    "archivo": "LOTE B7/NDVI LOTE B7.rgb.tif",
+    "archivo_origen": "NDVI LOTE B7.rgb.tif",
+    "lote": "B7",
+    "bloque": "B",
+    "bytes": 48542407,
+    "numero": 27
+  },
+  {
+    "capa": "ndvi-b6-z21",
+    "archivo": "LOTE B6/NDVI LOTE B6.rgb.tif",
+    "archivo_origen": "NDVI LOTE B6.rgb.tif",
+    "lote": "B6",
+    "bloque": "B",
+    "bytes": 53733430,
+    "numero": 28
+  },
+  {
+    "capa": "ndvi-a11p-z21",
+    "archivo": "LOTE A11P/NDVI LOTE A11P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A11P.rgb.tif",
+    "lote": "A11P",
+    "bloque": "A",
+    "bytes": 56010275,
+    "numero": 29
+  },
+  {
+    "capa": "ndvi-b1-z21",
+    "archivo": "LOTE B1/NDVI LOTE B1.rgb.tif",
+    "archivo_origen": "NDVI LOTE B1.rgb.tif",
+    "lote": "B1",
+    "bloque": "B",
+    "bytes": 68767107,
+    "numero": 30
+  },
+  {
+    "capa": "ndvi-b2-z21",
+    "archivo": "LOTE B2/NDVI LOTE B2.rgb.tif",
+    "archivo_origen": "NDVI LOTE B2.rgb.tif",
+    "lote": "B2",
+    "bloque": "B",
+    "bytes": 74064906,
+    "numero": 31
+  },
+  {
+    "capa": "ndvi-a3p-z21",
+    "archivo": "LOTE A3P/NDVI LOTE A3P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A3P.rgb.tif",
+    "lote": "A3P",
+    "bloque": "A",
+    "bytes": 78363390,
+    "numero": 32
+  },
+  {
+    "capa": "ndvi-a10p-z21",
+    "archivo": "LOTE A10P/NDVI LOTE A10P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A10P.rgb.tif",
+    "lote": "A10P",
+    "bloque": "A",
+    "bytes": 80691243,
+    "numero": 33
+  },
+  {
+    "capa": "ndvi-b9-z21",
+    "archivo": "LOTE B9/NDVI LOTE B9.rgb.tif",
+    "archivo_origen": "NDVI LOTE B9.rgb.tif",
+    "lote": "B9",
+    "bloque": "B",
+    "bytes": 84253317,
+    "numero": 34
+  },
+  {
+    "capa": "ndvi-a6n-z21",
+    "archivo": "LOTE A6N/NDVI LOTE A6N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A6N.rgb.tif",
+    "lote": "A6N",
+    "bloque": "A",
+    "bytes": 85077643,
+    "numero": 35
+  },
+  {
+    "capa": "ndvi-c16-z21",
+    "archivo": "LOTE C16/NDVI LOTE C16.rgb.tif",
+    "archivo_origen": "NDVI LOTE C16.rgb.tif",
+    "lote": "C16",
+    "bloque": "C",
+    "bytes": 89743896,
+    "numero": 36
+  },
+  {
+    "capa": "ndvi-b13p-z21",
+    "archivo": "LOTE B13P/NDVI LOTE B13P.rgb.tif",
+    "archivo_origen": "NDVI LOTE B13P.rgb.tif",
+    "lote": "B13P",
+    "bloque": "B",
+    "bytes": 92797582,
+    "numero": 37
+  },
+  {
+    "capa": "ndvi-a8n-z21",
+    "archivo": "LOTE A8N/NDVI LOTE A8N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A8N.rgb.tif",
+    "lote": "A8N",
+    "bloque": "A",
+    "bytes": 93986107,
+    "numero": 38
+  },
+  {
+    "capa": "ndvi-b15-z21",
+    "archivo": "LOTE B15/NDVI LOTE B15.rgb.tif",
+    "archivo_origen": "NDVI LOTE B15.rgb.tif",
+    "lote": "B15",
+    "bloque": "B",
+    "bytes": 97902352,
+    "numero": 39
+  },
+  {
+    "capa": "ndvi-a7n-z21",
+    "archivo": "LOTE A7N/NDVI LOTE A7N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A7N.rgb.tif",
+    "lote": "A7N",
+    "bloque": "A",
+    "bytes": 101319044,
+    "numero": 40
+  },
+  {
+    "capa": "ndvi-b16-z21",
+    "archivo": "LOTE B16/NDVI LOTE B16.rgb.tif",
+    "archivo_origen": "NDVI LOTE B16.rgb.tif",
+    "lote": "B16",
+    "bloque": "B",
+    "bytes": 102314297,
+    "numero": 41
+  },
+  {
+    "capa": "ndvi-a2p-z21",
+    "archivo": "LOTE A2P/NDVI LOTE A2P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A2P.rgb.tif",
+    "lote": "A2P",
+    "bloque": "A",
+    "bytes": 102817580,
+    "numero": 42
+  },
+  {
+    "capa": "ndvi-a16p-z21",
+    "archivo": "LOTE A16P/NDVI LOTE A16P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A16P.rgb.tif",
+    "lote": "A16P",
+    "bloque": "A",
+    "bytes": 104134680,
+    "numero": 43
+  },
+  {
+    "capa": "ndvi-b13n-z21",
+    "archivo": "LOTE B13N/NDVI LOTE B13N.rgb.tif",
+    "archivo_origen": "NDVI LOTE B13N.rgb.tif",
+    "lote": "B13N",
+    "bloque": "B",
+    "bytes": 113264132,
+    "numero": 44
+  },
+  {
+    "capa": "ndvi-a5p-z21",
+    "archivo": "LOTE A5P/NDVI LOTE A5P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A5P.rgb.tif",
+    "lote": "A5P",
+    "bloque": "A",
+    "bytes": 119514149,
+    "numero": 45
+  },
+  {
+    "capa": "ndvi-a10n-z21",
+    "archivo": "LOTE A10N/NDVI LOTE A10N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A10N.rgb.tif",
+    "lote": "A10N",
+    "bloque": "A",
+    "bytes": 120401034,
+    "numero": 46
+  },
+  {
+    "capa": "ndvi-c20-z21",
+    "archivo": "LOTE C20/NDVI LOTE C20.rgb.tif",
+    "archivo_origen": "NDVI LOTE C20.rgb.tif",
+    "lote": "C20",
+    "bloque": "C",
+    "bytes": 122920449,
+    "numero": 47
+  },
+  {
+    "capa": "ndvi-a9p-z21",
+    "archivo": "LOTE A9P/NDVI LOTE A9P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A9P.rgb.tif",
+    "lote": "A9P",
+    "bloque": "A",
+    "bytes": 134734825,
+    "numero": 48
+  },
+  {
+    "capa": "ndvi-a2n-z21",
+    "archivo": "LOTE  A2N/NDVI LOTE A2N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A2N.rgb.tif",
+    "lote": "A2N",
+    "bloque": "A",
+    "bytes": 134972619,
+    "numero": 49
+  },
+  {
+    "capa": "ndvi-a9n-z21",
+    "archivo": "LOTE A9N/NDVI LOTE A9N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A9N.rgb.tif",
+    "lote": "A9N",
+    "bloque": "A",
+    "bytes": 148601530,
+    "numero": 50
+  },
+  {
+    "capa": "ndvi-c21-z21",
+    "archivo": "LOTE C21/NDVI LOTE C21.rgb.tif",
+    "archivo_origen": "NDVI LOTE C21.rgb.tif",
+    "lote": "C21",
+    "bloque": "C",
+    "bytes": 165243080,
+    "numero": 51
+  },
+  {
+    "capa": "ndvi-a8p-z21",
+    "archivo": "LOTE A8P/NDVI LOTE A8P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A8P.rgb.tif",
+    "lote": "A8P",
+    "bloque": "A",
+    "bytes": 165966617,
+    "numero": 52
+  },
+  {
+    "capa": "ndvi-b14n-z21",
+    "archivo": "LOTE B14N/NDVI LOTE B14N.rgb.tif",
+    "archivo_origen": "NDVI LOTE B14N.rgb.tif",
+    "lote": "B14N",
+    "bloque": "B",
+    "bytes": 168356475,
+    "numero": 53
+  },
+  {
+    "capa": "ndvi-a15-z21",
+    "archivo": "LOTE A15/NDVI LOTE A15.rgb.tif",
+    "archivo_origen": "NDVI LOTE A15.rgb.tif",
+    "lote": "A15",
+    "bloque": "A",
+    "bytes": 189291529,
+    "numero": 54
+  },
+  {
+    "capa": "ndvi-c23-z21",
+    "archivo": "LOTE C23/NDVI LOTE C23.rgb.tif",
+    "archivo_origen": "NDVI LOTE C23.rgb.tif",
+    "lote": "C23",
+    "bloque": "C",
+    "bytes": 208006485,
+    "numero": 55
+  },
+  {
+    "capa": "ndvi-c22-z21",
+    "archivo": "LOTE C22/NDVI LOTE C22.rgb.tif",
+    "archivo_origen": "NDVI LOTE C22.rgb.tif",
+    "lote": "C22",
+    "bloque": "C",
+    "bytes": 212609505,
+    "numero": 56
+  },
+  {
+    "capa": "ndvi-b14p-z21",
+    "archivo": "LOTE B14P/NDVI LOTE B14P.rgb.tif",
+    "archivo_origen": "NDVI LOTE B14P.rgb.tif",
+    "lote": "B14P",
+    "bloque": "B",
+    "bytes": 214684068,
+    "numero": 57
+  },
+  {
+    "capa": "ndvi-a11n-z21",
+    "archivo": "LOTE A11N/NDVI LOTE A11N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A11N.rgb.tif",
+    "lote": "A11N",
+    "bloque": "A",
+    "bytes": 215358280,
+    "numero": 58
+  },
+  {
+    "capa": "ndvi-a7p-z21",
+    "archivo": "LOTE A7P/NDVI LOTE A7P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A7P.rgb.tif",
+    "lote": "A7P",
+    "bloque": "A",
+    "bytes": 239045105,
+    "numero": 59
+  },
+  {
+    "capa": "ndvi-a6p-z21",
+    "archivo": "LOTE A6P/NDVI LOTE A6P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A6P.rgb.tif",
+    "lote": "A6P",
+    "bloque": "A",
+    "bytes": 251551980,
+    "numero": 60
+  },
+  {
+    "capa": "ndvi-b17-z21",
+    "archivo": "LOTE B17/NDVI LOTE B17.rgb.tif",
+    "archivo_origen": "NDVI LOTE B17.rgb.tif",
+    "lote": "B17",
+    "bloque": "B",
+    "bytes": 252468469,
+    "numero": 61
+  },
+  {
+    "capa": "ndvi-c24-z21",
+    "archivo": "LOTE C24/NDVI LOTE C24.rgb.tif",
+    "archivo_origen": "NDVI LOTE C24.rgb.tif",
+    "lote": "C24",
+    "bloque": "C",
+    "bytes": 278914582,
+    "numero": 62
+  },
+  {
+    "capa": "ndvi-a16n-z21",
+    "archivo": "LOTE A16N/NDVI LOTE A16N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A16N.rgb.tif",
+    "lote": "A16N",
+    "bloque": "A",
+    "bytes": 304594626,
+    "numero": 63
+  },
+  {
+    "capa": "ndvi-a12-z21",
+    "archivo": "LOTE A12/NDVI LOTE A12.rgb.tif",
+    "archivo_origen": "NDVI LOTE A12.rgb.tif",
+    "lote": "A12",
+    "bloque": "A",
+    "bytes": 336025951,
+    "numero": 64
+  },
+  {
+    "capa": "ndvi-c17-z21",
+    "archivo": "LOTE C17/NDVI LOTE C17.rgb.tif",
+    "archivo_origen": "NDVI LOTE C17.rgb.tif",
+    "lote": "C17",
+    "bloque": "C",
+    "bytes": 364622589,
+    "numero": 65
+  },
+  {
+    "capa": "ndvi-c25-z21",
+    "archivo": "LOTE C25/NDVI LOTE C25.rgb.tif",
+    "archivo_origen": "NDVI LOTE C25.rgb.tif",
+    "lote": "C25",
+    "bloque": "C",
+    "bytes": 372975359,
+    "numero": 66
+  },
+  {
+    "capa": "ndvi-a14-z21",
+    "archivo": "LOTE A14/NDVI LOTE A14.rgb.tif",
+    "archivo_origen": "NDVI LOTE A14.rgb.tif",
+    "lote": "A14",
+    "bloque": "A",
+    "bytes": 587833371,
+    "numero": 67
+  },
+  {
+    "capa": "ndvi-a1n-z21",
+    "archivo": "LOTE A1N/NDVI LOTE A1N.rgb.tif",
+    "archivo_origen": "NDVI LOTE A1N.rgb.tif",
+    "lote": "A1N",
+    "bloque": "A",
+    "bytes": 659444574,
+    "numero": 68
+  },
+  {
+    "capa": "ndvi-a13-z21",
+    "archivo": "LOTE A13/NDVI LOTE A13.rgb.tif",
+    "archivo_origen": "NDVI LOTE A13.rgb.tif",
+    "lote": "A13",
+    "bloque": "A",
+    "bytes": 664173915,
+    "numero": 69
+  },
+  {
+    "capa": "ndvi-a1p-z21",
+    "archivo": "LOTE A1P/NDVI LOTE A1P.rgb.tif",
+    "archivo_origen": "NDVI LOTE A1P.rgb.tif",
+    "lote": "A1P",
+    "bloque": "A",
+    "bytes": 835483905,
+    "numero": 70
+  }
+]

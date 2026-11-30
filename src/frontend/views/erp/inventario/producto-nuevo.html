@@ -1,0 +1,184 @@
+<!-- Vista Parcial: Nuevo Producto (ERP) -->
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <button class="btn-back" onclick="navigateTo('inventario-analisis')" title="Volver al Inventario">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2><i class="fas fa-plus-circle"></i> Nuevo Producto</h2>
+    </div>
+</div>
+
+<div class="app-content">
+    <div class="card erp-card-premium" style="max-width: 900px; margin: 0 auto; border-top: 4px solid #1a472a; padding: 30px;">
+        <div class="card-header-minimal" style="margin-bottom: 25px;">
+            <h3 style="color: #1a472a; margin: 0; font-size: 1.3rem;"><i class="fas fa-info-circle"></i> Información General del Agroquímico</h3>
+            <p style="color: #666; margin: 5px 0 0; font-size: 0.9rem;">Registra un nuevo agroquímico o insumo ingresando sus detalles técnicos en el sistema.</p>
+        </div>
+        
+        <form id="form-nuevo-producto" class="erp-form-standard">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="prod-nombre-comercial">Nombre Comercial <span class="required">*</span></label>
+                    <input type="text" id="prod-nombre-comercial" name="nombre_comercial" placeholder="Ej: 2,4 D Amina" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="prod-codigo">Código de Referencia (Opcional)</label>
+                    <input type="text" id="prod-codigo" name="codigo" placeholder="Ej: HERB-0001" class="form-control">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="prod-categoria">Categoría <span class="required">*</span></label>
+                    <select id="prod-categoria" name="categoria_id" required class="form-control">
+                        <option value="">Cargando categorías...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="prod-unidad">Unidad de Medida <span class="required">*</span></label>
+                    <select id="prod-unidad" name="unidad_medida_id" required class="form-control">
+                        <option value="">Cargando unidades...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="prod-ingrediente">Ingrediente Activo <span class="required">*</span></label>
+                    <input type="text" id="prod-ingrediente" name="ingrediente_activo" placeholder="Ej: Glifosato" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="prod-concentracion">Concentración <span class="required">*</span></label>
+                    <input type="text" id="prod-concentracion" name="concentracion" placeholder="Ej: 480 g/L" required class="form-control">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="prod-formulacion">Formulación <span class="required">*</span></label>
+                    <input type="text" id="prod-formulacion" name="formulacion" placeholder="Ej: Concentrado Emulsionable (EC)" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="prod-casa-comercial-select">Casa Comercial (Fabricante) <span class="required">*</span></label>
+                    <select id="prod-casa-comercial-select" class="form-control" required>
+                        <option value="">Cargando casas comerciales...</option>
+                    </select>
+                    <input type="text" id="prod-casa-comercial-nueva" class="form-control"
+                        style="display:none;margin-top:8px;" placeholder="Nombre de la nueva casa comercial">
+                    <input type="hidden" id="prod-casa-comercial" name="casa_comercial">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="prod-origen">Origen (País)</label>
+                    <input type="text" id="prod-origen" name="origen" placeholder="Ej: Brasil" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="prod-dosis-rec">Dosis Recomendada</label>
+                    <input type="text" id="prod-dosis-rec" name="dosis_recomendada" placeholder="Ej: 1.5 a 2.0 L/ha" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="prod-area-app">Área de Aplicación / Cultivos Destinados</label>
+                <input type="text" id="prod-area-app" name="area_aplicacion" placeholder="Ej: Soya, Girasol, Maíz" class="form-control">
+            </div>
+
+            <div class="section-divider" style="display: flex; align-items: center; margin: 30px 0 20px; color: #1a472a; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
+                <span><i class="fas fa-warehouse"></i> Inventario Inicial</span>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="prod-stock">Stock Inicial (L o kg) <span class="required">*</span></label>
+                    <input type="number" id="prod-stock" name="stock_actual" value="0" min="0" step="0.01" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="prod-minimo">Stock Mínimo de Alerta (L o kg)</label>
+                    <input type="number" id="prod-minimo" name="stock_minimo" value="10" min="0" step="0.01" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-actions-premium" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 40px; padding-top: 25px; border-top: 1px solid #eee;">
+                <button type="button" class="btn-action secondary" onclick="navigateTo('inventario-analisis')">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button type="submit" class="btn-action primary">
+                    <i class="fas fa-save"></i> Guardar Producto
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .erp-card-premium {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .required {
+        color: #ef4444;
+        font-weight: bold;
+    }
+    .section-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #eee;
+        margin-left: 15px;
+    }
+    .form-control {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.2s;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: #1a472a;
+        box-shadow: 0 0 0 3px rgba(26, 71, 42, 0.1);
+    }
+    .btn-back {
+        background: none;
+        border: none;
+        color: #666;
+        font-size: 1.1rem;
+        cursor: pointer;
+        padding: 8px;
+        margin-right: 10px;
+        border-radius: 50%;
+        transition: all 0.2s;
+    }
+    .btn-back:hover {
+        background: #f0f0f0;
+        color: #1a472a;
+    }
+    .btn-action {
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+    }
+    .btn-action.primary { background: #1a472a; color: white; }
+    .btn-action.primary:hover { background: #2e7d32; transform: translateY(-1px); }
+    .btn-action.secondary { background: #e2e8f0; color: #475569; }
+    .btn-action.secondary:hover { background: #cbd5e1; }
+</style>
+
+<script>
+    if (window.InventarioModule) {
+        window.InventarioModule.initNuevoProducto();
+    }
+</script>

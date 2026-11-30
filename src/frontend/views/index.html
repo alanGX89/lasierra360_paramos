@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaSierra360 — ERP Agrícola</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315803d'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='18' font-family='Arial' font-weight='bold' fill='white'%3EL%3C/text%3E%3C/svg%3E">
+
+    <!-- Font Awesome para iconos profesionales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/frontend/css/styles.css">
+    <!-- Leaflet CSS para mapas -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .required-indicator {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        .field-error {
+            border-color: #c62828 !important;
+            background-color: #ffebee !important;
+        }
+
+        .countdown-red {
+            color: #c62828;
+            font-weight: bold;
+            animation: pulse 1s infinite;
+        }
+
+        .countdown-yellow {
+            color: #f57c00;
+            font-weight: bold;
+        }
+
+        .countdown-green {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Modal de advertencia de sesión */
+        .session-warning-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .session-warning-modal {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .session-warning-modal h3 {
+            color: #c62828;
+            margin-bottom: 15px;
+        }
+
+        .session-timer {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #c62828;
+            margin: 20px 0;
+        }
+
+        .session-btn-continuar {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .session-btn-continuar:hover {
+            background: #1b5e20;
+        }
+
+        /* Indicador de tiempo restante en header */
+        .session-indicator {
+            font-size: 0.8rem;
+            color: #666;
+            margin-right: 10px;
+        }
+
+        /* Estilos para sección de Mapas */
+        .mapas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .mapa-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .mapa-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .mapa-card-preview {
+            height: 180px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .mapa-card-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .mapa-card-info {
+            padding: 15px;
+        }
+
+        .mapa-card-info h3 {
+            margin: 0 0 8px 0;
+            color: #2e7d32;
+            font-size: 1.1rem;
+        }
+
+        .mapa-card-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .mapa-card-actions {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            display: flex;
+            gap: 10px;
+        }
+
+        .mapa-card-actions button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .btn-ver-mapa {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .btn-ver-mapa:hover {
+            background: #1a472a;
+        }
+
+        .btn-editar-mapa {
+            background: #e94560;
+            color: white;
+        }
+
+        .btn-editar-mapa:hover {
+            background: #d63850;
+        }
+
+        .mapa-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .mapa-empty h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        /* Modal de mapa */
+        .mapa-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9998;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mapa-modal {
+            background: white;
+            width: 95%;
+            height: 90%;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mapa-modal-header {
+            background: #2e7d32;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mapa-modal-header h3 {
+            margin: 0;
+            color: #2e7d32;
+        }
+
+        .mapa-modal-close {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .mapa-modal-body {
+            flex: 1;
+            position: relative;
+        }
+
+        .mapa-modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .badge-lotes {
+            background: #e8f5e9;
+            color: #1a472a;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header style="display: flex; flex-direction: column; gap: 15px;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; width: 100%; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                    <a href="/erp"
+                        style="color: white; text-decoration: none; display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; transition: background 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.25)'"
+                        onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+                        <i class="fas fa-arrow-left"></i> Volver al ERP
+                    </a>
+                    <img src="/public/assets/images/lasierra360-logo.png" alt="Logo" class="logo"
+                        style="height:50px; margin-bottom: 0;" onerror="this.style.display='none'">
+                    <h1 style="font-size: clamp(1.2rem, 4vw, 1.4rem); margin: 0;">ORDEN DE APLICACION</h1>
+                </div>
+                <div id="userInfo"
+                    style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 8px; flex-wrap: wrap;">
+                    <span id="sessionIndicator" class="session-indicator" style="color: rgba(255,255,255,0.7);"></span>
+                    <span id="userName" style="font-weight: 600; color: white;"></span>
+                    <button onclick="cerrarSesion()"
+                        style="background: rgba(198,40,40,0.8); color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs" style="display: flex; flex-wrap: wrap;">
+            <button class="tab-btn active" onclick="showTab('nueva-orden', this)">
+                <i class="fas fa-plus-circle"></i> Nueva Orden
+            </button>
+            <a href="/ordenes" class="tab-btn" style="text-decoration: none; display: inline-block;">
+                <i class="fas fa-clipboard-list"></i> Ordenes Creadas
+            </a>
+            <button class="tab-btn" id="btnEditarMapas" onclick="showTab('editor-mapas', this); cargarMapasEditor();"
+                style="display: none;">
+                <i class="fas fa-map-marked-alt"></i> Editor Mapas
+            </button>
+        </nav>
+
+        <!-- NUEVA ORDEN -->
+        <div id="nueva-orden" class="tab-content active">
+            <!-- PANEL DE VALIDACION -->
+            <div id="validacionPanel"
+                style="display: none; padding: 16px; margin-bottom: 16px; background: #ffebee; border: 2px solid #c62828; border-radius: 10px;">
+                <h4 style="color: #c62828; margin-bottom: 10px;">⚠️ Campos Obligatorios Faltantes:</h4>
+                <ul id="listaValidacion" style="color: #c62828; margin: 0; padding-left: 20px;"></ul>
+            </div>
+
+            <form id="ordenForm">
+                <div>
+                    <div class="form-group">
+                        <label>Número de Orden</label>
+                        <input type="text" id="numeroOrden" readonly
+                            style="font-weight: bold; font-size: 1.1rem; background-color: #e8f5e9; color: #2e7d32;">
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Fecha de Orden <span
+                                    style="color: #888; font-size: 0.8rem;">(Inmutable)</span></label>
+                            <input type="date" id="fechaOrden" required readonly
+                                style="background-color: #e0e0e0; font-weight: 600; cursor: not-allowed;">
+                        </div>
+                        <div class="form-group">
+                            <label>Hora de Orden <span
+                                    style="color: #888; font-size: 0.8rem;">(Inmutable)</span></label>
+                            <input type="time" id="horaOrden" readonly
+                                style="background-color: #e0e0e0; font-weight: 600; cursor: not-allowed;">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Fecha de Ejecución</label>
+                            <input type="date" id="fechaEjecucion" required>
+                        </div>
+                        <div class="form-group">
+                            <!-- Espacio vacío para mantener grid -->
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Días Estimados de Ejecución</label>
+                            <input type="number" id="diasEstimados" min="1" value="1"
+                                onchange="calcularFechaCulminacion()">
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha de Culminación (Calculada)</label>
+                            <input type="text" id="fechaCulminacion" readonly
+                                style="background-color: #e8f5e9; font-weight: 600;">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Propiedad</label>
+                            <input type="text" id="propiedad" value="RIO VERDE" readonly
+                                style="background-color: #f5f5f5; font-weight: 600;">
+                        </div>
+                        <div class="form-group">
+                            <label>Campaña <span class="required-indicator">*</span></label>
+                            <select id="campania" required onchange="generarNumeroOrden()">
+                                <option value="">Seleccionar...</option>
+                                <option value="VERANO">VERANO</option>
+                                <option value="INVIERNO">INVIERNO</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Turno Recomendado <span class="required-indicator">*</span></label>
+                            <div class="checkbox-group" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <label class="checkbox-label" style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="turnoRecomendado" value="DÍA"><span>DÍA</span>
+                                </label>
+                                <label class="checkbox-label" style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="turnoRecomendado" value="TARDE"><span>TARDE</span>
+                                </label>
+                                <label class="checkbox-label" style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="turnoRecomendado" value="NOCHE"><span>NOCHE</span>
+                                </label>
+                                <label class="checkbox-label" style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="turnoRecomendado"
+                                        value="CUALQUIER HORA"><span>CUALQUIER HORA</span>
+                                </label>
+                                <label class="checkbox-label" style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="turnoRecomendado" value="OTRO"
+                                        onchange="toggleOtroHorario()"><span>OTRO</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Horario Específico (si selecciona OTRO)</label>
+                            <input type="text" id="horarioEspecifico" placeholder="Ej: 14:00 - 18:00" disabled
+                                style="background-color: #f5f5f5;">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Tecnico (Usuario Logueado) <span class="required-indicator">*</span></label>
+                            <input type="text" id="tecnico" readonly required
+                                style="background-color: #e8f5e9; font-weight: 600; color: #2e7d32;">
+                        </div>
+                        <div class="form-group">
+                            <!-- Espacio reservado -->
+                        </div>
+                    </div>
+
+                    <!-- Supervisor y Operadores -->
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Autoriza (Supervisor) <span class="required-indicator">*</span></label>
+                            <input type="text" id="autoriza" value="RICARDO" readonly
+                                style="background-color: #e8f5e9; font-weight: 600; color: #2e7d32;">
+                        </div>
+                        <div class="form-group">
+                            <label>Número de Operadores</label>
+                            <select id="numeroOperadores" onchange="configurarOperadores()">
+                                <option value="1">1 Operador</option>
+                                <option value="2">2 Operadores</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Configuración de Operadores (dinámico) -->
+                    <div id="configuracionOperadores">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+
+                    <div class="form-group">
+                        <label>Comentarios del Supervisor</label>
+                        <textarea id="comentariosSupervisor" rows="3"
+                            style="width: 100%; padding: 10px 14px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 0.95rem; font-family: inherit;"
+                            placeholder="Observaciones o instrucciones especiales..."></textarea>
+                    </div>
+                    </section>
+
+                    <!-- SELECCIÓN DE LOTES -->
+                    <section class="card">
+                        <h2>Selección de Lotes <span class="required-indicator">*</span></h2>
+
+                        <!-- Botón para seleccionar desde mapa -->
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <button type="button" class="btn-primary" onclick="abrirSeleccionMapa()"
+                                style="background: linear-gradient(135deg, #2e7d32, #1a472a); color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%;">
+                                <span style="font-size: 1.2rem;">🗺️</span>
+                                <span>Seleccionar Lotes desde Mapa Interactivo</span>
+                            </button>
+                            <small style="color: #666; display: block; margin-top: 8px;">
+                                Haz clic en los lotes del mapa para seleccionarlos automáticamente
+                            </small>
+                        </div>
+
+                        <div style="text-align: center; margin: 20px 0; color: #888; font-weight: 600;">
+                            - O -
+                        </div>
+
+                        <div class="form-group">
+                            <label>Seleccionar Bloques (Modo Manual)</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="A" onchange="filtrarLotes()"><span>Bloque A</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="B" onchange="filtrarLotes()"><span>Bloque B</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="Z" onchange="filtrarLotes()"><span>Bloque Z</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="C" onchange="filtrarLotes()"><span>Bloque C</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Lotes Disponibles</label>
+                            <div id="botonesSeleccion" style="margin-bottom: 10px; display: none;">
+                                <button type="button" class="btn-small" onclick="seleccionarTodosLotes()">✓
+                                    Todos</button>
+                                <button type="button" class="btn-small" onclick="deseleccionarTodosLotes()">✗
+                                    Ninguno</button>
+                                <button type="button" class="btn-small" onclick="invertirSeleccion()">⇄
+                                    Invertir</button>
+                            </div>
+                            <div id="lotesDisponibles" class="lotes-container">
+                                <p class="text-muted">Selecciona al menos un bloque para ver los lotes disponibles</p>
+                            </div>
+                            <small style="color: var(--text-secondary); margin-top: 6px; display: block;">
+                                💡 <strong>Tip:</strong> Mantén presionado y arrastra para seleccionar múltiples lotes |
+                                Ctrl+Click en desktop
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Lotes Seleccionados</label>
+                            <div id="botonesAsignarLotes" style="margin-bottom: 10px; display: none;">
+                                <button type="button" class="btn-small"
+                                    style="background: linear-gradient(135deg, #2e7d32, #1a472a);"
+                                    onclick="asignarLotesAOperador(1)">
+                                    → Asignar a Operador 1
+                                </button>
+                                <button type="button" class="btn-small"
+                                    style="background: linear-gradient(135deg, #ff9800, #f57c00);"
+                                    onclick="asignarLotesAOperador(2)">
+                                    → Asignar a Operador 2
+                                </button>
+                            </div>
+                            <div id="lotesSeleccionados" class="selected-lotes">
+                                <p class="text-muted">No hay lotes seleccionados</p>
+                            </div>
+                        </div>
+
+                        <!-- Área Total Calculada Automáticamente -->
+                        <div class="form-group">
+                            <label>Área Total (Calculada Automáticamente)</label>
+                            <input type="text" id="areaTotal" readonly
+                                style="font-weight: bold; font-size: 1.2rem; background-color: #e8f5e9; color: #2e7d32; text-align: center;"
+                                value="0.00 ha">
+                        </div>
+
+                        <!-- PANEL DE INFORMACION DE LOTES SELECCIONADOS -->
+                        <div id="panelInfoLotes"
+                            style="display: none; margin-top: 16px; padding: 16px; background: linear-gradient(to bottom, #e3f2fd, #ffffff); border: 2px solid #1976d2; border-radius: 10px;">
+                            <h3 style="color: #1976d2; margin-bottom: 12px; font-size: 1rem;">📊 Información de Cultivo
+                                (desde lotes seleccionados)</h3>
+                            <div id="infoLotesCultivo" style="display: grid; gap: 12px;"></div>
+                        </div>
+                    </section>
+
+                    <!-- PRODUCTOS -->
+                    <section class="card">
+                        <h2>Productos a Aplicar</h2>
+                        <div id="productosContainer">
+                            <!-- Productos se agregarán dinámicamente -->
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                            <button type="button" class="btn-secondary" onclick="agregarProducto()">+ Agregar
+                                Producto</button>
+                            <button type="button" class="btn-warning" onclick="abrirExcepcion()"
+                                style="background: linear-gradient(135deg, #ff9800, #f57c00); color: white;">
+                                ⚠️ Agregar Excepción (Sub-Aplicación)
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- SUB-APLICACIONES (EXCEPCIONES) -->
+                    <section class="card" id="seccionExcepciones"
+                        style="display: none; border: 3px solid #ff9800; background: linear-gradient(to bottom, #fff3e0, #ffffff);">
+                        <h2 style="color: #f57c00;">⚠️ Sub-Aplicaciones (Excepciones)</h2>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 16px;">
+                            Las excepciones permiten aplicar productos específicos a lotes diferentes de los de la
+                            aplicación principal.
+                        </p>
+                        <div id="excepcionesContainer">
+                            <!-- Excepciones se agregarán dinámicamente -->
+                        </div>
+                        <button type="button" class="btn-warning" onclick="agregarExcepcion()"
+                            style="background: linear-gradient(135deg, #ff9800, #f57c00); color: white; margin-top: 10px;">
+                            + Agregar Otra Excepción
+                        </button>
+                    </section>
+
+                    <!-- FIRMAS -->
+                    <section class="card">
+                        <h2>Firmas</h2>
+                        <div class="grid-2">
+                            <div class="firma-container">
+                                <label>Firma Recepción</label>
+                                <canvas id="firmaRecepcion" class="firma-canvas"></canvas>
+                                <button type="button" class="btn-small"
+                                    onclick="limpiarFirma('firmaRecepcion')">Limpiar</button>
+                            </div>
+                            <div class="firma-container">
+                                <label>Firma Operador</label>
+                                <canvas id="firmaOperador" class="firma-canvas"></canvas>
+                                <button type="button" class="btn-small"
+                                    onclick="limpiarFirma('firmaOperador')">Limpiar</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BOTONES DE ACCIÓN -->
+                    <div class="actions">
+                        <button type="button" class="btn-secondary" onclick="guardarBorrador()">Guardar
+                            Borrador</button>
+                        <button type="button" class="btn-primary" onclick="guardarOrden()">Guardar Orden</button>
+                        <button type="button" class="btn-success" onclick="exportarPDF()">Exportar PDF</button>
+                        <button type="button" class="btn-success" onclick="exportarExcel()">Exportar Excel</button>
+                    </div>
+            </form>
+        </div>
+
+        <!-- ORDENES CREADAS -->
+        <div id="ordenes-creadas" class="tab-content">
+            <section class="card"
+                style="background: linear-gradient(135deg, #1a237e 0%, #283593 100%); color: white; border: none;">
+                <h2 style="color: white; border-left-color: #7c4dff;">📊 Resumen de Ordenes Creadas</h2>
+                <div id="resumenOrdenesContainer">
+                    <p class="text-muted" style="color: rgba(255,255,255,0.7);">Cargando resumen...</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>📋 Lista de Ordenes</h2>
+                <div id="listaOrdenesContainer" class="historial-list">
+                    <p class="text-muted">Cargando ordenes...</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- HISTORIAL -->
+        <div id="historial" class="tab-content">
+            <section class="card">
+                <h2>Historial de Órdenes</h2>
+                <div class="filters">
+                    <input type="text" id="buscarHistorial" placeholder="Buscar por propiedad, campaña, técnico..."
+                        onkeyup="filtrarHistorial()">
+                    <input type="date" id="filtroFecha" onchange="filtrarHistorial()">
+                </div>
+                <div id="historialContainer" class="historial-list">
+                    <!-- Historial se cargará dinámicamente -->
+                </div>
+            </section>
+        </div>
+
+        <!-- MAPAS (Solo lectura para técnicos) -->
+        <div id="mapas" class="tab-content">
+            <section class="card">
+                <h2>Mapas de Lotes</h2>
+                <p style="color: #666; margin-bottom: 20px;">Visualiza los mapas interactivos de los lotes. Haz clic en
+                    "Ver Mapa" para explorar.</p>
+                <div id="mapasContainer" class="mapas-grid">
+                    <p class="text-muted">Cargando mapas...</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- EDITOR DE MAPAS (Solo para editor_mapa y admin) -->
+        <div id="editor-mapas" class="tab-content">
+            <section class="card">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                    <h2>Editor de Mapas</h2>
+                    <button onclick="mostrarModalNuevoProyecto()" class="btn-primary"
+                        style="background: #2e7d32; color: white;">+ Nuevo Proyecto</button>
+                </div>
+                <p style="color: #666; margin-bottom: 20px;">Crea y edita proyectos de mapas. Puedes dibujar lotes sobre
+                    planos SVG.</p>
+                <div id="editorMapasContainer" class="mapas-grid">
+                    <p class="text-muted">Cargando proyectos...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal para ver mapa -->
+    <div id="mapaModalOverlay" class="mapa-modal-overlay">
+        <div class="mapa-modal">
+            <div class="mapa-modal-header">
+                <h3 id="mapaModalTitulo">Mapa</h3>
+                <button class="mapa-modal-close" onclick="cerrarModalMapa()">Cerrar</button>
+            </div>
+            <div class="mapa-modal-body">
+                <iframe id="mapaIframe" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para crear nuevo proyecto de mapa -->
+    <div id="nuevoProyectoModalOverlay" class="mapa-modal-overlay" style="z-index: 9999;">
+        <div class="mapa-modal" style="width: 95%; max-width: 500px; height: auto; max-height: 90%; overflow-y: auto;">
+            <div class="mapa-modal-header">
+                <h3>Nuevo Proyecto de Mapa</h3>
+                <button class="mapa-modal-close" onclick="cerrarModalNuevoProyecto()">X</button>
+            </div>
+            <div style="padding: 20px;">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Nombre del Proyecto *</label>
+                    <input type="text" id="nuevoProyectoNombre"
+                        style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px;"
+                        placeholder="Ej: Bloque A - Rio Verde">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Descripcion</label>
+                    <textarea id="nuevoProyectoDescripcion"
+                        style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; min-height: 60px;"
+                        placeholder="Descripcion opcional..."></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Archivo SVG *</label>
+                    <select id="nuevoProyectoSvg"
+                        style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px;">
+                        <option value="">Seleccionar archivo SVG...</option>
+                    </select>
+                    <small style="color: #666; display: block; margin-top: 5px;">Los archivos SVG deben estar en:
+                        mapas/mapa-interactivo/public/img/</small>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Ancho (px)</label>
+                        <input type="number" id="nuevoProyectoAncho" value="816"
+                            style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px;">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Alto (px)</label>
+                        <input type="number" id="nuevoProyectoAlto" value="1056"
+                            style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px;">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button onclick="cerrarModalNuevoProyecto()"
+                        style="padding: 10px 20px; border: 2px solid #ddd; background: white; border-radius: 8px; cursor: pointer;">Cancelar</button>
+                    <button onclick="crearNuevoProyecto()"
+                        style="padding: 10px 20px; border: none; background: #2e7d32; color: white; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        <i class="fas fa-plus-circle"></i> Crear Proyecto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para selección de lotes desde mapa -->
+    <div id="seleccionMapaModalOverlay" class="mapa-modal-overlay" style="z-index: 10000;">
+        <div class="mapa-modal" style="width: 95%; height: 95%; max-height: 95vh;">
+            <div class="mapa-modal-header" style="background: #2e7d32; padding: 15px 20px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="color: #1a472a; margin: 0; color: white;">Seleccionar Lotes desde Mapa</h3>
+                    <p style="color: #e8f5e9; font-size: 0.9rem; margin: 5px 0 0 0;">Haz clic en los lotes que deseas
+                        agregar a la orden</p>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <span id="lotesSeleccionadosCount"
+                        style="background: #2e7d32; color: white; padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;">
+                        0 lotes seleccionados
+                    </span>
+                    <button class="mapa-modal-close" onclick="confirmarSeleccionMapa()"
+                        style="background: #2e7d32; color: white; padding: 10px 20px; border-radius: 8px; font-weight: 600;">
+                        ✓ Confirmar Selección
+                    </button>
+                    <button class="mapa-modal-close" onclick="cerrarModalSeleccionMapa()">Cancelar</button>
+                </div>
+            </div>
+            <div class="mapa-modal-body" style="padding: 0;">
+                <!-- Selector de proyecto -->
+                <div style="padding: 15px; background: #f5f5f5; border-bottom: 2px solid #ddd;">
+                    <label style="font-weight: 600; margin-right: 10px;">Seleccionar Proyecto de Mapa:</label>
+                    <select id="selectorProyectoMapa" onchange="cargarMapaProyecto()"
+                        style="padding: 10px; border: 2px solid #ddd; border-radius: 8px; min-width: 300px; font-size: 1rem;">
+                        <option value="">-- Selecciona un proyecto --</option>
+                    </select>
+                </div>
+                <!-- Contenedor del mapa -->
+                <div id="mapaSeleccionContainer" style="width: 100%; height: calc(100% - 60px); position: relative;">
+                    <div
+                        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #888;">
+                        <p style="font-size: 1.2rem;">Selecciona un proyecto de mapa para comenzar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de advertencia de sesión -->
+    <div id="sessionWarningOverlay" class="session-warning-overlay">
+        <div class="session-warning-modal">
+            <h3>⚠️ Sesion por Expirar</h3>
+            <p>Su sesion se cerrara automaticamente por inactividad en:</p>
+            <div id="sessionTimer" class="session-timer">60</div>
+            <p>segundos</p>
+            <button class="session-btn-continuar" onclick="continuarSesion()">Continuar Trabajando</button>
+        </div>
+    </div>
+
+    <!-- Librerías locales para funcionamiento offline -->
+    <!-- Leaflet para mapas interactivos -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Librerías para exportación -->
+    <script src="/public/libs/jspdf.umd.min.js"></script>
+    <script src="/public/libs/jspdf.plugin.autotable.min.js"></script>
+    <script src="/public/libs/xlsx.full.min.js"></script>
+
+    <!-- Scripts de la aplicación -->
+    <script src="/frontend/js/data.js"></script>
+    <script src="/frontend/js/marca-documento.js?v=1.0.0"></script>
+    <script src="/frontend/js/app.js"></script>
+
+    <!-- Script de selección de lotes desde mapa -->
+    <script>
+        // Variables globales para selección de mapa
+        let mapaSeleccion = null;
+        let lotesLayerSeleccion = null;
+        let lotesSeleccionadosMapa = [];
+        let proyectosMapaDisponibles = [];
+
+        // Abrir modal de selección de mapa
+        async function abrirSeleccionMapa() {
+            try {
+                // Cargar proyectos disponibles
+                const res = await fetch('/api/mapas/proyectos');
+                proyectosMapaDisponibles = await res.json();
+
+                // Llenar selector
+                const selector = document.getElementById('selectorProyectoMapa');
+                selector.innerHTML = '<option value="">-- Selecciona un proyecto --</option>';
+                proyectosMapaDisponibles.forEach(p => {
+                    selector.innerHTML += `<option value="${p.id}">${p.nombre} (${p.total_lotes || 0} lotes)</option>`;
+                });
+
+                // Limpiar selección previa
+                lotesSeleccionadosMapa = [];
+                actualizarContadorSeleccion();
+
+                // Mostrar modal
+                document.getElementById('seleccionMapaModalOverlay').style.display = 'flex';
+            } catch (error) {
+                console.error('Error cargando proyectos:', error);
+                alert('Error al cargar los proyectos de mapas. Verifica que existan mapas creados.');
+            }
+        }
+
+        // Cargar mapa de proyecto seleccionado
+        async function cargarMapaProyecto() {
+            const proyectoId = document.getElementById('selectorProyectoMapa').value;
+            if (!proyectoId) {
+                // Limpiar mapa si no hay proyecto seleccionado
+                document.getElementById('mapaSeleccionContainer').innerHTML = `
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #888;">
+                    <p style="font-size: 1.2rem;">Selecciona un proyecto de mapa para comenzar</p>
+                </div>
+            `;
+                return;
+            }
+
+            try {
+                // Cargar proyecto
+                const resProyecto = await fetch(`/api/mapas/proyectos/${proyectoId}`);
+                const proyecto = await resProyecto.json();
+
+                // Cargar lotes
+                const resLotes = await fetch(`/api/mapas/proyectos/${proyectoId}/lotes`);
+                const lotes = await resLotes.json();
+
+                // Crear contenedor del mapa
+                document.getElementById('mapaSeleccionContainer').innerHTML = '<div id="mapaSeleccion" style="width: 100%; height: 100%;"></div>';
+
+                // Configurar mapa
+                mapaSeleccion = L.map('mapaSeleccion', {
+                    crs: L.CRS.Simple,
+                    minZoom: -2,
+                    maxZoom: 5
+                });
+
+                const svgBounds = [[0, 0], [proyecto.alto, proyecto.ancho]];
+                L.imageOverlay(`/mapas/img/${proyecto.archivo_svg}`, svgBounds).addTo(mapaSeleccion);
+                mapaSeleccion.fitBounds(svgBounds);
+
+                lotesLayerSeleccion = L.layerGroup().addTo(mapaSeleccion);
+
+                // Agregar lotes al mapa
+                lotes.forEach(lote => {
+                    const latLngs = lote.coordenadas.map(c => [c[1], c[0]]);
+
+                    const polygon = L.polygon(latLngs, {
+                        color: lote.color || '#e94560',
+                        fillColor: lote.color_relleno || '#2d4769',
+                        fillOpacity: 0.3,
+                        weight: 2
+                    }).addTo(lotesLayerSeleccion);
+
+                    polygon.loteData = lote;
+
+                    // Tooltip
+                    polygon.bindTooltip(lote.nombre, { permanent: false, direction: 'center' });
+
+                    // Hover effect
+                    polygon.on('mouseover', function () {
+                        this.setStyle({ fillOpacity: 0.6, weight: 4 });
+                    });
+
+                    polygon.on('mouseout', function () {
+                        const estaSeleccionado = lotesSeleccionadosMapa.some(l => l.id === lote.id);
+                        this.setStyle({
+                            fillOpacity: estaSeleccionado ? 0.7 : 0.3,
+                            weight: estaSeleccionado ? 4 : 2,
+                            fillColor: estaSeleccionado ? '#2e7d32' : (lote.color_relleno || '#2d4769')
+                        });
+                    });
+
+                    // Click para seleccionar
+                    polygon.on('click', function () {
+                        toggleSeleccionLote(lote, this);
+                    });
+                });
+
+            } catch (error) {
+                console.error('Error cargando mapa:', error);
+                alert('Error al cargar el mapa');
+            }
+        }
+
+        // Toggle selección de lote
+        function toggleSeleccionLote(lote, polygon) {
+            const index = lotesSeleccionadosMapa.findIndex(l => l.id === lote.id);
+
+            if (index !== -1) {
+                // Deseleccionar
+                lotesSeleccionadosMapa.splice(index, 1);
+                polygon.setStyle({
+                    fillColor: lote.color_relleno || '#2d4769',
+                    fillOpacity: 0.3,
+                    weight: 2
+                });
+            } else {
+                // Seleccionar
+                lotesSeleccionadosMapa.push(lote);
+                polygon.setStyle({
+                    fillColor: '#2e7d32',
+                    fillOpacity: 0.7,
+                    weight: 4
+                });
+            }
+
+            actualizarContadorSeleccion();
+        }
+
+        // Actualizar contador de lotes seleccionados
+        function actualizarContadorSeleccion() {
+            const count = lotesSeleccionadosMapa.length;
+            document.getElementById('lotesSeleccionadosCount').textContent =
+                `${count} lote${count !== 1 ? 's' : ''} seleccionado${count !== 1 ? 's' : ''}`;
+        }
+
+        // Confirmar selección y agregar a la orden
+        function confirmarSeleccionMapa() {
+            if (lotesSeleccionadosMapa.length === 0) {
+                alert('No has seleccionado ningún lote. Haz clic en los lotes del mapa para seleccionarlos.');
+                return;
+            }
+
+            // Agregar lotes seleccionados al sistema de órdenes
+            lotesSeleccionadosMapa.forEach(lote => {
+                // Aquí conectamos con el sistema existente
+                // Asumiendo que hay una función agregarLoteAOrden en app.js
+                if (typeof agregarLoteDesdeMap === 'function') {
+                    agregarLoteDesdeMap(lote.nombre, 1.0); // 1.0 ha por defecto
+                } else {
+                    console.warn('Función agregarLoteDesdeMap no encontrada');
+                }
+            });
+
+            alert(`${lotesSeleccionadosMapa.length} lote(s) agregado(s) a la orden exitosamente.`);
+
+            // Cerrar modal
+            cerrarModalSeleccionMapa();
+        }
+
+        // Cerrar modal de selección
+        function cerrarModalSeleccionMapa() {
+            document.getElementById('seleccionMapaModalOverlay').style.display = 'none';
+
+            // Limpiar mapa
+            if (mapaSeleccion) {
+                mapaSeleccion.remove();
+                mapaSeleccion = null;
+            }
+
+            lotesSeleccionadosMapa = [];
+        }
+
+        // Cerrar modal con Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && document.getElementById('seleccionMapaModalOverlay').style.display === 'flex') {
+                cerrarModalSeleccionMapa();
+            }
+        });
+    </script>
+
+    <!-- Script de control de sesión por inactividad -->
+    <script>
+        (function () {
+            const TIEMPO_INACTIVIDAD = 8 * 60 * 1000; // 8 minutos
+            const TIEMPO_AVISO = 60 * 1000; // Mostrar aviso 60 segundos antes
+
+            let timerInactividad;
+            let timerAviso;
+            let countdownInterval;
+            let segundosRestantes = 60;
+
+            function resetearTimers() {
+                clearTimeout(timerInactividad);
+                clearTimeout(timerAviso);
+                clearInterval(countdownInterval);
+                ocultarAviso();
+
+                // Timer para mostrar aviso (8 min - 1 min = 7 min)
+                timerAviso = setTimeout(mostrarAviso, TIEMPO_INACTIVIDAD - TIEMPO_AVISO);
+
+                // Timer para cerrar sesión (8 min)
+                timerInactividad = setTimeout(cerrarSesionAutomatica, TIEMPO_INACTIVIDAD);
+
+                actualizarIndicador();
+            }
+
+            function mostrarAviso() {
+                segundosRestantes = 60;
+                document.getElementById('sessionWarningOverlay').style.display = 'flex';
+                document.getElementById('sessionTimer').textContent = segundosRestantes;
+
+                countdownInterval = setInterval(function () {
+                    segundosRestantes--;
+                    document.getElementById('sessionTimer').textContent = segundosRestantes;
+                    if (segundosRestantes <= 0) {
+                        clearInterval(countdownInterval);
+                    }
+                }, 1000);
+            }
+
+            function ocultarAviso() {
+                document.getElementById('sessionWarningOverlay').style.display = 'none';
+                clearInterval(countdownInterval);
+            }
+
+            function cerrarSesionAutomatica() {
+                ocultarAviso();
+                alert('Su sesion ha expirado por inactividad.');
+                if (typeof cerrarSesion === 'function') {
+                    cerrarSesion();
+                } else {
+                    window.location.href = '/login';
+                }
+            }
+
+            // Función global para continuar sesión
+            window.continuarSesion = function () {
+                // Hacer una petición al servidor para renovar la sesión
+                fetch('/api/session')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.authenticated) {
+                            resetearTimers();
+                        } else {
+                            window.location.href = '/login';
+                        }
+                    })
+                    .catch(() => {
+                        resetearTimers();
+                    });
+            };
+
+            function actualizarIndicador() {
+                const indicator = document.getElementById('sessionIndicator');
+                if (indicator) {
+                    indicator.textContent = '⏱️ Sesion activa';
+                    indicator.style.color = '#2e7d32';
+                }
+            }
+
+            // Eventos que resetean el timer de inactividad
+            const eventosActividad = ['mousedown', 'mousemove', 'keydown', 'scroll', 'touchstart', 'click'];
+
+            eventosActividad.forEach(function (evento) {
+                document.addEventListener(evento, function () {
+                    // Solo resetear si el aviso NO está visible
+                    if (document.getElementById('sessionWarningOverlay').style.display !== 'flex') {
+                        resetearTimers();
+                    }
+                }, true);
+            });
+
+            // Iniciar timers cuando carga la página
+            document.addEventListener('DOMContentLoaded', function () {
+                resetearTimers();
+            });
+        })();
+    </script>
+
+    <!-- Script para manejo de Mapas -->
+    <script>
+        // Variables globales para mapas
+        let usuarioRol = '';
+
+        // Verificar rol del usuario al cargar
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('/api/session')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.authenticated) {
+                        usuarioRol = data.user.rol;
+                        // Mostrar botón de Editor de Mapas para roles con permisos de edicion
+                        if (usuarioRol === 'editor_mapa' || usuarioRol === 'administrativa' || usuarioRol === 'sysadmin') {
+                            document.getElementById('btnEditarMapas').style.display = 'inline-block';
+                        }
+                    }
+                });
+        });
+
+        // Cargar mapas (solo lectura)
+        async function cargarMapas() {
+            const container = document.getElementById('mapasContainer');
+            container.innerHTML = '<p class="text-muted">Cargando mapas...</p>';
+
+            try {
+                const res = await fetch('/api/mapas/proyectos');
+                const proyectos = await res.json();
+
+                if (proyectos.length === 0) {
+                    container.innerHTML = `
+                    <div class="mapa-empty">
+                        <h3>No hay mapas disponibles</h3>
+                        <p>Los editores de mapas pueden crear nuevos proyectos.</p>
+                    </div>
+                `;
+                    return;
+                }
+
+                container.innerHTML = proyectos.map(p => `
+                <div class="mapa-card">
+                    <div class="mapa-card-preview">
+                        <img src="/mapas/img/${p.archivo_svg}" alt="${p.nombre}" onerror="this.parentElement.innerHTML='<span style=color:#999>Sin preview</span>'">
+                    </div>
+                    <div class="mapa-card-info">
+                        <h3>${p.nombre}</h3>
+                        <p>${p.descripcion || 'Sin descripcion'}</p>
+                        <p><span class="badge-lotes">${p.total_lotes || 0} lotes</span></p>
+                    </div>
+                    <div class="mapa-card-actions">
+                        <button class="btn-ver-mapa" onclick="abrirMapa(${p.id}, '${p.nombre}')">Ver Mapa</button>
+                    </div>
+                </div>
+            `).join('');
+
+            } catch (error) {
+                console.error('Error cargando mapas:', error);
+                container.innerHTML = '<p class="text-muted" style="color: #c62828;">Error al cargar mapas</p>';
+            }
+        }
+
+        // Cargar mapas para editor
+        async function cargarMapasEditor() {
+            const container = document.getElementById('editorMapasContainer');
+            container.innerHTML = '<p class="text-muted">Cargando proyectos...</p>';
+
+            try {
+                const res = await fetch('/api/mapas/proyectos');
+                const proyectos = await res.json();
+
+                if (proyectos.length === 0) {
+                    container.innerHTML = `
+                    <div class="mapa-empty">
+                        <h3>No hay proyectos</h3>
+                        <p>Crea un nuevo proyecto para comenzar a dibujar lotes.</p>
+                    </div>
+                `;
+                    return;
+                }
+
+                container.innerHTML = proyectos.map(p => `
+                <div class="mapa-card">
+                    <div class="mapa-card-preview">
+                        <img src="/mapas/img/${p.archivo_svg}" alt="${p.nombre}" onerror="this.parentElement.innerHTML='<span style=color:#999>Sin preview</span>'">
+                    </div>
+                    <div class="mapa-card-info">
+                        <h3>${p.nombre}</h3>
+                        <p>${p.descripcion || 'Sin descripcion'}</p>
+                        <p><span class="badge-lotes">${p.total_lotes || 0} lotes</span></p>
+                    </div>
+                    <div class="mapa-card-actions">
+                        <button class="btn-ver-mapa" onclick="abrirMapa(${p.id}, '${p.nombre}')">Ver</button>
+                        <button class="btn-editar-mapa" onclick="abrirEditor(${p.id})">Editar</button>
+                        <button style="background: #c62828; color: white;" onclick="eliminarProyectoMapa(${p.id}, '${p.nombre}')">X</button>
+                    </div>
+                </div>
+            `).join('');
+
+            } catch (error) {
+                console.error('Error cargando proyectos:', error);
+                container.innerHTML = '<p class="text-muted" style="color: #c62828;">Error al cargar proyectos</p>';
+            }
+        }
+
+        // Abrir mapa en modal
+        function abrirMapa(id, nombre) {
+            document.getElementById('mapaModalTitulo').textContent = nombre;
+            document.getElementById('mapaIframe').src = `/mapas/mapa.html?id=${id}`;
+            document.getElementById('mapaModalOverlay').style.display = 'flex';
+        }
+
+        // Cerrar modal de mapa
+        function cerrarModalMapa() {
+            document.getElementById('mapaModalOverlay').style.display = 'none';
+            document.getElementById('mapaIframe').src = '';
+        }
+
+        // Abrir editor de mapa (en nueva ventana para mejor experiencia)
+        function abrirEditor(id) {
+            window.open(`/mapas/editor.html?id=${id}`, '_blank');
+        }
+
+        // Mostrar modal de nuevo proyecto
+        async function mostrarModalNuevoProyecto() {
+            // Cargar SVGs disponibles
+            try {
+                const res = await fetch('/api/mapas/svg-disponibles');
+                const svgs = await res.json();
+
+                const select = document.getElementById('nuevoProyectoSvg');
+                select.innerHTML = '<option value="">Seleccionar archivo SVG...</option>';
+                svgs.forEach(svg => {
+                    select.innerHTML += `<option value="${svg.nombre}">${svg.nombre}</option>`;
+                });
+            } catch (error) {
+                console.error('Error cargando SVGs:', error);
+            }
+
+            document.getElementById('nuevoProyectoModalOverlay').style.display = 'flex';
+        }
+
+        // Cerrar modal de nuevo proyecto
+        function cerrarModalNuevoProyecto() {
+            document.getElementById('nuevoProyectoModalOverlay').style.display = 'none';
+            document.getElementById('nuevoProyectoNombre').value = '';
+            document.getElementById('nuevoProyectoDescripcion').value = '';
+            document.getElementById('nuevoProyectoAncho').value = '816';
+            document.getElementById('nuevoProyectoAlto').value = '1056';
+        }
+
+        // Crear nuevo proyecto
+        async function crearNuevoProyecto() {
+            const nombre = document.getElementById('nuevoProyectoNombre').value.trim();
+            const descripcion = document.getElementById('nuevoProyectoDescripcion').value.trim();
+            const archivo_svg = document.getElementById('nuevoProyectoSvg').value;
+            const ancho = parseInt(document.getElementById('nuevoProyectoAncho').value) || 816;
+            const alto = parseInt(document.getElementById('nuevoProyectoAlto').value) || 1056;
+
+            if (!nombre) {
+                alert('El nombre del proyecto es requerido');
+                return;
+            }
+
+            if (!archivo_svg) {
+                alert('Debe seleccionar un archivo SVG');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/mapas/proyectos', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, descripcion, archivo_svg, ancho, alto })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    alert('Proyecto creado exitosamente');
+                    cerrarModalNuevoProyecto();
+                    cargarMapasEditor();
+                    // Abrir editor del nuevo proyecto
+                    abrirEditor(data.id);
+                } else {
+                    alert('Error: ' + (data.error || 'No se pudo crear el proyecto'));
+                }
+            } catch (error) {
+                console.error('Error creando proyecto:', error);
+                alert('Error al crear el proyecto');
+            }
+        }
+
+        // Eliminar proyecto de mapa
+        async function eliminarProyectoMapa(id, nombre) {
+            if (!confirm(`¿Seguro que desea eliminar el proyecto "${nombre}"?`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/mapas/proyectos/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (res.ok) {
+                    alert('Proyecto eliminado');
+                    cargarMapasEditor();
+                } else {
+                    const data = await res.json();
+                    alert('Error: ' + (data.error || 'No se pudo eliminar'));
+                }
+            } catch (error) {
+                console.error('Error eliminando proyecto:', error);
+                alert('Error al eliminar el proyecto');
+            }
+        }
+
+        // Cerrar modales con Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                cerrarModalMapa();
+                cerrarModalNuevoProyecto();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Íconos para "Mi ubicación"</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#f6f8f5;--surface:#fff;--border:#dbe4d8;--text:#17241a;--dim:#54655a;--accent:#16a34a;--accent-dark:#14532d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.55;padding:0 16px}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 0 60px}
+h1{font-size:1.7rem;margin:0 0 6px}
+h2{font-size:1.15rem;margin:34px 0 4px;padding-top:14px;border-top:1px solid var(--border)}
+p.sub{color:var(--dim);margin:0 0 14px;max-width:75ch;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.mapa{height:120px;display:flex;align-items:center;justify-content:center;position:relative;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.05) 25%,transparent 25%) 0 0/28px 28px,
+    linear-gradient(160deg,#3f6b3a,#2c4f2a 60%,#4a7a44);}
+.mapa::after{content:"";position:absolute;left:8%;right:8%;top:58%;height:2px;background:rgba(255,255,255,.18);transform:rotate(-6deg)}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.cod{font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600;color:#fff;background:var(--accent-dark);border-radius:5px;padding:1px 7px;align-self:flex-start}
+.nombre{font-weight:700;font-size:.95rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:.76rem;background:#eef3ec;border-radius:5px;padding:2px 6px;color:var(--accent-dark);word-break:break-all}
+.nota{font-size:.8rem;color:var(--dim)}
+.rec{font-size:.68rem;font-weight:700;color:#92400e;background:#fef3c7;border-radius:5px;padding:1px 7px;align-self:flex-start}
+
+/* Marcadores */
+.halo{position:absolute;width:64px;height:64px;border-radius:50%;background:rgba(22,163,74,.22)}
+.av{position:relative;width:42px;height:42px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;overflow:hidden}
+.av.foto{background:linear-gradient(135deg,#d6a77a,#8d5a3a)}
+.av.foto .material-icons{font-size:30px;color:#fff;opacity:.9}
+.pin{position:relative;display:flex;flex-direction:column;align-items:center}
+.pin .cab{width:42px;height:42px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px}
+.pin .punta{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid #fff;margin-top:-2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.badge{position:absolute;right:-6px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.badge .material-icons{font-size:13px}
+.ic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.45);color:var(--accent)}
+.ic .material-icons{font-size:30px}
+.ic.solido{background:var(--accent);color:#fff;border:3px solid #fff}
+.ic.suelto{background:transparent;box-shadow:none;width:auto;height:auto;color:#fff;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.ic.suelto .material-icons{font-size:44px}
+.foot{margin-top:30px;color:var(--dim);font-size:.85rem;border-top:1px solid var(--border);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Íconos para "Mi ubicación"</h1>
+<p class="sub">Opciones para el marcador que te representa en el mapa de la app móvil. Cada tarjeta tiene un código (A1, B3…) para que me digas cuál elegís, y el nombre exacto del ícono en Flutter. Los fondos verdes simulan el mapa satelital.</p>
+
+<h2>A · Con tu identidad (foto o iniciales)</h2>
+<p class="sub">El actual es el A1. Es lo más "profesional" porque cada técnico se ve a sí mismo con su cara.</p>
+<div class="grid">
+
+  <div class="card"><div class="mapa"><div class="halo"></div><div class="av foto"><span class="material-icons">person</span></div></div>
+    <div class="info"><span class="cod">A1</span><span class="nombre">Avatar redondo con foto</span>
+    <span class="nota">Foto de "Mi Perfil". Es el que ya está en la app.</span><span class="rec">ACTUAL</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="halo"></div><div class="av">FG</div></div>
+    <div class="info"><span class="cod">A2</span><span class="nombre">Avatar con iniciales</span>
+    <span class="nota">Se usa solo si la persona no tiene foto.</span><span class="rec">ACTUAL (sin foto)</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="pin"><div class="cab" style="background:linear-gradient(135deg,#d6a77a,#8d5a3a)"><span class="material-icons" style="font-size:30px;opacity:.9">person</span></div><div class="punta"></div></div></div>
+    <div class="info"><span class="cod">A3</span><span class="nombre">Globo con foto y punta</span>
+    <span class="nota">Como un pin de mapa: la punta señala el punto exacto donde estás parado.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="pin"><div class="cab">FG</div><div class="punta"></div></div></div>
+    <div class="info"><span class="cod">A4</span><span class="nombre">Globo con iniciales y punta</span>
+    <span class="nota">Igual que A3, con iniciales.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="halo"></div><div style="position:relative"><div class="av foto"><span class="material-icons">person</span></div><div class="badge"><span class="material-icons">navigation</span></div></div></div>
+    <div class="info"><span class="cod">A5</span><span class="nombre">Avatar + flecha de rumbo</span>
+    <span class="nota">Foto con una flechita que indica hacia dónde caminás (usa el rumbo del GPS).</span></div></div>
+
+</div>
+
+<h2>B · Íconos Material (sin foto)</h2>
+<p class="sub">Íconos estándar de Flutter. El nombre de la tarjeta es el que se escribe en el código.</p>
+<div class="grid">
+
+  <div class="card"><div class="mapa"><div class="ic"><span class="material-icons">my_location</span></div></div>
+    <div class="info"><span class="cod">B1</span><span class="nombre">Mira de ubicación</span><code>Icons.my_location</code><span class="nota">El clásico "estoy aquí". Es el del botón Ubicarme.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic"><span class="material-icons">navigation</span></div></div>
+    <div class="info"><span class="cod">B2</span><span class="nombre">Flecha de navegación</span><code>Icons.navigation</code><span class="nota">Estilo Google Maps al conducir.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic"><span class="material-icons">person_pin_circle</span></div></div>
+    <div class="info"><span class="cod">B3</span><span class="nombre">Persona en pin</span><code>Icons.person_pin_circle</code><span class="nota">Persona dentro de un globo de mapa.</span><span class="rec">RECOMENDADO</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic suelto"><span class="material-icons">location_on</span></div></div>
+    <div class="info"><span class="cod">B4</span><span class="nombre">Pin de mapa</span><code>Icons.location_on</code><span class="nota">Globo clásico de ubicación.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic suelto"><span class="material-icons">place</span></div></div>
+    <div class="info"><span class="cod">B5</span><span class="nombre">Pin de lugar</span><code>Icons.place</code><span class="nota">Similar a B4, trazo un poco distinto.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic solido"><span class="material-icons">directions_walk</span></div></div>
+    <div class="info"><span class="cod">B6</span><span class="nombre">Persona caminando</span><code>Icons.directions_walk</code><span class="nota">Ideal cuando hacen recorridos a pie por el lote.</span><span class="rec">RECOMENDADO</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic solido"><span class="material-icons">agriculture</span></div></div>
+    <div class="info"><span class="cod">B7</span><span class="nombre">Tractor</span><code>Icons.agriculture</code><span class="nota">Da identidad de campo; la misma que usan los tractores.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic solido"><span class="material-icons">eco</span></div></div>
+    <div class="info"><span class="cod">B8</span><span class="nombre">Hoja</span><code>Icons.eco</code><span class="nota">Igual que el botón "Monitoreo": une la marca con el mapa.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic"><span class="material-icons">gps_fixed</span></div></div>
+    <div class="info"><span class="cod">B9</span><span class="nombre">GPS fijo</span><code>Icons.gps_fixed</code><span class="nota">Se ve técnico/preciso.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic"><span class="material-icons">explore</span></div></div>
+    <div class="info"><span class="cod">B10</span><span class="nombre">Brújula</span><code>Icons.explore</code><span class="nota">Brújula; sugiere orientación.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic solido"><span class="material-icons">engineering</span></div></div>
+    <div class="info"><span class="cod">B11</span><span class="nombre">Técnico con casco</span><code>Icons.engineering</code><span class="nota">Representa al técnico/ingeniero.</span></div></div>
+
+  <div class="card"><div class="mapa"><div class="ic solido"><span class="material-icons">account_circle</span></div></div>
+    <div class="info"><span class="cod">B12</span><span class="nombre">Cuenta de usuario</span><code>Icons.account_circle</code><span class="nota">Silueta genérica de usuario.</span></div></div>
+
+</div>
+
+<div class="foot">
+  Cómo elegir: si querés lo más profesional, <strong>A1/A2 (lo actual)</strong> o <strong>A3/A4</strong> (con punta, señala el punto exacto). Si preferís un ícono sin foto, <strong>B3</strong> o <strong>B6</strong>. Decime el código y lo dejo aplicado en la app.
+</div>
+
+</div>
+</body>
+</html>

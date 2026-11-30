@@ -1,0 +1,386 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+ * ESTILOS PREMIUM - REGISTRO DE PRECIPITACIONES EN CUADRÍCULA
+ * ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Animación de entrada */
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.app-content-body {
+    animation: slideUp 0.4s ease forwards;
+}
+
+/* Contenedor principal con efecto Glassmorphism */
+.app-content-body .card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+:root.dark-mode .app-content-body .card {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 16px 20px;
+    background: transparent;
+}
+
+:root.dark-mode .card-header {
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.card-header h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Filtros / Panel de control */
+.form-control {
+    background-color: var(--bg-color);
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+    outline: none;
+}
+
+/* DISEÑO DE LA CUADRÍCULA DE PRECIPITACIONES */
+.grid-table-wrapper {
+    max-height: 520px;
+    overflow-y: auto;
+    border-radius: 12px;
+}
+
+.grid-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+}
+
+/* Encabezados de tabla */
+.grid-table th {
+    background: var(--bg-color);
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-align: center;
+    padding: 10px 4px;
+    border-bottom: 2px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    font-size: 0.75rem;
+    min-width: 38px;
+}
+
+/* Primera columna: Meses (Sticky a la izquierda) */
+.grid-table th.sticky-col-header, 
+.grid-table td.sticky-col-data {
+    position: sticky;
+    left: 0;
+    background: var(--card-bg);
+    border-right: 2px solid var(--border-color);
+    text-align: left;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding-left: 15px;
+    z-index: 3;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.02);
+}
+
+:root.dark-mode .grid-table th.sticky-col-header,
+:root.dark-mode .grid-table td.sticky-col-data {
+    background: #1e293b;
+}
+
+/* Columna Total (Sticky a la derecha) */
+.grid-table th.total-col-header, 
+.grid-table td.total-col-data {
+    position: sticky;
+    right: 0;
+    background: var(--bg-color);
+    border-left: 2px solid var(--border-color);
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary-color);
+    z-index: 3;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.02);
+}
+
+:root.dark-mode .grid-table th.total-col-header,
+:root.dark-mode .grid-table td.total-col-data {
+    background: #1e293b;
+    color: #4ade80;
+}
+
+/* Filas y Celdas */
+.grid-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.grid-table tbody tr:hover {
+    background: var(--hover-bg);
+}
+
+.grid-table tbody tr:hover td.sticky-col-data {
+    background: var(--hover-bg);
+}
+
+.grid-table td {
+    padding: 0;
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    height: 38px;
+    vertical-align: middle;
+}
+
+/* Inputs de la cuadrícula */
+.grid-cell-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    padding: 0;
+    transition: all 0.2s;
+    outline: none;
+}
+
+/* Quitar flechitas del input number */
+.grid-cell-input::-webkit-outer-spin-button,
+.grid-cell-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.grid-cell-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.grid-cell-input::placeholder {
+    color: rgba(156, 163, 175, 0.4);
+}
+
+.grid-cell-input:focus {
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--primary-color);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px var(--primary-color);
+}
+
+:root.dark-mode .grid-cell-input:focus {
+    background: rgba(74, 222, 128, 0.1);
+    color: #4ade80;
+    box-shadow: inset 0 0 0 2px #4ade80;
+}
+
+/* Celda con valor guardado */
+.grid-cell-input.has-value {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+:root.dark-mode .grid-cell-input.has-value {
+    color: #f8fafc;
+}
+
+/* Celda modificada (dirty) sin guardar */
+.grid-cell-input.is-dirty {
+    background: rgba(245, 158, 11, 0.08);
+    box-shadow: inset 0 0 0 1px #f59e0b;
+}
+
+/* Celdas Deshabilitadas (Días inexistentes en el calendario: ej. Feb 30, Nov 31) */
+.cell-disabled {
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.03),
+        rgba(0, 0, 0, 0.03) 6px,
+        rgba(0, 0, 0, 0.06) 6px,
+        rgba(0, 0, 0, 0.06) 12px
+    );
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+:root.dark-mode .cell-disabled {
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.02),
+        rgba(255, 255, 255, 0.02) 6px,
+        rgba(255, 255, 255, 0.04) 6px,
+        rgba(255, 255, 255, 0.04) 12px
+    );
+}
+
+.cell-disabled .grid-cell-input {
+    pointer-events: none;
+}
+
+/* Modales */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* dvh: en navegadores móviles, 100vh puede calcularse contra el alto
+       "completo" (con la barra de direcciones oculta) aunque en ese
+       momento esté visible — el modal queda más alto que la pantalla
+       real y una parte no se puede ver ni scrollear. */
+    height: 100dvh;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    background: var(--card-bg);
+    overflow: hidden;
+    width: 90%;
+    transform: translateY(20px) scale(0.97);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal.show .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.modal-header {
+    background: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.btn-close {
+    background: var(--hover-bg);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.btn-close:hover {
+    background: #ef4444;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.alert-info {
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px solid rgba(14, 165, 233, 0.15);
+    color: #0284c7;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+:root.dark-mode .alert-info {
+    color: #38bdf8;
+}
+
+/* Iconos de Header */
+.header-title h2 i.fa-cloud-rain {
+    color: #0ea5e9;
+    text-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+    margin-right: 10px;
+    font-size: 2rem;
+    vertical-align: middle;
+}
+
+/* SUBPESTAÑAS DE PRECIPITACIONES */
+.preci-tab-btn:hover {
+    color: var(--primary-color) !important;
+    background: rgba(16, 185, 129, 0.05) !important;
+}
+
+:root.dark-mode .preci-tab-btn:hover {
+    background: rgba(74, 222, 128, 0.05) !important;
+}
+
+.preci-tab-content {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    display: none;
+}
+
+.preci-tab-content.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE DASHBOARD LAYOUT */
+@media (max-width: 1024px) {
+    .report-charts-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .report-bottom-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .stats-analytic-grid {
+        grid-template-columns: 1fr !important;
+    }
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rio Verde Bloque A - Opción 3: GeoJSON</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+        .info-panel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 280px;
+        }
+        .info-panel h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .legend {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+        }
+        .lote-popup {
+            min-width: 180px;
+        }
+        .lote-popup h4 {
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #3498db;
+            color: #2c3e50;
+        }
+        .lote-popup p {
+            margin: 5px 0;
+        }
+        .lote-popup .precio {
+            font-size: 18px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .estado-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        .disponible { background: #4CAF50; color: white; }
+        .vendido { background: #f44336; color: white; }
+        .reservado { background: #ff9800; color: white; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div class="info-panel">
+        <h3>Rio Verde - Bloque A</h3>
+        <p>Ejemplo con GeoJSON</p>
+        <p>Haz clic en cada lote para ver detalles</p>
+
+        <div class="legend">
+            <strong>Leyenda:</strong>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #4CAF50;"></div>
+                <span>Disponible</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ff9800;"></div>
+                <span>Reservado</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #f44336;"></div>
+                <span>Vendido</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = L.map('map', {
+            crs: L.CRS.Simple,
+            minZoom: -2,
+            maxZoom: 5
+        });
+
+        // Primero cargar el SVG como fondo
+        var svgBounds = [[0, 0], [1056, 816]];
+        L.imageOverlay('RIO VERDE BLOQUE A (1).svg', svgBounds).addTo(map);
+
+        // Datos de ejemplo en formato GeoJSON
+        // En un caso real, estos datos vendrían de tu base de datos o un archivo JSON
+        // Las coordenadas deben extraerse/convertirse del SVG original
+        var lotesGeoJSON = {
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "properties": {
+                        "id": "A-001",
+                        "manzana": "A",
+                        "lote": "1",
+                        "estado": "disponible",
+                        "area": "200 m²",
+                        "precio": "$45,000",
+                        "dimensiones": "10m x 20m"
+                    },
+                    "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [[
+                            [100, 200],
+                            [150, 200],
+                            [150, 250],
+                            [100, 250],
+                            [100, 200]
+                        ]]
+                    }
+                },
+                {
+                    "type": "Feature",
+                    "properties": {
+                        "id": "A-002",
+                        "manzana": "A",
+                        "lote": "2",
+                        "estado": "reservado",
+                        "area": "180 m²",
+                        "precio": "$42,000",
+                        "dimensiones": "9m x 20m"
+                    },
+                    "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [[
+                            [150, 200],
+                            [200, 200],
+                            [200, 250],
+                            [150, 250],
+                            [150, 200]
+                        ]]
+                    }
+                },
+                {
+                    "type": "Feature",
+                    "properties": {
+                        "id": "A-003",
+                        "manzana": "A",
+                        "lote": "3",
+                        "estado": "vendido",
+                        "area": "220 m²",
+                        "precio": "$50,000",
+                        "dimensiones": "11m x 20m"
+                    },
+                    "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [[
+                            [200, 200],
+                            [260, 200],
+                            [260, 250],
+                            [200, 250],
+                            [200, 200]
+                        ]]
+                    }
+                },
+                {
+                    "type": "Feature",
+                    "properties": {
+                        "id": "B-001",
+                        "manzana": "B",
+                        "lote": "1",
+                        "estado": "disponible",
+                        "area": "250 m²",
+                        "precio": "$55,000",
+                        "dimensiones": "12.5m x 20m"
+                    },
+                    "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [[
+                            [300, 300],
+                            [370, 300],
+                            [370, 360],
+                            [300, 360],
+                            [300, 300]
+                        ]]
+                    }
+                }
+            ]
+        };
+
+        // Función para determinar el color según el estado
+        function getColor(estado) {
+            switch(estado) {
+                case 'disponible': return '#4CAF50';
+                case 'reservado': return '#ff9800';
+                case 'vendido': return '#f44336';
+                default: return '#9e9e9e';
+            }
+        }
+
+        // Función de estilo para cada feature
+        function style(feature) {
+            return {
+                fillColor: getColor(feature.properties.estado),
+                weight: 2,
+                opacity: 1,
+                color: 'white',
+                dashArray: '3',
+                fillOpacity: 0.6
+            };
+        }
+
+        // Función para resaltar al pasar el mouse
+        function highlightFeature(e) {
+            var layer = e.target;
+            layer.setStyle({
+                weight: 4,
+                color: '#333',
+                dashArray: '',
+                fillOpacity: 0.8
+            });
+            layer.bringToFront();
+        }
+
+        // Función para resetear el estilo
+        function resetHighlight(e) {
+            geojsonLayer.resetStyle(e.target);
+        }
+
+        // Función para zoom al hacer clic
+        function zoomToFeature(e) {
+            map.fitBounds(e.target.getBounds());
+        }
+
+        // Función para configurar eventos en cada feature
+        function onEachFeature(feature, layer) {
+            layer.on({
+                mouseover: highlightFeature,
+                mouseout: resetHighlight,
+                click: function(e) {
+                    var props = feature.properties;
+                    var estadoClass = props.estado;
+
+                    layer.bindPopup(`
+                        <div class="lote-popup">
+                            <h4>Lote ${props.id}</h4>
+                            <p><strong>Manzana:</strong> ${props.manzana}</p>
+                            <p><strong>Número:</strong> ${props.lote}</p>
+                            <p><strong>Área:</strong> ${props.area}</p>
+                            <p><strong>Dimensiones:</strong> ${props.dimensiones}</p>
+                            <p class="precio">${props.precio}</p>
+                            <span class="estado-badge ${estadoClass}">${props.estado.toUpperCase()}</span>
+                        </div>
+                    `).openPopup();
+                }
+            });
+        }
+
+        // Crear la capa GeoJSON
+        var geojsonLayer = L.geoJSON(lotesGeoJSON, {
+            style: style,
+            onEachFeature: onEachFeature,
+            // Invertir coordenadas porque CRS.Simple usa [y, x]
+            coordsToLatLng: function(coords) {
+                return L.latLng(coords[1], coords[0]);
+            }
+        }).addTo(map);
+
+        map.fitBounds(svgBounds);
+
+        // Control de escala
+        L.control.scale({
+            metric: true,
+            imperial: false
+        }).addTo(map);
+    </script>
+</body>
+</html>

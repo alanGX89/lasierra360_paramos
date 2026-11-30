@@ -1,0 +1,141 @@
+# ═══════════════════════════════════════════════════════════════════════
+# DOCKER COMPOSE PRODUCCION - ERP LaSierra360
+# ═══════════════════════════════════════════════════════════════════════
+#
+# Optimizado para Coolify en Ubuntu 24.04 LTS
+#
+# Las variables se configuran desde Coolify o desde .env:
+#   DB_PASSWORD, SESSION_SECRET
+#
+# Uso manual (sin Coolify):
+#   cp .env.example .env  # Editar con valores reales
+#   docker compose -f docker-compose.prod.yml up -d
+#
+# ═══════════════════════════════════════════════════════════════════════
+
+services:
+  db:
+    container_name: lasierra360-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${DB_NAME:-LaSierra360}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD es obligatorio}
+
+    volumes:
+      - lasierra360-pgdata:/var/lib/postgresql/data
+      - ./database/postgresql/:/docker-entrypoint-initdb.d/:ro
+
+    # Puerto NO expuesto al exterior (solo accesible dentro de la red Docker)
+    expose:
+      - "5432"
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ${DB_NAME:-LaSierra360}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    networks:
+      - lasierra360-internal
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  app:
+    container_name: lasierra360-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME:-LaSierra360}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD es obligatorio}
+      - SESSION_SECRET=${SESSION_SECRET:?SESSION_SECRET es obligatorio}
+      - CORS_ORIGIN=https://lasierra360.hswaretecnologia.com
+      - WHISPER_API_URL=${WHISPER_API_URL:-}
+      - WHISPER_API_KEY=${WHISPER_API_KEY:-}
+      # Análisis satelital (NDVI, NDMI, BSI) con Sentinel Hub; los valores van en el .env del servidor
+      - SENTINEL_HUB_CLIENT_ID=${SENTINEL_HUB_CLIENT_ID:-}
+      - SENTINEL_HUB_CLIENT_SECRET=${SENTINEL_HUB_CLIENT_SECRET:-}
+
+    ports:
+      - "127.0.0.1:3012:3000"
+
+    # Archivos subidos por los usuarios. SIN estos volúmenes, cada `up --build`
+    # borra fotos y audios de evaluaciones, SVG de mapas y ortofotos.
+    volumes:
+      - lasierra360-uploads:/app/public/uploads
+      - lasierra360-rasters:/app/uploads
+      - lasierra360-map-imgs:/app/src/modules/mapas/mapa-interactivo/public/img
+
+    # Permite que el contenedor alcance servicios del host (e.g. hsware-whisper en 127.0.0.1:8095)
+    # usando el hostname "host-gateway". Alternativa: conectar hsware-whisper a lasierra360-network
+    # y usar WHISPER_API_URL=http://hsware-whisper:8000 (sin exponer puerto al exterior).
+    extra_hosts:
+      - "host-gateway:host-gateway"
+
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+    networks:
+      - lasierra360-internal
+      - lasierra360-network
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  lasierra360-pgdata:
+    name: lasierra360-pgdata
+    driver: local
+  lasierra360-uploads:
+    name: lasierra360-uploads
+    driver: local
+  lasierra360-rasters:
+    name: lasierra360-rasters
+    driver: local
+  lasierra360-map-imgs:
+    name: lasierra360-map-imgs
+    driver: local
+
+networks:
+  lasierra360-internal:
+    name: lasierra360-internal
+    driver: bridge
+  lasierra360-network:
+    name: lasierra360-network
+    external: true

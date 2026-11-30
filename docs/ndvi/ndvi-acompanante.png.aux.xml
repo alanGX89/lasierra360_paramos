@@ -1,0 +1,39 @@
+<PAMDataset>
+  <SRS dataAxisToSRSAxisMapping="1,2">PROJCS["WGS 84 / UTM zone 20S",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-63],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",10000000],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32720"]]</SRS>
+  <GeoTransform>  4.3521510292136774e+05,  6.6049596248599574e-01,  0.0000000000000000e+00,  8.1957683784076935e+06,  0.0000000000000000e+00, -6.6075789400008700e-01</GeoTransform>
+  <Metadata>
+    <MDI key="AREA_OR_POINT">Area</MDI>
+    <MDI key="TIFFTAG_DATETIME">2026:08:26 14:45:41</MDI>
+    <MDI key="TIFFTAG_SOFTWARE">Pix4Dfields 2.13.4 (165d411ae8)</MDI>
+  </Metadata>
+  <Metadata domain="IMAGE_STRUCTURE">
+    <MDI key="INTERLEAVE">PIXEL</MDI>
+  </Metadata>
+  <Metadata domain="xml:XMP" format="xml">
+    <?xpacket begin="&#xFEFF;" id="W5M0MpCehiHzreSzNTczkc9d"?>
+    <x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="XMP Core 4.4.0-Exiv2">
+      <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+        <rdf:Description rdf:about="" xmlns:Camera="http://pix4d.com/camera/1.0/">
+          <Camera:BandName>
+            <rdf:Seq>
+              <rdf:li>Red</rdf:li>
+              <rdf:li>Green</rdf:li>
+              <rdf:li>Blue</rdf:li>
+              <rdf:li>Alpha</rdf:li>
+            </rdf:Seq>
+          </Camera:BandName>
+          <Camera:AcquisitionDuration>3930.000000</Camera:AcquisitionDuration>
+        </rdf:Description>
+        <rdf:Description rdf:about="" xmlns:pix4d="http://pix4d.com/pix4d/1.0/">
+          <pix4d:AcquisitionDateTimeUTC>2026:08:26 14:45:41</pix4d:AcquisitionDateTimeUTC>
+          <pix4d:ManufacturerAndModel>
+            <rdf:Seq>
+              <rdf:li>DJI - M3M</rdf:li>
+            </rdf:Seq>
+          </pix4d:ManufacturerAndModel>
+        </rdf:Description>
+      </rdf:RDF>
+    </x:xmpmeta>
+    <?xpacket end="w"?>
+  </Metadata>
+</PAMDataset>

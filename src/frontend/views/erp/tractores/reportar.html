@@ -1,0 +1,325 @@
+<!-- Vista: Nuevo Reporte de Tractor (Diseño Premium) -->
+<style>
+    /* Estilos locales para vista de Tractores */
+    .tractor-header-gradient {
+        background: linear-gradient(135deg, #1a472a 0%, #2a7a44 100%);
+        border-radius: 16px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 20px rgba(26, 71, 42, 0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .tractor-header-gradient::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+        background-size: cover;
+        pointer-events: none;
+    }
+
+    .premium-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+    }
+
+    .premium-card:hover {
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-floating-custom {
+        position: relative;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-control-premium,
+    .form-select-premium {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 20px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+        background-color: #f8fafc;
+        color: #334155;
+    }
+
+    .form-control-premium:focus,
+    .form-select-premium:focus {
+        border-color: #2a7a44;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(42, 122, 68, 0.1);
+        outline: none;
+    }
+
+    .form-label-premium {
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+        display: block;
+        font-size: 0.95rem;
+    }
+
+    .upload-zone {
+        border: 2px dashed #cbd5e1;
+        border-radius: 16px;
+        padding: 40px 20px;
+        text-align: center;
+        background: #f8fafc;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .upload-zone:hover {
+        border-color: #2a7a44;
+        background: #f0fdf4;
+    }
+
+    .upload-zone i {
+        font-size: 3rem;
+        color: #64748b;
+        margin-bottom: 15px;
+        transition: color 0.3s ease;
+    }
+
+    .upload-zone:hover i {
+        color: #2a7a44;
+    }
+
+    .upload-input-hidden {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .btn-premium {
+        background: linear-gradient(135deg, #1a472a 0%, #2a7a44 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 28px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(42, 122, 68, 0.3);
+    }
+
+    .btn-premium:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(42, 122, 68, 0.4);
+        background: linear-gradient(135deg, #2a7a44 0%, #1a472a 100%);
+    }
+
+    .btn-premium-outline {
+        background: transparent;
+        color: #64748b;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 26px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .btn-premium-outline:hover {
+        border-color: #94a3b8;
+        color: #334155;
+        background: #f8fafc;
+    }
+
+    .status-indicator {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+</style>
+
+<div style="padding: 20px 40px; max-width: 1000px; margin: 0 auto; width: 100%;">
+
+    <!-- Header Especial -->
+    <div class="tractor-header-gradient">
+        <div style="position: relative; z-index: 1; display: flex; align-items: center; gap: 20px;">
+            <div
+                style="background: rgba(255,255,255,0.2); width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+                <i class="fas fa-tractor" style="font-size: 2.2rem; color: white;"></i>
+            </div>
+            <div>
+                <h2 style="margin: 0; font-size: 1.8rem; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    Reporte de Tractor</h2>
+                <p style="margin: 5px 0 0 0; opacity: 0.9; font-size: 1rem;">Documente y reporte anomalías,
+                    mantenimientos o estado operativo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulario Premium -->
+    <div class="premium-card" style="padding: 40px;">
+        <form id="form-reporte-tractor" onsubmit="guardarReporteTractor(event)" enctype="multipart/form-data">
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 30px;">
+
+                <!-- Tractor -->
+                <div class="form-floating-custom">
+                    <label for="tr-identificador" class="form-label-premium">
+                        <i class="fas fa-truck-monster" style="margin-right: 8px; color: #2a7a44;"></i> Identificador
+                        del Equipo
+                    </label>
+                    <select class="form-select-premium" id="tr-identificador" name="tractor_identificador" required>
+                        <option value="" disabled selected>Seleccione la unidad...</option>
+                        <option value="Tractor-01">Tractor-01 — John Deere 5090E</option>
+                        <option value="Tractor-02">Tractor-02 — Massey Ferguson 4292</option>
+                        <option value="Tractor-03">Tractor-03 — New Holland T6</option>
+                        <option value="Otro">Otro equipo temporal...</option>
+                    </select>
+                </div>
+
+                <!-- Estado -->
+                <div class="form-floating-custom">
+                    <label for="tr-estado" class="form-label-premium">
+                        <i class="fas fa-heartbeat" style="margin-right: 8px; color: #2a7a44;"></i> Situación / Estado
+                        Actual
+                    </label>
+                    <select class="form-select-premium" id="tr-estado" name="estado" required
+                        onchange="actualizarColoresEstado(this)">
+                        <option value="OPERATIVO" style="color: #10b981; font-weight: bold;">✓ Operativo (Ruta regular)
+                        </option>
+                        <option value="DETENIDO" style="color: #ef4444; font-weight: bold;">✕ Detenido (Falla
+                            técnica/Rotura)</option>
+                        <option value="MANTENIMIENTO" style="color: #f59e0b; font-weight: bold;">⚠ Mantenimiento
+                            (Preventivo/Taller)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Motivo -->
+            <div class="form-floating-custom" style="margin-bottom: 35px;">
+                <label for="tr-motivo" class="form-label-premium">
+                    <i class="fas fa-align-left" style="margin-right: 8px; color: #2a7a44;"></i> Detalles del
+                    Diagnóstico o Reporte
+                </label>
+                <textarea class="form-control-premium" id="tr-motivo" name="motivo" rows="4"
+                    placeholder="Describa síntomas, ruidos, observaciones visuales o razones de la parada..." required
+                    style="resize: vertical; min-height: 120px;"></textarea>
+            </div>
+
+            <!-- Upload Zone -->
+            <div style="margin-bottom: 40px;">
+                <label class="form-label-premium" style="margin-bottom: 12px;">
+                    <i class="fas fa-camera" style="margin-right: 8px; color: #2a7a44;"></i> Evidencia Fotográfica
+                </label>
+                <div class="upload-zone" id="tr-upload-dropzone">
+                    <input type="file" class="upload-input-hidden" id="tr-foto" name="foto" accept="image/*"
+                        capture="environment">
+                    <div id="tr-upload-msg">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h4 style="font-size: 1.1rem; color: #334155; margin-bottom: 5px; font-weight: 600;">Toque o
+                            arrastre una imagen aquí</h4>
+                        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Es altamente recomendado probar el daño
+                            reportado.</p>
+                    </div>
+
+                    <!-- Preview Container -->
+                    <div id="tr-preview-container" style="display: none; position: relative;">
+                        <img id="tr-preview-img" src="#" alt="Preview"
+                            style="max-height: 300px; max-width: 100%; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <button type="button" onclick="clearImagePreview(event)"
+                            style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); transition: all 0.2s;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border-top: 2px solid #f1f5f9; margin-bottom: 30px;">
+
+            <!-- Actions -->
+            <div style="display: flex; gap: 15px; justify-content: flex-end;">
+                <button type="button" class="btn-premium-outline" onclick="navigateTo('dashboard')">
+                    Cancelar
+                </button>
+                <button type="submit" id="btn-guardar-tractor" class="btn-premium">
+                    <i class="fas fa-paper-plane"></i> Radicar Reporte
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // UX behavior for dropdown colors
+    function actualizarColoresEstado(select) {
+        const val = select.value;
+        if (val === 'DETENIDO') {
+            select.style.borderColor = '#ef4444';
+            select.style.boxShadow = '0 0 0 4px rgba(239, 68, 68, 0.1)';
+        } else if (val === 'MANTENIMIENTO') {
+            select.style.borderColor = '#f59e0b';
+            select.style.boxShadow = '0 0 0 4px rgba(245, 158, 11, 0.1)';
+        } else {
+            select.style.borderColor = '#10b981';
+            select.style.boxShadow = '0 0 0 4px rgba(16, 185, 129, 0.1)';
+        }
+    }
+
+    // Call it initially just to set state
+    setTimeout(() => {
+        const el = document.getElementById('tr-estado');
+        if (el) actualizarColoresEstado(el);
+    }, 100);
+
+    // Enhanced preview logic
+    function clearImagePreview(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const input = document.getElementById('tr-foto');
+        const previewCont = document.getElementById('tr-preview-container');
+        const uploadMsg = document.getElementById('tr-upload-msg');
+
+        input.value = '';
+        previewCont.style.display = 'none';
+        uploadMsg.style.display = 'block';
+    }
+
+    document.getElementById('tr-foto')?.addEventListener('change', function (e) {
+        const preview = document.getElementById('tr-preview-img');
+        const previewCont = document.getElementById('tr-preview-container');
+        const uploadMsg = document.getElementById('tr-upload-msg');
+        const file = e.target.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                preview.src = ev.target.result;
+                uploadMsg.style.display = 'none';
+                previewCont.style.display = 'inline-block';
+            }
+            reader.readAsDataURL(file);
+        } else {
+            clearImagePreview(e);
+        }
+    });
+</script>

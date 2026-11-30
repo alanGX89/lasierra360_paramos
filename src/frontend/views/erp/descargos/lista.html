@@ -1,0 +1,69 @@
+<!-- Header de la Vista -->
+<div class="descargo-header"
+    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <div>
+        <h2
+            style="font-size: 1.5rem; color: var(--text-primary); margin-bottom: 4px; display: flex; align-items: center; gap: 12px;">
+            <div
+                style="width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--primary-light), var(--primary-color)); display: flex; align-items: center; justify-content: center; color: white;">
+                <i class="fas fa-file-invoice"></i>
+            </div>
+            Mis Informes de Aplicación
+        </h2>
+        <p class="text-muted" style="margin: 0; font-size: 0.95rem;">Historial de descargos de agroquímicos realizados
+            en campo.</p>
+    </div>
+
+    <button class="btn-primary" onclick="navigateTo('descargo-nuevo')">
+        <i class="fas fa-plus"></i> Nuevo Informe
+    </button>
+</div>
+
+<!-- Filtros -->
+<div class="card" style="margin-bottom: 24px;">
+    <div class="grid-2" style="align-items: end;">
+        <div class="form-group" style="margin-bottom: 0;">
+            <label>Filtrar por Estado</label>
+            <select id="filtro-estado-da">
+                <option value="">Todos los Estados</option>
+                <option value="borrador">Borrador</option>
+                <option value="registrado">Registrado</option>
+                <option value="validado">Validado</option>
+            </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <label>Buscar por Nº Orden o Descargo</label>
+            <div style="display: flex; gap: 12px;">
+                <input type="text" id="filtro-busqueda-da" placeholder="Ej: DA-001..." style="flex: 1;">
+                <button class="btn-secondary" onclick="cargarListaDescargos()">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla con el formato estándar de las listas del ERP -->
+<div class="data-table-container">
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nº Descargo</th>
+                    <th>Fecha App</th>
+                    <th>Nº Orden (OA)</th>
+                    <th>Estado</th>
+                    <th>Área (Ha)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-descargos-body">
+                <tr>
+                    <td colspan="6" class="text-center">
+                        <i class="fas fa-spinner fa-spin"></i> Cargando informes...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

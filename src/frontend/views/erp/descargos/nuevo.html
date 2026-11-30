@@ -1,0 +1,560 @@
+<!-- Header -->
+<div style="margin-bottom: 24px;">
+    <h2
+        style="font-size: 1.5rem; color: var(--text-primary); margin-bottom: 4px; display: flex; align-items: center; gap: 12px;">
+        <div
+            style="width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--warning-color), #d97706); display: flex; align-items: center; justify-content: center; color: white;">
+            <i class="fas fa-tractor"></i>
+        </div>
+        Nuevo Informe de Aplicación
+    </h2>
+    <p class="text-muted" style="margin: 0; font-size: 0.95rem;">Registro de consumos reales en campo (Descargo de
+        Agroquímicos)</p>
+</div>
+
+<!-- Paso 1: Selección de Origen -->
+<div class="card" style="border-top: 4px solid var(--info-color);">
+    <h2 style="color: var(--info-color); border-left: none; padding-left: 0;"><i class="fas fa-search"></i> 1.
+        Selecciona el Origen</h2>
+
+    <div class="form-group">
+        <label>Buscar Nota de Salida (NS) o Orden (OA) Aprobada</label>
+        <div style="display: flex; gap: 12px; margin-bottom: 8px;">
+            <select id="origen-ns-select" onchange="descargoCargarDetalleOrigen()" style="flex: 1;">
+                <option value="">Seleccione una Nota de Salida pendiente de informar...</option>
+                <!-- Se llenará vía JS -->
+            </select>
+            <button class="btn-info" onclick="descargoCargarDetalleOrigen()">
+                <i class="fas fa-sync"></i> Cargar
+            </button>
+        </div>
+        <p class="text-muted" style="font-size: 0.85rem;"><i class="fas fa-magic"></i> Autocompletará automáticamente
+            los productos entregados por bodega.</p>
+    </div>
+</div>
+
+<!-- Formulario Principal (Oculto hasta seleccionar) -->
+<div id="descargo-form-container" style="display:none;">
+    <form id="form-nuevo-descargo" onsubmit="event.preventDefault(); descargoGuardar(false);">
+
+        <!-- Datos heredados de la Orden: no se vuelven a escribir -->
+        <div id="descargo-datos-orden" class="card"
+            style="border-top: 4px solid #64748b; background:#f8fafc; padding:14px 20px;">
+            <div style="display:flex;flex-wrap:wrap;gap:20px;font-size:.88rem;">
+                <div><span style="color:#94a3b8;">Orden</span><br><strong id="do-numero">—</strong></div>
+                <div><span style="color:#94a3b8;">Campaña</span><br><strong id="do-campania">—</strong></div>
+                <div><span style="color:#94a3b8;">Técnico</span><br><strong id="do-tecnico">—</strong></div>
+                <div><span style="color:#94a3b8;">Cultivo</span><br><strong id="do-cultivo">—</strong></div>
+                <div><span style="color:#94a3b8;">Variedad</span><br><strong id="do-variedad">—</strong></div>
+            </div>
+        </div>
+
+        <!-- Paso 2: Datos de Ejecución -->
+        <div class="card" style="border-top: 4px solid var(--primary-color);">
+            <h2 style="color: var(--primary-color); border-left: none; padding-left: 0;"><i
+                    class="fas fa-clipboard-check"></i> 2. Datos de Ejecución</h2>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Fecha Aplicación</label>
+                    <input type="date" id="da-fecha" required>
+                </div>
+
+                <!-- La caja de la hora se achica para dejar lugar al botón del reloj
+                     (antes ocupaba el 100% y el botón quedaba encima de la otra columna) -->
+                <div class="da-horas">
+                    <div class="form-group">
+                        <label for="da-hora-inicio">Hora Inicio</label>
+                        <div class="da-hora-fila">
+                            <input type="time" id="da-hora-inicio" required>
+                            <button class="btn-secondary btn-small" type="button" title="Poner la hora actual" aria-label="Poner la hora actual en Hora Inicio"
+                                onclick="descargoSetTime('da-hora-inicio')"><i class="fas fa-clock"></i></button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="da-hora-fin">Hora Fin</label>
+                        <div class="da-hora-fila">
+                            <input type="time" id="da-hora-fin" required>
+                            <button class="btn-secondary btn-small" type="button" title="Poner la hora actual" aria-label="Poner la hora actual en Hora Fin"
+                                onclick="descargoSetTime('da-hora-fin')"><i class="fas fa-clock"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Lotes Aplicados Reales <span style="font-weight:400;color:#94a3b8;">(se completa solo al pintar)</span></label>
+                    <input type="text" id="da-lotes" placeholder="Se detecta automáticamente al pintar en el mapa">
+                </div>
+
+                <div class="form-group">
+                    <label>Área Total Aplicada (Ha) <span style="font-weight:400;color:#94a3b8;">(calculada del mapa)</span></label>
+                    <input type="number" id="da-area" step="0.01" min="0" readonly style="background:#f8fafc;font-weight:700;">
+                </div>
+
+                <div class="form-group">
+                    <label>Maquinaria / Tractor Base</label>
+                    <input type="text" id="da-maquinaria" placeholder="Ej: Tractor John Deere 5090" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Operadores de Campo</label>
+                    <input type="text" id="da-operadores" placeholder="Ej: Juan Perez" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Boquilla</label>
+                    <input type="text" id="da-boquilla" placeholder="Ej: 0.15">
+                </div>
+
+                <div class="form-group">
+                    <label>Caudal (Lt/Ha)</label>
+                    <input type="number" id="da-caudal" step="0.01" min="0" placeholder="Ej: 50">
+                </div>
+
+                <div class="form-group">
+                    <label>Tiempo / Humedad</label>
+                    <select id="da-tiempo-humedad">
+                        <option value="">Seleccione...</option>
+                        <option value="DIA">Día</option>
+                        <option value="TARDE">Tarde</option>
+                        <option value="NOCHE">Noche</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paso 2.5: Pintar la aplicación en el mapa -->
+        <div class="card" style="border-top: 4px solid #16a34a;">
+            <h2 style="color: #16a34a; border-left: none; padding-left: 0;"><i class="fas fa-spray-can"></i> 2.5
+                Marcar en el Mapa Dónde se Aplicó</h2>
+            <ol class="pintado-pasos">
+                <li><b>1</b> Elige la receta (mezcla del tanque); si cambió en alguna zona, crea otra</li>
+                <li><b>2</b> Indica fecha, máquina y chofer, y pinta dónde se aplicó: polígono, pincel o lote completo</li>
+                <li><b>3</b> Escribe las hectáreas reales de cada lote y lo que vuelve a bodega</li>
+            </ol>
+
+            <div class="ap-etiqueta">Receta que se pinta</div>
+            <div id="pintado-toolbar" class="pintado-toolbar-touch"></div>
+            <div id="ap-receta-editor" class="ap-receta"></div>
+            <div id="ap-trabajo" class="ap-trabajo"></div>
+
+            <div class="ap-barra-herr">
+                <div id="ap-herramientas" class="ap-herramientas" role="toolbar" aria-label="Herramientas de dibujo"></div>
+                <div class="ap-barra-der">
+                    <label id="pintado-ancho-grupo" class="ap-ancho" title="Ancho de trabajo del equipo, para el pincel">
+                        Franja
+                        <input type="number" id="pintado-ancho" value="15" min="1" step="0.5" oninput="pintadoCambioAncho(this.value)"> m
+                    </label>
+                    <div class="ap-total">Total: <span id="pintado-area-total">0</span> ha</div>
+                </div>
+            </div>
+
+            <div id="pintado-cartel" class="pintado-cartel"></div>
+            <div id="pintado-fuera" class="ap-fuera-aviso" hidden></div>
+            <div id="pintado-solape" class="ap-solape" hidden></div>
+
+            <!-- Mapa + panel por lote: lado a lado en pantalla ancha, apilados en tablet -->
+            <div class="pintado-layout">
+                <div style="border-radius:12px;overflow:hidden;border:1.5px solid var(--border-color,#e2e8f0);">
+                    <div id="mapa-descargo" class="pintado-mapa-bn" style="height:560px;width:100%;"></div>
+                </div>
+
+                <div class="pintado-lotes-panel">
+                    <div class="pintado-lotes-titulo">
+                        <i class="fas fa-map-marked-alt"></i> Hectáreas por lote
+                    </div>
+                    <p class="ap-lotes-ayuda">Salen del dibujo. Si en el lote se aplicó menos (cabeceras, pérdida de máquina), escribe las hectáreas reales.</p>
+                    <div id="pintado-lotes-panel-cuerpo" class="ap-lotes"></div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            /* Paso 2: Hora inicio / Hora fin con su botón de reloj, sin pisarse */
+            .da-horas { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; min-width:0; }
+            .da-hora-fila { display:flex; gap:8px; align-items:stretch; min-width:0; }
+            .da-hora-fila input { flex:1 1 auto; min-width:0; width:auto !important; }
+            .da-hora-fila button { flex:none; min-width:44px; padding:0 12px; }
+            @media (max-width: 420px) { .da-horas { grid-template-columns:1fr; } }
+
+            /* Partir lote: pedazos con sus ha y botones de partes iguales en el cartel */
+            .leaflet-tooltip.ap-pieza-etiqueta { background:rgba(255,255,255,.92); border:1px solid #fdba74; color:#9a3412; font-weight:700;
+                                                 font-size:.72rem; padding:1px 6px; border-radius:6px; box-shadow:none; }
+            .leaflet-tooltip.ap-pieza-etiqueta::before { display:none; }
+            .ap-partir-acciones { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; margin-left:10px; }
+            .ap-partir-acciones > span { font-weight:600; }
+            .ap-partir-btn { min-height:36px; padding:0 12px; border:1px solid #fdba74; border-radius:8px; background:#fff7ed; color:#9a3412;
+                             font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
+            .ap-partir-btn:hover, .ap-partir-btn.activo { background:#ea580c; border-color:#ea580c; color:#fff; }
+            .ap-partir-quitar { border-color:#e2e8f0; background:#fff; color:#475569; }
+
+            /* Mapa de aplicación: selector "Aplicar a", barra de herramientas y panel por lote */
+            .ap-etiqueta { font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#64748b; margin-bottom:6px; }
+            .pintado-btn-tanque { border-style:dashed; }
+            .ap-barra-herr { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+                             background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:8px; margin:6px 0 10px; }
+            .ap-herramientas { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+            .ap-herr { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+                       min-width:64px; min-height:54px; padding:6px 8px; border:1px solid transparent; border-radius:9px;
+                       background:transparent; color:#334155; font-size:.72rem; font-weight:600; cursor:pointer; }
+            .ap-herr i { font-size:1.05rem; }
+            .ap-herr:hover { background:#fff; border-color:#e2e8f0; }
+            .ap-herr:focus-visible { outline:2px solid #16a34a; outline-offset:1px; }
+            .ap-herr.activo { background:#16a34a; color:#fff; }
+            .ap-herr:disabled { opacity:.35; cursor:default; background:transparent; }
+            .ap-herr-peligro { color:#b91c1c; }
+            /* Interruptores: Imán y Limitar al lote */
+            .ap-toggle { position:relative; color:#64748b; }
+            .ap-toggle.encendido { color:#0f766e; background:#ccfbf1; border-color:#99f6e4; }
+            .ap-toggle.encendido::after { content:""; position:absolute; top:6px; right:8px; width:7px; height:7px; border-radius:50%; background:#14b8a6; }
+            /* Ventana de Limpiar */
+            .ap-modal-fondo { position:fixed; inset:0; z-index:4000; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center; padding:16px; }
+            .ap-modal-fondo[hidden] { display:none; }
+            .ap-modal { background:#fff; border-radius:14px; width:min(440px,100%); padding:20px 22px; box-shadow:0 20px 50px rgba(15,23,42,.25); }
+            .ap-modal h3 { margin:0 0 6px; font-size:1.1rem; color:#b91c1c; display:flex; gap:8px; align-items:center; }
+            .ap-modal-texto { margin:0 0 12px; color:#334155; font-size:.92rem; }
+            .ap-modal-opciones { display:flex; flex-direction:column; gap:6px; max-height:45vh; overflow:auto; }
+            .ap-modal-opcion { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1.5px solid #e2e8f0; border-radius:10px; cursor:pointer; font-size:.92rem; }
+            .ap-modal-opcion:has(input:checked) { border-color:#dc2626; background:#fef2f2; }
+            .ap-modal-opcion input { accent-color:#dc2626; width:18px; height:18px; }
+            .ap-modal-ha { margin-left:auto; font-family:monospace; color:#64748b; font-size:.82rem; }
+            .ap-modal-nota { margin:12px 0 0; color:#64748b; font-size:.82rem; }
+            .ap-modal-botones { display:flex; justify-content:flex-end; gap:10px; margin-top:16px; }
+            .ap-modal-borrar { border:none; background:#dc2626; color:#fff; border-radius:8px; padding:10px 18px; font-weight:700; cursor:pointer; min-height:44px; }
+            .ap-modal-borrar:focus-visible { outline:3px solid #fecaca; outline-offset:2px; }
+            .ap-sep { width:1px; align-self:stretch; background:#e2e8f0; margin:0 4px; }
+            .ap-barra-der { display:flex; align-items:center; gap:14px; margin-left:auto; }
+            .ap-ancho { display:flex; align-items:center; gap:6px; font-size:.82rem; color:#475569; padding:6px 10px; border-radius:8px; }
+            .ap-ancho input { width:64px; padding:6px 8px; min-height:38px; font-size:.95rem; text-align:center; }
+            .ap-ancho.ap-resaltado { background:#ecfdf5; color:#166534; font-weight:700; }
+            .ap-total { font-weight:800; color:#16a34a; font-size:1.05rem; white-space:nowrap; }
+            .ap-fuera-aviso { display:flex; gap:8px; align-items:center; padding:8px 12px; margin-bottom:10px; border-radius:8px;
+                              background:#fef3c7; color:#92400e; font-size:.85rem; }
+            .ap-fuera-aviso[hidden] { display:none; }
+            .ap-cursor-cruz, .ap-cursor-cruz .leaflet-interactive { cursor:crosshair !important; }
+            /* Leaflet fija pointer-events en sus paths con un selector más específico */
+            .ap-formas-pasivas .leaflet-pane > svg path.ap-forma { pointer-events:none !important; }
+            .ap-lotes { display:flex; flex-direction:column; gap:8px; }
+            .ap-lote { border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px; background:#fff; }
+            .ap-lote.con-aplicacion { border-color:#bbf7d0; background:#f0fdf4; }
+            .ap-lote.fuera-orden { border-style:dashed; }
+            .ap-lote-cab { display:flex; justify-content:space-between; gap:8px; font-size:.85rem; }
+            .ap-lote-cab span { font-family:monospace; color:#475569; white-space:nowrap; }
+            .ap-barra { height:5px; border-radius:99px; background:#e2e8f0; margin-top:6px; overflow:hidden; }
+            .ap-barra div { height:100%; background:#16a34a; }
+            .ap-lote-prods { display:flex; gap:4px; margin-top:6px; }
+            .ap-lote-prods .pintado-dot { width:10px; height:10px; }
+            .ap-vacio { color:#94a3b8; font-size:.82rem; margin:0; }
+            .ap-popup { font-size:.82rem; min-width:190px; }
+            .ap-popup-tipo { color:#64748b; margin-bottom:6px; }
+            .ap-popup-fila, .ap-popup-total { display:flex; justify-content:space-between; gap:12px; }
+            .ap-popup-total { border-top:1px solid #e2e8f0; margin-top:4px; padding-top:4px; }
+            .ap-fuera { color:#b45309; }
+            /* Paleta de color de cada área */
+            .ap-popup-sub { margin-top:8px; font-size:.7rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#64748b; }
+            .ap-popup-colores { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:4px; }
+            .ap-color { width:100%; aspect-ratio:1; min-height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer; padding:0; }
+            .ap-color:hover { transform:scale(1.08); }
+            .ap-color:focus-visible { outline:2px solid #0f172a; outline-offset:2px; }
+            .ap-color.elegido { box-shadow:0 0 0 2px #0f172a; }
+            .ap-color-reset { margin-top:6px; width:100%; border:1px dashed #cbd5e1; background:#fff; color:#475569; border-radius:6px; padding:5px; font-size:.75rem; cursor:pointer; }
+            .ap-popup-borrar { margin-top:8px; width:100%; border:none; background:#fee2e2; color:#b91c1c; border-radius:6px; padding:6px; cursor:pointer; font-weight:600; }
+            @media (max-width: 640px) { .ap-herr span { display:none; } .ap-herr { min-width:46px; } }
+
+            .pintado-pasos { display:flex; flex-wrap:wrap; gap:8px 22px; margin:0 0 14px; padding:0; list-style:none; font-size:.88rem; color:#475569; }
+            .pintado-pasos li { display:flex; align-items:center; gap:8px; }
+            .pintado-pasos b { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:#16a34a; color:#fff; font-size:.8rem; }
+
+            .pintado-toolbar-touch { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+            .pintado-btn-pincel {
+                --c:#16a34a; display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 14px;
+                border:2px solid #e2e8f0; border-radius:12px; background:#fff; color:#1e293b;
+                font-weight:600; font-size:.92rem; cursor:pointer; transition:all .12s;
+            }
+            .pintado-dot { width:14px; height:14px; border-radius:50%; background:var(--c); flex:none; display:inline-block; }
+            .pintado-chip-area { font-family:monospace; font-size:.78rem; font-weight:500; color:#64748b; background:#f1f5f9; padding:2px 8px; border-radius:999px; }
+            .pintado-btn-pincel.activo { border-color:var(--c); background:color-mix(in srgb, var(--c) 12%, #fff); box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+            .pintado-btn-pincel.activo .pintado-chip-area { background:var(--c); color:#fff; }
+
+            .pintado-cartel { display:flex; align-items:center; gap:8px; padding:10px 14px; margin-bottom:12px; border-radius:10px; background:#f1f5f9; color:#64748b; font-size:.9rem; }
+            .pintado-cartel.activo { background:#ecfdf5; color:#166534; }
+
+            /* Mapa en blanco y negro: fondo liso, lotes blancos con borde gris y su nombre */
+            .pintado-mapa-bn { background:#e5e7eb; }
+            .pintado-mapa-bn .leaflet-control-zoom a { width:40px; height:40px; line-height:40px; font-size:20px; }
+            .pintado-lote-etiqueta { background:transparent; border:none; box-shadow:none; color:#334155; font-weight:700; font-size:11px; padding:0; }
+            .pintado-lote-etiqueta::before { display:none; }
+
+            .pintado-layout {
+                display: grid;
+                grid-template-columns: 1fr 300px;
+                gap: 14px;
+                align-items: start;
+            }
+
+            .pintado-lotes-panel {
+                border: 1.5px solid var(--border-color, #e2e8f0);
+                border-radius: 12px;
+                padding: 12px;
+                background: #f8fafc;
+                max-height: 460px;
+                overflow-y: auto;
+            }
+
+            .pintado-lotes-titulo {
+                font-weight: 700;
+                font-size: .85rem;
+                color: #334155;
+                margin-bottom: 8px;
+            }
+
+            .pintado-lotes-subtitulo {
+                font-weight: 700;
+                font-size: .78rem;
+                color: #94a3b8;
+                text-transform: uppercase;
+                letter-spacing: .04em;
+                margin: 12px 0 6px;
+            }
+
+            .pintado-lotes-lista {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .pintado-lote-chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 6px 10px;
+                border-radius: 999px;
+                font-size: .8rem;
+                font-weight: 600;
+                min-height: 32px;
+                border: 1.5px solid transparent;
+            }
+
+            .pintado-lote-chip.pintado {
+                background: #dcfce7;
+                color: #166534;
+                border-color: #16a34a;
+            }
+
+            .pintado-lote-chip.pendiente {
+                background: #f1f5f9;
+                color: #64748b;
+                border-color: #cbd5e1;
+            }
+
+            /* En tablet/vertical el panel de lotes baja debajo del mapa, a todo ancho */
+            @media (max-width: 900px) {
+                .pintado-layout {
+                    grid-template-columns: 1fr;
+                }
+                .pintado-lotes-panel {
+                    max-height: 360px;
+                }
+            }
+            /* Recetas (mezclas de tanque) */
+            .ap-receta-chip-info { font-size:.75rem; font-weight:500; color:#64748b; }
+            .ap-receta-nueva { border-style:dashed; color:#475569; }
+            .ap-receta { --c:#16a34a; border:1.5px solid color-mix(in srgb, var(--c) 40%, #e2e8f0); border-radius:12px; padding:10px 14px; margin-bottom:12px;
+                         background:color-mix(in srgb, var(--c) 5%, #fff); }
+            .ap-receta:empty { display:none; }
+            .ap-receta-cab { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; font-size:.88rem; color:#334155; }
+            .ap-receta-cab .ap-receta-mezcla { flex:1 1 320px; color:#475569; }
+            .ap-receta-caldo { font-family:monospace; color:#0f766e; white-space:nowrap; }
+            .ap-receta-btn { border:1px solid #cbd5e1; background:#fff; border-radius:8px; padding:6px 12px; min-height:38px; cursor:pointer; font-size:.85rem; color:#334155; }
+            .ap-receta-btn:focus-visible { outline:2px solid #16a34a; outline-offset:1px; }
+            .ap-receta-form { margin-top:12px; display:grid; gap:12px; }
+            .ap-receta-form[hidden] { display:none; }
+            .ap-receta-fila { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; }
+            .ap-receta-fila label { display:flex; flex-direction:column; gap:4px; font-size:.78rem; color:#64748b; font-weight:600; }
+            .ap-receta-fila input[type=text] { min-width:180px; }
+            .ap-receta-fila input[type=number] { width:110px; text-align:center; }
+            .ap-receta-colores { display:flex; gap:6px; flex-wrap:wrap; }
+            .ap-receta-colores .ap-color { width:30px; min-height:30px; }
+            .ap-receta-prods { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:6px; }
+            .ap-receta-prod { display:flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; font-size:.85rem; }
+            .ap-receta-prod input[type=checkbox] { width:18px; height:18px; accent-color:#16a34a; }
+            .ap-receta-prod span { flex:1; }
+            .ap-receta-prod input[type=number] { width:80px; text-align:center; padding:4px 6px; }
+            .ap-receta-prod.fuera { opacity:.55; }
+            .ap-receta-pie { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+            .ap-receta-quitar { color:#b91c1c; border-color:#fecaca; }
+            /* Trabajo: fecha, máquina y chofer */
+            .ap-trabajo { border:1.5px solid #e2e8f0; border-radius:12px; padding:10px 14px; margin-bottom:12px; background:#f8fafc; display:grid; gap:10px; }
+            .ap-trabajo:empty { display:none; }
+            .ap-trabajo-fila { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; }
+            .ap-trabajo-fila[hidden] { display:none; }
+            .ap-trabajo-fila label { display:flex; flex-direction:column; gap:4px; font-size:.78rem; color:#64748b; font-weight:600; }
+            .ap-trabajo-fila select, .ap-trabajo-fila input { min-height:40px; min-width:150px; }
+            .ap-trabajo-fila #ap-tr-maquina { min-width:220px; }
+            .ap-trabajo-titulo { font-weight:700; color:#334155; font-size:.88rem; align-self:center; margin-right:4px; }
+            .ap-trabajo-extra { padding-top:8px; border-top:1px dashed #cbd5e1; }
+            .ap-trabajo-resumen { font-size:.82rem; color:#475569; }
+            .ap-trabajo-resumen:empty { display:none; }
+            .ap-sin-maquina { color:#b45309; }
+            .ap-popup-trabajo { margin:2px 0 4px; }
+            .ap-popup-aplicar-trabajo { margin-top:6px; width:100%; border:1px solid #cbd5e1; background:#fff; color:#334155; border-radius:6px; padding:6px; cursor:pointer; font-size:.78rem; }
+            /* Hectáreas por lote y receta */
+            .ap-lotes-ayuda { margin:0 0 8px; font-size:.75rem; color:#64748b; }
+            .ap-lote-receta { display:flex; align-items:center; gap:6px; margin-top:6px; font-size:.8rem; }
+            .ap-lote-receta .ap-lr-nom { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+            .ap-lote-receta input { width:74px; padding:4px 6px; min-height:34px; text-align:center; font-weight:700; }
+            .ap-lote-receta input.escrita { border-color:#0f766e; background:#f0fdfa; }
+            .ap-lr-dib { font-size:.7rem; color:#94a3b8; white-space:nowrap; }
+            .ap-lr-reset { border:none; background:none; color:#0f766e; cursor:pointer; padding:2px; font-size:.8rem; }
+            .ap-lr-reset[hidden] { display:none; }
+            .ap-popup-prods { margin:4px 0 6px; padding:4px 0; border-top:1px dashed #e2e8f0; border-bottom:1px dashed #e2e8f0; }
+            .ap-popup-prod { display:flex; justify-content:space-between; gap:10px; font-size:.78rem; color:#475569; }
+            .ap-popup-cambiar-receta { width:100%; margin-top:4px; padding:4px; }
+            .ap-solape { display:flex; gap:8px; align-items:center; padding:8px 12px; margin-bottom:10px; border-radius:8px; background:#eff6ff; color:#1e40af; font-size:.85rem; }
+            .ap-solape[hidden] { display:none; }
+            /* Tabla de consumo */
+            .da-num { text-align:center; font-family:monospace; white-space:nowrap; }
+            .producto-devuelve { width:100px; text-align:center; font-weight:700; }
+            .da-desvio { display:inline-block; margin-left:4px; font-size:.72rem; font-weight:700; padding:1px 6px; border-radius:99px; font-family:inherit; }
+            .da-desvio.ok { background:#dcfce7; color:#166534; }
+            .da-desvio.alerta { background:#fef3c7; color:#92400e; }
+            .da-sub { display:block; font-size:.72rem; color:#94a3b8; font-weight:500; }
+            .da-sugerido { border:none; background:none; color:#0f766e; font-size:.72rem; cursor:pointer; padding:2px 0 0; text-decoration:underline; }
+            .da-sugerido[hidden] { display:none; }
+            tr.fila-excede-despacho { background:#fef2f2; }
+        </style>
+
+        <!-- Paso 4: Productos Utilizados -->
+        <div class="card" style="border-top: 4px solid var(--warning-color);">
+            <h2 style="color: var(--warning-color); border-left: none; padding-left: 0;"><i class="fas fa-vials"></i> 3.
+                Consumo Real</h2>
+
+            <div
+                style="background: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--warning-color); padding: 16px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: 24px; color: #b45309;">
+                <i class="fas fa-info-circle"></i> <strong>Aplicado = lo que salió − lo que vuelve a bodega.</strong>
+                El teórico (hectáreas × dosis de la receta) sugiere cuánto debería volver; si no sobró nada, deja 0
+                aunque la dosis real quede algo menor. La dosis real se calcula sola.
+            </div>
+
+            <div id="descargo-aviso-exceso" style="display:none;align-items:center;gap:10px;background:#fee2e2;
+                border-left:4px solid #dc2626;padding:14px 16px;border-radius:0 8px 8px 0;margin-bottom:20px;color:#991b1b;">
+                <i class="fas fa-triangle-exclamation"></i>
+                <span>Lo que vuelve a bodega no puede ser mayor que lo que salió (resaltado en rojo abajo).</span>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--bg-color); border-bottom: 2px solid var(--border-color);">
+                            <th style="padding: 16px; text-align: left;">Producto</th>
+                            <th style="padding: 12px; text-align: center;">Salió</th>
+                            <th style="padding: 12px; text-align: center;">Área (ha)</th>
+                            <th style="padding: 12px; text-align: center;">Dosis receta<span class="da-sub">teórico</span></th>
+                            <th style="padding: 12px; text-align: center;">Vuelve a bodega</th>
+                            <th style="padding: 12px; text-align: center;">Aplicado</th>
+                            <th style="padding: 12px; text-align: center;">Dosis real</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-da-productos">
+                        <!-- Llenado vía JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Paso 5: Evidencias y Observaciones -->
+        <div class="card" style="border-top: 4px solid var(--secondary-color);">
+            <h2 style="color: var(--secondary-color); border-left: none; padding-left: 0;"><i class="fas fa-camera"></i>
+                4. Observaciones Finales</h2>
+
+            <div class="form-group">
+                <label>Incidencias / Averías</label>
+                <div style="display: flex; gap: 8px;">
+                    <textarea id="da-incidencias" rows="2" placeholder="Describe cualquier avería..."
+                        style="flex: 1; resize: vertical;"></textarea>
+                    <button class="btn-secondary" type="button" title="Dictar"
+                        onclick="descargoDictar('da-incidencias')">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Observaciones de Campo</label>
+                <div style="display: flex; gap: 8px;">
+                    <textarea id="da-observaciones" rows="2" placeholder="Malezas, plagas, terreno..."
+                        style="flex: 1; resize: vertical;"></textarea>
+                    <button class="btn-secondary" type="button" title="Dictar"
+                        onclick="descargoDictar('da-observaciones')">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group" style="border: 2px dashed #f57c00; border-radius: 12px; padding: 16px; background: #fff8e1;">
+                <label style="color: #e65100; font-weight: 700;">
+                    <i class="fas fa-exclamation-triangle"></i> Casos Excepcionales (opcional)
+                </label>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 8px;">
+                    Si hubo factores externos que afectaron la aplicación (lluvia, viento fuerte, plagas inesperadas, 
+                    falla de equipo, etc.), descríbelos aquí. Esto quedará registrado en el informe.
+                </p>
+                <div style="display: flex; gap: 8px;">
+                    <textarea id="da-comentario-tecnico" rows="3" 
+                        placeholder="Ej: Se suspendió la aplicación en el lote 3 por lluvia fuerte a las 14:30..." 
+                        style="flex: 1; resize: vertical;"></textarea>
+                    <button class="btn-secondary" type="button" title="Dictar"
+                        onclick="descargoDictar('da-comentario-tecnico')">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="actions" style="justify-content: space-between;">
+            <button type="button" class="btn-secondary" onclick="navigateTo('descargo-lista')">
+                <i class="fas fa-times"></i> Cancelar
+            </button>
+            <div style="display: flex; gap: 12px;">
+                <button type="button" class="btn-secondary" onclick="descargoGuardar(true)">
+                    <i class="fas fa-save"></i> Guardar Borrador
+                </button>
+                <button type="submit" class="btn-success">
+                    <i class="fas fa-paper-plane"></i> Finalizar y Enviar
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Modal Custom Devoluciones -->
+<!-- Como no hay bootstrap, creamos un overlay simple en JS o lo ponemos aquí con CSS -->
+<div id="modalDevolucionSugerida"
+    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); z-index: 10000; align-items: center; justify-content: center;">
+    <div
+        style="background: white; border-radius: var(--radius-xl); width: 100%; max-width: 500px; overflow: hidden; box-shadow: var(--shadow-xl); animation: fadeIn 0.3s ease-out;">
+        <div
+            style="background: var(--warning-color); padding: 20px 24px; color: white; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0; font-size: 1.25rem;"><i class="fas fa-exclamation-triangle"></i> ¡Se Detectaron
+                Sobrantes!</h3>
+            <button onclick="document.getElementById('modalDevolucionSugerida').style.display = 'none';"
+                style="background: transparent; border: none; color: white; font-size: 1.5rem; cursor: pointer;">&times;</button>
+        </div>
+        <div style="padding: 24px;">
+            <p style="margin-bottom: 16px;">Franklin, indicaste que aplicaste menos producto del que te entregaron en
+                Bodega. Esto genera material sobrante.</p>
+            <p><strong>El Informe ha sido enviado correctamente.</strong></p>
+            <p style="margin-top: 16px; font-weight: 600; color: var(--text-primary);">¿Deseas generar el Formulario de
+                Devolución a Bodega ahora mismo para esos sobrantes?</p>
+        </div>
+        <div
+            style="padding: 16px 24px; background: var(--bg-color); border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 12px;">
+            <button class="btn-secondary"
+                onclick="document.getElementById('modalDevolucionSugerida').style.display = 'none';">Más tarde</button>
+            <button class="btn-warning" onclick="descargoIrADevolucion()">
+                <i class="fas fa-undo-alt"></i> Crear Devolución Ahora
+            </button>
+        </div>
+    </div>
+</div>

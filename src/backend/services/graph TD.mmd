@@ -1,0 +1,30 @@
+graph TD
+    Start((Inicio)) --> ListAprobadas[Listar OAs Aprobadas]
+    ListAprobadas --> SelectOA[Seleccionar OA para Despacho]
+    
+    SelectOA --> GenerateNS[Generar Nota de Salida - NS]
+    GenerateNS --> StockCheck{Validar Stock}
+    
+    StockCheck -- Sin Stock --> Alert[Notificar a Ricardo/Franklin]
+    StockCheck -- Con Stock --> Despacho[Entregar Productos al Operador]
+    
+    Despacho --> WaitExec[Esperar Ejecución de Franklin]
+    
+    WaitExec --> Dev{¿Sobró Producto?}
+    Dev -- SI --> GenerateDEV[Generar Devolución - DEV]
+    GenerateDEV --> RestoreStock[Restaurar al Inventario]
+    
+    Dev -- NO --> Finalize[Cerrar Orden]
+    RestoreStock --> Finalize
+    
+    Finalize --> GenerateDA[Generar Descargo de Agroquímicos - DA]
+    GenerateDA --> DB_Actual[Inventario Actualizado]
+
+    Dashboard --> InvMgmt[Ingreso de Productos / Compras]
+    InvMgmt --> DB_Actual
+
+    style Start fill:#1a472a,color:#fff
+    style StockCheck fill:#f59e0b,color:#fff
+    style GenerateNS fill:#3b82f6,color:#fff
+    style GenerateDA fill:#10b981,color:#fff
+    style End fill:#1a472a,color:#fff

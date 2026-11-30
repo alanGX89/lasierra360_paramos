@@ -1,0 +1,93 @@
+<div class="calendario-wrapper">
+
+    <!-- ═══ CABECERA ══════════════════════════════════════════════ -->
+    <div class="calendario-header">
+        <div class="calendario-header-left">
+            <div class="calendario-icon-wrap">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div>
+                <h1 class="calendario-titulo">Calendario Agrícola</h1>
+                <p class="calendario-subtitulo">Fases de cultivo, cosechas estimadas y pronóstico climático</p>
+            </div>
+        </div>
+        <div class="calendario-header-actions">
+            <button class="cal-btn cal-btn-outline" onclick="CalendarioModule.irHoy()">
+                <i class="fas fa-crosshairs"></i> Hoy
+            </button>
+            <div class="cal-view-toggle">
+                <button class="cal-btn-toggle active" data-view="dayGridMonth" onclick="CalendarioModule.cambiarVista('dayGridMonth', this)">
+                    <i class="fas fa-th"></i> Mes
+                </button>
+                <button class="cal-btn-toggle" data-view="timeGridWeek" onclick="CalendarioModule.cambiarVista('timeGridWeek', this)">
+                    <i class="fas fa-columns"></i> Semana
+                </button>
+                <button class="cal-btn-toggle" data-view="listMonth" onclick="CalendarioModule.cambiarVista('listMonth', this)">
+                    <i class="fas fa-list"></i> Lista
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ BODY: Sidebar + Calendario ═══════════════════════════ -->
+    <div class="calendario-body">
+
+        <!-- Sidebar izquierdo -->
+        <aside class="calendario-sidebar">
+
+            <!-- Leyenda de fases -->
+            <div class="cal-card">
+                <div class="cal-card-title"><i class="fas fa-circle-notch"></i> Fases Agronómicas</div>
+                <div class="cal-leyenda">
+                    <div class="cal-leyenda-item"><span class="cal-dot" style="background:#2e7d32"></span> Siembra</div>
+                    <div class="cal-leyenda-item"><span class="cal-dot" style="background:#22c55e"></span> Fase Vegetativa</div>
+                    <div class="cal-leyenda-item"><span class="cal-dot" style="background:#f59e0b"></span> Floración</div>
+                    <div class="cal-leyenda-item"><span class="cal-dot" style="background:#dc2626"></span> Cosecha Estimada</div>
+                </div>
+            </div>
+
+            <!-- Próximas cosechas -->
+            <div class="cal-card">
+                <div class="cal-card-title"><i class="fas fa-clock"></i> Próximas Cosechas</div>
+                <div id="cal-proximas-lista">
+                    <div class="cal-loading"><i class="fas fa-spinner fa-spin"></i> Cargando…</div>
+                </div>
+            </div>
+
+            <!-- Clima próximos 7 días -->
+            <div class="cal-card">
+                <div class="cal-card-title"><i class="fas fa-cloud-sun"></i> Clima — Próximos 7 días</div>
+                <div id="cal-clima-lista">
+                    <div class="cal-loading"><i class="fas fa-spinner fa-spin"></i> Cargando…</div>
+                </div>
+                <div class="cal-clima-credit">Open-Meteo · Santa Cruz, Bolivia</div>
+            </div>
+
+        </aside>
+
+        <!-- Calendario principal -->
+        <main class="calendario-main">
+            <div id="calendario-fc"></div>
+        </main>
+
+    </div>
+
+    <!-- ═══ MODAL: Detalle del evento ════════════════════════════ -->
+    <div class="cal-modal-overlay" id="cal-modal-overlay" onclick="CalendarioModule.cerrarModal()">
+        <div class="cal-modal" onclick="event.stopPropagation()">
+            <div class="cal-modal-header" id="cal-modal-header">
+                <div>
+                    <div class="cal-modal-tipo" id="cal-modal-tipo">Evento</div>
+                    <div class="cal-modal-titulo" id="cal-modal-titulo">—</div>
+                </div>
+                <button class="cal-modal-close" onclick="CalendarioModule.cerrarModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cal-modal-body" id="cal-modal-body">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+</div>

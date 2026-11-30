@@ -1,0 +1,2 @@
+﻿const {chromium}=require('C:/Users/mauro/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright');
+(async()=>{const browser=await chromium.connectOverCDP('http://127.0.0.1:9223');try{for(const page of browser.contexts()[0].pages()){console.log(JSON.stringify({url:page.url(),title:await page.title(),session:await page.evaluate(async()=>{let s=await(await fetch('/api/session')).json();return {authenticated:s.authenticated,role:s.user?.rol}})}));}}finally{await browser.close();}})().catch(e=>{console.error(e.message);process.exitCode=1});

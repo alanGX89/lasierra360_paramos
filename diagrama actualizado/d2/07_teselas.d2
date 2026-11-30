@@ -1,0 +1,41 @@
+direction: down
+vars: { d2-config: { theme-id: 5 } }
+
+A: "Foto de dron: GeoTIFF / PNG + world file" { shape: oval }
+B: "Equipo con GDAL?" { shape: diamond }
+C: "Instalar GDAL o usar QGIS"
+D: "gdal_translate: SRS + bloques 256x256"
+E: "GeoTIFF intermedio, organizado en bloques"
+F: "gdal2tiles.py -z 14-21 --xyz"
+G: "Piramide de teselas: carpeta z/x/y.png"
+H: "Copiar la carpeta al servidor"
+I: "Registrar bounds + zoom"
+J: "Donde se usa?" { shape: diamond }
+K: "Web: mapa principal"
+L: "App movil: mismo endpoint"
+M: "Se agrega la capa automaticamente"
+N: "TileLayer + limite de zona, con cache offline"
+O: "Ver Mapas / Editor / Trazabilidad / Asignar Analisis"
+P: "Mapa de Lotes movil"
+Q: "Solo se descargan las teselas visibles"
+R: "Carga rapida, sin trabarse, sin importar el tamano de la finca" { shape: oval }
+
+A -> B
+B -> C: "No"
+B -> D: "Si"
+C -> D
+D -> E
+E -> F
+F -> G
+G -> H
+H -> I
+I -> J
+J -> K
+J -> L
+K -> M
+L -> N
+M -> O
+N -> P
+O -> Q
+P -> Q
+Q -> R

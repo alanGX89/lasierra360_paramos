@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capas avanzadas de mapa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#f6f8f5;--surface:#fff;--border:#dbe4d8;--text:#17241a;--dim:#54655a;--accent:#2e7d32;--accent-dark:#14532d;--soft:#e8f3e8;--warn:#92400e;--warn-soft:#fef3c7;--bad:#a51c1c;--bad-soft:#fbeaea;--info:#1f4f8f;--info-soft:#e6eefb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;padding:0 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 0 70px}
+h1{font-size:1.8rem;margin:0 0 6px}
+h2{font-size:1.2rem;margin:38px 0 4px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sub{color:var(--dim);margin:0 0 16px;max-width:78ch;font-size:.93rem}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:600;padding:1px 8px;border-radius:5px;white-space:nowrap;display:inline-block}
+.gratis{background:var(--soft);color:var(--accent-dark)}
+.freemium{background:var(--warn-soft);color:var(--warn)}
+.pago{background:var(--bad-soft);color:var(--bad)}
+.compl{display:inline-flex;gap:3px;align-items:center}
+.compl i{width:9px;height:9px;border-radius:2px;background:#dbe4d8}
+.compl i.on{background:var(--accent)}
+.scroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:1000px}
+th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.64rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--border);background:#eef3ec;position:sticky;top:0}
+td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafcfa}
+.nombre{font-weight:700}
+.fuente{color:var(--dim);font-size:.78rem;display:block;margin-top:1px}
+.categoria-fila td{background:#eef3ec;font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-dark);padding:7px 12px}
+.callout{border-radius:10px;padding:12px 16px;margin:12px 0;font-size:.9rem;border:1px solid}
+.callout.info{background:var(--info-soft);border-color:#b8d0f0}
+.callout.warn{background:var(--warn-soft);border-color:#e9cf8a}
+.plat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.plat h3{margin:0 0 4px;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+.plat p{margin:4px 0;font-size:.88rem}
+.plat .precio{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--dim)}
+.medalla{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0}
+.foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--border);color:var(--dim);font-size:.84rem}
+.leyenda{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--dim);margin:10px 0 18px}
+.leyenda span{display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Capas avanzadas de mapa</h1>
+<p class="sub">Todas las opciones de datos satelitales/geoespaciales que se conversaron para el Mapa de campo — elevación, hidrografía, vegetación, suelo, cobertura y clima — con su nombre técnico, complejidad de implementación, costo y qué plataforma da el análisis más preciso.</p>
+
+<div class="leyenda">
+  <span><span class="tag gratis">GRATIS</span> sin costo, con o sin registro</span>
+  <span><span class="tag freemium">FREEMIUM</span> gratis con límite, pago para más volumen/precisión</span>
+  <span><span class="tag pago">PAGO</span> solo de pago</span>
+  <span><span class="compl"><i class="on"></i><i></i><i></i></span> Complejidad: baja</span>
+  <span><span class="compl"><i class="on"></i><i class="on"></i><i></i></span> media</span>
+  <span><span class="compl"><i class="on"></i><i class="on"></i><i class="on"></i></span> alta</span>
+</div>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Capa</th><th>Qué muestra</th><th>Costo</th><th>Complejidad</th><th>Para qué te sirve</th></tr></thead>
+<tbody>
+
+<tr class="categoria-fila"><td colspan="5">Elevación / relieve</td></tr>
+<tr><td><span class="nombre">SRTM</span><span class="fuente">NASA, resolución 30 m</span></td><td>Altura del terreno</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i></i><i></i></span></td><td>Referencia general; en tu zona (plana) casi no marca diferencias reales dentro de un lote</td></tr>
+<tr><td><span class="nombre">Copernicus DEM GLO-30</span><span class="fuente">Agencia Espacial Europea, 30 m</span></td><td>Altura del terreno, más preciso que SRTM</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i></i><i></i></span></td><td>Mismo uso que SRTM, mejor calidad de dato</td></tr>
+<tr><td><span class="nombre">ALOS PALSAR DEM</span><span class="fuente">JAXA, 12.5 m</span></td><td>Altura del terreno, algo más fino</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i class="on"></i><i></i></span></td><td>Sigue sin alcanzar para ver drenaje dentro de un lote llano</td></tr>
+<tr><td><span class="nombre">DEM propio por dron</span><span class="fuente">Fotogrametría / LIDAR, 1-2 m o menos</span></td><td>Microrelieve real: dónde se encharca</td><td><span class="tag pago">PAGO</span> (vuelo)</td><td><span class="compl"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>El único que de verdad sirve para drenaje en terreno plano; se puede generar con el mismo vuelo de las ortofotos</td></tr>
+
+<tr class="categoria-fila"><td colspan="5">Hidrografía / agua</td></tr>
+<tr><td><span class="nombre">HydroSHEDS</span><span class="fuente">WWF / USGS</span></td><td>Ríos, cuencas, dirección del flujo</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i></i><i></i></span></td><td>Ubicar cauces cerca de los lotes</td></tr>
+<tr><td><span class="nombre">JRC Global Surface Water</span><span class="fuente">Comisión Europea, satelital ~1984-hoy</span></td><td>Dónde hubo agua históricamente, mes a mes</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i class="on"></i><i></i></span></td><td><strong>Muy relevante para arroz</strong>: zonas anegadizas sin necesitar un DEM fino</td></tr>
+<tr><td><span class="nombre">OpenStreetMap (capa water)</span><span class="fuente">Mapeo colaborativo</span></td><td>Ríos y lagunas mapeados a mano</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i></i><i></i></span></td><td>Referencia rápida, cobertura desigual en zona rural</td></tr>
+
+<tr class="categoria-fila"><td colspan="5">Vegetación / estado del cultivo</td></tr>
+<tr><td><span class="nombre">NDVI</span><span class="fuente">Sentinel-2 (10 m) / Landsat (30 m)</span></td><td>Vigor de la planta: sano vs. estresado</td><td><span class="tag freemium">FREEMIUM</span></td><td><span class="compl"><i class="on"></i><i class="on"></i><i></i></span></td><td><strong>El más aplicable a Monitoreo</strong>: detecta caída de vigor antes que el ojo, lote por lote</td></tr>
+<tr><td><span class="nombre">NDMI</span><span class="fuente">Sentinel-2, mismo satélite que NDVI</span></td><td>Estrés hídrico de la vegetación</td><td><span class="tag freemium">FREEMIUM</span></td><td><span class="compl"><i class="on"></i><i class="on"></i><i></i></span></td><td>Complementa al NDVI para diferenciar sequía de plaga/enfermedad</td></tr>
+
+<tr class="categoria-fila"><td colspan="5">Suelo</td></tr>
+<tr><td><span class="nombre">SoilGrids</span><span class="fuente">ISRIC, 250 m</span></td><td>Tipo de suelo, textura, pH, materia orgánica</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i></i><i></i></span></td><td>Planificación de siembra y fertilización, no monitoreo diario</td></tr>
+<tr><td><span class="nombre">FAO Harmonized World Soil Database</span><span class="fuente">FAO / IIASA</span></td><td>Similar a SoilGrids, más genérico</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i></i><i></i></span></td><td>Mismo uso, menos detalle</td></tr>
+
+<tr class="categoria-fila"><td colspan="5">Uso y cobertura de suelo</td></tr>
+<tr><td><span class="nombre">MapBiomas</span><span class="fuente">Red MapBiomas, incluye Bolivia, desde 1985</span></td><td>Historial anual: cultivo, pastura, bosque, deforestación</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i class="on"></i><i></i></span></td><td>Ver qué era un lote antes de ser campo de cultivo</td></tr>
+<tr><td><span class="nombre">ESA WorldCover</span><span class="fuente">Agencia Espacial Europea, 10 m</span></td><td>Cobertura de suelo actual (global)</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i class="on"></i><i></i></span></td><td>Foto más reciente, sin la profundidad histórica de MapBiomas</td></tr>
+
+<tr class="categoria-fila"><td colspan="5">Incendios</td></tr>
+<tr><td><span class="nombre">NASA FIRMS</span><span class="fuente">MODIS / VIIRS, casi en tiempo real</span></td><td>Focos de calor detectados por satélite</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i></i><i></i></span></td><td>Quemas de zafra/limpieza de terreno cerca de los lotes, común en Santa Cruz</td></tr>
+
+<tr class="categoria-fila"><td colspan="5">Clima</td></tr>
+<tr><td><span class="nombre">NASA POWER</span><span class="fuente">NASA, por coordenada GPS</span></td><td>Temperatura, radiación solar, viento (histórico)</td><td><span class="tag gratis">GRATIS</span></td><td><span class="compl"><i class="on"></i><i></i><i></i></span></td><td>Complementa al módulo de Precipitaciones que ya existe</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<h2>Plataformas para un análisis preciso</h2>
+<p class="sub">Todas las capas de arriba son datos crudos: alguien tiene que procesarlos y servirlos como mapa. Estas son las plataformas reales que hacen eso, ordenadas por qué tan preciso y confiable es el resultado.</p>
+
+<div class="plat">
+  <h3><span class="medalla">1</span> Google Earth Engine</h3>
+  <p><strong>La más precisa y completa para NDVI, humedad, agua histórica y uso de suelo juntos.</strong> Tiene el catálogo satelital más grande del mundo (Sentinel, Landsat, MODIS) y permite calcular NDVI/NDMI exactos por polígono de lote, no aproximados.</p>
+  <p class="precio">Gratis para uso no comercial/investigación; para uso comercial se paga por procesamiento en Google Cloud (Earth Engine dentro de Google Cloud Platform). Requiere alguien con conocimiento de programación (Python/JavaScript) para integrarlo — no es un mapa "listo para usar".</p>
+</div>
+
+<div class="plat">
+  <h3><span class="medalla">2</span> Sentinel Hub (por Planet)</h3>
+  <p>Pensado justo para esto: pedís el NDVI de un polígono (tu lote) y te devuelve la imagen o el número, sin tener que programar tanto como con Earth Engine. Muy usado en software agrícola.</p>
+  <p class="precio">Freemium: un plan gratuito chico para probar, y planes pagos por volumen de imágenes procesadas. Más fácil de integrar a un ERP que Earth Engine.</p>
+</div>
+
+<div class="plat">
+  <h3><span class="medalla">3</span> Agromonitoring API</h3>
+  <p>Hecha específicamente para agricultura: NDVI, clima e historial por polígono de lote, en una sola API pensada para desarrolladores de software agrícola (como este ERP).</p>
+  <p class="precio">Freemium: gratis hasta cierta cantidad de lotes/consultas por mes, después de pago. La integración más simple de las tres para lo que ya tienen armado.</p>
+</div>
+
+<div class="plat">
+  <h3><span class="medalla">★</span> Planet Labs</h3>
+  <p>La opción de <strong>mayor precisión posible sin volar un dron propio</strong>: imágenes satelitales diarias a 3-5 m de resolución (contra los 10 m de Sentinel-2). Si en algún momento el NDVI de Sentinel se queda corto, esta es la mejora natural.</p>
+  <p class="precio">Solo de pago, por suscripción según área cubierta (hectáreas). No tiene plan gratuito real, solo pruebas puntuales con aprobación.</p>
+</div>
+
+<div class="callout info"><strong>Mi recomendación de arranque:</strong> Agromonitoring API para el NDVI (la integración más simple y ya pensada para lotes agrícolas) + JRC Global Surface Water servido directo desde Google Earth Engine (es gratis y no necesita suscripción) para la capa de agua en arroz. El resto de las capas de la tabla quedan como ampliaciones futuras, no como algo urgente.</div>
+
+<div class="callout warn"><strong>Ojo con el costo real:</strong> "gratis" en estas plataformas casi siempre significa gratis hasta cierto volumen (número de lotes, de consultas al mes, de hectáreas). Con 176 lotes activos como los que ya tienen, conviene revisar el límite del plan gratuito de la plataforma elegida antes de prometerlo como función permanente.</div>
+
+<div class="foot">Documento de referencia: compara opciones y no modifica el sistema ni conecta ningún servicio. Precios y límites de los planes gratuitos cambian con el tiempo — conviene confirmarlos en el sitio de cada proveedor antes de decidir.</div>
+
+</div>
+</body>
+</html>

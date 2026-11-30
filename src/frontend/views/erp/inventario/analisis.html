@@ -1,0 +1,580 @@
+<!-- Vista Parcial: Análisis de Stock (ERP) -->
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <button class="btn-back" onclick="navigateTo('dashboard')">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2><i class="fas fa-chart-pie"></i> Analisis de Stock</h2>
+    </div>
+    <div class="header-actions">
+        <!-- Toggle de Tema -->
+        <button id="theme-toggle" class="btn-action"
+            style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 1.1rem; padding: 6px 12px; border-radius: 8px;"
+            onclick="toggleTheme()" title="Cambiar a Modo Oscuro">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn-action info" onclick="cargarDatosAnalisis()" style="margin-right: 8px;">
+            <i class="fas fa-sync"></i> Actualizar
+        </button>
+        <button class="btn-action success" onclick="navigateTo('inventario-producto-nuevo')">
+            <i class="fas fa-plus-circle"></i> Nuevo Producto
+        </button>
+    </div>
+</div>
+
+<div class="app-content">
+    <!-- Última carga de inventario -->
+    <div id="ultimaCargaBanner" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:0.88rem;color:#1e3a8a;align-items:center;gap:10px">
+        <i class="fas fa-file-import"></i>
+        <span id="ultimaCargaTexto"></span>
+    </div>
+
+    <!-- Tarjetas de estadisticas -->
+    <div class="stats-grid" id="stats-analisis">
+        <div class="stat-card">
+            <div class="stat-icon success"><i class="fas fa-boxes"></i></div>
+            <div class="stat-info">
+                <h3 id="totalProductos">-</h3>
+                <p>Total Productos</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon info"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-info">
+                <h3 id="valorTotal">-</h3>
+                <p>Valor del Inventario</p>
+                <p id="valorTotalNota" style="font-size:0.72rem;color:#b45309;margin-top:2px;display:none"></p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon danger"><i class="fas fa-ban"></i></div>
+            <div class="stat-info">
+                <h3 id="totalVencidos">-</h3>
+                <p>Vencidos</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon warning"><i class="fas fa-exclamation-circle"></i></div>
+            <div class="stat-info">
+                <h3 id="stockBajo">-</h3>
+                <p>Stock Bajo</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon danger"><i class="fas fa-times-circle"></i></div>
+            <div class="stat-info">
+                <h3 id="sinStock">-</h3>
+                <p>Sin Stock</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graficos -->
+    <div class="charts-row">
+        <div class="data-table-container chart-container">
+            <div class="data-table-header">
+                <span class="data-table-title">
+                    <i class="fas fa-chart-pie"></i> Productos por Categoria
+                </span>
+            </div>
+            <div style="padding: 20px; height: 300px;">
+                <canvas id="chartCategorias"></canvas>
+            </div>
+        </div>
+        <div class="data-table-container chart-container">
+            <div class="data-table-header">
+                <span class="data-table-title">
+                    <i class="fas fa-chart-bar"></i> Stock por Categoria
+                </span>
+            </div>
+            <div style="padding: 20px; height: 300px;">
+                <canvas id="chartStock"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertas -->
+    <div class="alerts-row">
+        <div class="data-table-container">
+            <div class="data-table-header" style="background: #c62828; color: white;">
+                <span class="data-table-title" style="color: white;">
+                    <i class="fas fa-exclamation-triangle"></i> Productos con Stock Bajo
+                </span>
+            </div>
+            <div style="max-height: 300px; overflow-y: auto;" id="listaStockBajo">
+                <div class="loading-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Cargando...</p>
+                </div>
+            </div>
+        </div>
+        <div class="data-table-container">
+            <div class="data-table-header" style="background: #f57c00; color: white;">
+                <span class="data-table-title" style="color: white;">
+                    <i class="fas fa-calendar-times"></i> Proximos a Vencer
+                </span>
+            </div>
+            <div style="max-height: 300px; overflow-y: auto;" id="listaProximosVencer">
+                <div class="loading-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Cargando...</p>
+                </div>
+            </div>
+        </div>
+        <div class="data-table-container">
+            <div class="data-table-header" style="background: #7f1d1d; color: white;">
+                <span class="data-table-title" style="color: white;">
+                    <i class="fas fa-ban"></i> Ya Vencidos
+                </span>
+            </div>
+            <div style="max-height: 300px; overflow-y: auto;" id="listaVencidos">
+                <div class="loading-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Cargando...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-back {
+        background: transparent;
+        border: none;
+        color: #666;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 8px;
+        margin-right: 10px;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+        background: #f0f0f0;
+        color: #1a472a;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .stat-icon.success {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .stat-icon.info {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+
+    .stat-icon.warning {
+        background: #fff3e0;
+        color: #f57c00;
+    }
+
+    .stat-icon.danger {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .stat-info h3 {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #1a472a;
+        margin: 0;
+    }
+
+    .stat-info p {
+        font-size: 0.85rem;
+        color: #666;
+        margin: 0;
+    }
+
+    .charts-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .chart-container {
+        min-height: 350px;
+    }
+
+    .alerts-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 20px;
+    }
+
+    .alerta-item {
+        padding: 15px;
+        margin: 10px;
+        border-left: 4px solid #c62828;
+        background: #fff5f5;
+        border-radius: 0 8px 8px 0;
+    }
+
+    .vencimiento-item {
+        padding: 15px;
+        margin: 10px;
+        border-left: 4px solid #f57c00;
+        background: #fff8e1;
+        border-radius: 0 8px 8px 0;
+    }
+
+    .item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .item-nombre {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .item-categoria {
+        font-size: 0.8rem;
+        color: #666;
+    }
+
+    .item-badge {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .badge-danger {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .badge-warning {
+        background: #fff3e0;
+        color: #f57c00;
+    }
+
+    .loading-state {
+        padding: 40px 20px;
+        text-align: center;
+        color: #666;
+    }
+
+    .empty-alert {
+        padding: 30px;
+        text-align: center;
+        color: #666;
+    }
+
+    .empty-alert i {
+        font-size: 2rem;
+        color: #2e7d32;
+        margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .charts-row,
+        .alerts-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    // Usar namespace para evitar colisiones en SPA
+    window.InventarioAnalisis = window.InventarioAnalisis || {
+        chartCategorias: null,
+        chartStock: null
+    };
+
+    // Cargar datos al iniciar - Verificar que Chart.js esté cargado globalmente
+    if (typeof Chart !== 'undefined') {
+        cargarDatosAnalisis();
+    } else {
+        console.warn('Analisis: Chart.js no detectado, esperando...');
+        let retries = 0;
+        const interval = setInterval(() => {
+            retries++;
+            if (typeof Chart !== 'undefined') {
+                clearInterval(interval);
+                cargarDatosAnalisis();
+            } else if (retries > 20) {
+                clearInterval(interval);
+                console.error('Analisis: Error crítico - Chart.js no cargó');
+                showNotification('Error al cargar librería de gráficos', 'error');
+            }
+        }, 100);
+    }
+
+    async function cargarDatosAnalisis() {
+        try {
+            const res = await fetch('/api/inventario/analisis');
+            const data = await res.json();
+
+            if (data.success) {
+                renderizarEstadisticasAnalisis(data.data);
+                renderizarGraficosAnalisis(data.data);
+                renderizarAlertasAnalisis(data.data);
+            } else {
+                console.error('Error:', data.error);
+            }
+        } catch (error) {
+            console.error('Error cargando datos:', error);
+        }
+    }
+
+    function renderizarEstadisticasAnalisis(data) {
+        const resumen = data.resumen || {};
+
+        document.getElementById('totalProductos').textContent = resumen.totalProductos || 0;
+        document.getElementById('valorTotal').textContent = '$' + formatearNumeroAnalisis(resumen.valorTotal || 0);
+        document.getElementById('stockBajo').textContent = resumen.stockBajo || 0;
+        document.getElementById('sinStock').textContent = resumen.sinStock || 0;
+        document.getElementById('totalVencidos').textContent = data.totalVencidos || 0;
+
+        const nota = document.getElementById('valorTotalNota');
+        if (data.productosSinPrecio > 0) {
+            nota.textContent = `${data.productosSinPrecio} sin precio asignado`;
+            nota.style.display = 'block';
+        } else {
+            nota.style.display = 'none';
+        }
+
+        const banner = document.getElementById('ultimaCargaBanner');
+        const carga = data.ultimaCarga;
+        if (carga) {
+            const fecha = new Date(carga.fecha_carga).toLocaleString('es-BO', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('ultimaCargaTexto').innerHTML =
+                `<strong>Última carga:</strong> ${fecha} · ${carga.usuario_nombre || carga.username}` +
+                (carga.archivo_origen ? ` · ${carga.archivo_origen}` : '') +
+                ` · ${carga.productos_nuevos} nuevos, ${carga.productos_actualizados} actualizados`;
+            banner.style.display = 'flex';
+        } else {
+            banner.style.display = 'none';
+        }
+    }
+
+    function renderizarGraficosAnalisis(data) {
+        console.log('Analisis: Renderizando graficos...');
+        
+        // Destruir graficos anteriores si existen
+        if (window.InventarioAnalisis.chartCategorias) window.InventarioAnalisis.chartCategorias.destroy();
+        if (window.InventarioAnalisis.chartStock) window.InventarioAnalisis.chartStock.destroy();
+
+        // 1. Grafico de Categorias (Doughnut)
+        const ctx1 = document.getElementById('chartCategorias');
+        if (ctx1) {
+            const porCategoria = data.porCategoria || {};
+            const categorias = Object.keys(porCategoria);
+            const cantidades = categorias.map(c => porCategoria[c].cantidad);
+            
+            window.InventarioAnalisis.chartCategorias = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: categorias.map(c => c.charAt(0).toUpperCase() + c.slice(1)),
+                    datasets: [{
+                        data: cantidades,
+                        backgroundColor: [
+                            '#2e7d32', '#1565c0', '#ef6c00', '#c62828', 
+                            '#00838f', '#6a1b9a', '#455a64', '#f9a825'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // 2. Grafico de Stock por Categoria (Bar)
+        const ctx2 = document.getElementById('chartStock');
+        if (ctx2) {
+            const porCategoria = data.porCategoria || {};
+            const categorias = Object.keys(porCategoria);
+            const stocks = categorias.map(c => porCategoria[c].stockTotal);
+
+            window.InventarioAnalisis.chartStock = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: categorias.map(c => c.charAt(0).toUpperCase() + c.slice(1)),
+                    datasets: [{
+                        label: 'Stock Total',
+                        data: stocks,
+                        backgroundColor: 'rgba(46, 125, 50, 0.7)',
+                        borderColor: '#2e7d32',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    function renderizarAlertasAnalisis(data) {
+        // Stock bajo
+        const stockBajo = data.stockBajo || [];
+        const listaStockBajo = document.getElementById('listaStockBajo');
+
+        if (stockBajo.length === 0) {
+            listaStockBajo.innerHTML = `
+            <div class="empty-alert">
+                <i class="fas fa-check-circle"></i>
+                <p>No hay productos con stock bajo</p>
+            </div>
+        `;
+        } else {
+            listaStockBajo.innerHTML = stockBajo.map(p => `
+            <div class="alerta-item">
+                <div class="item-header">
+                    <div>
+                        <div class="item-nombre">${p.nombre}</div>
+                        <div class="item-categoria">${p.categoria || 'Sin categoria'}</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="item-badge badge-danger">${p.stock_actual} ${p.unidad}</span>
+                        <div style="font-size: 0.75rem; color: #666; margin-top: 4px;">Min: ${p.stock_minimo}</div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        }
+
+        // Proximos a vencer
+        const proximosVencer = data.proximosVencer || [];
+        const listaProximosVencer = document.getElementById('listaProximosVencer');
+
+        if (proximosVencer.length === 0) {
+            listaProximosVencer.innerHTML = `
+            <div class="empty-alert">
+                <i class="fas fa-check-circle"></i>
+                <p>No hay productos proximos a vencer</p>
+            </div>
+        `;
+        } else {
+            listaProximosVencer.innerHTML = proximosVencer.map(p => {
+                const fechaVenc = new Date(p.fecha_vencimiento);
+                const hoy = new Date();
+                const diasRestantes = Math.ceil((fechaVenc - hoy) / (1000 * 60 * 60 * 24));
+
+                return `
+                <div class="vencimiento-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-nombre">${p.nombre}</div>
+                            <div class="item-categoria">${p.categoria || 'Sin categoria'}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="item-badge ${diasRestantes <= 30 ? 'badge-danger' : 'badge-warning'}">
+                                ${diasRestantes > 0 ? diasRestantes + ' dias' : 'Vencido'}
+                            </span>
+                            <div style="font-size: 0.75rem; color: #666; margin-top: 4px;">${formatearFechaAnalisis(p.fecha_vencimiento)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Ya vencidos
+        const vencidos = data.vencidos || [];
+        const listaVencidos = document.getElementById('listaVencidos');
+
+        if (vencidos.length === 0) {
+            listaVencidos.innerHTML = `
+            <div class="empty-alert">
+                <i class="fas fa-check-circle"></i>
+                <p>No hay productos vencidos</p>
+            </div>
+        `;
+        } else {
+            listaVencidos.innerHTML = vencidos.map(p => `
+            <div class="alerta-item">
+                <div class="item-header">
+                    <div>
+                        <div class="item-nombre">${p.nombre}</div>
+                        <div class="item-categoria">${p.categoria || 'Sin categoria'}</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="item-badge badge-danger">Vencido</span>
+                        <div style="font-size: 0.75rem; color: #666; margin-top: 4px;">${formatearFechaAnalisis(p.fecha_vencimiento)}</div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        }
+    }
+
+    function formatearNumeroAnalisis(num) {
+        return new Intl.NumberFormat('es-EC', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }).format(num);
+    }
+
+    function formatearFechaAnalisis(fecha) {
+        if (!fecha) return '-';
+        return new Date(fecha).toLocaleDateString('es-EC', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+
+    function capitalizarAnalisis(str) {
+        if (!str) return '';
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+</script>

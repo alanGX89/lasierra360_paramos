@@ -1,0 +1,136 @@
+# ═══════════════════════════════════════════════════════════════════════
+# DOCKER COMPOSE - Sistema ERP LaSierra360
+# ═══════════════════════════════════════════════════════════════════════
+#
+# Orquestacion de contenedores: Node.js + PostgreSQL
+#
+# Uso:
+#   Iniciar:    docker-compose up -d
+#   Detener:    docker-compose down
+#   Ver logs:   docker-compose logs -f
+#   Rebuild:    docker-compose up -d --build
+#   Reset DB:   docker-compose down -v  (elimina datos!)
+#
+# ═══════════════════════════════════════════════════════════════════════
+
+services:
+  # ─────────────────────────────────────────────────────────────────────
+  # Base de datos: PostgreSQL 17
+  # ─────────────────────────────────────────────────────────────────────
+  db:
+    container_name: lasierra360-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${DB_NAME:-LaSierra360}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD es obligatorio}
+
+    # Los archivos .sql en /docker-entrypoint-initdb.d/ se ejecutan
+    # automaticamente en orden alfabetico al PRIMER arranque
+    volumes:
+      - lasierra360-pgdata:/var/lib/postgresql/data
+      - ./database/postgresql/:/docker-entrypoint-initdb.d/:ro
+
+    ports:
+      - "127.0.0.1:5436:5432"
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d LaSierra360"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    networks:
+      - lasierra360-network
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Aplicacion: Node.js ERP
+  # ─────────────────────────────────────────────────────────────────────
+  app:
+    container_name: lasierra360-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    # Esperar a que PostgreSQL este listo antes de iniciar
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME:-LaSierra360}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD es obligatorio}
+      - SESSION_SECRET=${SESSION_SECRET:?SESSION_SECRET es obligatorio}
+      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:3000}
+      - SENTINEL_HUB_CLIENT_ID=${SENTINEL_HUB_CLIENT_ID:-}
+      - SENTINEL_HUB_CLIENT_SECRET=${SENTINEL_HUB_CLIENT_SECRET:-}
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - lasierra360-uploads:/app/public/uploads
+      - lasierra360-map-imgs:/app/src/modules/mapas/mapa-interactivo/public/img
+
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+    networks:
+      - lasierra360-network
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ─────────────────────────────────────────────────────────────────────
+# Volumenes persistentes
+# ─────────────────────────────────────────────────────────────────────
+volumes:
+  lasierra360-pgdata:
+    name: lasierra360-pgdata
+    driver: local
+  lasierra360-uploads:
+    name: lasierra360-uploads
+    driver: local
+  lasierra360-map-imgs:
+    name: lasierra360-map-imgs
+    driver: local
+
+# ─────────────────────────────────────────────────────────────────────
+# Redes
+# ─────────────────────────────────────────────────────────────────────
+networks:
+  lasierra360-network:
+    name: lasierra360-network
+    driver: bridge

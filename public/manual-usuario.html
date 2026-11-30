@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaSierra360 — Manual de Usuario</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',sans-serif;background:#f0fdf4;color:#1e293b}
+  header{background:#fff;border-bottom:1px solid #d1fae5;position:sticky;top:0;z-index:20;padding:0 24px;height:56px;display:flex;align-items:center;gap:12px}
+  .logo{width:30px;height:30px;background:#16a34a;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .app-title{font-weight:700;color:#14532d}
+  .sep{color:#94a3b8;margin:0 4px}
+  .sub{color:#64748b;font-size:14px}
+  .version{margin-left:auto;font-size:12px;color:#94a3b8}
+  .container{max-width:1200px;margin:0 auto;display:flex}
+  aside{width:230px;background:#fff;border-right:1px solid #d1fae5;padding:16px 0;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;flex-shrink:0}
+  aside p.label{font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;padding:0 16px;margin-bottom:8px}
+  aside button{width:100%;display:flex;align-items:center;gap:8px;padding:9px 16px;border:none;background:transparent;color:#475569;font-size:13px;cursor:pointer;text-align:left;border-left:3px solid transparent;transition:all .2s}
+  aside button.active{background:#f0fdf4;color:#16a34a;font-weight:600;border-left-color:#16a34a}
+  aside button:hover:not(.active){background:#f8fafc}
+  main{flex:1;padding:40px 48px;max-width:800px}
+  h1{font-size:24px;font-weight:700;color:#0f172a;margin-bottom:8px}
+  h2{font-size:15px;font-weight:600;color:#14532d;margin:28px 0 10px}
+  p{color:#475569;font-size:14px;line-height:1.7;margin-bottom:10px}
+  .title-block{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .icon-box{width:36px;height:36px;background:#f0fdf4;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  hr{border:none;border-top:1px solid #e2e8f0;margin:16px 0 24px}
+  ol.steps{list-style:none;padding:0;margin:12px 0}
+  ol.steps li{display:flex;gap:12px;margin-bottom:8px;font-size:14px;color:#475569}
+  ol.steps li .num{width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-weight:700}
+  .note{border-radius:8px;padding:12px 16px;font-size:13px;display:flex;gap:10px;margin:12px 0}
+  .note.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+  .note.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+  .note.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:16px 0}
+  th{text-align:left;padding:8px 12px;background:#f1f5f9;border-bottom:2px solid #e2e8f0;color:#374151;font-weight:600}
+  td{padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#475569}
+  tr:nth-child(even){background:#f8fafc}
+  .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600}
+  .nav-footer{margin-top:48px;padding-top:24px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between}
+  .btn-prev,.btn-next{padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;border:1px solid #d1fae5;background:#fff;color:#475569}
+  .btn-next{background:#16a34a;color:#fff;border-color:#16a34a}
+  .section{display:none}.section.active{display:block}
+  pre{background:#1e293b;color:#4ade80;border-radius:8px;padding:12px 16px;font-family:monospace;font-size:13px;margin:12px 0;overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🌾</div>
+  <span class="app-title">LaSierra360</span>
+  <span class="sep">/</span>
+  <span class="sub">Manual de Usuario</span>
+  <span class="version">v2.1.0</span>
+</header>
+<div class="container">
+  <aside>
+    <p class="label">Contenido</p>
+    <button class="active" onclick="show('intro',this)">📖 Introducción</button>
+    <button onclick="show('roles',this)">🔐 Roles y Accesos</button>
+    <button onclick="show('dashboard',this)">📊 Panel Principal</button>
+    <button onclick="show('ordenes',this)">📋 Órdenes de Aplicación</button>
+    <button onclick="show('mapa',this)">🗺️ Mapa de Lotes</button>
+    <button onclick="show('operadores',this)">👷 Operadores</button>
+    <button onclick="show('productos',this)">🧪 Productos Agroquímicos</button>
+    <button onclick="show('flujo',this)">🔄 Flujo de Aprobación</button>
+    <button onclick="show('reportes',this)">📈 Reportes</button>
+    <button onclick="show('usuarios',this)">👥 Usuarios</button>
+  </aside>
+  <main>
+    <!-- INTRO -->
+    <div class="section active" id="sec-intro">
+      <div class="title-block"><div class="icon-box">🌾</div><h1>Bienvenido a LaSierra360</h1></div>
+      <p style="color:#64748b;margin-left:48px;margin-bottom:16px">Sistema de gestión de órdenes de aplicación agrícola con mapas interactivos</p>
+      <hr>
+      <p>LaSierra360 digitaliza y centraliza la gestión de órdenes de aplicación de agroquímicos en empresas agrícolas. Permite visualizar lotes en mapas interactivos, generar órdenes, aprobarlas y controlar el inventario de productos.</p>
+      <div class="note ok">✅ Diseñado para empresas agrícolas, agroexportadoras y empresas con múltiples lotes y operadores.</div>
+      <h2>Principales funcionalidades</h2>
+      <ol class="steps">
+        <li><span class="num">1</span>Generar órdenes de aplicación con selección visual de lotes en el mapa</li>
+        <li><span class="num">2</span>Flujo de aprobación: creación → revisión → aprobación → despacho → ejecución</li>
+        <li><span class="num">3</span>Asignación dinámica de operadores a lotes específicos</li>
+        <li><span class="num">4</span>Control de inventario de agroquímicos con excepciones por lote</li>
+        <li><span class="num">5</span>Importación de inventario desde Excel</li>
+        <li><span class="num">6</span>Notificaciones push al aprobar o rechazar órdenes</li>
+        <li><span class="num">7</span>Reportes en PDF y Excel de órdenes y movimientos</li>
+      </ol>
+      <div class="note info">ℹ️ Para soporte técnico: HSWare +591 70488597</div>
+    </div>
+    <!-- ROLES -->
+    <div class="section" id="sec-roles">
+      <div class="title-block"><div class="icon-box">🔐</div><h1>Roles y Accesos</h1></div>
+      <hr>
+      <table>
+        <tr><th>Rol</th><th>Descripción</th><th>Permisos principales</th></tr>
+        <tr><td><span class="badge" style="background:#dc262622;color:#dc2626">SYSADMIN</span></td><td>Administrador del sistema</td><td>Control total + gestión de usuarios</td></tr>
+        <tr><td><span class="badge" style="background:#2563eb22;color:#2563eb">GERENTE</span></td><td>Gerente de la empresa</td><td>Aprobar/rechazar órdenes, ver todos los reportes</td></tr>
+        <tr><td><span class="badge" style="background:#05966922;color:#059669">TECNICO</span></td><td>Agrónomo / Técnico de campo</td><td>Crear órdenes, registrar DEV y DA</td></tr>
+        <tr><td><span class="badge" style="background:#7c3aed22;color:#7c3aed">ADMINISTRATIVA</span></td><td>Área administrativa</td><td>Crear NS, aprobar DEV, despachar productos</td></tr>
+        <tr><td><span class="badge" style="background:#d9770622;color:#d97706">COMERCIAL</span></td><td>Demo comercial</td><td>Solo lectura de este manual</td></tr>
+      </table>
+      <div class="note warn">⚠️ El usuario COMERCIAL no tiene acceso a datos de órdenes ni inventario de la empresa.</div>
+      <h2>Credenciales de demo</h2>
+      <pre>Usuario: comercial@lasierra360.com
+Contraseña: comercial123
+Acceso: Solo Manual de Usuario</pre>
+    </div>
+    <!-- DASHBOARD -->
+    <div class="section" id="sec-dashboard">
+      <div class="title-block"><div class="icon-box">📊</div><h1>Panel Principal</h1></div>
+      <hr>
+      <p>El dashboard muestra un resumen del estado actual de las operaciones agrícolas.</p>
+      <ol class="steps">
+        <li><span class="num">1</span><strong>Órdenes pendientes</strong>: total de OA en estado NS o DEV esperando aprobación</li>
+        <li><span class="num">2</span><strong>Órdenes activas</strong>: en ejecución en campo</li>
+        <li><span class="num">3</span><strong>Lotes sin asignar</strong>: lotes sin operador asignado</li>
+        <li><span class="num">4</span><strong>Stock bajo</strong>: productos agroquímicos con stock mínimo</li>
+      </ol>
+    </div>
+    <!-- ORDENES -->
+    <div class="section" id="sec-ordenes">
+      <div class="title-block"><div class="icon-box">📋</div><h1>Órdenes de Aplicación</h1></div>
+      <hr>
+      <p>Una Orden de Aplicación (OA) es el documento central del sistema. Define qué producto aplicar, en qué lote, cuándo y quién lo ejecuta.</p>
+      <h2>Crear una Orden de Aplicación</h2>
+      <ol class="steps">
+        <li><span class="num">1</span>Ir a <strong>Órdenes → Nueva Orden</strong>.</li>
+        <li><span class="num">2</span>Seleccionar el lote o lotes en el mapa interactivo.</li>
+        <li><span class="num">3</span>Seleccionar el producto agroquímico a aplicar.</li>
+        <li><span class="num">4</span>Ingresar dosis, volumen de mezcla y fecha de aplicación.</li>
+        <li><span class="num">5</span>Asignar el operador o dejar para asignación posterior.</li>
+        <li><span class="num">6</span>Guardar como NS (Nota de Servicio).</li>
+      </ol>
+      <h2>Estados de una Orden</h2>
+      <table>
+        <tr><th>Estado</th><th>Significado</th></tr>
+        <tr><td><span class="badge" style="background:#2563eb22;color:#2563eb">NS</span></td><td>Nota de Servicio — Orden creada, pendiente de revisión técnica</td></tr>
+        <tr><td><span class="badge" style="background:#7c3aed22;color:#7c3aed">DEV</span></td><td>En revisión del Técnico — Verificando dosis y productos</td></tr>
+        <tr><td><span class="badge" style="background:#d9770622;color:#d97706">APROBADA</span></td><td>Aprobada por el Gerente, lista para despacho</td></tr>
+        <tr><td><span class="badge" style="background:#05966922;color:#059669">DA</span></td><td>Despacho Aprobado — Productos entregados, en ejecución</td></tr>
+        <tr><td><span class="badge" style="background:#16a34a22;color:#16a34a">COMPLETADA</span></td><td>Aplicación finalizada y confirmada</td></tr>
+        <tr><td><span class="badge" style="background:#dc262622;color:#dc2626">RECHAZADA</span></td><td>Rechazada en algún punto del flujo</td></tr>
+      </table>
+    </div>
+    <!-- MAPA -->
+    <div class="section" id="sec-mapa">
+      <div class="title-block"><div class="icon-box">🗺️</div><h1>Mapa de Lotes</h1></div>
+      <hr>
+      <p>LaSierra360 incluye un sistema de mapas interactivos (LotMapper) para visualizar y gestionar los lotes de la empresa.</p>
+      <h2>Funcionalidades del mapa</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><strong>Visualizar lotes</strong>: cada lote aparece como un polígono coloreado según su estado</li>
+        <li><span class="num">2</span><strong>Información al hover</strong>: al pasar el mouse sobre un lote se muestra nombre, hectáreas y estado</li>
+        <li><span class="num">3</span><strong>Seleccionar lotes</strong>: hacer clic para incluir el lote en una nueva orden</li>
+        <li><span class="num">4</span><strong>Dibujar lotes</strong> (solo admin/técnico): herramientas de polígono, rectángulo, círculo y punto</li>
+        <li><span class="num">5</span><strong>Editar lotes</strong>: modificar nombre, área y propiedades</li>
+      </ol>
+      <div class="note info">ℹ️ Los lotes se dibujan sobre planos SVG de la empresa. Contacte al administrador para cargar los planos de nuevas fincas.</div>
+    </div>
+    <!-- OPERADORES -->
+    <div class="section" id="sec-operadores">
+      <div class="title-block"><div class="icon-box">👷</div><h1>Operadores</h1></div>
+      <hr>
+      <p>Los operadores son las personas encargadas de ejecutar las aplicaciones en el campo.</p>
+      <ol class="steps">
+        <li><span class="num">1</span>El sistema permite asignar uno o más operadores a cada orden.</li>
+        <li><span class="num">2</span>Si hay dos operadores, se pueden asignar lotes específicos a cada uno.</li>
+        <li><span class="num">3</span>El operador recibe una notificación en su dispositivo al ser asignado.</li>
+        <li><span class="num">4</span>Puede ver sus lotes asignados y los productos a aplicar desde la app móvil.</li>
+      </ol>
+    </div>
+    <!-- PRODUCTOS -->
+    <div class="section" id="sec-productos">
+      <div class="title-block"><div class="icon-box">🧪</div><h1>Productos Agroquímicos</h1></div>
+      <hr>
+      <p>El módulo de productos gestiona el inventario de agroquímicos disponibles para aplicación.</p>
+      <h2>Cargar inventario desde Excel</h2>
+      <ol class="steps">
+        <li><span class="num">1</span>Ir a <strong>Productos → Importar Excel</strong>.</li>
+        <li><span class="num">2</span>Descargar la plantilla de importación.</li>
+        <li><span class="num">3</span>Completar la plantilla con nombre, principio activo, stock y unidad.</li>
+        <li><span class="num">4</span>Subir el archivo. El sistema valida y carga los datos automáticamente.</li>
+      </ol>
+      <h2>Excepciones por lote</h2>
+      <p>Se puede configurar que ciertos productos no se apliquen en determinados lotes (por certificación orgánica, contrato, etc.). El sistema bloquea automáticamente estas combinaciones al crear una orden.</p>
+    </div>
+    <!-- FLUJO -->
+    <div class="section" id="sec-flujo">
+      <div class="title-block"><div class="icon-box">🔄</div><h1>Flujo de Aprobación</h1></div>
+      <hr>
+      <p>Cada orden pasa por un flujo de aprobación según los roles de la empresa:</p>
+      <ol class="steps">
+        <li><span class="num">1</span><strong>ADMINISTRATIVA</strong> crea la Nota de Servicio (NS) con los datos de la solicitud.</li>
+        <li><span class="num">2</span><strong>TÉCNICO</strong> revisa la orden, ajusta dosis y pasa a DEV (Despacho en Verificación).</li>
+        <li><span class="num">3</span><strong>GERENTE</strong> aprueba o rechaza la orden DEV.</li>
+        <li><span class="num">4</span>Si aprobada: <strong>ADMINISTRATIVA</strong> despacha los productos (DA) y entrega al operador.</li>
+        <li><span class="num">5</span><strong>OPERADOR</strong> ejecuta la aplicación y confirma la finalización.</li>
+        <li><span class="num">6</span><strong>TÉCNICO/GERENTE</strong> marca como COMPLETADA.</li>
+      </ol>
+      <div class="note ok">✅ Cada cambio de estado queda registrado con usuario, fecha y hora para trazabilidad completa.</div>
+    </div>
+    <!-- REPORTES -->
+    <div class="section" id="sec-reportes">
+      <div class="title-block"><div class="icon-box">📈</div><h1>Reportes</h1></div>
+      <hr>
+      <table>
+        <tr><th>Reporte</th><th>Contenido</th><th>Formato</th></tr>
+        <tr><td>Órdenes del período</td><td>Todas las órdenes con estado y responsables</td><td>PDF / Excel</td></tr>
+        <tr><td>Consumo por lote</td><td>Productos aplicados por lote en el período</td><td>Excel</td></tr>
+        <tr><td>Stock actual</td><td>Inventario de agroquímicos con stock mínimo</td><td>Excel</td></tr>
+        <tr><td>Historial de operador</td><td>Aplicaciones realizadas por operador</td><td>PDF</td></tr>
+        <tr><td>Trazabilidad de lote</td><td>Todo lo aplicado en un lote específico</td><td>PDF</td></tr>
+      </table>
+    </div>
+    <!-- USUARIOS -->
+    <div class="section" id="sec-usuarios">
+      <div class="title-block"><div class="icon-box">👥</div><h1>Gestión de Usuarios</h1></div>
+      <hr>
+      <p>Solo el SYSADMIN puede crear, editar y desactivar usuarios del sistema.</p>
+      <ol class="steps">
+        <li><span class="num">1</span>Ir a <strong>Configuración → Usuarios</strong>.</li>
+        <li><span class="num">2</span>Crear nuevo usuario con nombre, email, contraseña y rol.</li>
+        <li><span class="num">3</span>Para bloquear: editar el usuario y cambiar <em>activo</em> a false.</li>
+        <li><span class="num">4</span>El usuario bloqueado no puede iniciar sesión.</li>
+      </ol>
+      <div class="note warn">⚠️ Bloquee al usuario COMERCIAL cuando el vendedor externo ya no necesite acceder al demo.</div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn-prev" id="btn-prev" onclick="navPrev()">←</button>
+      <button class="btn-next" id="btn-next" onclick="navNext()">→</button>
+    </div>
+  </main>
+</div>
+<script>
+const sections=['intro','roles','dashboard','ordenes','mapa','operadores','productos','flujo','reportes','usuarios'];
+let current=0;
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  current=sections.indexOf(id);
+  document.getElementById('btn-prev').style.display=current===0?'none':'block';
+  document.getElementById('btn-next').style.display=current===sections.length-1?'none':'block';
+}
+function navPrev(){if(current>0)show(sections[current-1],document.querySelectorAll('aside button')[current-1]);}
+function navNext(){if(current<sections.length-1)show(sections[current+1],document.querySelectorAll('aside button')[current+1]);}
+show('intro',document.querySelector('aside button'));
+</script>
+</body>
+</html>

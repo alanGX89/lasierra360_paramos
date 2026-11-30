@@ -1,0 +1,482 @@
+[
+  {
+    "numero": 1,
+    "archivo": "D FALTANTE.tif",
+    "lote": "D FALTANTE",
+    "bloque": "D",
+    "capa": "ortofoto-d-faltante-z21",
+    "bytes": 1087324792,
+    "ancho": 18600,
+    "alto": 14613
+  },
+  {
+    "numero": 2,
+    "archivo": "B24-B25-B26.tif",
+    "lote": "B24-B25-B26",
+    "bloque": "B",
+    "capa": "ortofoto-b24-b25-b26-z21",
+    "bytes": 1858669283,
+    "ancho": 26284,
+    "alto": 17676
+  },
+  {
+    "numero": 3,
+    "archivo": "D7.tif",
+    "lote": "D7",
+    "bloque": "D",
+    "capa": "ortofoto-d7-z21",
+    "bytes": 2005738864,
+    "ancho": 18056,
+    "alto": 27768
+  },
+  {
+    "numero": 4,
+    "archivo": "B18-B19.tif",
+    "lote": "B18-B19",
+    "bloque": "B",
+    "capa": "ortofoto-b18-b19-z21",
+    "bytes": 2071084864,
+    "ancho": 23797,
+    "alto": 21756
+  },
+  {
+    "numero": 5,
+    "archivo": "B20-B21.tif",
+    "lote": "B20-B21",
+    "bloque": "B",
+    "capa": "ortofoto-b20-b21-z21",
+    "bytes": 2309724592,
+    "ancho": 20670,
+    "alto": 27933
+  },
+  {
+    "numero": 6,
+    "archivo": "C8-C9.tif",
+    "lote": "C8-C9",
+    "bloque": "C",
+    "capa": "ortofoto-c8-c9-z21",
+    "bytes": 2525116288,
+    "ancho": 26668,
+    "alto": 23670
+  },
+  {
+    "numero": 7,
+    "archivo": "B15-B16.tif",
+    "lote": "B15-B16",
+    "bloque": "B",
+    "capa": "ortofoto-b15-b16-z21",
+    "bytes": 2625407480,
+    "ancho": 25860,
+    "alto": 25379
+  },
+  {
+    "numero": 8,
+    "archivo": "C10.tif",
+    "lote": "C10",
+    "bloque": "C",
+    "capa": "ortofoto-c10-z21",
+    "bytes": 2699520992,
+    "ancho": 22709,
+    "alto": 29716
+  },
+  {
+    "numero": 9,
+    "archivo": "B-MONTE.tif",
+    "lote": "B-MONTE",
+    "bloque": "B",
+    "capa": "ortofoto-b-monte-z21",
+    "bytes": 2867001827,
+    "ancho": 33327,
+    "alto": 21504
+  },
+  {
+    "numero": 10,
+    "archivo": "C14-C15.tif",
+    "lote": "C14-C15",
+    "bloque": "C",
+    "capa": "ortofoto-c14-c15-z21",
+    "bytes": 2941335568,
+    "ancho": 28713,
+    "alto": 25608
+  },
+  {
+    "numero": 11,
+    "archivo": "C6-C7.tif",
+    "lote": "C6-C7",
+    "bloque": "C",
+    "capa": "ortofoto-c6-c7-z21",
+    "bytes": 3023242528,
+    "ancho": 30228,
+    "alto": 25002
+  },
+  {
+    "numero": 12,
+    "archivo": "B11-B12.tif",
+    "lote": "B11-B12",
+    "bloque": "B",
+    "capa": "ortofoto-b11-b12-z21",
+    "bytes": 3343013968,
+    "ancho": 42379,
+    "alto": 19720
+  },
+  {
+    "numero": 13,
+    "archivo": "C16.tif",
+    "lote": "C16",
+    "bloque": "C",
+    "capa": "ortofoto-c16-z21",
+    "bytes": 3360012224,
+    "ancho": 24771,
+    "alto": 33908
+  },
+  {
+    "numero": 14,
+    "archivo": "C4-C5.tif",
+    "lote": "C4-C5",
+    "bloque": "C",
+    "capa": "ortofoto-c4-c5-z21",
+    "bytes": 3370335532,
+    "ancho": 30027,
+    "alto": 28059
+  },
+  {
+    "numero": 15,
+    "archivo": "B13N-B13P.tif",
+    "lote": "B13N-B13P",
+    "bloque": "B",
+    "capa": "ortofoto-b13n-b13p-z21",
+    "bytes": 3462700480,
+    "ancho": 40936,
+    "alto": 21146
+  },
+  {
+    "numero": 16,
+    "archivo": "B17.tif",
+    "lote": "B17",
+    "bloque": "B",
+    "capa": "ortofoto-b17-z21",
+    "bytes": 3745510400,
+    "ancho": 30924,
+    "alto": 30278
+  },
+  {
+    "numero": 17,
+    "archivo": "B3-B4.tif",
+    "lote": "B3-B4",
+    "bloque": "B",
+    "capa": "ortofoto-b3-b4-z21",
+    "bytes": 4055739892,
+    "ancho": 38377,
+    "alto": 26419
+  },
+  {
+    "numero": 18,
+    "archivo": "ER1-ER2.tif",
+    "lote": "ER1-ER2",
+    "bloque": "ER",
+    "capa": "ortofoto-er1-er2-z21",
+    "bytes": 4182842848,
+    "ancho": 28901,
+    "alto": 36180
+  },
+  {
+    "numero": 19,
+    "archivo": "B2.tif",
+    "lote": "B2",
+    "bloque": "B",
+    "capa": "ortofoto-b2-z21",
+    "bytes": 4274309242,
+    "ancho": 40683,
+    "alto": 26264
+  },
+  {
+    "numero": 20,
+    "archivo": "B9-B10.tif",
+    "lote": "B9-B10",
+    "bloque": "B",
+    "capa": "ortofoto-b9-b10-z21",
+    "bytes": 4404845906,
+    "ancho": 34228,
+    "alto": 32170
+  },
+  {
+    "numero": 21,
+    "archivo": "B5-B6-B7.tif",
+    "lote": "B5-B6-B7",
+    "bloque": "B",
+    "capa": "ortofoto-b5-b6-b7-z21",
+    "bytes": 4861514626,
+    "ancho": 37771,
+    "alto": 32175
+  },
+  {
+    "numero": 22,
+    "archivo": "C20.tif",
+    "lote": "C20",
+    "bloque": "C",
+    "capa": "ortofoto-c20-z21",
+    "bytes": 4882581274,
+    "ancho": 28164,
+    "alto": 43336
+  },
+  {
+    "numero": 23,
+    "archivo": "C19.tif",
+    "lote": "C19",
+    "bloque": "C",
+    "capa": "ortofoto-c19-z21",
+    "bytes": 4884497258,
+    "ancho": 28423,
+    "alto": 42958
+  },
+  {
+    "numero": 24,
+    "archivo": "E4-E5.tif",
+    "lote": "E4-E5",
+    "bloque": "E",
+    "capa": "ortofoto-e4-e5-z21",
+    "bytes": 4970374738,
+    "ancho": 43908,
+    "alto": 28298
+  },
+  {
+    "numero": 25,
+    "archivo": "C18.tif",
+    "lote": "C18",
+    "bloque": "C",
+    "capa": "ortofoto-c18-z21",
+    "bytes": 5233093066,
+    "ancho": 29744,
+    "alto": 43980
+  },
+  {
+    "numero": 26,
+    "archivo": "C21.tif",
+    "lote": "C21",
+    "bloque": "C",
+    "capa": "ortofoto-c21-z21",
+    "bytes": 5449780906,
+    "ancho": 31011,
+    "alto": 43930
+  },
+  {
+    "numero": 27,
+    "archivo": "B23.tif",
+    "lote": "B23",
+    "bloque": "B",
+    "capa": "ortofoto-b23-z21",
+    "bytes": 5483606842,
+    "ancho": 41349,
+    "alto": 33152
+  },
+  {
+    "numero": 28,
+    "archivo": "C1-C2-C3.tif",
+    "lote": "C1-C2-C3",
+    "bloque": "C",
+    "capa": "ortofoto-c1-c2-c3-z21",
+    "bytes": 5527434882,
+    "ancho": 32608,
+    "alto": 42374
+  },
+  {
+    "numero": 29,
+    "archivo": "ER0.tif",
+    "lote": "ER0",
+    "bloque": "ER",
+    "capa": "ortofoto-er0-z21",
+    "bytes": 5744680102,
+    "ancho": 35328,
+    "alto": 40649
+  },
+  {
+    "numero": 30,
+    "archivo": "B1.tif",
+    "lote": "B1",
+    "bloque": "B",
+    "capa": "ortofoto-b1-z21",
+    "bytes": 5791698639,
+    "ancho": 46613,
+    "alto": 31058
+  },
+  {
+    "numero": 31,
+    "archivo": "ER3-ER4.tif",
+    "lote": "ER3-ER4",
+    "bloque": "ER",
+    "capa": "ortofoto-er3-er4-z21",
+    "bytes": 5948974618,
+    "ancho": 40995,
+    "alto": 36276
+  },
+  {
+    "numero": 32,
+    "archivo": "ER5-ER6.tif",
+    "lote": "ER5-ER6",
+    "bloque": "ER",
+    "capa": "ortofoto-er5-er6-z21",
+    "bytes": 5998453450,
+    "ancho": 39258,
+    "alto": 38196
+  },
+  {
+    "numero": 33,
+    "archivo": "C22.tif",
+    "lote": "C22",
+    "bloque": "C",
+    "capa": "ortofoto-c22-z21",
+    "bytes": 6027576186,
+    "ancho": 32077,
+    "alto": 46973
+  },
+  {
+    "numero": 34,
+    "archivo": "E6-E7.tif",
+    "lote": "E6-E7",
+    "bloque": "E",
+    "capa": "ortofoto-e6-e7-z21",
+    "bytes": 6216541178,
+    "ancho": 46439,
+    "alto": 33464
+  },
+  {
+    "numero": 35,
+    "archivo": "ER7.tif",
+    "lote": "ER7",
+    "bloque": "ER",
+    "capa": "ortofoto-er7-z21",
+    "bytes": 6288018426,
+    "ancho": 47063,
+    "alto": 33400
+  },
+  {
+    "numero": 36,
+    "archivo": "C11-C12-C13.tif",
+    "lote": "C11-C12-C13",
+    "bloque": "C",
+    "capa": "ortofoto-c11-c12-c13-z21",
+    "bytes": 6390441274,
+    "ancho": 41373,
+    "alto": 38612
+  },
+  {
+    "numero": 37,
+    "archivo": "D4.tif",
+    "lote": "D4",
+    "bloque": "D",
+    "capa": "ortofoto-d4-z21",
+    "bytes": 6608436010,
+    "ancho": 59830,
+    "alto": 27612
+  },
+  {
+    "numero": 38,
+    "archivo": "E1-E2-E3.tif",
+    "lote": "E1-E2-E3",
+    "bloque": "E",
+    "capa": "ortofoto-e1-e2-e3-z21",
+    "bytes": 6680668634,
+    "ancho": 40606,
+    "alto": 41128
+  },
+  {
+    "numero": 39,
+    "archivo": "ER10.tif",
+    "lote": "ER10",
+    "bloque": "ER",
+    "capa": "ortofoto-er10-z21",
+    "bytes": 6718043458,
+    "ancho": 39351,
+    "alto": 42677
+  },
+  {
+    "numero": 40,
+    "archivo": "ER11 AL ER17.tif",
+    "lote": "ER11 AL ER17",
+    "bloque": "ER",
+    "capa": "ortofoto-er11-al-er17-z21",
+    "bytes": 7593374266,
+    "ancho": 45984,
+    "alto": 41280
+  },
+  {
+    "numero": 41,
+    "archivo": "ER8-ER9.tif",
+    "lote": "ER8-ER9",
+    "bloque": "ER",
+    "capa": "ortofoto-er8-er9-z21",
+    "bytes": 7596861874,
+    "ancho": 48143,
+    "alto": 39447
+  },
+  {
+    "numero": 42,
+    "archivo": "B20.tif",
+    "lote": "B20",
+    "bloque": "B",
+    "capa": "ortofoto-b20-z21",
+    "bytes": 8089242642,
+    "ancho": 41015,
+    "alto": 49303
+  },
+  {
+    "numero": 43,
+    "archivo": "B14N-B14P.tif",
+    "lote": "B14N-B14P",
+    "bloque": "B",
+    "capa": "ortofoto-b14n-b14p-z21",
+    "bytes": 8819280058,
+    "ancho": 61819,
+    "alto": 35664
+  },
+  {
+    "numero": 44,
+    "archivo": "E8 AL E13.tif",
+    "lote": "E8 AL E13",
+    "bloque": "E",
+    "capa": "ortofoto-e8-al-e13-z21",
+    "bytes": 12821945402,
+    "ancho": 50923,
+    "alto": 62944
+  },
+  {
+    "numero": 45,
+    "archivo": "C17.tif",
+    "lote": "C17",
+    "bloque": "C",
+    "capa": "ortofoto-c17-z21",
+    "bytes": 13827236326,
+    "ancho": 75432,
+    "alto": 45825
+  },
+  {
+    "numero": 46,
+    "archivo": "C23-C24-C25.tif",
+    "lote": "C23-C24-C25",
+    "bloque": "C",
+    "capa": "ortofoto-c23-c24-c25-z21",
+    "bytes": 16682266746,
+    "ancho": 61237,
+    "alto": 68102
+  },
+  {
+    "numero": 47,
+    "archivo": "D2.tif",
+    "lote": "D2",
+    "bloque": "D",
+    "capa": "ortofoto-d2-z21",
+    "bytes": 20402282338,
+    "ancho": 66831,
+    "alto": 76317
+  },
+  {
+    "numero": 48,
+    "archivo": "D1.tif",
+    "lote": "D1",
+    "bloque": "D",
+    "capa": "ortofoto-d1-z21",
+    "bytes": 38067704126,
+    "ancho": 128752,
+    "alto": 73915
+  }
+]

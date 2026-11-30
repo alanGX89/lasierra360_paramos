@@ -1,0 +1,23 @@
+{
+  "carpeta": "F:/NDVI RIO VERDE",
+  "categoria": "analisis de cultivo rgb",
+  "nuevos_verificados": 69,
+  "categoria_verificados": 70,
+  "pendientes": 0,
+  "duplicados_excluidos": 1,
+  "nuevas_teselas": 98801,
+  "nuevos_bytes": 10038167513,
+  "categoria_teselas": 100397,
+  "categoria_bytes": 10220406914,
+  "comprobaciones_publicas_nuevas": 552,
+  "comprobaciones_publicas_categoria": 560,
+  "registro": 353,
+  "ambientes": 139,
+  "ndvi": 70,
+  "ortofotos_fuera_categoria": 74,
+  "anteriores_intactas": 284,
+  "disco_libre_bytes": 14957969408,
+  "respaldo": "/root/backups/cultivo-rgb-tanda-20261106T202530Z/registro.json",
+  "inicio": "2026-11-06T20:27:35.572920+00:00",
+  "verificado_en": "2026-11-06T21:37:18.602500+00:00"
+}

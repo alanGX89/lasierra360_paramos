@@ -1,0 +1,445 @@
+<!-- Vista Parcial: Carga de Inventario desde Excel (ERP) -->
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <button class="btn-back" onclick="navigateTo('dashboard')">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2><i class="fas fa-file-excel"></i> Cargar Inventario desde Excel</h2>
+    </div>
+    <div class="header-actions">
+        <!-- Toggle de Tema -->
+        <button id="theme-toggle" class="btn-action"
+            style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 1.1rem; padding: 6px 12px; border-radius: 8px;"
+            onclick="toggleTheme()" title="Cambiar a Modo Oscuro">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn-action info" onclick="navigateTo('inventario-historial')">
+            <i class="fas fa-history"></i> Ver Historial
+        </button>
+    </div>
+</div>
+
+<div class="app-content">
+    <!-- Zona de carga -->
+    <div class="data-table-container">
+        <div class="data-table-header">
+            <span class="data-table-title">
+                <i class="fas fa-upload"></i> Subir Archivo Excel
+            </span>
+        </div>
+        <div style="padding: 40px; text-align: center; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;">
+            <i class="fas fa-tools" style="font-size: 3rem; color: #64748b; margin-bottom: 20px; display: block;"></i>
+            <h3 style="color: #1e293b; margin-bottom: 10px; font-weight: 700;">Funcionalidad en Desarrollo</h3>
+            <p style="color: #64748b; max-width: 450px; margin: 0 auto 20px; font-size: 0.95rem;">
+                La carga de inventario masiva desde un formato Excel personalizado se encuentra actualmente en desarrollo y estará disponible próximamente según las plantillas del personal.
+            </p>
+            <button class="btn-action primary" onclick="navigateTo('dashboard')" style="background: #1a472a; color: white; padding: 10px 20px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer;">
+                <i class="fas fa-home"></i> Volver al Dashboard
+            </button>
+        </div>
+    </div>
+
+    <!-- Preview de datos -->
+    <div class="data-table-container" id="previewSection" style="display: none; margin-top: 20px;">
+        <div class="data-table-header">
+            <span class="data-table-title">
+                <i class="fas fa-table"></i> Vista Previa de Datos
+            </span>
+            <span class="badge-count" id="totalRows">0 productos</span>
+        </div>
+        <div style="max-height: 350px; overflow-y: auto;">
+            <table class="data-table" id="previewTable">
+                <thead>
+                    <tr id="previewHeader"></tr>
+                </thead>
+                <tbody id="previewBody"></tbody>
+            </table>
+        </div>
+        <div style="padding: 20px; border-top: 1px solid #e0e0e0; display: flex; gap: 10px;">
+            <button class="btn-action success btn-lg" onclick="cargarProductos()" id="btnCargar">
+                <i class="fas fa-cloud-upload-alt"></i> Cargar Productos
+            </button>
+            <button class="btn-action secondary" onclick="limpiarArchivo()">
+                <i class="fas fa-times-circle"></i> Cancelar
+            </button>
+        </div>
+    </div>
+
+    <!-- Resultado de carga -->
+    <div class="data-table-container" id="resultadoSection" style="display: none; margin-top: 20px;">
+        <div class="data-table-header" style="background: #2e7d32; color: white;">
+            <span class="data-table-title" style="color: white;">
+                <i class="fas fa-check-circle"></i> Resultado de la Carga
+            </span>
+        </div>
+        <div style="padding: 20px;">
+            <div class="stats-grid" style="margin-bottom: 20px;">
+                <div class="stat-card">
+                    <div class="stat-icon primary"><i class="fas fa-box"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalProcesados">0</h3>
+                        <p>Total Procesados</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success"><i class="fas fa-plus-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalCreados">0</h3>
+                        <p>Productos Nuevos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon info"><i class="fas fa-sync-alt"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalActualizados">0</h3>
+                        <p>Actualizados</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon danger"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalErrores">0</h3>
+                        <p>Errores</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="erroresDetalle" style="display: none;">
+                <h5 style="color: #c62828; margin-bottom: 10px;"><i class="fas fa-exclamation-triangle"></i> Detalle de
+                    Errores:</h5>
+                <div style="max-height: 200px; overflow-y: auto;">
+                    <table class="data-table" id="tablaErrores">
+                        <thead>
+                            <tr>
+                                <th>Fila</th>
+                                <th>Producto</th>
+                                <th>Error</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                <button class="btn-action info" onclick="navigateTo('inventario-historial')">
+                    <i class="fas fa-history"></i> Ver Historial
+                </button>
+                <button class="btn-action success" onclick="nuevaCarga()">
+                    <i class="fas fa-plus-circle"></i> Nueva Carga
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formato esperado -->
+    <div class="data-table-container" style="margin-top: 20px;">
+        <div class="data-table-header">
+            <span class="data-table-title">
+                <i class="fas fa-info-circle"></i> Formato del Excel
+            </span>
+        </div>
+        <div style="padding: 20px;">
+            <p>El archivo Excel debe contener las siguientes columnas:</p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Columna</th>
+                        <th>Descripcion</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Descripcion</strong></td>
+                        <td>Nombre del producto</td>
+                        <td>2,4 D Amina</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ingrediente Activo</strong></td>
+                        <td>Componente activo</td>
+                        <td>2,4 D Amina</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Segmentos</strong></td>
+                        <td>Categoria del producto</td>
+                        <td>Herbicida</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Casa comercial</strong></td>
+                        <td>Proveedor</td>
+                        <td>Tecnomyl</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Med.</strong></td>
+                        <td>Unidad de medida</td>
+                        <td>lt, kg, g</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stock</strong></td>
+                        <td>Cantidad en inventario</td>
+                        <td>730</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .drop-zone {
+        border: 3px dashed #ccc;
+        border-radius: 12px;
+        padding: 50px 30px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        background-color: #fafafa;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.dragover {
+        border-color: #1a472a;
+        background-color: #e8f5e9;
+    }
+
+    .drop-zone.dragover i {
+        color: #2e7d32;
+        transform: scale(1.1);
+    }
+
+    .btn-back {
+        background: transparent;
+        border: none;
+        color: #666;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 8px;
+        margin-right: 10px;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+        background: #f0f0f0;
+        color: #1a472a;
+    }
+
+    .btn-lg {
+        padding: 12px 24px !important;
+        font-size: 1rem !important;
+    }
+
+    .badge-count {
+        background: #1a472a;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+    }
+
+    .d-none {
+        display: none !important;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+    }
+</style>
+
+<script src="/public/libs/xlsx.full.min.js"></script>
+<script>
+    var datosExcel = [];
+    var archivoNombre = '';
+
+    // Drop zone
+    var dropZone = document.getElementById('dropZone');
+    var fileInput = document.getElementById('fileInput');
+
+    if (dropZone && fileInput) {
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) procesarArchivo(file);
+        });
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) procesarArchivo(file);
+        });
+    }
+
+    function procesarArchivo(file) {
+        archivoNombre = file.name;
+        document.getElementById('fileName').textContent = file.name;
+        document.getElementById('fileInfo').classList.remove('d-none');
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const sheetName = workbook.SheetNames[0];
+                const worksheet = workbook.Sheets[sheetName];
+                const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+                // Encontrar fila de encabezados
+                let headerRow = -1;
+                for (let i = 0; i < Math.min(10, jsonData.length); i++) {
+                    const row = jsonData[i];
+                    if (row && row.some(cell =>
+                        cell && cell.toString().toLowerCase().includes('descripci'))) {
+                        headerRow = i;
+                        break;
+                    }
+                }
+
+                if (headerRow === -1) {
+                    alert('No se encontro la fila de encabezados. Busque "Descripcion" en las primeras filas.');
+                    return;
+                }
+
+                const headers = jsonData[headerRow];
+                const rows = jsonData.slice(headerRow + 1).filter(row =>
+                    row && row.length > 0 && row[0]
+                );
+
+                datosExcel = rows.map(row => {
+                    const obj = {};
+                    headers.forEach((header, index) => {
+                        if (header) {
+                            obj[header] = row[index];
+                        }
+                    });
+                    return obj;
+                }).filter(obj => obj['Descripción'] || obj['Descripcion']);
+
+                mostrarPreview(headers, datosExcel);
+
+            } catch (error) {
+                console.error('Error procesando Excel:', error);
+                alert('Error al procesar el archivo Excel: ' + error.message);
+            }
+        };
+        reader.readAsArrayBuffer(file);
+    }
+
+    function mostrarPreview(headers, datos) {
+        const headerRow = document.getElementById('previewHeader');
+        const tbody = document.getElementById('previewBody');
+
+        const columnas = ['Descripción', 'Descripcion', 'Ingrediente Activo', 'Segmentos',
+            'Casa comercial', 'Med.', 'Stock', 'Entrada'];
+
+        headerRow.innerHTML = columnas
+            .filter(col => headers.includes(col) || headers.includes(col.replace('ó', 'o')))
+            .map(col => `<th>${col}</th>`).join('');
+
+        tbody.innerHTML = datos.slice(0, 20).map(row => {
+            return '<tr>' + columnas
+                .filter(col => headers.includes(col) || headers.includes(col.replace('ó', 'o')))
+                .map(col => {
+                    const val = row[col] || row[col.replace('ó', 'o')] || '';
+                    return `<td>${val}</td>`;
+                }).join('') + '</tr>';
+        }).join('');
+
+        if (datos.length > 20) {
+            tbody.innerHTML += `<tr><td colspan="${columnas.length}" style="text-align: center; color: #666;">
+            ... y ${datos.length - 20} productos mas
+        </td></tr>`;
+        }
+
+        document.getElementById('totalRows').textContent = `${datos.length} productos`;
+        document.getElementById('previewSection').style.display = 'block';
+        document.getElementById('resultadoSection').style.display = 'none';
+    }
+
+    function limpiarArchivo() {
+        datosExcel = [];
+        archivoNombre = '';
+        document.getElementById('fileInput').value = '';
+        document.getElementById('fileInfo').classList.add('d-none');
+        document.getElementById('previewSection').style.display = 'none';
+    }
+
+    async function cargarProductos() {
+        if (datosExcel.length === 0) {
+            alert('No hay productos para cargar');
+            return;
+        }
+
+        const btn = document.getElementById('btnCargar');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cargando...';
+
+        try {
+            const response = await fetch('/api/inventario/carga-excel', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    productos: datosExcel,
+                    archivoNombre: archivoNombre
+                })
+            });
+
+            const resultado = await response.json();
+
+            if (resultado.success) {
+                mostrarResultado(resultado.data);
+            } else {
+                alert('Error: ' + (resultado.error || 'Error desconocido'));
+            }
+
+        } catch (error) {
+            console.error('Error en carga:', error);
+            alert('Error al cargar productos: ' + error.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Cargar Productos';
+        }
+    }
+
+    function mostrarResultado(data) {
+        document.getElementById('previewSection').style.display = 'none';
+
+        document.getElementById('totalProcesados').textContent = data.total || 0;
+        document.getElementById('totalCreados').textContent = data.creados || 0;
+        document.getElementById('totalActualizados').textContent = data.actualizados || 0;
+        document.getElementById('totalErrores').textContent = (data.errores || []).length;
+
+        if (data.errores && data.errores.length > 0) {
+            const tbody = document.querySelector('#tablaErrores tbody');
+            tbody.innerHTML = data.errores.map(err => `
+            <tr>
+                <td>${err.fila}</td>
+                <td>${err.nombre || 'Sin nombre'}</td>
+                <td>${(err.errores || []).join(', ')}</td>
+            </tr>
+        `).join('');
+            document.getElementById('erroresDetalle').style.display = 'block';
+        } else {
+            document.getElementById('erroresDetalle').style.display = 'none';
+        }
+
+        document.getElementById('resultadoSection').style.display = 'block';
+    }
+
+    function nuevaCarga() {
+        limpiarArchivo();
+        document.getElementById('resultadoSection').style.display = 'none';
+    }
+</script>

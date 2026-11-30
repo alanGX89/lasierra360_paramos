@@ -1,0 +1,20 @@
+{
+  "resultado": "publicado",
+  "fecha": "2026-11-06T18:50:30.850581+00:00",
+  "archivos": [
+    {
+      "ruta": "src/frontend/js/mapas.js",
+      "archivo": "mapas.js",
+      "anterior": "d39783219e0aa07ff3e251c84efd1d16721cfd3a6af87f075b27d42c0cb43bbf",
+      "nuevo": "a4a4a7cae78adce57333ecae996de99ff86c8b07900c588b1573c9c5a33f3032"
+    },
+    {
+      "ruta": "src/frontend/views/erp/mapas/mapas.html",
+      "archivo": "mapas.html",
+      "anterior": "d1d8cf17402fc29ea9b485da17fb0277e898a8d798186ce58236b05d8d67fe2f",
+      "nuevo": "40d08c4e19441ecf22dc59d38e3c962e59e1c32a0602b7492b4be08ce07694ac"
+    }
+  ],
+  "registro_intacto": 284,
+  "respaldo": "/root/backups/categoria-cultivo-rgb-20261106"
+}

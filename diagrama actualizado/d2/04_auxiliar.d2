@@ -1,0 +1,23 @@
+direction: down
+vars: { d2-config: { theme-id: 5 } }
+
+A: "Login web" { shape: oval }
+B: "Dashboard"
+C: "Elige modulo" { shape: diamond }
+D: "Mis Tareas de Campo"
+D1: "Ver tareas que Franklin le asigno"
+D2: "Ver estado: pendiente / en proceso / completado"
+E: "Ordenes de Aplicacion"
+E1: "Mis Ordenes"
+E2: "Aprobadas"
+F: "Continua en la app movil" { shape: oval }
+
+A -> B
+B -> C
+C -> D
+D -> D1
+D1 -> D2
+C -> E
+E -> E1
+E -> E2
+D2 -> F: "El trabajo real de campo" { style.stroke-dash: 4 }

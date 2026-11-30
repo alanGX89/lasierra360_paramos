@@ -1,0 +1,33 @@
+graph TD
+    Start((Inicio)) --> Map[Consultar Mapa de Lotes]
+    Map --> SelectLotes{Seleccionar Lotes}
+    
+    SelectLotes -- Desde Mapa --> OA_Map[Generar OA Pre-seleccionada]
+    SelectLotes -- Manual --> OA_Wizard[Crear Nueva OA en Wizard]
+    
+    OA_Map --> OA_Details[Completar Detalles: Campaña, Cultivo, Fecha]
+    OA_Wizard --> OA_Details
+    
+    OA_Details --> ProximoNum[Sistema Genera Correlativo Automático]
+    ProximoNum --> SelectProducts[Agregar Productos y Dosis]
+    
+    SelectProducts --> Review[Revisar Borrador]
+    
+    Review --> Action{Acción}
+    Action -- Guardar --> Borrador[Estado: BORRADOR]
+    Action -- Enviar --> Pendiente[Estado: PENDIENTE DE APROBACIÓN]
+    
+    Pendiente --> Wait[Esperar Aprobación de Ricardo]
+    
+    Wait -- Rechazada --> Fix[Editar y Re-enviar]
+    Fix --> Pendiente
+    
+    Wait -- Aprobada --> Exec[Ejecutar Aplicación en Campo]
+    Exec --> MarkDone[Marcar como EJECUTADA]
+    MarkDone --> End((Fin))
+
+    style Start fill:#1a472a,color:#fff
+    style Pendiente fill:#f59e0b,color:#fff
+    style Wait fill:#3b82f6,color:#fff
+    style MarkDone fill:#10b981,color:#fff
+    style End fill:#1a472a,color:#fff

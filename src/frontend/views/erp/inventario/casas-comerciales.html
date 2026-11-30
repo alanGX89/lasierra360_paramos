@@ -1,0 +1,186 @@
+<!-- Vista: Casas Comerciales (proveedores de agroquímicos) -->
+<style>
+    .cc-header-gradient {
+        background: linear-gradient(135deg, #1a472a 0%, #0f2918 100%);
+        border-radius: 16px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .cc-header-gradient h2 { margin: 0; font-size: 1.6rem; font-weight: 700; }
+    .cc-header-gradient p { margin: 5px 0 0; opacity: .85; font-size: .95rem; }
+
+    .cc-header-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+    .cc-btn {
+        background: rgba(255,255,255,.15);
+        color: white;
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .cc-btn:hover { background: rgba(255,255,255,.3); }
+    .cc-btn-primary { background: #2ea043; border-color: transparent; }
+    .cc-btn-primary:hover { background: #238636; }
+
+    .cc-checkbox-label { color: white; font-size: .9rem; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    .cc-table-container { background: white; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.05); overflow: hidden; }
+    .cc-table { width: 100%; border-collapse: collapse; }
+    .cc-table th {
+        background: #f8fafc; color: #475569; font-weight: 600; font-size: .8rem;
+        text-transform: uppercase; letter-spacing: .4px; padding: 14px 20px;
+        border-bottom: 2px solid #e2e8f0; text-align: left;
+    }
+    .cc-table td { padding: 13px 20px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; color: #1e293b; }
+    .cc-table tr:last-child td { border-bottom: none; }
+    .cc-table tr:hover td { background: #f8fafc; }
+
+    .cc-badge { padding: 4px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; text-transform: uppercase; margin-right: 8px; }
+    .cc-badge-activo { background: #d1fae5; color: #065f46; }
+    .cc-badge-inactivo { background: #e2e8f0; color: #475569; }
+
+    .cc-btn-link { background: none; border: none; color: #1a472a; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+    .cc-btn-link:hover { background: #f0fdf4; }
+
+    .cc-btn-icon { width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer; margin-left: 4px; }
+    .cc-btn-edit { background: #eff6ff; color: #3b82f6; }
+    .cc-btn-edit:hover { background: #3b82f6; color: white; }
+    .cc-btn-delete { background: #fef2f2; color: #ef4444; }
+    .cc-btn-delete:hover { background: #ef4444; color: white; }
+    .cc-btn-restore { background: #f0fdf4; color: #16a34a; }
+    .cc-btn-restore:hover { background: #16a34a; color: white; }
+
+    .cc-loader { padding: 50px; text-align: center; color: #64748b; }
+    .cc-loader i { font-size: 2.5rem; color: #1a472a; margin-bottom: 15px; animation: cc-spin 1.4s linear infinite; }
+    .cc-error { padding: 30px; text-align: center; color: #991b1b; }
+    @keyframes cc-spin { 100% { transform: rotate(360deg); } }
+
+    .cc-modal-overlay {
+        position: fixed; inset: 0; background: rgba(15,23,42,.6); backdrop-filter: blur(4px);
+        display: none; align-items: center; justify-content: center; z-index: 1000;
+    }
+    .cc-modal-overlay.show { display: flex; }
+    .cc-modal-content { background: white; border-radius: 20px; width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
+    .cc-modal-content.cc-modal-wide { max-width: 720px; }
+    .cc-modal-header { padding: 20px 26px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; position: sticky; top: 0; }
+    .cc-modal-header h3 { margin: 0; font-size: 1.25rem; color: #1e293b; }
+    .cc-modal-close { background: transparent; border: none; font-size: 1.4rem; color: #94a3b8; cursor: pointer; }
+    .cc-modal-close:hover { color: #0f172a; }
+    .cc-modal-body { padding: 24px 26px; }
+    .cc-modal-footer { padding: 16px 26px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: flex-end; gap: 12px; }
+
+    .cc-form-group { margin-bottom: 16px; }
+    .cc-form-label { display: block; margin-bottom: 6px; font-weight: 600; color: #475569; font-size: .85rem; }
+    .cc-form-control { width: 100%; padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: .95rem; font-family: inherit; }
+    .cc-form-control:focus { border-color: #2ea043; outline: none; }
+    .cc-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .cc-form-row { grid-template-columns: 1fr; } }
+</style>
+
+<div style="padding: 20px 40px; max-width: 1300px; margin: 0 auto; width: 100%;">
+
+    <div class="cc-header-gradient">
+        <div>
+            <h2><i class="fas fa-building"></i> Casas Comerciales</h2>
+            <p>Proveedores de agroquímicos: contacto y qué productos trae cada uno.</p>
+        </div>
+        <div class="cc-header-actions">
+            <label class="cc-checkbox-label">
+                <input type="checkbox" id="cc-ver-inactivas" onchange="cargarListaCasasComerciales()"> Ver también inactivas
+            </label>
+            <button class="cc-btn" onclick="cargarListaCasasComerciales()"><i class="fas fa-sync-alt"></i> Actualizar</button>
+            <button class="cc-btn cc-btn-primary" onclick="abrirModalCasaComercial()"><i class="fas fa-plus"></i> Nueva Casa Comercial</button>
+        </div>
+    </div>
+
+    <div class="cc-table-container">
+        <table class="cc-table">
+            <thead>
+                <tr>
+                    <th>Casa Comercial</th>
+                    <th>Contacto</th>
+                    <th>Teléfono</th>
+                    <th>Email</th>
+                    <th style="text-align:center;">Productos</th>
+                    <th style="text-align:right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="cc-tabla-tbody">
+                <tr><td colspan="6"><div class="cc-loader"><i class="fas fa-circle-notch"></i><p>Cargando...</p></div></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal: Crear/Editar -->
+<div id="modal-cc" class="cc-modal-overlay">
+    <div class="cc-modal-content">
+        <div class="cc-modal-header">
+            <h3 id="modal-cc-title">Nueva Casa Comercial</h3>
+            <button class="cc-modal-close" onclick="cerrarModalCasaComercial()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="form-cc" onsubmit="guardarCasaComercial(event)">
+            <div class="cc-modal-body">
+                <input type="hidden" id="cc-id">
+                <div class="cc-form-group">
+                    <label class="cc-form-label">Nombre de la casa comercial</label>
+                    <input type="text" id="cc-nombre" class="cc-form-control" required placeholder="Ej: Tecnomyl">
+                </div>
+                <div class="cc-form-row">
+                    <div class="cc-form-group">
+                        <label class="cc-form-label">Persona de contacto</label>
+                        <input type="text" id="cc-contacto" class="cc-form-control" placeholder="Nombre del vendedor/representante">
+                    </div>
+                    <div class="cc-form-group">
+                        <label class="cc-form-label">Teléfono</label>
+                        <input type="text" id="cc-telefono" class="cc-form-control" placeholder="Ej: 0981 123 456">
+                    </div>
+                </div>
+                <div class="cc-form-group">
+                    <label class="cc-form-label">Email</label>
+                    <input type="email" id="cc-email" class="cc-form-control" placeholder="contacto@casacomercial.com">
+                </div>
+                <div class="cc-form-group">
+                    <label class="cc-form-label">Dirección</label>
+                    <input type="text" id="cc-direccion" class="cc-form-control">
+                </div>
+                <div class="cc-form-group">
+                    <label class="cc-form-label">Observaciones</label>
+                    <textarea id="cc-observaciones" class="cc-form-control" rows="2"></textarea>
+                </div>
+                <div class="cc-form-group" id="cc-activo-row" style="display:none;">
+                    <label class="cc-checkbox-label" style="color:#475569;">
+                        <input type="checkbox" id="cc-activo" checked> Activa
+                    </label>
+                </div>
+            </div>
+            <div class="cc-modal-footer">
+                <button type="button" class="cc-btn" style="background:#f1f5f9;color:#475569;border-color:#e2e8f0;" onclick="cerrarModalCasaComercial()">Cancelar</button>
+                <button type="submit" class="cc-btn cc-btn-primary" id="btn-submit-cc" style="color:white;">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: Ver productos de la casa comercial (solo lectura) -->
+<div id="modal-cc-productos" class="cc-modal-overlay">
+    <div class="cc-modal-content cc-modal-wide">
+        <div class="cc-modal-header">
+            <h3 id="modal-cc-prod-title">Productos</h3>
+            <button class="cc-modal-close" onclick="cerrarModalCasaComercialProductos()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cc-modal-body" id="cc-prod-body"></div>
+    </div>
+</div>

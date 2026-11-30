@@ -1,0 +1,348 @@
+<title>Arquitectura LaSierra360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87,600;87,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: columna de lectura ancha; el diagrama es una pila de "zonas" (usuarios → clientes → borde → servidor → externos) unidas por conectores rotulados */
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --sunk: #eaefec;
+  --ink: #16211d;
+  --muted: #5a6b64;
+  --line: #d5ddd9;
+  --accent: #1f6b4f;
+  --accent-soft: #e2efe9;
+  --web: #2a5a8a;
+  --web-soft: #e3edf7;
+  --mob: #7a4a9e;
+  --mob-soft: #f0e8f6;
+  --ext: #8a6a1f;
+  --ext-soft: #f7efdb;
+  --bad: #a3271c;
+  --bad-soft: #fbe5e2;
+  --warn: #9a5b00;
+  --warn-soft: #fbf0dc;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101614; --surface: #17201c; --sunk: #1d2823; --ink: #e3eae6; --muted: #98a9a1; --line: #2b3632;
+    --accent: #6cc39d; --accent-soft: #1b3128; --web: #8dbbe8; --web-soft: #172a3c; --mob: #c9a2e6; --mob-soft: #2a1f33;
+    --ext: #e0bc6a; --ext-soft: #30280f; --bad: #f08a7e; --bad-soft: #3a1c18; --warn: #e2a64a; --warn-soft: #33270f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101614; --surface: #17201c; --sunk: #1d2823; --ink: #e3eae6; --muted: #98a9a1; --line: #2b3632;
+  --accent: #6cc39d; --accent-soft: #1b3128; --web: #8dbbe8; --web-soft: #172a3c; --mob: #c9a2e6; --mob-soft: #2a1f33;
+  --ext: #e0bc6a; --ext-soft: #30280f; --bad: #f08a7e; --bad-soft: #3a1c18; --warn: #e2a64a; --warn-soft: #33270f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; padding: 0 20px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 72px; display: flex; flex-direction: column; gap: 52px; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 87%; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lead { font-size: 1.15rem; color: var(--muted); }
+code { font-family: var(--f-mono); font-size: .84em; background: var(--sunk); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+header { display: flex; flex-direction: column; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .9rem; color: var(--muted); }
+
+/* Veredicto */
+.verdict { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; }
+.verdict .mark { font-family: var(--f-display); font-stretch: 87%; font-size: 1.05rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+.verdict p { font-size: 1.02rem; }
+@media (max-width: 560px) { .verdict { grid-template-columns: 1fr; } }
+
+/* Diagrama */
+.diagram { display: flex; flex-direction: column; gap: 0; }
+.zone { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 16px; background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+.zone.server { background: var(--sunk); border-style: dashed; border-width: 1.5px; }
+.zone-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; }
+.zone-label b { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.zone-label span { font-size: .82rem; color: var(--muted); }
+.row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.box { border-radius: 8px; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.box strong { font-family: var(--f-display); font-stretch: 87%; font-size: 1.02rem; }
+.box .tech { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
+.box p { font-size: .88rem; }
+.box.web { border-left: 4px solid var(--web); }
+.box.mob { border-left: 4px solid var(--mob); }
+.box.core { border-left: 4px solid var(--accent); }
+.box.ext { border-left: 4px solid var(--ext); background: var(--surface); }
+.box.dim { opacity: .75; }
+.tag { display: inline-block; font-family: var(--f-mono); font-size: .68rem; padding: 1px 7px; border-radius: 99px; margin-top: 2px; width: fit-content; }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.ok { background: var(--accent-soft); color: var(--accent); }
+.link { display: flex; align-items: center; gap: 10px; padding: 8px 0 8px 24px; position: relative; font-size: .82rem; color: var(--muted); }
+.link::before { content: ""; position: absolute; left: 30px; top: 0; bottom: 0; border-left: 2px solid var(--line); }
+.link span { margin-left: 22px; font-family: var(--f-mono); font-size: .74rem; background: var(--bg); padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; position: relative; overflow-wrap: anywhere; }
+.inner { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.chain { display: grid; grid-template-columns: 1fr auto 1.4fr auto 1fr; gap: 8px; align-items: stretch; }
+.arrow { align-self: center; font-family: var(--f-mono); color: var(--muted); font-size: .9rem; text-align: center; }
+@media (max-width: 760px) { .chain { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); } }
+.vols { display: flex; flex-wrap: wrap; gap: 6px; }
+.vols code { background: var(--surface); border: 1px solid var(--line); }
+
+/* Capas backend */
+.layers { display: flex; flex-direction: column; gap: 6px; }
+.layer { display: grid; grid-template-columns: 160px 1fr; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+.layer b { font-family: var(--f-display); font-stretch: 87%; }
+.layer span { font-size: .9rem; color: var(--muted); }
+@media (max-width: 560px) { .layer { grid-template-columns: 1fr; gap: 2px; } }
+.note { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--warn); padding: 6px 12px; background: var(--warn-soft); border-radius: 0 4px 4px 0; }
+
+/* Tabla */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: .92rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--sunk); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; font-family: var(--f-mono); font-size: .85rem; }
+
+/* Evaluación */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.list li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: .93rem; }
+.list li b { font-family: var(--f-display); font-stretch: 87%; font-size: 1rem; }
+.risk { border-left: 5px solid var(--line) !important; }
+.risk.r1 { border-left-color: var(--bad) !important; }
+.risk.r2 { border-left-color: var(--warn) !important; }
+.risk .top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.risk .fix { color: var(--muted); }
+.risk .fix strong { color: var(--accent); font-weight: 600; }
+.ok-list li { border-left: 5px solid var(--accent); }
+
+/* Hoja de ruta */
+.road { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.road > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.road h3 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.road h3 small { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); font-weight: 400; }
+.road ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 7px; font-size: .92rem; }
+.foot { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">LaSierra360 · ERP agrícola Río Verde</span>
+  <h1>Arquitectura LaSierra360</h1>
+  <p class="lead prose">Cómo está construido y desplegado hoy el sistema web y la app móvil, y si esta arquitectura es la adecuada para lo que necesita la finca.</p>
+  <div class="meta">
+    <span>Revisado: 2 oct 2026</span>
+    <span>Fuentes: repo web, repo móvil (<code>origin/main</code>), servidor de producción (solo lectura)</span>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Respuesta corta</span>
+  <div class="verdict">
+    <span class="mark">Sí es adecuada</span>
+    <p>Es un <strong>monolito modular</strong>: un solo backend Node.js con una sola base PostgreSQL, que sirve a la web y a la app móvil, en Docker sobre un VPS. Para una finca con unas decenas de usuarios es la elección correcta; microservicios o Kubernetes solo agregarían costo y complejidad. Lo que falta no es cambiar la arquitectura, sino <strong>las bases operativas a su alrededor</strong>: copias de seguridad, un entorno de prueba, un registro de migraciones y una forma más segura de autenticar la app móvil.</p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Diagrama</span>
+  <h2>La arquitectura actual</h2>
+  <div class="diagram" role="img" aria-label="Diagrama: usuarios usan la web y la app móvil, que pasan por Cloudflare hacia nginx en el VPS, que reenvía al contenedor Node.js conectado a PostgreSQL; además hay servicios externos de mapas, satélite, riesgo climático y notificaciones.">
+
+    <div class="zone">
+      <div class="zone-label"><b>Usuarios</b><span>11 cuentas en producción</span></div>
+      <div class="row">
+        <div class="box web"><strong>Oficina</strong><p>Ricardo (gerente), Mayerly (administración), Daniel (contador), sysadmin</p></div>
+        <div class="box web"><strong>Técnicos agrónomos</strong><p>Franklin y técnicos: crean OA, descargos y planifican en la web</p></div>
+        <div class="box mob"><strong>Campo</strong><p>Auxiliares y técnicos con el teléfono: monitoreo, tareas, recorridos GPS</p></div>
+      </div>
+    </div>
+
+    <div class="link"><span>usan</span></div>
+
+    <div class="zone">
+      <div class="zone-label"><b>Clientes</b><span>dos aplicaciones, un solo backend</span></div>
+      <div class="row">
+        <div class="box web">
+          <strong>Web ERP (SPA + PWA)</strong>
+          <span class="tech">HTML + JavaScript sin framework · Leaflet · Service Worker · Web Push</span>
+          <p>Órdenes, notas de salida, descargos, devoluciones, inventario, mapas, monitoreo, campañas. Archivos grandes: <code>navigation.js</code> 5.410 líneas, <code>app.js</code> 4.098.</p>
+        </div>
+        <div class="box mob">
+          <strong>App móvil (offline-first)</strong>
+          <span class="tech">Flutter · SQLite (sqflite) · flutter_map + caché de teselas · provider</span>
+          <p>Guarda en el teléfono <code>lotes</code>, <code>evaluaciones</code>, <code>hallazgos</code>, <code>fotos</code> y una <code>sync_queue</code>; envía todo cuando vuelve la señal.</p>
+          <span class="tag warn">guarda la contraseña en texto plano</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="link"><span>HTTPS · cookie de sesión connect.sid (vence a los 8 min sin actividad)</span></div>
+
+    <div class="zone">
+      <div class="zone-label"><b>Borde</b><span>lasierra360.hswaretecnologia.com</span></div>
+      <div class="row">
+        <div class="box"><strong>Cloudflare</strong><span class="tech">DNS · TLS/HTTPS · HSTS · proxy</span><p>Termina el HTTPS y oculta la IP del servidor… salvo por el puerto 3012 (ver riesgos).</p></div>
+      </div>
+    </div>
+
+    <div class="link"><span>HTTP :80</span></div>
+
+    <div class="zone server">
+      <div class="zone-label"><b>VPS Ubuntu · 76.13.233.243</b><span>compartido con ~18 sistemas de otros clientes · disco 96 GB (36 % usado)</span></div>
+      <div class="chain">
+        <div class="box"><strong>nginx (host)</strong><span class="tech">proxy_pass → 127.0.0.1:3012 · body 30 MB</span></div>
+        <div class="arrow">→</div>
+        <div class="box core">
+          <strong>lasierra360-app</strong>
+          <span class="tech">Docker · Node 18 · Express · 1 CPU / 512 MB · puerto 3012→3000</span>
+          <p>API REST + archivos estáticos del frontend + migraciones al arrancar + tareas programadas (avisos de cosecha 7:00, riesgos INRA mensual).</p>
+          <span class="tag bad">puerto 3012 abierto a internet</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="box core">
+          <strong>lasierra360-db</strong>
+          <span class="tech">Docker · PostgreSQL 17 · red interna</span>
+          <p>Datos del ERP, sesiones (tabla <code>session</code>) y esquema <code>etl</code> con los Excel de Río Verde ya importados.</p>
+          <span class="tag bad">sin copias de seguridad</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="box"><strong>Volúmenes Docker</strong><div class="vols"><code>pgdata</code><code>uploads</code> (fotos, audios, perfiles)<code>rasters</code> (ortofotos y teselas)<code>map-imgs</code> (SVG)</div></div>
+        <div class="box"><strong>hsware-whisper</strong><span class="tech">contenedor aparte · 127.0.0.1:8095</span><p>Transcribe las notas de voz de las recomendaciones.</p></div>
+      </div>
+    </div>
+
+    <div class="link"><span>el servidor y la app consultan</span></div>
+
+    <div class="zone">
+      <div class="zone-label"><b>Servicios externos</b></div>
+      <div class="row">
+        <div class="box ext"><strong>Mapas base</strong><span class="tech">OpenStreetMap · Mapbox satélite (app)</span></div>
+        <div class="box ext"><strong>Sentinel Hub</strong><span class="tech">imágenes satelitales / índices</span></div>
+        <div class="box ext"><strong>INRA / SINACAR · JRC</strong><span class="tech">riesgo climático · agua superficial</span></div>
+        <div class="box ext"><strong>Web Push</strong><span class="tech">notificaciones al navegador (VAPID)</span></div>
+      </div>
+    </div>
+
+    <div class="link"><span>código</span></div>
+
+    <div class="zone">
+      <div class="zone-label"><b>Código y despliegue</b></div>
+      <div class="row">
+        <div class="box"><strong>GitHub</strong><span class="tech">alanGX89/lasierra360_02 · alanGX89/app_movil_la_sierra</span></div>
+        <div class="box"><strong>Despliegue manual</strong><span class="tech">ssh → git pull → docker compose -f docker-compose.prod.yml up -d --build app</span><p>Un push a GitHub no cambia producción hasta correr esto.</p></div>
+        <div class="box"><strong>App móvil</strong><span class="tech">APK compilado desde el repo · URL de API fija en AppConfig</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Por dentro del backend</span>
+  <h2>Las capas del servidor</h2>
+  <p class="prose">El backend sigue un patrón por capas. La mayoría de los módulos del flujo principal (órdenes, notas de salida, descargos, devoluciones, inventario) lo respetan:</p>
+  <div class="layers">
+    <div class="layer"><b>Rutas</b><span>URL + permiso por rol (<code>requirePermiso</code>) · 23 archivos</span></div>
+    <div class="layer"><b>Controladores</b><span>leen la petición y arman la respuesta JSON · 16</span></div>
+    <div class="layer"><b>Servicios</b><span>reglas del negocio: stock, estados, numeración, devolución automática · 16</span></div>
+    <div class="layer"><b>Repositorios</b><span>SQL parametrizado y transacciones · 14</span></div>
+    <div class="layer"><b>PostgreSQL</b><span>tablas del ERP + esquema etl + sesiones</span></div>
+  </div>
+  <p class="note prose">No todo respeta las capas. Mapas (en <code>server.js</code> y <code>mapasRoutes.js</code>), monitoreo (<code>fitosanitarioRoutes.js</code>, 993 líneas), campañas y cosecha escriben el SQL directamente en las rutas. Funciona, pero duplica lógica y hace más difícil probar.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Inventario de piezas</span>
+  <h2>Componentes y su estado</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Componente</th><th>Tecnología</th><th>Dónde vive</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Backend API</td><td>Node 18 + Express 4, pg, helmet, rate-limit, express-session</td><td>Contenedor <code>lasierra360-app</code></td><td><span class="tag ok">sano</span> Node 18 ya no tiene soporte oficial</td></tr>
+        <tr><td>Base de datos</td><td>PostgreSQL 17</td><td>Contenedor <code>lasierra360-db</code>, volumen <code>pgdata</code></td><td><span class="tag bad">sin respaldo</span></td></tr>
+        <tr><td>Web</td><td>JS sin framework, Leaflet, PWA</td><td>Servida por el mismo Express</td><td><span class="tag warn">archivos muy grandes</span></td></tr>
+        <tr><td>App móvil</td><td>Flutter, SQLite, cola de sincronización</td><td>Teléfonos Android</td><td><span class="tag warn">copia local 11 commits atrás</span></td></tr>
+        <tr><td>Sesión</td><td>Cookie + tabla <code>session</code>, 8 min de inactividad</td><td>PostgreSQL</td><td><span class="tag warn">el móvil reintenta con la contraseña guardada</span></td></tr>
+        <tr><td>Migraciones</td><td>SQL en <code>init.js</code> + archivos <code>.sql</code> aplicados a mano</td><td>Repo</td><td><span class="tag warn">sin registro de cuáles se aplicaron</span></td></tr>
+        <tr><td>Archivos subidos</td><td>Disco del servidor</td><td>Volúmenes <code>uploads</code>, <code>rasters</code>, <code>map-imgs</code></td><td><span class="tag bad">sin respaldo</span></td></tr>
+        <tr><td>HTTPS</td><td>Cloudflare</td><td>Borde</td><td><span class="tag ok">correcto</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Evaluación</span>
+  <h2>Qué está bien y qué hay que cuidar</h2>
+  <div class="two">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h3>Decisiones acertadas</h3>
+      <ul class="list ok-list">
+        <li><b>Un solo backend para web y móvil</b>Las reglas del negocio viven en un lugar; la app no duplica lógica de stock ni de estados.</li>
+        <li><b>App offline-first</b>En campo no hay señal: guardar en SQLite y sincronizar con cola es exactamente lo correcto.</li>
+        <li><b>PostgreSQL</b>Transacciones reales para el stock y los contadores, y espacio para crecer (PostGIS si se necesita).</li>
+        <li><b>Docker + volúmenes</b>Reconstruir la app no borra fotos, ortofotos ni la base.</li>
+        <li><b>Permisos por rol en el servidor</b>Cada ruta valida el permiso, no solo el menú.</li>
+        <li><b>Cloudflare delante</b>HTTPS y protección básica sin costo.</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h3>Riesgos, del más urgente al menos</h3>
+      <ul class="list">
+        <li class="risk r1"><div class="top"><b>No hay copias de seguridad</b><span class="tag bad">crítico</span></div>Ni de la base ni de las fotos. Un error de disco, un comando equivocado o un problema en el servidor compartido y se pierde todo.<span class="fix"><strong>Arreglo:</strong> <code>pg_dump</code> diario por cron + copia fuera del servidor (otro disco o almacenamiento en la nube).</span></li>
+        <li class="risk r1"><div class="top"><b>El puerto 3012 está abierto a internet</b><span class="tag bad">alto</span></div><code>http://76.13.233.243:3012</code> responde directo, sin pasar por Cloudflare ni HTTPS: las contraseñas viajarían sin cifrar.<span class="fix"><strong>Arreglo:</strong> en el compose, <code>"127.0.0.1:3012:3000"</code>.</span></li>
+        <li class="risk r1"><div class="top"><b>La app guarda la contraseña en texto plano</b><span class="tag bad">alto</span></div>Está en <code>SharedPreferences</code> para volver a iniciar sesión cada vez que vence la sesión de 8 minutos.<span class="fix"><strong>Arreglo:</strong> un token de larga duración para el móvil (con opción de revocarlo) guardado en <code>flutter_secure_storage</code>.</span></li>
+        <li class="risk r2"><div class="top"><b>No hay entorno de prueba</b><span class="tag warn">medio</span></div>Cada despliegue va directo a producción; por eso da miedo desplegar. Las pruebas automáticas además ensucian la base local.<span class="fix"><strong>Arreglo:</strong> un segundo compose “staging” con una copia de la base, y una base exclusiva para tests.</span></li>
+        <li class="risk r2"><div class="top"><b>Migraciones sin registro</b><span class="tag warn">medio</span></div>No hay una tabla que diga cuáles se aplicaron; a la base local le faltaban la 023 y la 024 sin que nadie lo notara.<span class="fix"><strong>Arreglo:</strong> tabla <code>schema_migrations</code> o una herramienta como node-pg-migrate.</span></li>
+        <li class="risk r2"><div class="top"><b>Romper rutas rompe teléfonos</b><span class="tag warn">medio</span></div>Al renombrar <code>/api/fitosanitario</code> a <code>/api/monitoreo</code>, cualquier APK viejo dejó de sincronizar. Además tu copia local de la app está 11 commits atrás.<span class="fix"><strong>Arreglo:</strong> mantener alias de rutas viejas un tiempo y exigir versión mínima de la app.</span></li>
+        <li class="risk r2"><div class="top"><b>Código difícil de mantener</b><span class="tag warn">medio</span></div>Archivos de 4.000–5.400 líneas en la web y SQL dentro de las rutas en algunos módulos.<span class="fix"><strong>Arreglo:</strong> dividir por módulo cuando se toque cada parte, sin reescribir todo.</span></li>
+        <li class="risk"><div class="top"><b>Servidor compartido y acceso root</b><span class="tag warn">bajo</span></div>Con 18 sistemas en la misma máquina, un problema de otro cliente puede afectar a este. Se accede como root con contraseña.<span class="fix"><strong>Arreglo:</strong> llaves SSH, usuario no-root y deshabilitar el login por contraseña.</span></li>
+        <li class="risk"><div class="top"><b>Fotos y audio en base64 dentro del JSON</b><span class="tag warn">bajo</span></div>Obliga a aceptar peticiones de 25 MB y aumenta un tercio el tamaño de cada envío desde el campo.<span class="fix"><strong>Arreglo:</strong> subirlas como archivos (multipart) cuando haya que tocar la sincronización.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Hoja de ruta</span>
+  <h2>Qué hacer y en qué orden</h2>
+  <div class="road">
+    <div>
+      <h3>Esta semana <small>horas</small></h3>
+      <ol>
+        <li>Copia de seguridad diaria de la base y de los volúmenes, guardada fuera del servidor.</li>
+        <li>Cerrar el puerto 3012 (<code>127.0.0.1:3012:3000</code>).</li>
+        <li>Cambiar la contraseña de root y pasar a llaves SSH.</li>
+        <li>Actualizar tu copia local de la app (<code>git pull</code>) antes de compilar otro APK.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Este mes <small>días</small></h3>
+      <ol>
+        <li>Entorno staging con copia de producción para probar cada despliegue.</li>
+        <li>Registro de migraciones.</li>
+        <li>Autenticación por token para la app móvil y almacenamiento seguro.</li>
+        <li>Script <code>deploy.sh</code>: respaldo → pull → build → verificar salud.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Cuando crezca <small>semanas</small></h3>
+      <ol>
+        <li>Actualizar la imagen a Node 20 o 22.</li>
+        <li>Dividir la web por módulos y llevar el SQL de las rutas a repositorios.</li>
+        <li>Fotos y audio por multipart.</li>
+        <li>Solo si hay muchas más fincas: servidor dedicado, no microservicios.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="foot prose">Revisión hecha leyendo el código de ambos repos y el servidor de producción en modo solo lectura: no se cambió nada en el servidor. La comprobación del puerto 3012 y de las rutas se hizo con consultas sin sesión que no modifican datos.</p>
+</section>
+
+</div>

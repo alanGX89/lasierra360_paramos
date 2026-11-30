@@ -1,0 +1,50 @@
+direction: down
+vars: { d2-config: { theme-id: 5 } }
+
+A: "Tecnico agronomo" { shape: oval }
+B: "Nueva Devolucion"
+C: "Elegir una NS ya entregada"
+D: "Trae los productos despachados en esa NS"
+E: "Marcar cuales devolver y en que cantidad"
+F: "Al menos 1 producto con cantidad > 0?" { shape: diamond }
+G: "Enviar devolucion"
+H: "La NS existe y esta entregada?" { shape: diamond }
+I: "Error: NS no encontrada / no entregada"
+J: "Validar datos"
+K: "Valida?" { shape: diamond }
+L: "Errores de validacion"
+M: "Generar numero DEV - contador anual"
+N: "Guardar devolucion + items"
+O: "Estado: pendiente"
+P: "Administrador" { shape: oval }
+Q: "Aprobar Devoluciones"
+R: "Aprobar o rechazar?" { shape: diamond }
+S: "Estado: rechazada"
+T: "Estado: aprobada"
+U: "Procesar"
+V: "Productos reingresan al inventario"
+W: "Estado: procesada"
+
+A -> B
+B -> C
+C -> D
+D -> E
+E -> F
+F -> E: "No"
+F -> G: "Si"
+G -> H
+H -> I: "No"
+H -> J: "Si"
+J -> K
+K -> L: "No"
+K -> M: "Si"
+M -> N
+N -> O
+O -> P
+P -> Q
+Q -> R
+R -> S: "Rechazar + motivo"
+R -> T: "Aprobar"
+T -> U
+U -> V
+V -> W

@@ -1,0 +1,492 @@
+<!-- Vista Parcial: Historial de Cargas de Inventario (ERP) -->
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <button class="btn-back" onclick="navigateTo('dashboard')">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2><i class="fas fa-history"></i> Historial de Cargas</h2>
+    </div>
+    <div class="header-actions">
+        <!-- Toggle de Tema -->
+        <button id="theme-toggle" class="btn-action"
+            style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 1.1rem; padding: 6px 12px; border-radius: 8px;"
+            onclick="toggleTheme()" title="Cambiar a Modo Oscuro">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn-action success" onclick="navigateTo('inventario-carga-excel')">
+            <i class="fas fa-file-excel"></i> Nueva Carga
+        </button>
+        <button class="btn-action info" onclick="cargarHistorialInv()">
+            <i class="fas fa-sync"></i> Actualizar
+        </button>
+    </div>
+</div>
+
+<div class="app-content">
+    <!-- Filtros -->
+    <div class="data-table-container" style="margin-bottom: 20px;">
+        <div style="padding: 15px; display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+            <div>
+                <label style="display: block; font-size: 0.85rem; color: #666; margin-bottom: 5px;">Desde</label>
+                <input type="date" id="filtroDesde" class="form-input" onchange="cargarHistorialInv()">
+            </div>
+            <div>
+                <label style="display: block; font-size: 0.85rem; color: #666; margin-bottom: 5px;">Hasta</label>
+                <input type="date" id="filtroHasta" class="form-input" onchange="cargarHistorialInv()">
+            </div>
+            <div id="filtroUsuarioContainer" style="display: none;">
+                <label style="display: block; font-size: 0.85rem; color: #666; margin-bottom: 5px;">Usuario</label>
+                <select id="filtroUsuario" class="form-input" onchange="cargarHistorialInv()">
+                    <option value="">Todos los usuarios</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de historial -->
+    <div class="data-table-container">
+        <div class="data-table-header">
+            <span class="data-table-title">
+                <i class="fas fa-list"></i> Registro de Cargas
+            </span>
+            <span class="badge-count" id="totalCargas">0 cargas</span>
+        </div>
+
+        <div id="historial-loading" class="loading-state">
+            <i class="fas fa-spinner fa-spin fa-2x"></i>
+            <p>Cargando historial...</p>
+        </div>
+
+        <div id="historial-empty" class="empty-state" style="display: none;">
+            <i class="fas fa-inbox"></i>
+            <h3>Sin cargas registradas</h3>
+            <p>No hay cargas de inventario en el historial.</p>
+            <button class="btn-action success" onclick="navigateTo('inventario-carga-excel')">
+                <i class="fas fa-file-excel"></i> Realizar Primera Carga
+            </button>
+        </div>
+
+        <table class="data-table" id="tabla-historial" style="display: none;">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Usuario</th>
+                    <th>Tipo</th>
+                    <th>Archivo</th>
+                    <th>Total</th>
+                    <th>Nuevos</th>
+                    <th>Actualizados</th>
+                    <th>Errores</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="historial-tbody">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal de detalle -->
+<div id="modal-detalle-historial" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-width: 800px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-info-circle"></i> Detalle de Carga</h3>
+            <button class="btn-close" onclick="cerrarModalDetalleHistorial()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="stats-mini" style="margin-bottom: 20px;">
+                <div class="stat-mini">
+                    <span class="stat-number" id="detalle-total">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-mini success">
+                    <span class="stat-number" id="detalle-nuevos">0</span>
+                    <span class="stat-label">Nuevos</span>
+                </div>
+                <div class="stat-mini info">
+                    <span class="stat-number" id="detalle-actualizados">0</span>
+                    <span class="stat-label">Actualizados</span>
+                </div>
+                <div class="stat-mini danger">
+                    <span class="stat-number" id="detalle-errores">0</span>
+                    <span class="stat-label">Errores</span>
+                </div>
+            </div>
+            <div id="detalle-info" style="margin-bottom: 15px;">
+                <p><strong>Fecha:</strong> <span id="detalle-fecha"></span></p>
+                <p><strong>Usuario:</strong> <span id="detalle-usuario"></span></p>
+                <p><strong>Archivo:</strong> <span id="detalle-archivo"></span></p>
+            </div>
+            <div style="max-height: 300px; overflow-y: auto;">
+                <table class="data-table" id="tabla-items">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Accion</th>
+                            <th>Fila Excel</th>
+                            <th>Mensaje</th>
+                        </tr>
+                    </thead>
+                    <tbody id="items-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-back {
+        background: transparent;
+        border: none;
+        color: #666;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 8px;
+        margin-right: 10px;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+        background: #f0f0f0;
+        color: #1a472a;
+    }
+
+    .form-input {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 0.9rem;
+    }
+
+    .badge-count {
+        background: #1a472a;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+    }
+
+    .loading-state {
+        padding: 60px 20px;
+        text-align: center;
+        color: #666;
+    }
+
+    .loading-state i {
+        color: #1a472a;
+        margin-bottom: 15px;
+    }
+
+    .empty-state {
+        padding: 60px 20px;
+        text-align: center;
+        color: #666;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: #ccc;
+        margin-bottom: 15px;
+    }
+
+    .stats-mini {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .stat-mini {
+        text-align: center;
+        padding: 10px 20px;
+        background: #f5f5f5;
+        border-radius: 8px;
+        min-width: 80px;
+    }
+
+    .stat-mini.success {
+        background: #e8f5e9;
+    }
+
+    .stat-mini.info {
+        background: #e3f2fd;
+    }
+
+    .stat-mini.danger {
+        background: #ffebee;
+    }
+
+    .stat-mini .stat-number {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #1a472a;
+    }
+
+    .stat-mini.success .stat-number {
+        color: #2e7d32;
+    }
+
+    .stat-mini.info .stat-number {
+        color: #1976d2;
+    }
+
+    .stat-mini.danger .stat-number {
+        color: #c62828;
+    }
+
+    .stat-mini .stat-label {
+        font-size: 0.75rem;
+        color: #666;
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: 12px;
+        width: 90%;
+        max-height: 90vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modal-header {
+        padding: 20px;
+        background: #1a472a;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+    }
+
+    .btn-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 5px 10px;
+    }
+
+    .modal-body {
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .badge-accion {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .badge-creado {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .badge-actualizado {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+
+    .badge-error {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .badge-masiva {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+
+    .badge-individual {
+        background: #f3e5f5;
+        color: #7b1fa2;
+    }
+</style>
+
+<script>
+    // Variables
+    var esGerenteHistorial = currentUser && currentUser.rol === 'gerente';
+
+    // Cargar historial al iniciar
+    cargarHistorialInv();
+
+    // Mostrar filtro de usuario solo para gerente
+    if (esGerenteHistorial) {
+        document.getElementById('filtroUsuarioContainer').style.display = 'block';
+        cargarUsuariosHistorial();
+    }
+
+    async function cargarUsuariosHistorial() {
+        try {
+            const res = await fetch('/api/usuarios');
+            const data = await res.json();
+
+            if (data.success && data.data) {
+                const select = document.getElementById('filtroUsuario');
+                data.data.forEach(u => {
+                    const option = document.createElement('option');
+                    option.value = u.id;
+                    option.textContent = u.nombre_completo || u.username;
+                    select.appendChild(option);
+                });
+            }
+        } catch (error) {
+            console.error('Error cargando usuarios:', error);
+        }
+    }
+
+    async function cargarHistorialInv() {
+        const loadingEl = document.getElementById('historial-loading');
+        const emptyEl = document.getElementById('historial-empty');
+        const tablaEl = document.getElementById('tabla-historial');
+        const tbody = document.getElementById('historial-tbody');
+
+        loadingEl.style.display = 'block';
+        emptyEl.style.display = 'none';
+        tablaEl.style.display = 'none';
+
+        try {
+            const params = new URLSearchParams();
+
+            const desde = document.getElementById('filtroDesde').value;
+            const hasta = document.getElementById('filtroHasta').value;
+            const usuario = document.getElementById('filtroUsuario')?.value;
+
+            if (desde) params.append('desde', desde);
+            if (hasta) params.append('hasta', hasta);
+            if (usuario) params.append('usuarioId', usuario);
+
+            const res = await fetch(`/api/inventario/historial-cargas?${params}`);
+            const data = await res.json();
+
+            loadingEl.style.display = 'none';
+
+            if (data.success && data.data && data.data.length > 0) {
+                document.getElementById('totalCargas').textContent = `${data.data.length} cargas`;
+
+                tbody.innerHTML = data.data.map(carga => `
+                <tr>
+                    <td>${formatearFechaHistorial(carga.fecha_carga)}</td>
+                    <td>${carga.usuario_nombre || 'Sistema'}</td>
+                    <td><span class="badge-accion badge-${carga.tipo_carga}">${carga.tipo_carga === 'masiva' ? 'Excel' : 'Individual'}</span></td>
+                    <td>${carga.archivo_origen || '-'}</td>
+                    <td><strong>${carga.total_productos || 0}</strong></td>
+                    <td style="color: #2e7d32;">${carga.productos_nuevos || 0}</td>
+                    <td style="color: #1976d2;">${carga.productos_actualizados || 0}</td>
+                    <td style="color: ${carga.errores > 0 ? '#c62828' : '#666'};">${carga.errores || 0}</td>
+                    <td>
+                        <button class="btn-action info" onclick="verDetalleHistorial(${carga.id})">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+                tablaEl.style.display = 'table';
+            } else {
+                emptyEl.style.display = 'block';
+            }
+
+        } catch (error) {
+            console.error('Error cargando historial:', error);
+            loadingEl.style.display = 'none';
+            emptyEl.innerHTML = `
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Error al cargar</h3>
+            <p>${error.message}</p>
+        `;
+            emptyEl.style.display = 'block';
+        }
+    }
+
+    async function verDetalleHistorial(cargaId) {
+        try {
+            const res = await fetch(`/api/inventario/historial-cargas/${cargaId}`);
+            const data = await res.json();
+
+            if (data.success && data.data) {
+                const carga = data.data;
+
+                document.getElementById('detalle-total').textContent = carga.total_productos || 0;
+                document.getElementById('detalle-nuevos').textContent = carga.productos_nuevos || 0;
+                document.getElementById('detalle-actualizados').textContent = carga.productos_actualizados || 0;
+                document.getElementById('detalle-errores').textContent = carga.errores || 0;
+
+                document.getElementById('detalle-fecha').textContent = formatearFechaHistorial(carga.fecha_carga);
+                document.getElementById('detalle-usuario').textContent = carga.usuario_nombre || 'Sistema';
+                document.getElementById('detalle-archivo').textContent = carga.archivo_origen || '-';
+
+                const tbody = document.getElementById('items-tbody');
+                if (carga.items && carga.items.length > 0) {
+                    tbody.innerHTML = carga.items.map(item => `
+                    <tr>
+                        <td>${item.producto_nombre || item.datos_originales?.nombre || '-'}</td>
+                        <td><span class="badge-accion badge-${item.accion}">${item.accion}</span></td>
+                        <td>${item.fila_excel || '-'}</td>
+                        <td>${item.mensaje_error || '-'}</td>
+                    </tr>
+                `).join('');
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #666;">Sin detalles disponibles</td></tr>';
+                }
+
+                document.getElementById('modal-detalle-historial').style.display = 'flex';
+            }
+        } catch (error) {
+            console.error('Error cargando detalle:', error);
+            alert('Error al cargar el detalle');
+        }
+    }
+
+    function cerrarModalDetalleHistorial() {
+        document.getElementById('modal-detalle-historial').style.display = 'none';
+    }
+
+    function formatearFechaHistorial(fecha) {
+        if (!fecha) return '-';
+        const d = new Date(fecha);
+        return d.toLocaleDateString('es-EC', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    // Cerrar modal con Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            cerrarModalDetalleHistorial();
+        }
+    });
+
+    // Click fuera del modal para cerrar
+    document.getElementById('modal-detalle-historial')?.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-overlay')) {
+            cerrarModalDetalleHistorial();
+        }
+    });
+</script>

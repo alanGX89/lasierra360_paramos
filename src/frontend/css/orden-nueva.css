@@ -1,0 +1,744 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * OA WIZARD — Nueva Orden de Aplicación (SPA)
+ * Paleta ERP: blanco + verde #2e7d32
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
+/* ─── WRAPPER ─────────────────────────────────────────────────────────────── */
+.oa-wizard-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+/* ─── STEPPER ─────────────────────────────────────────────────────────────── */
+.oa-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.oa-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    cursor: default;
+}
+
+.oa-step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #94a3b8;
+    flex-shrink: 0;
+    transition: all 0.25s;
+}
+
+.oa-step.active .oa-step-num {
+    background: #2e7d32;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(46,125,50,0.3);
+}
+
+.oa-step.done .oa-step-num {
+    background: #bbf7d0;
+    color: #166534;
+}
+
+.oa-step-label {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.oa-step.active .oa-step-label {
+    color: #2e7d32;
+}
+
+.oa-step.done .oa-step-label {
+    color: #374151;
+}
+
+.oa-step-sep {
+    flex: 0 0 24px;
+    height: 2px;
+    background: #e2e8f0;
+    margin: 0 8px;
+}
+
+.oa-step.done + .oa-step-sep {
+    background: #bbf7d0;
+}
+
+/* ─── PANEL DE CADA PASO ──────────────────────────────────────────────────── */
+.oa-panel {
+    display: none;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.oa-panel.active {
+    display: block;
+}
+
+.oa-panel-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.oa-panel-title i {
+    color: #2e7d32;
+}
+
+/* ─── GRID DE CAMPOS ──────────────────────────────────────────────────────── */
+.oa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+.oa-grid-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.oa-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.oa-field.span2 {
+    grid-column: span 2;
+}
+
+.oa-field.span3 {
+    grid-column: span 3;
+}
+
+.oa-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+.oa-label .req {
+    color: #dc2626;
+    margin-left: 2px;
+}
+
+.oa-input,
+.oa-select,
+.oa-textarea {
+    padding: 9px 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #0f172a;
+    background: #f8fafc;
+    transition: border-color 0.18s;
+    font-family: inherit;
+}
+
+.oa-input:focus,
+.oa-select:focus,
+.oa-textarea:focus {
+    outline: none;
+    border-color: #2e7d32;
+    background: #fff;
+}
+
+.oa-textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.oa-num-badge {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #2e7d32;
+    padding: 8px 12px;
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 8px;
+    letter-spacing: 0.04em;
+}
+
+/* ─── SELECTOR DE ZONAS ───────────────────────────────────────────────────── */
+.oa-zona-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.oa-zona-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 99px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    color: #64748b;
+    transition: all 0.18s;
+}
+
+.oa-zona-tab.active {
+    background: #2e7d32;
+    color: #fff;
+    border-color: #2e7d32;
+    box-shadow: 0 2px 6px rgba(46,125,50,0.25);
+}
+
+.oa-zona-tab .badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    background: rgba(255,255,255,0.25);
+    color: inherit;
+}
+
+.oa-zona-tab.active .badge-count {
+    background: rgba(255,255,255,0.3);
+}
+
+/* ─── PANEL DE LOTES ──────────────────────────────────────────────────────── */
+.oa-lotes-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.oa-lotes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.oa-lotes-header-left {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #374151;
+}
+
+.oa-lotes-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.oa-btn-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #374151;
+    transition: all 0.15s;
+}
+
+.oa-btn-sm:hover {
+    background: #f0fdf4;
+    border-color: #2e7d32;
+    color: #2e7d32;
+}
+
+.oa-btn-sm.danger:hover {
+    background: #fef2f2;
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+.oa-lote-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.oa-lote-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+
+.oa-lote-item:last-child {
+    border-bottom: none;
+}
+
+.oa-lote-item:hover {
+    background: #f0fdf4;
+}
+
+.oa-lote-item.selected {
+    background: #f0fdf4;
+}
+
+.oa-lote-item.excluded {
+    opacity: 0.45;
+    background: #fff5f5;
+}
+
+.oa-lote-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff;
+    transition: all 0.15s;
+}
+
+.oa-lote-item.selected .oa-lote-check {
+    background: #2e7d32;
+    border-color: #2e7d32;
+    color: #fff;
+    font-size: 0.7rem;
+}
+
+.oa-lote-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0f172a;
+    flex: 1;
+}
+
+.oa-lote-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.oa-lote-tag {
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.oa-lote-tag.area {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.oa-lote-tag.cultivo {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* ─── BARRA DE RESUMEN DE LOTES ───────────────────────────────────────────── */
+.oa-lotes-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.oa-summary-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.oa-summary-stat-val {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #2e7d32;
+    line-height: 1;
+}
+
+.oa-summary-stat-lbl {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+}
+
+/* ─── SELECTOR DE PRODUCTOS ───────────────────────────────────────────────── */
+.oa-producto-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.oa-producto-card:last-child {
+    margin-bottom: 0;
+}
+
+.oa-producto-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.oa-producto-nombre {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.oa-producto-ia {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.oa-btn-remove {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px;
+    transition: color 0.15s;
+    flex-shrink: 0;
+}
+
+.oa-btn-remove:hover {
+    color: #dc2626;
+}
+
+.oa-producto-dosis-row {
+    display: grid;
+    grid-template-columns: 1fr 120px 120px;
+    gap: 10px;
+    align-items: end;
+}
+
+.oa-total-badge {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #2e7d32;
+    padding: 9px 12px;
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.oa-add-producto-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed #d1d5db;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 10px;
+}
+
+.oa-add-producto-btn:hover {
+    border-color: #2e7d32;
+    color: #2e7d32;
+    background: #f0fdf4;
+}
+
+/* ─── MODAL AÑADIR PRODUCTO ───────────────────────────────────────────────── */
+.oa-prod-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.45);
+    z-index: 9100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.oa-prod-modal-overlay.visible {
+    display: flex;
+}
+
+.oa-prod-modal {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 520px;
+    overflow: hidden;
+}
+
+.oa-prod-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.oa-prod-modal-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.oa-prod-modal-body {
+    padding: 16px 20px 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.oa-prod-search {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+    font-family: inherit;
+}
+
+.oa-prod-search:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.oa-prod-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+
+.oa-prod-list-item:hover {
+    background: #f0fdf4;
+}
+
+.oa-prod-list-nombre {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.oa-prod-list-ia {
+    font-size: 0.76rem;
+    color: #64748b;
+}
+
+.oa-prod-list-stock {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #2e7d32;
+    white-space: nowrap;
+}
+
+.oa-prod-list-item.sin-stock {
+    opacity: 0.55;
+    background: #fef2f2;
+}
+
+/* ─── BOTONES DE NAVEGACIÓN DEL WIZARD ───────────────────────────────────── */
+.oa-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.oa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s;
+}
+
+.oa-btn-secondary {
+    background: #f1f5f9;
+    color: #374151;
+}
+
+.oa-btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.oa-btn-primary {
+    background: #2e7d32;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(46,125,50,0.25);
+}
+
+.oa-btn-primary:hover {
+    background: #1b5e20;
+}
+
+.oa-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.oa-btn-submit {
+    background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(46,125,50,0.35);
+    font-size: 0.92rem;
+}
+
+.oa-btn-submit:hover {
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+}
+
+/* ─── RESUMEN FINAL (paso 3) ──────────────────────────────────────────────── */
+.oa-resumen-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.oa-resumen-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+.oa-resumen-card-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.oa-resumen-card-val {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.oa-lotes-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.oa-lote-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.oa-lote-chip .chip-ha {
+    color: #16a34a;
+    font-size: 0.72rem;
+}
+
+/* ─── ZONA TAG EN EDITOR DE LOTES ────────────────────────────────────────── */
+.zona-select-wrap {
+    position: relative;
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────────────────────── */
+/* Tablet vertical (800px): 3 columnas quedan demasiado estrechas */
+@media (max-width: 900px) {
+    .oa-grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+    .oa-field.span3 {
+        grid-column: span 2;
+    }
+}
+@media (max-width: 700px) {
+    .oa-grid {
+        grid-template-columns: 1fr;
+    }
+    .oa-grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+    .oa-field.span2,
+    .oa-field.span3 {
+        grid-column: span 1;
+    }
+    .oa-stepper {
+        overflow-x: auto;
+    }
+    .oa-resumen-grid {
+        grid-template-columns: 1fr;
+    }
+}

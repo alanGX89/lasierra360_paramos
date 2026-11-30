@@ -1,0 +1,60 @@
+<div class="app-header" style="margin-bottom:15px;">
+    <div class="header-title">
+        <h2><i class="fas fa-clipboard-check"></i> Mis Tareas de Campo</h2>
+        <p>Tareas asignadas por el técnico agrónomo — ordenadas por prioridad y fecha límite</p>
+    </div>
+    <div class="header-actions">
+        <button class="btn btn-secondary" onclick="loadMisTareasData()"><i class="fas fa-sync-alt"></i> Actualizar</button>
+    </div>
+</div>
+
+<div class="app-content-body">
+    <!-- KPIs personales -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:22px;">
+        <div class="card" style="padding:18px;display:flex;align-items:center;gap:14px;border-left:4px solid #ef4444;">
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(239,68,68,.1);display:flex;align-items:center;justify-content:center;color:#ef4444;font-size:1.3rem;"><i class="fas fa-fire"></i></div>
+            <div><span style="font-size:.75rem;text-transform:uppercase;color:#94a3b8;font-weight:600;">Urgentes hoy</span><h3 style="margin:4px 0 0;font-size:1.5rem;font-weight:700;" id="mis-kpi-urgentes">-</h3></div>
+        </div>
+        <div class="card" style="padding:18px;display:flex;align-items:center;gap:14px;border-left:4px solid #3b82f6;">
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(59,130,246,.1);display:flex;align-items:center;justify-content:center;color:#3b82f6;font-size:1.3rem;"><i class="fas fa-hourglass-half"></i></div>
+            <div><span style="font-size:.75rem;text-transform:uppercase;color:#94a3b8;font-weight:600;">En proceso</span><h3 style="margin:4px 0 0;font-size:1.5rem;font-weight:700;" id="mis-kpi-en-proceso">-</h3></div>
+        </div>
+        <div class="card" style="padding:18px;display:flex;align-items:center;gap:14px;border-left:4px solid #22c55e;">
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(34,197,94,.1);display:flex;align-items:center;justify-content:center;color:#22c55e;font-size:1.3rem;"><i class="fas fa-check-double"></i></div>
+            <div><span style="font-size:.75rem;text-transform:uppercase;color:#94a3b8;font-weight:600;">Completadas</span><h3 style="margin:4px 0 0;font-size:1.5rem;font-weight:700;" id="mis-kpi-completadas">-</h3></div>
+        </div>
+    </div>
+
+    <!-- Lista de mis tareas -->
+    <div id="mis-tareas-lista-container">
+        <div class="loading-view"><i class="fas fa-spinner fa-spin fa-2x"></i><p>Cargando tus tareas...</p></div>
+    </div>
+</div>
+
+<!-- Modal: Actualizar estado de tarea -->
+<div id="modal-mis-tarea-accion" class="modal">
+    <div class="modal-content" style="max-width:440px;">
+        <div class="modal-header">
+            <h3 id="mis-tarea-accion-titulo">Actualizar tarea</h3>
+            <button class="btn-close" onclick="cerrarModalMisTareaAccion()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" style="padding:24px;">
+            <input type="hidden" id="mis-tarea-accion-id">
+            <div style="margin-bottom:16px;">
+                <label style="font-weight:600;font-size:.85rem;color:#475569;display:block;margin-bottom:6px;">Nuevo estado</label>
+                <select id="mis-tarea-nuevo-estado" class="form-control">
+                    <option value="en_proceso">Iniciar — En proceso</option>
+                    <option value="completado">Marcar como completado</option>
+                </select>
+            </div>
+            <div style="margin-bottom:20px;">
+                <label style="font-weight:600;font-size:.85rem;color:#475569;display:block;margin-bottom:6px;">Notas de cierre (opcional)</label>
+                <textarea id="mis-tarea-notas" class="form-control" rows="3" placeholder="Observaciones, resultado de la tarea..."></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;">
+                <button class="btn btn-secondary" onclick="cerrarModalMisTareaAccion()">Cancelar</button>
+                <button class="btn btn-primary" onclick="submitMisTareaEstado()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

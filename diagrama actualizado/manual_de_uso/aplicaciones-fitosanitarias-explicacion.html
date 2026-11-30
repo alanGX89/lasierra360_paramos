@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplicaciones Fitosanitarias — Cómo funciona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #f6f7f4;
+    --surface: #ffffff;
+    --border: #e1e6dd;
+    --ink: #1c2420;
+    --ink-soft: #5b655c;
+    --accent: #2e7d32;
+    --accent-dark: #1a472a;
+    --accent-soft: #eef6ec;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --blue: #1e40af;
+    --blue-soft: #dbeafe;
+    --shadow: 0 1px 2px rgba(20,30,20,.05), 0 10px 28px -14px rgba(20,30,20,.18);
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+}
+h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', sans-serif; text-wrap: balance; }
+.hoja {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+header.portada {
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    color: #fff;
+    border-radius: 18px;
+    padding: 32px 36px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow);
+}
+header.portada h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 1.1rem + 1.3vw, 1.9rem); }
+header.portada p { margin: 0; color: rgba(255,255,255,.88); font-size: .96rem; max-width: 64ch; }
+
+section { margin-bottom: 44px; }
+h2 {
+    font-size: 1.2rem; margin: 0 0 6px;
+    display: flex; align-items: center; gap: 10px;
+}
+h2 .n {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: .82rem; font-weight: 700; flex-shrink: 0;
+}
+p.sub { color: var(--ink-soft); margin: 0 0 18px; max-width: 68ch; }
+
+/* ── Roles: 3 tarjetas ── */
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 720px) { .roles { grid-template-columns: 1fr; } }
+.rol {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; box-shadow: var(--shadow);
+}
+.rol .av { width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-size: .88rem; }
+.rol h3 { margin: 0 0 2px; font-size: .98rem; }
+.rol .puesto { font-size: .74rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 10px; }
+.rol p { margin: 0; font-size: .87rem; color: var(--ink); }
+
+/* ── Diagrama del ciclo: 4 cajas con flechas ── */
+.ciclo {
+    display: flex; align-items: stretch; gap: 0; margin: 20px 0 8px; flex-wrap: wrap;
+}
+.etapa {
+    flex: 1 1 180px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; position: relative; box-shadow: var(--shadow);
+}
+.etapa .num { font-size: .72rem; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+.etapa h4 { margin: 2px 0 4px; font-size: .95rem; }
+.etapa .quien { font-size: .76rem; color: var(--ink-soft); }
+.flecha-h {
+    flex: 0 0 34px; display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 1.3rem; font-weight: 700;
+}
+@media (max-width: 720px) {
+    .ciclo { flex-direction: column; }
+    .flecha-h { flex-direction: row; transform: rotate(90deg); margin: -4px 0; }
+}
+
+/* ── Explicación paso a paso con línea vertical ── */
+.pasos { position: relative; padding-left: 28px; margin-top: 24px; }
+.pasos::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+.paso-item { position: relative; margin-bottom: 20px; }
+.paso-item::before {
+    content: ""; position: absolute; left: -28px; top: 2px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--bg);
+}
+.paso-item h4 { margin: 0 0 4px; font-size: .96rem; }
+.paso-item p { margin: 0; font-size: .89rem; color: var(--ink-soft); }
+.paso-item .detalle { color: var(--ink); }
+
+/* ── Diagrama del descargo (mapa) ── */
+.mini-flujo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.mini-caja {
+    background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 10px;
+    padding: 10px 14px; font-size: .85rem; color: var(--accent-dark); font-weight: 600;
+}
+.mini-flecha { color: var(--accent); font-size: 1.1rem; }
+
+/* ── Tabla de estados ── */
+table.estados { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+table.estados th, table.estados td { padding: 10px 14px; text-align: left; font-size: .87rem; border-bottom: 1px solid var(--border); }
+table.estados th { background: var(--accent-soft); color: var(--accent-dark); font-size: .76rem; text-transform: uppercase; letter-spacing: .03em; }
+table.estados tr:last-child td { border-bottom: none; }
+.pill { display: inline-flex; padding: 2px 10px; border-radius: 20px; font-size: .76rem; font-weight: 700; }
+.pill.borrador { background: var(--amber-soft); color: var(--amber); }
+.pill.verde { background: var(--accent-soft); color: var(--accent-dark); }
+.pill.azul { background: var(--blue-soft); color: var(--blue); }
+
+.caja-aviso {
+    background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 10px;
+    padding: 12px 16px; font-size: .88rem; margin-top: 16px;
+}
+
+footer { text-align: center; font-size: .78rem; color: var(--ink-soft); border-top: 1px solid var(--border); padding-top: 18px; }
+</style>
+</head>
+<body>
+<div class="hoja">
+
+    <header class="portada">
+        <h1>Aplicaciones Fitosanitarias — cómo funciona</h1>
+        <p>Una sola orden de fumigación pasa por tres manos y cuatro pasos antes de cerrarse. Esta hoja explica el circuito completo: quién hace qué, en qué orden, y qué significa cada estado que vas a ver en la pantalla.</p>
+    </header>
+
+    <section>
+        <h2><span class="n">1</span>Los tres roles</h2>
+        <p class="sub">Nadie hace todo el ciclo solo. Cada rol atiende su parte y pasa el siguiente paso al que sigue.</p>
+        <div class="roles">
+            <div class="rol">
+                <div class="av" style="background:#2e7d32">T</div>
+                <h3>Técnico Agrónomo</h3>
+                <p class="puesto">Campo</p>
+                <p>Pide la aplicación (qué, dónde, con qué dosis) y, si él mismo la ejecuta, informa en el campo qué se aplicó de verdad.</p>
+            </div>
+            <div class="rol">
+                <div class="av" style="background:#b45309">B</div>
+                <h3>Bodega / Administrador</h3>
+                <p class="puesto">Almacén</p>
+                <p>Entrega el producto, registra la entrega al que va a aplicar, y revisa que el informe del técnico cierre bien.</p>
+            </div>
+            <div class="rol">
+                <div class="av" style="background:#1e40af">G</div>
+                <h3>Gerente</h3>
+                <p class="puesto">Supervisión</p>
+                <p>Mira el circuito completo de todas las órdenes y da el visto bueno final que cierra cada ciclo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2><span class="n">2</span>El ciclo en 4 pasos</h2>
+        <p class="sub">El mismo circuito, siempre en este orden. Ningún paso puede empezar antes de que termine el anterior.</p>
+        <div class="ciclo">
+            <div class="etapa">
+                <div class="num">PASO 1</div>
+                <h4>Orden de Aplicación</h4>
+                <div class="quien">la pide el Técnico</div>
+            </div>
+            <div class="flecha-h">→</div>
+            <div class="etapa">
+                <div class="num">PASO 2</div>
+                <h4>Nota de Salida</h4>
+                <div class="quien">la emite Bodega</div>
+            </div>
+            <div class="flecha-h">→</div>
+            <div class="etapa">
+                <div class="num">PASO 3</div>
+                <h4>Devolución</h4>
+                <div class="quien">si sobra producto</div>
+            </div>
+            <div class="flecha-h">→</div>
+            <div class="etapa">
+                <div class="num">PASO 4</div>
+                <h4>Descargo</h4>
+                <div class="quien">cierra el Gerente</div>
+            </div>
+        </div>
+
+        <div class="pasos">
+            <div class="paso-item">
+                <h4>1 · Orden de Aplicación (OA)</h4>
+                <p>El técnico dice <span class="detalle">qué se va a aplicar, en qué lotes y con qué dosis</span>. Al emitirla queda <strong>aprobada</strong> y pasa a bodega.</p>
+            </div>
+            <div class="paso-item">
+                <h4>2 · Nota de Salida (NS)</h4>
+                <p>Bodega revisa el stock y <span class="detalle">despacha</span> lo que realmente hay disponible — a veces no coincide exacto con lo pedido. Después registra la <strong>entrega</strong> a quien va a aplicar.</p>
+            </div>
+            <div class="paso-item">
+                <h4>3 · Devolución (si aplica)</h4>
+                <p>Si vuelve producto sin usar, queda registrado acá. <span class="detalle">No es un paso obligatorio</span>: muchas órdenes no tienen devolución porque se usó todo.</p>
+            </div>
+            <div class="paso-item">
+                <h4>4 · Descargo</h4>
+                <p>El técnico informa <span class="detalle">qué se aplicó de verdad</span>: fecha, máquina, y — lo más importante — <strong>pinta en un mapa</strong> exactamente qué parte del lote se cubrió. De ahí salen las hectáreas reales. Bodega lo revisa y el Gerente lo valida: ahí se cierra el ciclo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2><span class="n">3</span>El descargo: por qué tiene un mapa</h2>
+        <p class="sub">Es el único paso donde no alcanza con escribir un número — se dibuja, y el sistema calcula solo.</p>
+        <div class="mini-flujo">
+            <div class="mini-caja">Se pinta el lote<br><small>(o la parte que se cubrió)</small></div>
+            <span class="mini-flecha">→</span>
+            <div class="mini-caja">El sistema calcula<br><small>las hectáreas reales</small></div>
+            <span class="mini-flecha">→</span>
+            <div class="mini-caja">Esas hectáreas<br><small>alimentan el informe final</small></div>
+        </div>
+        <p style="font-size:.9rem; color:var(--ink-soft); max-width:68ch">Por eso el mismo mapa aparece dos veces: primero para <em>dibujar</em> (en el momento del descargo) y después para <em>consultar</em> (al abrir ese descargo ya guardado, o al generar el informe). Es el mismo dato, mostrado de dos formas distintas.</p>
+        <div class="caja-aviso">La devolución manual (el formulario de excepción) <strong>no tiene este mapa</strong> — solo existe para el caso raro en que hay que cargar una devolución sin pasar por un descargo.</div>
+    </section>
+
+    <section>
+        <h2><span class="n">4</span>Glosario de estados</h2>
+        <p class="sub">Los mismos nombres de estado significan cosas distintas según si hablan de la orden o del descargo.</p>
+        <table class="estados">
+            <thead><tr><th>Estado</th><th>De la Orden (OA)</th><th>Del Descargo</th></tr></thead>
+            <tbody>
+                <tr><td><span class="pill borrador">Borrador</span></td><td>A medias, se puede editar o borrar</td><td>Guardado, aún no enviado</td></tr>
+                <tr><td><span class="pill azul">Registrado / Entregada</span></td><td>—</td><td>Enviado, esperando revisión de Bodega</td></tr>
+                <tr><td><span class="pill verde">Aprobada / Validado</span></td><td>Lista para que bodega despache</td><td>Revisado y cerrado por el Gerente</td></tr>
+                <tr><td><span class="pill verde">Ejecutada</span></td><td>Ciclo completo: ya tiene descargo validado</td><td>—</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>LaSierra360 · Resumen del módulo Aplicaciones Fitosanitarias</footer>
+
+</div>
+</body>
+</html>

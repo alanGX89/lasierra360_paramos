@@ -1,0 +1,180 @@
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <button class="btn-back" onclick="navigateTo('inventario-analisis')" title="Volver al Inventario">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2><i class="fas fa-calculator"></i> Valorización de Lotes (Contabilidad)</h2>
+    </div>
+</div>
+
+<div class="app-content">
+    <div class="card erp-card-premium" style="border-top: 4px solid #1e3a8a; padding: 25px;">
+        <div class="card-header-minimal" style="margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <h3 style="color: #1e3a8a; margin: 0; font-size: 1.3rem;"><i class="fas fa-file-invoice-dollar"></i> Lotes Físicos Pendientes de Costo</h3>
+                <p style="color: #666; margin: 5px 0 0; font-size: 0.9rem;">Asigna el precio por unidad de medida (Litro o Kilo) y divisa correspondiente a los cargamentos que ingresó administración.</p>
+            </div>
+            <button class="btn-action secondary" onclick="window.InventarioModule.cargarLotesPendientes()" title="Recargar lista">
+                <i class="fas fa-sync-alt"></i> Actualizar
+            </button>
+        </div>
+
+        <div class="table-responsive-premium">
+            <table class="erp-table-premium" id="tabla-lotes-pendientes">
+                <thead>
+                    <tr>
+                        <th>Fecha Ingreso</th>
+                        <th>Producto</th>
+                        <th>Cargamento Físico</th>
+                        <th>Volumen Total</th>
+                        <th>Vencimiento</th>
+                        <th>Ingresado Por</th>
+                        <th style="width: 280px; text-align: center;">Asignación de Costo</th>
+                    </tr>
+                </thead>
+                <tbody id="lotes-pendientes-body">
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 30px; color: #64748b;">
+                            <i class="fas fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 10px; display: block; color: #1e3a8a;"></i>
+                            Cargando lotes pendientes...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .erp-card-premium {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .table-responsive-premium {
+        width: 100%;
+        overflow-x: auto;
+    }
+    .erp-table-premium {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+    .erp-table-premium th {
+        background: #f8fafc;
+        color: #1e293b;
+        font-weight: 700;
+        padding: 14px 18px;
+        border-bottom: 2px solid #e2e8f0;
+        font-size: 0.9rem;
+    }
+    .erp-table-premium td {
+        padding: 14px 18px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 0.95rem;
+        color: #334155;
+        vertical-align: middle;
+    }
+    .erp-table-premium tr:hover {
+        background: #f8fafc;
+    }
+    
+    .badge-lote-info {
+        background: #eff6ff;
+        color: #1e40af;
+        border: 1px solid #bfdbfe;
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .badge-volumen-total {
+        background: #f0fdf4;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .form-valorizar-inline {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+    }
+    .form-valorizar-inline input {
+        width: 100px;
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        outline: none;
+    }
+    .form-valorizar-inline input:focus {
+        border-color: #1e3a8a;
+        box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.15);
+    }
+    .form-valorizar-inline select {
+        padding: 8px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        background: white;
+        outline: none;
+    }
+    .form-valorizar-inline select:focus {
+        border-color: #1e3a8a;
+    }
+    .btn-save-cost {
+        background: #1e3a8a;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        width: 36px;
+        height: 36px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+    .btn-save-cost:hover {
+        background: #1e40af;
+        transform: translateY(-1px);
+    }
+    .btn-save-cost:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn-action.secondary {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        padding: 8px 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.2s;
+    }
+    .btn-action.secondary:hover {
+        background: #e2e8f0;
+    }
+</style>
+
+<script>
+    if (window.InventarioModule) {
+        window.InventarioModule.initValorizarLotes();
+    }
+</script>

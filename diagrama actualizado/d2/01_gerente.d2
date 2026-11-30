@@ -1,0 +1,57 @@
+direction: down
+vars: { d2-config: { theme-id: 5 } }
+
+A: "Login web" { shape: oval }
+B: "Dashboard"
+C: "Elige modulo" { shape: diamond }
+D: "Ordenes de Aplicacion"
+D1: "Ver todas las OA"
+D2: "Aprobar u observar?" { shape: diamond }
+D3: "OA pasa a Nota de Salida"
+D4: "Vuelve al tecnico con motivo"
+E: "Notas de Salida"
+E1: "Ver todas las NS"
+F: "Devoluciones / Descargos"
+F1: "Ver estado, historial"
+G: "Inventario"
+G1: "Cargar stock"
+G2: "Crear producto"
+G3: "Editar mapas de lotes"
+H: "Analisis Fitosanitario"
+H1: "Resumen de Analisis"
+H2: "Ver evaluacion: fotos, audio, hallazgos"
+I: "Trazabilidad"
+I1: "Filtrar por persona / fecha"
+I2: "Ver recorrido en el mapa"
+I3: "Ver analisis ligado al recorrido"
+J: "Usuarios"
+J1: "Crear / editar usuarios"
+K: "Reportes"
+K1: "Reporte general"
+
+A -> B
+B -> C
+C -> D
+D -> D1
+D1 -> D2
+D2 -> D3: "Aprobar"
+D2 -> D4: "Rechazar"
+C -> E
+E -> E1
+C -> F
+F -> F1
+C -> G
+G -> G1
+G -> G2
+G -> G3
+C -> H
+H -> H1
+H1 -> H2
+C -> I
+I -> I1
+I1 -> I2
+I2 -> I3
+C -> J
+J -> J1
+C -> K
+K -> K1

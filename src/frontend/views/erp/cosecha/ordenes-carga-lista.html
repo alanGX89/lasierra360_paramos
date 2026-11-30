@@ -1,0 +1,143 @@
+<!-- Header -->
+<div style="margin-bottom: 24px;">
+    <h2 style="font-size: 1.5rem; color: var(--text-primary); margin-bottom: 4px; display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #d97706); display: flex; align-items: center; justify-content: center; color: white;">
+            <i class="fas fa-wheat-awn" style="font-size:1.1rem"></i>
+        </div>
+        Órdenes de Carga — Cosecha
+    </h2>
+    <p class="text-muted" style="margin: 0; font-size: 0.95rem;">Registro y seguimiento de despachos de cosecha al silo / industria.</p>
+</div>
+
+<!-- Filtros + botón nueva -->
+<div class="card" style="margin-bottom: 20px; padding: 16px 20px;">
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
+        <div class="form-group" style="margin: 0; flex: 1; min-width: 160px;">
+            <label style="font-size: .78rem;">Estado</label>
+            <select id="oc-filtro-estado" onchange="ocListaCargar()">
+                <option value="">Todos</option>
+                <option value="borrador">Borrador</option>
+                <option value="completa">Completa</option>
+            </select>
+        </div>
+        <div class="form-group" style="margin: 0; flex: 1; min-width: 160px;">
+            <label style="font-size: .78rem;">Cultivo</label>
+            <select id="oc-filtro-cultivo" onchange="ocListaCargar()">
+                <option value="">Todos</option>
+                <option value="arroz">Arroz</option>
+                <option value="soya">Soya</option>
+            </select>
+        </div>
+        <div class="form-group" style="margin: 0; flex: 1; min-width: 140px;">
+            <label style="font-size: .78rem;">Desde</label>
+            <input type="date" id="oc-filtro-desde" onchange="ocListaCargar()">
+        </div>
+        <div class="form-group" style="margin: 0; flex: 1; min-width: 140px;">
+            <label style="font-size: .78rem;">Hasta</label>
+            <input type="date" id="oc-filtro-hasta" onchange="ocListaCargar()">
+        </div>
+        <button class="btn-secondary" onclick="ocReportes()" title="Reporte en PDF o Excel para contabilidad, con filtros" style="white-space: nowrap; height: 38px; margin-bottom: 0;">
+            <i class="fas fa-file-pdf"></i> Reportes
+        </button>
+        <button class="btn-primary" onclick="ocNueva()" style="white-space: nowrap; height: 38px; margin-bottom: 0;">
+            <i class="fas fa-plus"></i> Nueva Orden de Carga
+        </button>
+    </div>
+</div>
+
+<!-- Tabla -->
+<div class="card" style="padding: 0; overflow: hidden;">
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: .88rem;">
+            <thead>
+                <tr style="background: var(--bg-secondary); border-bottom: 2px solid var(--border-color);">
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 700; color: var(--text-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px;">N° OC</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 700; color: var(--text-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px;">Fecha</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 700; color: var(--text-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px;">Lotes</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 700; color: var(--text-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px;">Cultivo</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 700; color: var(--text-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px;">Placa</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 700; color: var(--text-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px;">Silo destino</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 700; color: var(--text-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px;">Peso neto (kg)</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 700; color: var(--text-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px;">Estado</th>
+                    <th style="padding: 12px 16px; text-align: center; font-weight: 700; color: var(--text-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px;">Acc.</th>
+                </tr>
+            </thead>
+            <tbody id="oc-tabla-body">
+                <tr><td colspan="9" style="padding: 40px; text-align: center; color: var(--text-muted);"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+// ── badges de estado
+function ocBadge(estado) {
+    const map = {
+        borrador: ['warning', 'fa-pen', 'Borrador'],
+        completa: ['success', 'fa-lock', 'Completa'],
+    };
+    const [cls, ico, lbl] = map[estado] || ['secondary', 'fa-circle', estado];
+    return `<span class="badge badge-${cls}"><i class="fas ${ico}"></i> ${lbl}</span>`;
+}
+
+async function ocListaCargar() {
+    const estado  = document.getElementById('oc-filtro-estado').value;
+    const cultivo = document.getElementById('oc-filtro-cultivo').value;
+    const desde   = document.getElementById('oc-filtro-desde').value;
+    const hasta   = document.getElementById('oc-filtro-hasta').value;
+    const tbody   = document.getElementById('oc-tabla-body');
+
+    const params = new URLSearchParams();
+    if (estado)  params.set('estado', estado);
+    if (cultivo) params.set('cultivo', cultivo);
+    if (desde)   params.set('desde', desde);
+    if (hasta)   params.set('hasta', hasta);
+
+    tbody.innerHTML = `<tr><td colspan="9" style="padding:40px;text-align:center;color:var(--text-muted);"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>`;
+
+    try {
+        const r = await fetch('/api/cosecha/ordenes-carga?' + params);
+        const data = await r.json();
+        const lista = data.ordenes || [];
+
+        if (!lista.length) {
+            tbody.innerHTML = `<tr><td colspan="9" style="padding:40px;text-align:center;color:var(--text-muted);"><i class="fas fa-inbox fa-2x" style="display:block;margin-bottom:8px;opacity:.4"></i>No hay órdenes de carga registradas.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = lista.map(oc => `
+            <tr style="border-bottom: 1px solid var(--border-color); transition: background .12s;" onmouseenter="this.style.background='var(--bg-hover)'" onmouseleave="this.style.background=''">
+                <td style="padding: 12px 16px; font-weight: 700; color: var(--primary-color);">${oc.nro_orden ? String(oc.nro_orden).padStart(6,'0') : '—'}</td>
+                <td style="padding: 12px 16px;">${oc.fecha_despacho ? new Date(oc.fecha_despacho).toLocaleDateString('es-BO') : '—'}</td>
+                <td style="padding: 12px 16px; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${oc.lotes_cosechados || ''}">${oc.lotes_cosechados || '—'}</td>
+                <td style="padding: 12px 16px;">${oc.cultivo || '—'}</td>
+                <td style="padding: 12px 16px; font-family: monospace; font-weight:600;">${oc.placa || '—'}</td>
+                <td style="padding: 12px 16px;">${oc.silo_destino || '—'}</td>
+                <td style="padding: 12px 16px; font-variant-numeric: tabular-nums;">${oc.peso_neto_balanza ? Number(oc.peso_neto_balanza).toLocaleString('es-BO') : (oc.peso_neto ? Number(oc.peso_neto).toLocaleString('es-BO') : '—')}</td>
+                <td style="padding: 12px 16px;">${ocBadge(oc.estado)}${oc.correcciones ? ` <span class="badge badge-secondary" title="Corregida después de confirmar (queda registrado)"><i class="fas fa-clock-rotate-left"></i> ${oc.correcciones}</span>` : ''}</td>
+                <td style="padding: 12px 16px; text-align: center;">
+                    <button class="btn-secondary btn-small" onclick="ocAbrir(${oc.id})" title="${oc.estado === 'completa' ? 'Ver o corregir' : 'Editar'}">
+                        <i class="fas fa-${oc.estado === 'completa' ? 'eye' : 'edit'}"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    } catch(e) {
+        tbody.innerHTML = `<tr><td colspan="9" style="padding:40px;text-align:center;color:var(--danger-color);"><i class="fas fa-exclamation-triangle"></i> Error al cargar: ${e.message}</td></tr>`;
+    }
+}
+
+function ocNueva() {
+    window._ocModo = 'nueva';
+    window._ocId   = null;
+    navigateTo('cosecha-oc-form');
+}
+
+function ocAbrir(id) {
+    window._ocModo = 'editar';
+    window._ocId   = id;
+    navigateTo('cosecha-oc-form');
+}
+
+ocListaCargar();
+</script>

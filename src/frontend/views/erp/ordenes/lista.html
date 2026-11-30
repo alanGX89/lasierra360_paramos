@@ -1,0 +1,399 @@
+<!-- Vista: Lista de Órdenes de Aplicación (ERP) -->
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <button class="btn-back" onclick="navigateTo('dashboard')">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2><i class="fas fa-clipboard-list"></i> Mis Órdenes</h2>
+    </div>
+    <div class="header-actions">
+        <!-- Toggle de Tema -->
+        <button id="theme-toggle" class="btn-action"
+            style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 1.1rem; padding: 6px 12px; border-radius: 8px;"
+            onclick="toggleTheme()" title="Cambiar a Modo Oscuro">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn-action success" onclick="navigateTo('orden-nueva')">
+            <i class="fas fa-plus"></i> Nueva Orden
+        </button>
+        <button class="btn-action info" onclick="cargarOrdenesERP()">
+            <i class="fas fa-sync"></i> Actualizar
+        </button>
+        <button class="btn-action primary" onclick="window.location.href='/ordenes'">
+            <i class="fas fa-expand"></i> Vista Completa
+        </button>
+    </div>
+</div>
+
+<div class="app-content">
+    <!-- Estadísticas rápidas -->
+    <div class="stats-mini" id="stats-ordenes">
+        <div class="stat-mini">
+            <span class="stat-number" id="total-ordenes">0</span>
+            <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-mini borrador">
+            <span class="stat-number" id="ordenes-borradores">0</span>
+            <span class="stat-label">Borradores</span>
+        </div>
+        <div class="stat-mini pendiente">
+            <span class="stat-number" id="ordenes-pendientes">0</span>
+            <span class="stat-label">Pendientes</span>
+        </div>
+        <div class="stat-mini aprobada">
+            <span class="stat-number" id="ordenes-aprobadas">0</span>
+            <span class="stat-label">Aprobadas</span>
+        </div>
+        <div class="stat-mini rechazada">
+            <span class="stat-number" id="ordenes-rechazadas">0</span>
+            <span class="stat-label">Rechazadas</span>
+        </div>
+        <div class="stat-mini ejecutada">
+            <span class="stat-number" id="ordenes-ejecutadas">0</span>
+            <span class="stat-label">Ejecutadas</span>
+        </div>
+    </div>
+
+    <!-- Tabla de órdenes -->
+    <div class="data-table-container">
+        <div class="data-table-header">
+            <span class="data-table-title">
+                <i class="fas fa-list"></i> Órdenes Recientes
+            </span>
+            <input type="text" id="buscar-orden" placeholder="Buscar orden..." class="search-input"
+                onkeyup="filtrarOrdenes(this.value)">
+        </div>
+
+        <div id="ordenes-loading" class="loading-state">
+            <i class="fas fa-spinner fa-spin fa-2x"></i>
+            <p>Cargando órdenes...</p>
+        </div>
+
+        <div id="ordenes-empty" class="empty-state" style="display: none;">
+            <i class="fas fa-inbox"></i>
+            <h3>Sin órdenes</h3>
+            <p>No hay órdenes de aplicación registradas.</p>
+            <button class="btn-action success" onclick="navigateTo('orden-nueva')">
+                <i class="fas fa-plus"></i> Crear Primera Orden
+            </button>
+        </div>
+
+        <table class="data-table" id="tabla-ordenes" style="display: none;">
+            <thead>
+                <tr>
+                    <th>N° Orden</th>
+                    <th>Fecha</th>
+                    <th>Cultivo</th>
+                    <th>Área (Ha)</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="ordenes-tbody">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .btn-back {
+        background: transparent;
+        border: none;
+        color: #666;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 8px;
+        margin-right: 10px;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+        background: #f0f0f0;
+        color: #333;
+    }
+
+    .stats-mini {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .stat-mini {
+        background: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        text-align: center;
+        min-width: 100px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-mini .stat-number {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #1a472a;
+    }
+
+    .stat-mini .stat-label {
+        font-size: 0.85rem;
+        color: #666;
+    }
+
+    .stat-mini.pendiente .stat-number {
+        color: #f57c00;
+    }
+
+    .stat-mini.aprobada .stat-number {
+        color: #2e7d32;
+    }
+
+    .stat-mini.rechazada .stat-number {
+        color: #c62828;
+    }
+
+    .stat-mini.ejecutada .stat-number {
+        color: #1565c0;
+    }
+
+    .search-input {
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        width: 250px;
+        max-width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #1a472a;
+    }
+
+    .loading-state,
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+    }
+
+    .loading-state i,
+    .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: #ccc;
+    }
+
+    .empty-state h3 {
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .badge-estado {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .badge-estado.borrador {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .stat-mini.borrador .stat-number {
+        color: #b45309;
+    }
+
+    .badge-estado.pendiente {
+        background: #fff3e0;
+        color: #e65100;
+    }
+
+    .badge-estado.aprobada {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .badge-estado.rechazada {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .badge-estado.ejecutada {
+        background: #e3f2fd;
+        color: #1565c0;
+    }
+
+    .badge-estado.completada {
+        background: #f3e5f5;
+        color: #7b1fa2;
+    }
+
+    @media (max-width: 768px) {
+        .stats-mini {
+            justify-content: center;
+        }
+
+        .stat-mini {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px 15px;
+        }
+
+        .stat-mini .stat-number {
+            font-size: 1.4rem;
+        }
+
+        .search-input {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .header-actions {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+    }
+</style>
+
+<script>
+    // Cargar órdenes al mostrar la vista
+    cargarOrdenesERP();
+
+    async function cargarOrdenesERP() {
+        const loading = document.getElementById('ordenes-loading');
+        const empty = document.getElementById('ordenes-empty');
+        const tabla = document.getElementById('tabla-ordenes');
+        const tbody = document.getElementById('ordenes-tbody');
+
+        loading.style.display = 'block';
+        empty.style.display = 'none';
+        tabla.style.display = 'none';
+
+        try {
+            const response = await fetch('/api/ordenes');
+            const ordenes = await response.json();
+
+            loading.style.display = 'none';
+
+            if (!ordenes || ordenes.length === 0) {
+                empty.style.display = 'block';
+                return;
+            }
+
+            // Filtrar solo las del usuario si es técnico
+            let ordenesFiltradas = ordenes;
+            if (currentUser && currentUser.rol === 'tecnico') {
+                // Mostrar todas por ahora, pero podrías filtrar por técnico
+            }
+
+            // Actualizar estadísticas
+            actualizarEstadisticasOrdenes(ordenesFiltradas);
+
+            // Renderizar tabla
+            // Borradores primero: son los que hay que retomar
+            ordenesFiltradas = [...ordenesFiltradas].sort((a, b) => (b.estado === 'borrador') - (a.estado === 'borrador'));
+            tbody.innerHTML = ordenesFiltradas.slice(0, 20).map(orden => {
+                const esRechazada = orden.estado === 'rechazada';
+                const esBorrador = orden.estado === 'borrador';
+                const esMio = !currentUser || !orden.tecnico_id || orden.tecnico_id === currentUser.id;
+                const motivo = orden.motivo_rechazo || orden.motivoRechazo || '';
+                const motivoCorto = motivo.length > 60 ? motivo.substring(0, 60) + '...' : motivo;
+                return `
+            <tr${esRechazada ? ' style="background:#fff8f8"' : ''}>
+                <td><strong>${orden.numeroOrden || orden.numero_orden}</strong></td>
+                <td>${formatearFecha(orden.fechaOrden || orden.fecha_orden)}</td>
+                <td>${orden.cultivo || '-'}</td>
+                <td>${orden.areaTotal || orden.area_total || 0}</td>
+                <td>
+                    <span class="badge-estado ${(orden.estado || 'pendiente').toLowerCase()}">${orden.estado || 'Pendiente'}</span>
+                    ${esRechazada && motivo ? '<div style="font-size:0.8rem;color:#c62828;margin-top:4px"><i class="fas fa-comment-alt"></i> ' + motivoCorto + '</div>' : ''}
+                </td>
+                <td style="white-space:nowrap">
+                    <button class="btn-action info btn-sm" onclick="verDetalleOA(${orden.id})" title="Ver detalle">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    ${esRechazada ? '<button class="btn-action success btn-sm" onclick="reenviarOA(' + orden.id + ')" title="Corregir y reenviar"><i class="fas fa-paper-plane"></i></button>' : ''}
+                    ${esBorrador && esMio ? '<button class="btn-action success btn-sm" onclick="OrdenNuevaModule.editarBorrador(' + orden.id + ')" title="Seguir editando el borrador"><i class="fas fa-pen"></i> Editar</button>' +
+                        '<button class="btn-action danger btn-sm" onclick="eliminarBorradorOA(' + orden.id + ', \'' + (orden.numero_orden || '') + '\')" title="Eliminar borrador"><i class="fas fa-trash"></i></button>' : ''}
+                </td>
+            </tr>`;
+            }).join('');
+
+            tabla.style.display = 'table';
+        } catch (error) {
+            console.error('Error cargando órdenes:', error);
+            loading.style.display = 'none';
+            empty.innerHTML = `
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Error al cargar</h3>
+            <p>${error.message}</p>
+        `;
+            empty.style.display = 'block';
+        }
+    }
+
+    function actualizarEstadisticasOrdenes(ordenes) {
+        document.getElementById('total-ordenes').textContent = ordenes.length;
+        document.getElementById('ordenes-borradores').textContent = ordenes.filter(o => o.estado === 'borrador').length;
+
+        const pendientes = ordenes.filter(o => !o.estado || o.estado === 'pendiente' || o.estado === 'activo').length;
+        const aprobadas = ordenes.filter(o => o.estado === 'aprobada').length;
+        const rechazadas = ordenes.filter(o => o.estado === 'rechazada').length;
+        const ejecutadas = ordenes.filter(o => o.estado === 'ejecutada' || o.estado === 'completada').length;
+
+        document.getElementById('ordenes-pendientes').textContent = pendientes;
+        document.getElementById('ordenes-aprobadas').textContent = aprobadas;
+        document.getElementById('ordenes-rechazadas').textContent = rechazadas;
+        document.getElementById('ordenes-ejecutadas').textContent = ejecutadas;
+    }
+
+    function formatearFecha(fecha) {
+        if (!fecha) return '-';
+        const d = new Date(fecha);
+        return d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function filtrarOrdenes(texto) {
+        const filas = document.querySelectorAll('#ordenes-tbody tr');
+        filas.forEach(fila => {
+            const contenido = fila.textContent.toLowerCase();
+            fila.style.display = contenido.includes(texto.toLowerCase()) ? '' : 'none';
+        });
+    }
+
+    // Elimina un borrador guardado (solo borradores: el servidor no deja borrar otras)
+    async function eliminarBorradorOA(id, numero) {
+        const ok = typeof confirmarProceso === 'function'
+            ? await confirmarProceso({
+                doc: 'OA', titulo: 'Eliminar borrador', numero,
+                efecto: 'El borrador se elimina y no se puede recuperar. No afecta el correlativo: los borradores no usan número oficial.',
+                boton: 'Eliminar', peligro: true
+            })
+            : confirm('¿Eliminar el borrador ' + numero + '?');
+        if (!ok) return;
+        try {
+            const res = await fetch('/api/ordenes/' + id, { method: 'DELETE' });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || data.success === false) throw new Error(data.error || (data.errores || []).join('\n') || 'No se pudo eliminar');
+            // Si este borrador estaba abierto en el formulario, olvidar esa copia
+            try {
+                const k = 'oaBorrador:' + (currentUser && currentUser.id);
+                const b = JSON.parse(localStorage.getItem(k) || 'null');
+                if (b && b.editando && b.editando.id === id) localStorage.removeItem(k);
+            } catch (_) {}
+            if (window.showToast) showToast('Borrador ' + numero + ' eliminado', 'success');
+            cargarOrdenesERP();
+        } catch (e) {
+            alert('No se pudo eliminar: ' + e.message);
+        }
+    }
+
+    // verDetalleOA(id) y reenviarOA(id) estan definidas en navigation.js
+</script>

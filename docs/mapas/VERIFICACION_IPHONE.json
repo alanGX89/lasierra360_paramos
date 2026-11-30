@@ -1,0 +1,470 @@
+{
+  "estado": "correcto",
+  "reports": [
+    {
+      "width": 375,
+      "height": 667,
+      "state": "minimizado",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 375,
+        "height": 611,
+        "bottom": 629,
+        "right": 375
+      },
+      "capas": {
+        "x": 191.5,
+        "y": 86,
+        "width": 175.5,
+        "height": 63,
+        "bottom": 149,
+        "right": 367
+      },
+      "lotes": {
+        "x": 8,
+        "y": 86,
+        "width": 175.5,
+        "height": 63,
+        "bottom": 149,
+        "right": 183.5
+      },
+      "bothOpen": false,
+      "mobile": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "state": "capas",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 375,
+        "height": 611,
+        "bottom": 629,
+        "right": 375
+      },
+      "capas": {
+        "x": 8,
+        "y": 266.625,
+        "width": 359,
+        "height": 354.375,
+        "bottom": 621,
+        "right": 367
+      },
+      "lotes": {
+        "x": 8,
+        "y": 86,
+        "width": 175.5,
+        "height": 63,
+        "bottom": 149,
+        "right": 183.5
+      },
+      "bothOpen": false,
+      "mobile": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "state": "lotes",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 375,
+        "height": 611,
+        "bottom": 629,
+        "right": 375
+      },
+      "capas": {
+        "x": 191.5,
+        "y": 86,
+        "width": 175.5,
+        "height": 63,
+        "bottom": 149,
+        "right": 367
+      },
+      "lotes": {
+        "x": 8,
+        "y": 266.625,
+        "width": 359,
+        "height": 354.375,
+        "bottom": 621,
+        "right": 367
+      },
+      "bothOpen": false,
+      "mobile": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "minimizado",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 390,
+        "height": 788,
+        "bottom": 806,
+        "right": 390
+      },
+      "capas": {
+        "x": 199,
+        "y": 86,
+        "width": 183,
+        "height": 63,
+        "bottom": 149,
+        "right": 382
+      },
+      "lotes": {
+        "x": 8,
+        "y": 86,
+        "width": 183,
+        "height": 63,
+        "bottom": 149,
+        "right": 191
+      },
+      "bothOpen": false,
+      "mobile": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "capas",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 390,
+        "height": 788,
+        "bottom": 806,
+        "right": 390
+      },
+      "capas": {
+        "x": 8,
+        "y": 340.96875,
+        "width": 374,
+        "height": 457.03125,
+        "bottom": 798,
+        "right": 382
+      },
+      "lotes": {
+        "x": 8,
+        "y": 86,
+        "width": 183,
+        "height": 63,
+        "bottom": 149,
+        "right": 191
+      },
+      "bothOpen": false,
+      "mobile": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "lotes",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 390,
+        "height": 788,
+        "bottom": 806,
+        "right": 390
+      },
+      "capas": {
+        "x": 199,
+        "y": 86,
+        "width": 183,
+        "height": 63,
+        "bottom": 149,
+        "right": 382
+      },
+      "lotes": {
+        "x": 8,
+        "y": 378,
+        "width": 374,
+        "height": 420,
+        "bottom": 798,
+        "right": 382
+      },
+      "bothOpen": false,
+      "mobile": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "state": "minimizado",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 430,
+        "height": 876,
+        "bottom": 894,
+        "right": 430
+      },
+      "capas": {
+        "x": 219,
+        "y": 86,
+        "width": 203,
+        "height": 63,
+        "bottom": 149,
+        "right": 422
+      },
+      "lotes": {
+        "x": 8,
+        "y": 86,
+        "width": 203,
+        "height": 63,
+        "bottom": 149,
+        "right": 211
+      },
+      "bothOpen": false,
+      "mobile": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "state": "capas",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 430,
+        "height": 876,
+        "bottom": 894,
+        "right": 430
+      },
+      "capas": {
+        "x": 8,
+        "y": 377.921875,
+        "width": 414,
+        "height": 508.078125,
+        "bottom": 886,
+        "right": 422
+      },
+      "lotes": {
+        "x": 8,
+        "y": 86,
+        "width": 203,
+        "height": 63,
+        "bottom": 149,
+        "right": 211
+      },
+      "bothOpen": false,
+      "mobile": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "state": "lotes",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 430,
+        "height": 876,
+        "bottom": 894,
+        "right": 430
+      },
+      "capas": {
+        "x": 219,
+        "y": 86,
+        "width": 203,
+        "height": 63,
+        "bottom": 149,
+        "right": 422
+      },
+      "lotes": {
+        "x": 8,
+        "y": 466,
+        "width": 414,
+        "height": 420,
+        "bottom": 886,
+        "right": 422
+      },
+      "bothOpen": false,
+      "mobile": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "state": "minimizado",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 844,
+        "height": 0,
+        "bottom": 18,
+        "right": 844
+      },
+      "capas": {
+        "x": 0,
+        "y": 86,
+        "width": 220,
+        "height": 53.59375,
+        "bottom": 139.59375,
+        "right": 220
+      },
+      "lotes": {
+        "x": 16,
+        "y": 86,
+        "width": 220,
+        "height": 53.59375,
+        "bottom": 139.59375,
+        "right": 236
+      },
+      "bothOpen": false,
+      "mobile": false
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "state": "capas",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 844,
+        "height": 0,
+        "bottom": 18,
+        "right": 844
+      },
+      "capas": {
+        "x": 566,
+        "y": 86,
+        "width": 262,
+        "height": 492.59375,
+        "bottom": 578.59375,
+        "right": 828
+      },
+      "lotes": {
+        "x": 16,
+        "y": 86,
+        "width": 220,
+        "height": 53.59375,
+        "bottom": 139.59375,
+        "right": 236
+      },
+      "bothOpen": false,
+      "mobile": false
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "state": "lotes",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 844,
+        "height": 0,
+        "bottom": 18,
+        "right": 844
+      },
+      "capas": {
+        "x": 566,
+        "y": 86,
+        "width": 262,
+        "height": 492.59375,
+        "bottom": 578.59375,
+        "right": 828
+      },
+      "lotes": {
+        "x": 16,
+        "y": 86,
+        "width": 280,
+        "height": 2,
+        "bottom": 88,
+        "right": 296
+      },
+      "bothOpen": true,
+      "mobile": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "state": "minimizado",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 1366,
+        "height": 0,
+        "bottom": 18,
+        "right": 1366
+      },
+      "capas": {
+        "x": 0,
+        "y": 34,
+        "width": 220,
+        "height": 53.59375,
+        "bottom": 87.59375,
+        "right": 220
+      },
+      "lotes": {
+        "x": 16,
+        "y": 34,
+        "width": 220,
+        "height": 53.59375,
+        "bottom": 87.59375,
+        "right": 236
+      },
+      "bothOpen": false,
+      "mobile": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "state": "capas",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 1366,
+        "height": 0,
+        "bottom": 18,
+        "right": 1366
+      },
+      "capas": {
+        "x": 1088,
+        "y": 34,
+        "width": 262,
+        "height": 492.59375,
+        "bottom": 526.59375,
+        "right": 1350
+      },
+      "lotes": {
+        "x": 16,
+        "y": 34,
+        "width": 220,
+        "height": 53.59375,
+        "bottom": 87.59375,
+        "right": 236
+      },
+      "bothOpen": false,
+      "mobile": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "state": "lotes",
+      "map": {
+        "x": 0,
+        "y": 18,
+        "width": 1366,
+        "height": 0,
+        "bottom": 18,
+        "right": 1366
+      },
+      "capas": {
+        "x": 1088,
+        "y": 34,
+        "width": 262,
+        "height": 492.59375,
+        "bottom": 526.59375,
+        "right": 1350
+      },
+      "lotes": {
+        "x": 16,
+        "y": 34,
+        "width": 306,
+        "height": 2,
+        "bottom": 36,
+        "right": 322
+      },
+      "bothOpen": true,
+      "mobile": false
+    }
+  ]
+}

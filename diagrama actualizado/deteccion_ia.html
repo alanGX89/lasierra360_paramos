@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detección automática por foto — estudio</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root {
+  --bg:#f7faf7; --surface:#fff; --surface-2:#eef3ec; --border:#dbe5db;
+  --text:#16241a; --text-dim:#46564a; --accent:#2e7d32; --accent-dark:#1a472a; --accent-soft:#e5f3e6;
+  --warn:#9a5a12; --warn-soft:#fdf1e2; --bad:#a51c1c; --bad-soft:#fbeaea; --info:#1f4f8f; --info-soft:#e6eefb;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--text);font-family:var(--sans);margin:0;line-height:1.65;padding:0 16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 0 60px}
+p{max-width:78ch;margin:0 0 10px}
+code{font-family:var(--mono);background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:.86em}
+
+.cover{padding:36px 0 22px;border-bottom:3px solid var(--accent);margin-bottom:24px}
+.cover .doc-type{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:10px}
+.cover h1{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 10px;text-wrap:balance}
+.cover .lede{font-size:1rem;color:var(--text-dim);max-width:76ch;margin:0}
+
+nav.indice{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--border)}
+nav.indice a{font-size:.8rem;font-weight:600;color:var(--accent-dark);text-decoration:none;background:var(--accent-soft);border-radius:999px;padding:5px 12px}
+nav.indice a:hover{background:var(--accent);color:#fff}
+
+h2.titulo{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px;padding-top:14px;border-top:1px solid var(--border);text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2.titulo .n{font-family:var(--mono);font-size:.8rem;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;flex-shrink:0}
+.sub{color:var(--text-dim);font-size:.9rem;max-width:78ch;margin:0 0 14px}
+h3{font-size:1.02rem;margin:18px 0 8px}
+section{margin-bottom:34px;scroll-margin-top:56px}
+
+.callout{border-radius:10px;padding:12px 18px;margin:10px 0;font-size:.9rem;border:1px solid;max-width:82ch}
+.callout strong{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.callout.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)} .callout.bad strong{color:var(--bad)}
+.callout.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)} .callout.warn strong{color:var(--warn)}
+.callout.good{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)} .callout.good strong{color:var(--accent-dark)}
+.callout.info{background:var(--info-soft);border-color:color-mix(in srgb,var(--info) 35%,transparent)} .callout.info strong{color:var(--info)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:620px}
+th{text-align:left;font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.now{font-weight:600} .dim{color:var(--text-dim)}
+.tag{font-family:var(--mono);font-size:.66rem;padding:1px 7px;border-radius:5px;white-space:nowrap;font-weight:600}
+.tag.ok{background:var(--accent-soft);color:var(--accent-dark)}
+.tag.no{background:var(--bad-soft);color:var(--bad)}
+.tag.mid{background:var(--warn-soft);color:var(--warn)}
+
+.diagram-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0;overflow-x:auto;text-align:center}
+.diagram-card .mermaid{display:inline-block}
+.diagram-card .mermaid svg{max-width:none!important;height:auto!important}
+
+.mock { background:#0f172a; border-radius:12px; padding:16px; color:#e2e8f0; font-family:var(--mono); font-size:.78rem; max-width:520px; margin:12px 0; }
+.mock .fila { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+.mock .fila:last-child { border-bottom:none; }
+.mock .k { color:#94a3b8; }
+.mock .conf { color:#facc15; font-weight:700; }
+
+.foot{margin-top:32px;padding-top:14px;border-top:1px solid var(--border);color:var(--text-dim);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <div class="doc-type">Estudio técnico — Antes de construir</div>
+  <h1>Reconocer plagas y enfermedades por foto: qué es realista y qué no</h1>
+  <p class="lede">
+    Las imágenes de referencia que compartiste muestran un sistema que identifica
+    la enfermedad de una hoja al instante, con nombre científico y recomendación.
+    Eso existe como categoría de producto — la app comercial <strong>Plantix</strong>
+    es el ejemplo más conocido en agricultura — pero construirlo desde cero, sin datos
+    propios y sin presupuesto de investigación en visión por computadora, no es el
+    camino correcto para LaSierra360. Este documento explica por qué, y cuál sí lo es.
+  </p>
+</div>
+
+<nav class="indice">
+  <a href="#veredicto">Veredicto</a>
+  <a href="#opciones">Las tres formas de hacerlo</a>
+  <a href="#recomendado">Camino recomendado</a>
+  <a href="#flujo">Cómo se vería el flujo</a>
+  <a href="#riesgos">Riesgos que hay que aceptar por escrito</a>
+  <a href="#datos">Qué guardar desde el día uno</a>
+  <a href="#costos">Costos reales, no estimados al aire</a>
+  <a href="#fases">Fases</a>
+  <a href="#decisiones">Decisiones que necesito de ti</a>
+</nav>
+
+<section id="veredicto">
+  <h2 class="titulo"><span class="n">01</span>Veredicto</h2>
+  <div class="callout warn">
+    <strong>Entrenar un modelo propio desde cero: no, todavía no</strong>
+    Un modelo de visión por computadora que reconozca enfermedades de soya y arroz
+    con confiabilidad necesita entre <strong>varios miles y decenas de miles de
+    fotos ya diagnosticadas</strong> por hallazgo (no evaluaciones — fotos
+    individuales, cada una con su etiqueta correcta confirmada por un agrónomo).
+    LaSierra360 hoy tiene las fotos que suban Franklin y sus auxiliares desde el
+    módulo de Monitoreo — que crecen con el tiempo, pero no alcanzan ese volumen
+    todavía, y entrenarlo mal es peor que no tenerlo: una recomendación de fungicida
+    equivocada tiene un costo económico real en el campo.
+  </div>
+  <div class="callout good">
+    <strong>Lo que sí es realista ahora: un asistente, no un oráculo</strong>
+    Usar un modelo de visión ya entrenado (uno de propósito general, capaz de
+    razonar sobre una imagen y lo que se le pregunta) para darle a Franklin una
+    <strong>sugerencia</strong> de qué podría ser, con su nivel de confianza,
+    apoyado con el contexto que el auxiliar ya escribe (cultivo, variedad, estadio,
+    síntomas). Franklin la confirma, la corrige o la descarta — nunca decide sola.
+    Esto se puede tener funcionando en semanas, no en meses, y cada confirmación
+    de Franklin va construyendo, sin que nadie lo note, la base de fotos etiquetadas
+    que en 1-2 años sí podría sostener un modelo propio, más barato y más preciso
+    para tus cultivos específicos.
+  </div>
+</section>
+
+<section id="opciones">
+  <h2 class="titulo"><span class="n">02</span>Las tres formas reales de resolver esto</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Camino</th><th>Cómo funciona</th><th>Tiempo para tenerlo</th><th>Costo</th><th>Precisión esperada</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="now">A · Modelo multimodal de propósito general<br><span class="dim">(Claude, GPT-4 Vision, Gemini)</span></td>
+          <td>Se le manda la foto más una pregunta con contexto agronómico ("esto es una hoja de soya en floración, ¿qué ves?"); responde en lenguaje natural, se estructura la respuesta</td>
+          <td class="tag ok">Semanas</td>
+          <td>Por foto analizada — céntimos de dólar cada una</td>
+          <td>Buena para problemas comunes y muy visibles (roya, oídio, defoliación); floja para plagas pequeñas o síntomas tempranos sutiles</td>
+        </tr>
+        <tr>
+          <td>B · API especializada en agricultura<br><span class="dim">(ej. Plantix / PEAT, Kindwise)</span></td>
+          <td>Servicio ya entrenado específicamente con miles de enfermedades de cultivos reales, por suscripción</td>
+          <td class="tag mid">Días de integración</td>
+          <td>Suscripción mensual o por foto, en dólares — cuota fija sin importar si se usa poco</td>
+          <td>Más alta que la opción A para enfermedades conocidas globalmente, pero no entrenada con las variedades ni el clima exactos de Río Verde</td>
+        </tr>
+        <tr>
+          <td>C · Modelo propio entrenado con tus fotos</td>
+          <td>Se recolectan miles de fotos etiquetadas propias y se entrena (o se afina) un modelo solo para tu operación</td>
+          <td class="tag no">Meses a años — depende de cuántas fotos se acumulen</td>
+          <td>Alto al inicio (cómputo de entrenamiento); luego barato por foto</td>
+          <td>La más alta a largo plazo, porque aprende justo tus variedades, tu clima, tus plagas locales</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="recomendado">
+  <h2 class="titulo"><span class="n">03</span>Camino recomendado: empezar con A, sembrando el camino a C</h2>
+  <p>
+    La opción A (un modelo multimodal general) es la única que se puede tener
+    funcionando pronto sin comprometer presupuesto grande ni esperar meses. No va a
+    igualar a un ojo experto en todos los casos, pero sí puede señalar lo obvio
+    rápido (una roya avanzada, una defoliación severa, una maleza común) y, sobre
+    todo, <strong>ahorra tiempo de escritura</strong> al auxiliar: en vez de empezar
+    de cero, ve una sugerencia y solo la corrige.
+  </p>
+  <p>
+    La condición no negociable: cada vez que Franklin confirma o corrige la
+    sugerencia, esa confirmación se guarda junto con la foto. Con el tiempo esa
+    tabla se vuelve el activo real — el conjunto de datos propio que en 1-2 años
+    permite evaluar en serio la opción C, con fotos que ya vienen etiquetadas
+    correctamente por tu propio equipo, no por un tercero.
+  </p>
+</section>
+
+<section id="flujo">
+  <h2 class="titulo"><span class="n">04</span>Cómo se vería en la práctica</h2>
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart TD
+    A["Auxiliar toma la foto<br/>en el modulo de Monitoreo"] --> B["Boton: Analizar con IA<br/>(el auxiliar lo pide, no es automatico)"]
+    B --> C["Se manda la foto + contexto<br/>cultivo, variedad, estadio, sintomas escritos"]
+    C --> D["Sugerencia con nivel de confianza<br/>nombre probable, tipo, recomendacion"]
+    D --> E{"Franklin revisa"}
+    E -- Confirma --> F["Queda guardado como diagnostico correcto"]
+    E -- Corrige --> G["Queda guardado con la correccion real"]
+    F --> H["Base de fotos etiquetadas propia,<br/>crece con cada evaluacion"]
+    G --> H
+</pre>
+  </div>
+  <p>Un ejemplo de cómo se vería la sugerencia dentro del detalle de una evaluación:</p>
+  <div class="mock">
+    <div class="fila"><span class="k">Sugerencia IA</span><span>Roya asiática (Phakopsora pachyrhizi)</span></div>
+    <div class="fila"><span class="k">Confianza</span><span class="conf">Media — 62%</span></div>
+    <div class="fila"><span class="k">Basado en</span><span>Manchas circulares, cara inferior de hoja, cultivo: soya, estadio: floración</span></div>
+    <div class="fila"><span class="k">Estado</span><span>Pendiente de confirmar por Franklin</span></div>
+  </div>
+  <p class="dim" style="font-size:.85rem;">
+    "Media — 62%" es exactamente el tipo de dato que hay que mostrar siempre junto
+    a la sugerencia: nunca presentarla como un hecho. Un modelo general no da
+    certezas de laboratorio.
+  </p>
+</section>
+
+<section id="riesgos">
+  <h2 class="titulo"><span class="n">05</span>Riesgos que hay que aceptar por escrito antes de encender esto</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Riesgo</th><th>Cómo se mitiga</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Falso negativo</strong> — la IA dice "no parece grave" y sí lo es</td><td>La sugerencia nunca reemplaza el criterio de Franklin ni bloquea que el auxiliar registre lo que ve con sus propios ojos</td></tr>
+        <tr><td><strong>Falso positivo</strong> — sugiere una plaga costosa de tratar que no está</td><td>Mostrar siempre el nivel de confianza; exigir que Franklin confirme antes de que cualquier recomendación de producto salga de ahí</td></tr>
+        <tr><td><strong>Dependencia de un servicio externo</strong> — si el proveedor de la IA cae o sube de precio, el módulo deja de sugerir</td><td>El registro manual (lo que ya existe hoy) sigue funcionando exactamente igual sin la sugerencia — la IA es un extra, no un reemplazo</td></tr>
+        <tr><td><strong>Fotos con mala calidad o mala luz</strong> — común en campo, con celular y sol directo</td><td>La sugerencia debe poder decir "no se puede determinar con esta foto" en vez de forzar una respuesta</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="datos">
+  <h2 class="titulo"><span class="n">06</span>Qué guardar desde el primer día, aunque el modelo cambie después</h2>
+  <p>
+    Esto es lo más importante del documento: sin importar qué proveedor de IA se use
+    hoy, la estructura de datos que se guarde tiene que ser independiente de él,
+    para no quedar atado a un solo servicio y para que esos datos sirvan el día que
+    se evalúe la opción C.
+  </p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Campo nuevo</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><code>diagnostico_ia_nombre</code></td><td>Qué sugirió el modelo</td></tr>
+        <tr><td><code>diagnostico_ia_confianza</code></td><td>Su propio nivel de certeza (0-100)</td></tr>
+        <tr><td><code>diagnostico_ia_proveedor</code></td><td>Qué servicio respondió (para poder comparar proveedores si se cambia de opción A a B más adelante)</td></tr>
+        <tr><td><code>diagnostico_confirmado_por</code>, <code>diagnostico_estado</code></td><td><code>'pendiente' | 'confirmado' | 'corregido' | 'descartado'</code> — el veredicto real de Franklin, que es el dato que de verdad importa</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="costos">
+  <h2 class="titulo"><span class="n">07</span>Costos reales — para que la decisión no sea a ciegas</h2>
+  <div class="callout info">
+    <strong>Esto no lo puedo dar como cifra cerrada</strong>
+    El costo por foto depende del proveedor exacto y de cuánto contexto de texto se
+    le manda junto con la imagen — varía con el tiempo y con la política de precios
+    de cada servicio. Lo que sí puedo afirmar con seguridad: es un costo <strong>por
+    uso</strong> (paga por cada foto analizada, no una licencia fija), así que el
+    gasto real depende directamente de cuántas evaluaciones hace tu equipo por mes.
+    Antes de conectar esto en producción, correspondería revisar contigo cuántas
+    evaluaciones con foto se hacen hoy en un mes típico, para estimar el gasto
+    mensual real con precios vigentes al momento de activarlo — no antes.
+  </div>
+</section>
+
+<section id="fases">
+  <h2 class="titulo"><span class="n">08</span>Fases sugeridas</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Fase</th><th>Qué incluye</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A — Piloto acotado</strong></td><td>Botón "Analizar con IA" solo para hallazgos de <strong>soya</strong> (o el cultivo que definas), con un límite mensual de análisis para controlar el gasto mientras se mide la utilidad real</td></tr>
+        <tr><td><strong>B — Guardar cada confirmación</strong></td><td>Las columnas de la sección 6, desde el primer día del piloto, aunque nadie las use todavía para nada más</td></tr>
+        <tr><td><strong>C — Medir precisión real</strong></td><td>Después de 4-6 semanas, revisar cuántas veces Franklin confirmó igual vs. corrigió — ese número, no una promesa de marketing, dice si vale la pena ampliarlo a arroz y a todos los cultivos</td></tr>
+        <tr><td><strong>D — Evaluar modelo propio</strong></td><td>Solo cuando la base de fotos etiquetadas propias sea lo bastante grande — se revisa entonces, no antes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="decisiones">
+  <h2 class="titulo"><span class="n">09</span>Decisiones que necesito de ti antes de tocar código</h2>
+  <div class="callout warn">
+    <strong>Cuatro preguntas concretas</strong>
+    <ol style="margin:8px 0 0;padding-left:18px;">
+      <li>¿Empezamos el piloto solo con soya, o con soya y arroz a la vez?</li>
+      <li>¿Quién autoriza el gasto recurrente por foto analizada — tú, Ricardo, o hay un tope mensual que no se debe pasar sin avisar?</li>
+      <li>¿El botón "Analizar con IA" lo ve el auxiliar en el momento de registrar el hallazgo, o solo Franklin al revisar después, para mantener control sobre cuándo se gasta?</li>
+      <li>¿Aceptas que la primera versión pueda equivocarse con cierta frecuencia (es lo esperable en una fase piloto), a cambio de empezar a construir la base de datos propia ahora en vez de esperar a tener el modelo "perfecto"?</li>
+    </ol>
+  </div>
+</section>
+
+<div class="foot">
+  Basado en <code>database/postgresql/010_fitosanitario.sql</code> (estructura real
+  de hallazgos y fotos ya capturados) y en el estado público conocido de sistemas
+  comerciales de diagnóstico agrícola por imagen (categoría de producto que incluye
+  a Plantix/PEAT) al momento de este estudio. Documento de estudio: no modifica el
+  código ni conecta ningún servicio externo.
+</div>
+
+</div>
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  flowchart: { curve: 'linear', useMaxWidth: false },
+  themeVariables: {
+    primaryColor: '#e5f3e6', primaryTextColor: '#16241a', primaryBorderColor: '#2e7d32',
+    lineColor: '#2e7d32', secondaryColor: '#eef3ec', tertiaryColor: '#ffffff',
+    fontFamily: 'IBM Plex Sans, system-ui, sans-serif', fontSize: '14px'
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "ortofoto-analisis-de-cultivo-rgb-z21": {
+    "bloque": "A",
+    "lote": "analisis de cultivo rgb",
+    "archivo": "LOTE A2N.rgb.tif",
+    "teselas": 1596,
+    "bytes": 182239401,
+    "bounds": {
+      "west": -63.6044223,
+      "east": -63.5883539,
+      "south": -16.3207975,
+      "north": -16.3139084
+    },
+    "creado_en": "2026-11-06T18:44:44.326496+00:00",
+    "verificado_en": "2026-11-06T18:45:15.566644+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-z21/14/5297/8944.png",
+        "sha256": "82b3efd0e2206a1dae9c095aec581af6486b0abfbedf097c7bafb1cb06b605c1"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-z21/15/10595/17889.png",
+        "sha256": "282e345b67c8800266f9002e3ce25efb07b9ca58b7899fe7e976b14e9096d2cd"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-z21/16/21190/35779.png",
+        "sha256": "e5b32f1c2372421501e5ef857f674cfb7d1ad063c64a2cc7c298cac0ec5a23cd"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-z21/17/42379/71559.png",
+        "sha256": "6abf29a2e4c2cb9e266ddc0fb4c34d4d9d97b62a01643bfd1eff14d5c764aa43"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-z21/18/84759/143118.png",
+        "sha256": "24b98708a5fad38d41a15ec9cf022fb887c250a56bf462cbf67451938b2323c0"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-z21/19/169517/286239.png",
+        "sha256": "d04a7712a71df571bceac804ebad6c9a8606d1ca5fed245e143a85414594b7c0"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-z21/20/339033/572474.png",
+        "sha256": "ea3b76f60e1be8d43dab6811953e1a9371d1b25cee5b60e0d1d88c5325886d2e"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-analisis-de-cultivo-rgb-z21/21/678068/1144947.png",
+        "sha256": "79ecdfd42a72c1c07a77bc66dbebb3ace89d79f90f416c0e68a5493270e7282a"
+      }
+    ]
+  }
+}

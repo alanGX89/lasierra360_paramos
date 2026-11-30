@@ -1,0 +1,106 @@
+# Dependencias
+node_modules/
+
+# Base de datos local
+database.sqlite
+database/database.sqlite
+
+# Archivos temporales de Claude
+tmpclaude-*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Archivos de backup
+*.bak
+*.backup
+
+# Archivos de la nube o generados localmente
+*.mp4
+*.zip
+*.rar
+*.exe
+*.dll
+
+# Archivos de excel o bases locales
+*.xlsx
+
+# ─── Documentos, datos de campo y material no-código ───────────────────
+# Todo lo que no es código vive en _archivo/ (categorizado) y no se versiona
+_archivo/
+Rio_Verde_2026/
+*cookies*.txt
+CREDENCIALES*
+/*.pdf
+/*.docx
+/*.pptx
+/*.dxf
+/*.dwg
+/*.jpeg
+/*.jpg
+/*.png
+/*.svg
+
+# ETL: el SQL generado contiene datos reales del cliente — se copia por scp, no por git
+scripts/etl/carga_*.sql
+scripts/etl/*.log
+*.csv
+
+# Subidas de usuarios (uploads)
+public/uploads/
+
+# Archivos de texto o scraping innecesarios
+*.txt
+!estructura.txt
+
+# Carpetas o archivos generados por la IA local
+.claude/
+.gemini/
+*claude*
+
+# Imágenes generadas sueltas (excepto las del repo base)
+Gemini_Generated_Image*.png
+Gemini_Generated_Image*.svg
+nv
+
+package-lock.json
+
+# ─── Flutter / Dart (mobile/) ────────────────────────────────
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/key.properties
+mobile/ios/.symlinks/
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/Pods/
+mobile/ios/Runner.xcworkspace/xcshareddata/
+mobile/**/*.g.dart
+mobile/**/*.freezed.dart
+uploads/rasters/
+*.tif
+*.tiff
+
+# Capas de riesgo del INRA (RiesgosInraService) — se regeneran solas (cron
+# mensual) o con `node scripts/actualizar-riesgos-inra.js`, ~90MB en total,
+# no tiene sentido versionarlas.
+uploads/riesgos_inra/
+
+.tmp/

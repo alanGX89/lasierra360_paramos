@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpiar Caché - LaSierra360</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #43a047 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .icon {
+            font-size: 4rem;
+            color: #ff9800;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .status {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .status.success {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+
+        .status h2 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #1b5e20, #388e3c);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-secondary {
+            background: #757575;
+        }
+
+        .btn-secondary:hover {
+            background: #616161;
+        }
+
+        .info-list {
+            text-align: left;
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        .info-list li {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .checkmark {
+            color: #4caf50;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🧹</div>
+        <h1>Limpiador de Caché</h1>
+
+        <div class="status success" id="status">
+            <h2>✅ Caché Limpiado Exitosamente</h2>
+            <p>Se han limpiado los siguientes datos:</p>
+            <ul class="info-list">
+                <li><span class="checkmark">✓</span> localStorage</li>
+                <li><span class="checkmark">✓</span> sessionStorage</li>
+                <li><span class="checkmark">✓</span> Cookies de sesión</li>
+            </ul>
+        </div>
+
+        <p>El bug de autorecarga debería estar solucionado.</p>
+        <p>Ahora puedes iniciar sesión nuevamente.</p>
+
+        <div style="margin-top: 30px;">
+            <a href="/login" class="btn">Ir al Login</a>
+            <button onclick="limpiarYRecargar()" class="btn btn-secondary">Limpiar Nuevamente</button>
+        </div>
+    </div>
+
+    <script>
+        // Limpiar todo el caché del navegador
+        function limpiarCache() {
+            // Limpiar localStorage
+            localStorage.clear();
+
+            // Limpiar sessionStorage
+            sessionStorage.clear();
+
+            // Intentar limpiar cookies de sesión
+            document.cookie.split(";").forEach(function(c) {
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+            });
+
+            console.log('✅ Caché limpiado exitosamente');
+        }
+
+        function limpiarYRecargar() {
+            limpiarCache();
+            alert('Caché limpiado. La página se recargará.');
+            window.location.reload();
+        }
+
+        // Limpiar automáticamente al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            limpiarCache();
+        });
+    </script>
+</body>
+</html>

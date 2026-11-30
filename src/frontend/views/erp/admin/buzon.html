@@ -1,0 +1,229 @@
+<style>
+    .buzon-filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 16px; }
+    .buzon-filtros label { display: block; font-size: .78rem; font-weight: 600; color: #475569; margin-bottom: 4px; }
+    .buzon-filtros select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 170px; background: #fff; }
+    .buzon-autor { display: flex; align-items: center; gap: 10px; }
+    .buzon-avatar { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; object-fit: cover; background: #1b5e20; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; }
+    .buzon-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; }
+    .buzon-pill.enviado { background: #fef3c7; color: #92400e; }
+    .buzon-pill.leido { background: #e0f2fe; color: #075985; }
+    .buzon-pill.respondido { background: #dcfce7; color: #166534; }
+    .buzon-tipo { font-size: .78rem; font-weight: 600; text-transform: capitalize; color: #475569; }
+    .buzon-fila { cursor: pointer; }
+    .buzon-fila:hover { background: #f8fafc; }
+    .buzon-fila.sin-leer td:first-child { box-shadow: inset 4px 0 0 #f59e0b; }
+    #buzon-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    #buzon-modal.abierto { display: flex; }
+    #buzon-modal .caja { background: #fff; border-radius: 14px; width: 100%; max-width: 640px; max-height: 92dvh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+    #buzon-modal .cab { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 18px 22px; border-bottom: 1px solid #e2e8f0; }
+    #buzon-modal .cuerpo { padding: 18px 22px; }
+    #buzon-modal .mensaje { white-space: pre-wrap; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px; }
+    #buzon-modal textarea { width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; resize: vertical; }
+    #buzon-modal .pie { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 22px; border-top: 1px solid #e2e8f0; }
+</style>
+
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+        <h2>Buzón de Sugerencias</h2>
+    </div>
+</div>
+
+<div class="app-content">
+    <div class="data-table-container">
+        <div class="data-table-header">
+            <span class="data-table-title"><i class="fas fa-inbox"></i> Mensajes del personal</span>
+            <span id="buzon-contador" style="font-size:.85rem;color:#64748b;"></span>
+        </div>
+
+        <div class="buzon-filtros">
+            <div>
+                <label for="buzon-filtro-estado">Estado</label>
+                <select id="buzon-filtro-estado">
+                    <option value="">Todos</option>
+                    <option value="enviado">Sin leer</option>
+                    <option value="leido">Leídos</option>
+                    <option value="respondido">Respondidos</option>
+                </select>
+            </div>
+            <div>
+                <label for="buzon-filtro-tipo">Tipo</label>
+                <select id="buzon-filtro-tipo">
+                    <option value="">Todos</option>
+                    <option value="comentario">Comentario</option>
+                    <option value="sugerencia">Sugerencia</option>
+                    <option value="reclamo">Reclamo</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Autor</th><th>Tipo</th><th>Asunto</th><th>Estado</th><th>Fecha</th></tr>
+                </thead>
+                <tbody id="buzon-cuerpo">
+                    <tr><td colspan="5" style="text-align:center;padding:40px;"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="buzon-modal">
+    <div class="caja">
+        <div class="cab">
+            <div>
+                <div id="buzon-modal-asunto" style="font-weight:700;font-size:1.05rem;"></div>
+                <div id="buzon-modal-meta" style="font-size:.82rem;color:#64748b;margin-top:4px;"></div>
+            </div>
+            <button type="button" id="buzon-modal-cerrar" style="background:none;border:none;font-size:26px;cursor:pointer;line-height:1;" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="cuerpo">
+            <div id="buzon-modal-mensaje" class="mensaje"></div>
+            <label for="buzon-respuesta" style="display:block;font-weight:600;margin-bottom:6px;">Respuesta</label>
+            <textarea id="buzon-respuesta" maxlength="2000" placeholder="Escribe la respuesta que verá la persona en su app"></textarea>
+            <div id="buzon-modal-info" style="font-size:.8rem;color:#64748b;margin-top:6px;"></div>
+        </div>
+        <div class="pie">
+            <button type="button" class="btn-action" id="buzon-modal-cancelar">Cerrar</button>
+            <button type="button" class="btn-action success" id="buzon-modal-enviar"><i class="fas fa-paper-plane"></i> Responder</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    let sugerencias = [];
+    let actual = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    // El modal vive en el body para que ningún contenedor del SPA lo recorte
+    const modalPrevio = document.body.querySelector(':scope > #buzon-modal');
+    if (modalPrevio) modalPrevio.remove();
+    document.body.appendChild($('buzon-modal'));
+    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const etiquetaEstado = { enviado: 'Sin leer', leido: 'Leído', respondido: 'Respondido' };
+
+    function aviso(mensaje, tipo) {
+        if (window.showToast) window.showToast(mensaje, tipo || 'info');
+        else alert(mensaje);
+    }
+
+    function fecha(valor) {
+        if (!valor) return '-';
+        return new Date(valor).toLocaleString('es-BO', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function avatar(s) {
+        const iniciales = (s.autor_nombre || '?').split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+        if (s.autor_foto_url) return `<img class="buzon-avatar" src="${esc(s.autor_foto_url)}" alt="" onerror="this.style.display='none'">`;
+        return `<div class="buzon-avatar">${esc(iniciales)}</div>`;
+    }
+
+    async function cargar() {
+        const cuerpo = $('buzon-cuerpo');
+        const params = new URLSearchParams();
+        if ($('buzon-filtro-estado').value) params.set('estado', $('buzon-filtro-estado').value);
+        if ($('buzon-filtro-tipo').value) params.set('tipo', $('buzon-filtro-tipo').value);
+        try {
+            const res = await fetch('/api/perfil/sugerencias/todas?' + params.toString());
+            const data = await res.json();
+            if (!res.ok || !data.success) throw new Error(data.message || 'No se pudo cargar el buzón');
+            sugerencias = data.data;
+            pintar();
+        } catch (e) {
+            cuerpo.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:40px;color:#c62828;">${esc(e.message)}</td></tr>`;
+        }
+    }
+
+    function pintar() {
+        const cuerpo = $('buzon-cuerpo');
+        const sinLeer = sugerencias.filter((s) => s.estado === 'enviado').length;
+        $('buzon-contador').textContent = `${sugerencias.length} mensaje(s) · ${sinLeer} sin leer`;
+
+        if (sugerencias.length === 0) {
+            cuerpo.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#64748b;"><i class="fas fa-inbox"></i> No hay mensajes con esos filtros</td></tr>';
+            return;
+        }
+        cuerpo.innerHTML = sugerencias.map((s) => `
+            <tr class="buzon-fila ${s.estado === 'enviado' ? 'sin-leer' : ''}" data-id="${s.id}">
+                <td><div class="buzon-autor">${avatar(s)}<div><strong>${esc(s.autor_nombre)}</strong><br><small style="color:#64748b;">${esc(s.autor_username)}</small></div></div></td>
+                <td><span class="buzon-tipo">${esc(s.tipo)}</span></td>
+                <td>${esc(s.asunto)}</td>
+                <td><span class="buzon-pill ${esc(s.estado)}">${etiquetaEstado[s.estado] || esc(s.estado)}</span></td>
+                <td>${fecha(s.created_at)}</td>
+            </tr>`).join('');
+        cuerpo.querySelectorAll('.buzon-fila').forEach((fila) => {
+            fila.addEventListener('click', () => abrir(Number(fila.dataset.id)));
+        });
+    }
+
+    async function abrir(id) {
+        actual = sugerencias.find((s) => s.id === id);
+        if (!actual) return;
+
+        $('buzon-modal-asunto').textContent = actual.asunto;
+        $('buzon-modal-meta').textContent = `${actual.autor_nombre} · ${actual.tipo} · ${fecha(actual.created_at)}`;
+        $('buzon-modal-mensaje').textContent = actual.mensaje;
+        $('buzon-respuesta').value = actual.respuesta || '';
+        $('buzon-modal-info').textContent = actual.respondido_en
+            ? `Respondido por ${actual.respondido_por_nombre || 'administración'} el ${fecha(actual.respondido_en)}`
+            : '';
+        $('buzon-modal-enviar').innerHTML = actual.respuesta
+            ? '<i class="fas fa-pen"></i> Actualizar respuesta'
+            : '<i class="fas fa-paper-plane"></i> Responder';
+        $('buzon-modal').classList.add('abierto');
+
+        if (actual.estado === 'enviado') {
+            try {
+                await fetch(`/api/perfil/sugerencias/${id}/leida`, { method: 'PATCH' });
+                actual.estado = 'leido';
+                pintar();
+            } catch (e) { /* no bloquea la lectura */ }
+        }
+    }
+
+    function cerrar() {
+        $('buzon-modal').classList.remove('abierto');
+        actual = null;
+    }
+
+    async function responder() {
+        if (!actual) return;
+        const respuesta = $('buzon-respuesta').value.trim();
+        if (!respuesta) { aviso('Escribe una respuesta antes de enviar', 'error'); return; }
+
+        const boton = $('buzon-modal-enviar');
+        boton.disabled = true;
+        try {
+            const res = await fetch(`/api/perfil/sugerencias/${actual.id}/responder`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ respuesta })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) throw new Error(data.message || 'No se pudo responder');
+            aviso('Respuesta enviada', 'success');
+            cerrar();
+            await cargar();
+        } catch (e) {
+            aviso(e.message, 'error');
+        } finally {
+            boton.disabled = false;
+        }
+    }
+
+    $('buzon-filtro-estado').addEventListener('change', cargar);
+    $('buzon-filtro-tipo').addEventListener('change', cargar);
+    $('buzon-modal-cerrar').addEventListener('click', cerrar);
+    $('buzon-modal-cancelar').addEventListener('click', cerrar);
+    $('buzon-modal-enviar').addEventListener('click', responder);
+    $('buzon-modal').addEventListener('click', (e) => { if (e.target === $('buzon-modal')) cerrar(); });
+
+    cargar();
+})();
+</script>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capas del Mapa de campo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#f6f8f5;--surface:#fff;--border:#dbe4d8;--text:#17241a;--dim:#54655a;--accent:#2e7d32;--accent-dark:#14532d;--soft:#e8f3e8;--warn:#92400e;--warn-soft:#fef3c7;--info:#1f4f8f;--info-soft:#e6eefb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;padding:0 16px}
+.wrap{max-width:1000px;margin:0 auto;padding:34px 0 60px}
+h1{font-size:1.8rem;margin:0 0 6px}
+h2{font-size:1.2rem;margin:36px 0 4px;padding-top:14px;border-top:1px solid var(--border)}
+.sub{color:var(--dim);margin:0 0 16px;max-width:76ch;font-size:.93rem}
+.lista{display:flex;flex-direction:column;gap:12px}
+.capa{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:96px 1fr;gap:16px}
+@media(max-width:560px){.capa{grid-template-columns:1fr}}
+.muestra{height:84px;border-radius:9px;position:relative;overflow:hidden;border:1px solid rgba(0,0,0,.15)}
+.capa h3{margin:0 0 2px;font-size:1.02rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.capa p{margin:4px 0;font-size:.9rem}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:600;padding:1px 8px;border-radius:5px;white-space:nowrap}
+.hoy{background:var(--soft);color:var(--accent-dark)}
+.prop{background:var(--warn-soft);color:var(--warn)}
+.def{background:var(--info-soft);color:var(--info)}
+dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.85rem}
+dt{color:var(--dim);font-weight:600}
+dd{margin:0}
+.callout{border-radius:10px;padding:12px 16px;margin:12px 0;font-size:.9rem;border:1px solid}
+.callout.warn{background:var(--warn-soft);border-color:#e9cf8a}
+.callout.info{background:var(--info-soft);border-color:#b8d0f0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+th{text-align:left;background:#eef3ec;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);padding:8px 12px}
+td{padding:8px 12px;border-top:1px solid var(--border);vertical-align:top}
+.scroll{overflow-x:auto}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+
+/* Muestras visuales */
+.m-sat{background:radial-gradient(circle at 30% 40%,#5f8a4d,transparent 45%),radial-gradient(circle at 75% 65%,#8a7a55,transparent 40%),linear-gradient(135deg,#3e6b3a,#5a7d43)}
+.m-calles{background:linear-gradient(#e8ecdf,#e8ecdf)}
+.m-calles::before{content:"";position:absolute;left:0;right:0;top:44%;height:8px;background:#fff;box-shadow:0 0 0 1px #c9cfbf}
+.m-calles::after{content:"";position:absolute;top:0;bottom:0;left:60%;width:6px;background:#fff;box-shadow:0 0 0 1px #c9cfbf}
+.m-claro{background:#f1f3f5}
+.m-relieve{background:repeating-radial-gradient(circle at 60% 55%,#d8cdb0 0 6px,#c4b78f 6px 8px),#d8cdb0}
+.m-lotes{background:#3e6b3a}
+.m-lotes i{position:absolute;border:2px solid #fff;background:rgba(255,255,255,.18)}
+.m-orto{background:linear-gradient(135deg,#2f5a2c,#6e8f4a)}
+.m-orto::after{content:"";position:absolute;inset:14px 12px;background:repeating-linear-gradient(90deg,#86a85a 0 5px,#5f8443 5px 10px);border-radius:3px}
+.m-eval{background:#3e6b3a}
+.m-eval b{position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid #fff;color:#fff;font:800 9px/20px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.m-rec{background:#3e6b3a}
+.m-rec svg{position:absolute;inset:0;width:100%;height:100%}
+.m-visita{background:#3e6b3a}
+.m-visita .pinv{position:absolute;left:40px;top:22px;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#2563eb;border:2px solid #fff}
+.m-vivo{background:#3e6b3a}
+.m-vivo .av{position:absolute;left:34px;top:24px;width:32px;height:32px;border-radius:50%;background:#16a34a;border:3px solid #fff;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(22,163,74,.25)}
+.m-riesgo{background:#3e6b3a}
+.m-riesgo i{position:absolute;border:2px solid #fff}
+.foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--border);color:var(--dim);font-size:.84rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Capas del Mapa de campo</h1>
+<p class="sub">Guía de cada capa que tendrá el mapa único de Monitoreo: qué muestra, de dónde sale, cuándo conviene prenderla y cómo se lee. Las capas <strong>base</strong> son el fondo (se elige una a la vez); las capas <strong>encima</strong> se prenden y apagan a gusto, como transparencias apiladas.</p>
+
+<div class="callout info"><strong>Cómo leer las etiquetas:</strong>
+<span class="tag hoy">YA EXISTE</span> hoy se ve en algún mapa del sistema &nbsp;
+<span class="tag prop">PROPUESTA</span> todavía no está construida &nbsp;
+<span class="tag def">POR DEFECTO</span> aparece prendida al abrir el mapa.</div>
+
+<h2>A · Capas base (el fondo del mapa — elegís una)</h2>
+<p class="sub">Cambian solo cómo se ve el terreno; no borran ningún dato. Todo lo demás se dibuja encima.</p>
+<div class="lista">
+
+  <div class="capa"><div class="muestra m-sat"></div><div>
+    <h3>Satélite con calles <span class="tag hoy">YA EXISTE</span> <span class="tag def">POR DEFECTO</span></h3>
+    <p>Foto satelital real con nombres de calles y caminos encima.</p>
+    <dl><dt>Fuente</dt><dd>Mapbox (estilo <em>satellite-streets</em>), con el token que ya usa el sistema.</dd>
+    <dt>Úsala para</dt><dd>Reconocer cultivos, bordes de lote, caminos de acceso y ubicarte como en el campo. Es la mejor para el trabajo diario.</dd>
+    <dt>Ojo con</dt><dd>La imagen puede tener meses de antigüedad; no muestra el estado actual del cultivo. Consume cuota del token de Mapbox.</dd></dl></div></div>
+
+  <div class="capa"><div class="muestra m-calles"></div><div>
+    <h3>Calles <span class="tag prop">PROPUESTA</span></h3>
+    <p>Mapa de calles tradicional, sin foto satelital.</p>
+    <dl><dt>Fuente</dt><dd>OpenStreetMap o el estilo de calles de Mapbox.</dd>
+    <dt>Úsala para</dt><dd>Planificar cómo llegar a un lote y leer nombres de caminos y localidades con claridad.</dd>
+    <dt>Ojo con</dt><dd>En zona rural puede tener pocos detalles o caminos desactualizados.</dd></dl></div></div>
+
+  <div class="capa"><div class="muestra m-claro"></div><div>
+    <h3>Claro <span class="tag prop">PROPUESTA</span></h3>
+    <p>Fondo casi blanco y sin detalles, para que los puntos y colores resalten.</p>
+    <dl><dt>Fuente</dt><dd>Estilo claro de Mapbox o CARTO.</dd>
+    <dt>Úsala para</dt><dd>Mirar patrones: dónde se concentran los hallazgos altos, comparar lotes por color, capturar pantallas para informes.</dd>
+    <dt>Ojo con</dt><dd>No sirve para orientarse en el terreno.</dd></dl></div></div>
+
+  <div class="capa"><div class="muestra m-relieve"></div><div>
+    <h3>Relieve (solo visual) <span class="tag prop">PROPUESTA</span></h3>
+    <p>Mapa topográfico con sombreado y curvas de nivel.</p>
+    <dl><dt>Fuente</dt><dd>Esri World Topo, OpenTopoMap o el estilo <em>Outdoors</em> de Mapbox.</dd>
+    <dt>Úsala para</dt><dd>Tener una idea general de la forma del terreno y la presencia de cerros o cauces.</dd>
+    <dt>Ojo con</dt><dd>La zona es muy plana y estos datos públicos son de ~30 m de resolución: <strong>no muestran desniveles reales dentro de un lote</strong> (encharcamientos, drenaje). Es una ayuda visual, no una medición. Para medir desniveles hace falta un modelo de elevación propio (por ejemplo de dron).</dd></dl></div></div>
+</div>
+
+<h2>B · Capas encima (se prenden y apagan)</h2>
+<p class="sub">Se dibujan sobre el fondo elegido. Podés combinar todas las que quieras.</p>
+<div class="lista">
+
+  <div class="capa"><div class="muestra m-lotes"><i style="left:8px;top:10px;width:38px;height:30px"></i><i style="left:50px;top:24px;width:36px;height:42px"></i><i style="left:12px;top:46px;width:32px;height:28px"></i></div><div>
+    <h3>Lotes <span class="tag hoy">YA EXISTE</span> <span class="tag def">POR DEFECTO</span></h3>
+    <p>Los polígonos de cada lote de la finca, con su nombre al pasar el mouse.</p>
+    <dl><dt>Fuente</dt><dd>Los lotes cargados en "Mapas de Lotes".</dd>
+    <dt>Úsala para</dt><dd>Saber a qué lote pertenece cada evaluación o visita. Es la referencia base de todo lo demás.</dd>
+    <dt>Ojo con</dt><dd>Un punto que cae fuera de todo polígono se guarda como "Fuera de lote".</dd></dl></div></div>
+
+  <div class="capa"><div class="muestra m-eval"><b style="left:10px;top:14px;background:#dc2626">FG</b><b style="left:42px;top:46px;background:#d97706">EM</b><b style="left:64px;top:14px;background:#16a34a">FG</b><b style="left:14px;top:50px;background:#64748b">LP</b></div><div>
+    <h3>Evaluaciones (monitoreos) <span class="tag hoy">YA EXISTE</span> <span class="tag def">POR DEFECTO</span></h3>
+    <p>Un punto por cada monitoreo hecho desde la app móvil. El <strong>color</strong> indica lo más grave que se encontró y las <strong>letras</strong> son las iniciales del técnico que lo hizo.</p>
+    <dl><dt>Iniciales</dt><dd>Salen del nombre del evaluador: "EDWIN MEJIA ARNEZ" → <strong>EM</strong>, "Franklin" → <strong>FR</strong>, "aux_demo" → <strong>AD</strong>. Así se ve de un vistazo quién hizo cada monitoreo, sin abrirlo. Al pasar el mouse se lee el nombre completo.</dd>
+    <dt>Colores</dt><dd><span class="dot" style="background:#dc2626"></span>Alto &nbsp; <span class="dot" style="background:#d97706"></span>Medio &nbsp; <span class="dot" style="background:#16a34a"></span>Bajo &nbsp; <span class="dot" style="background:#64748b"></span>Sin hallazgos</dd>
+    <dt>Úsala para</dt><dd>Ver de un vistazo dónde hay problemas y dónde está limpio. Al tocar un punto se abre el detalle con fotos, %, lupa y dibujo.</dd>
+    <dt>Ojo con</dt><dd>Dos técnicos con las mismas iniciales (por ejemplo dos personas "EM") se ven iguales en el mapa; el nombre completo aparece al pasar el mouse y en la lista lateral. Las evaluaciones sin GPS no aparecen en el mapa (se avisa con un mensaje). Las anteriores al cambio a % usan el nivel Bajo/Medio/Alto.</dd></dl></div></div>
+
+  <div class="capa"><div class="muestra m-rec"><svg viewBox="0 0 96 84"><polyline points="8,70 26,52 44,58 60,34 88,22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><polyline points="8,70 26,52 44,58 60,34 88,22" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/></svg></div><div>
+    <h3>Recorridos <span class="tag hoy">YA EXISTE</span></h3>
+    <p>La línea del camino que hizo cada técnico con el GPS de la app, con banderitas donde hizo un monitoreo.</p>
+    <dl><dt>Fuente</dt><dd>Los recorridos que graba la app móvil ("Activar mi recorrido" o una tarea asignada).</dd>
+    <dt>Úsala para</dt><dd>Comprobar que el técnico realmente recorrió el lote, cuánto caminó y en qué zonas no pasó (cobertura del monitoreo).</dd>
+    <dt>Ojo con</dt><dd>Muchos recorridos a la vez saturan el mapa: conviene filtrar por técnico y fecha.</dd></dl></div></div>
+
+  <div class="capa"><div class="muestra m-visita"><div class="pinv"></div></div><div>
+    <h3>Visitas asignadas <span class="tag hoy">YA EXISTE</span></h3>
+    <p>Los puntos de campo que se asignaron a los técnicos y todavía no se hicieron (o se hicieron).</p>
+    <dl><dt>Fuente</dt><dd>El módulo "Asignar Visitas de Campo".</dd>
+    <dt>Úsala para</dt><dd>Planificar y controlar: qué falta visitar, quién lo tiene asignado, cuáles están retrasadas. También sirve para crear una visita nueva haciendo clic en el mapa.</dd>
+    <dt>Ojo con</dt><dd>Una tarea con varios puntos se completa solo cuando todos los puntos tienen su monitoreo.</dd></dl></div></div>
+
+  <div class="capa"><div class="muestra m-orto"></div><div>
+    <h3>Ortofotos propias <span class="tag hoy">YA EXISTE</span></h3>
+    <p>Imágenes aéreas de alta resolución de la finca (mosaicos propios) que se colocan sobre el satélite.</p>
+    <dl><dt>Fuente</dt><dd>Las capas registradas en "Ver Mapas", ya cortadas en teselas para cargar rápido.</dd>
+    <dt>Úsala para</dt><dd>Ver el detalle real de un lote: fallas de siembra, manchones, malezas visibles. Es mucho más nítida que el satélite público.</dd>
+    <dt>Ojo con</dt><dd>Solo cubre las zonas que se fotografiaron y tiene una fecha de toma: puede no reflejar el estado de hoy.</dd></dl></div></div>
+
+  <div class="capa"><div class="muestra m-vivo"><div class="av">FG</div></div><div>
+    <h3>Técnicos en vivo <span class="tag hoy">YA EXISTE</span></h3>
+    <p>Dónde está cada técnico ahora mismo, con su foto o iniciales.</p>
+    <dl><dt>Fuente</dt><dd>La posición que manda la app móvil mientras tiene conexión.</dd>
+    <dt>Úsala para</dt><dd>Coordinar en el momento: saber quién está más cerca de un lote o si alguien sigue en campo.</dd>
+    <dt>Ojo con</dt><dd>Solo aparecen los conectados en los últimos 10 minutos. Sin señal en el campo, la posición se queda vieja.</dd></dl></div></div>
+
+  <div class="capa"><div class="muestra m-riesgo"><i style="left:8px;top:10px;width:38px;height:30px;background:rgba(220,38,38,.55)"></i><i style="left:50px;top:24px;width:36px;height:42px;background:rgba(217,119,6,.55)"></i><i style="left:12px;top:46px;width:32px;height:28px;background:rgba(22,163,74,.55)"></i></div><div>
+    <h3>Riesgo por lote <span class="tag prop">PROPUESTA</span></h3>
+    <p>Cada lote se pinta entero de rojo, amarillo o verde según sus monitoreos más recientes.</p>
+    <dl><dt>Fuente</dt><dd>Se calcula a partir de los % de incidencia, la frecuencia y la antigüedad de los monitoreos de cada lote.</dd>
+    <dt>Úsala para</dt><dd>Decidir prioridades de un vistazo: a qué lote ir primero, dónde está creciendo un problema.</dd>
+    <dt>Ojo con</dt><dd>Es una ayuda para priorizar, no un diagnóstico: las reglas de cálculo (umbrales) deben definirlas el técnico agrónomo. Falta acordar cuáles.</dd></dl></div></div>
+</div>
+
+<h2>C · Combinaciones recomendadas</h2>
+<p class="sub">Según lo que estés haciendo, estas son las capas que conviene tener prendidas.</p>
+<div class="scroll"><table>
+<thead><tr><th>Si querés…</th><th>Fondo</th><th>Prender</th></tr></thead>
+<tbody>
+<tr><td><strong>Revisar dónde hay problemas hoy</strong></td><td>Satélite con calles</td><td>Lotes + Evaluaciones (filtrar Nivel Alto)</td></tr>
+<tr><td><strong>Comprobar que se recorrió el lote</strong></td><td>Satélite con calles</td><td>Lotes + Recorridos + Evaluaciones</td></tr>
+<tr><td><strong>Planificar la semana</strong></td><td>Satélite con calles</td><td>Lotes + Visitas asignadas + Técnicos en vivo</td></tr>
+<tr><td><strong>Inspeccionar un lote en detalle</strong></td><td>Satélite con calles</td><td>Lotes + Ortofotos propias + Evaluaciones</td></tr>
+<tr><td><strong>Un informe o una captura limpia</strong></td><td>Claro</td><td>Lotes + Riesgo por lote (o Evaluaciones)</td></tr>
+<tr><td><strong>Priorizar a qué lote ir</strong></td><td>Claro</td><td>Riesgo por lote + Visitas asignadas</td></tr>
+</tbody></table></div>
+
+<div class="callout warn"><strong>Pendiente de definir:</strong> qué capas abren prendidas por defecto (hoy propongo Lotes y Evaluaciones sobre Satélite con calles) y, si se quiere la capa de Riesgo por lote, las reglas de cálculo. Decime cuáles preferís y lo dejo así al construir el mapa único.</div>
+
+<div class="foot">Documento de diseño: describe capas propuestas y existentes; no modifica el sistema. Las capas marcadas "YA EXISTE" salen de los mapas actuales de Monitoreo y Mapas de Lotes.</div>
+
+</div>
+</body>
+</html>

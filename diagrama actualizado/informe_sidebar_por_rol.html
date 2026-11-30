@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidebar por rol — hoy y propuesto</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root {
+  --bg:#f7faf7; --surface:#fff; --surface-2:#eef3ec; --border:#dbe5db;
+  --text:#16241a; --text-dim:#46564a; --accent:#2e7d32; --accent-dark:#1a472a; --accent-soft:#e5f3e6;
+  --warn:#9a5a12; --warn-soft:#fdf1e2; --bad:#a51c1c; --bad-soft:#fbeaea; --info:#1f4f8f; --info-soft:#e6eefb;
+  --sb-bg:#152e1a; --sb-bg2:#0f2113; --sb-text:#e8f5e9; --sb-muted:#81c784; --sb-active:rgba(76,175,80,.22);
+  --serif:'Source Serif 4',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--text);font-family:var(--sans);margin:0;line-height:1.6;padding:0 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 0 60px}
+p{max-width:78ch;margin:0 0 10px}
+code{font-family:var(--mono);background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:.86em}
+
+.cover{padding:36px 0 22px;border-bottom:3px solid var(--accent);margin-bottom:22px}
+.cover .doc-type{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:10px}
+.cover h1{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 10px;text-wrap:balance}
+.cover .lede{font-size:1rem;color:var(--text-dim);max-width:74ch;margin:0}
+
+nav.indice{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--border)}
+nav.indice a{font-size:.8rem;font-weight:600;color:var(--accent-dark);text-decoration:none;background:var(--accent-soft);border-radius:999px;padding:5px 12px}
+nav.indice a:hover{background:var(--accent);color:#fff}
+
+h2.titulo{font-family:var(--serif);font-size:1.3rem;margin:0 0 4px;padding-top:12px;border-top:1px solid var(--border);text-wrap:balance}
+.sub{color:var(--text-dim);font-size:.88rem;max-width:76ch;margin:0 0 14px}
+section{margin-bottom:38px;scroll-margin-top:60px}
+
+.leyenda{display:flex;flex-wrap:wrap;gap:10px 22px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:26px;font-size:.84rem}
+.leyenda span{display:inline-flex;align-items:center;gap:8px}
+
+.tag{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:4px;white-space:nowrap;font-weight:600}
+.tag.ahora{background:#d7f0d9;color:#14531a}
+.tag.f5{background:#fde7bf;color:#7a4700}
+.tag.f6{background:#dbe6fb;color:#173f7a}
+.mini{display:inline-block;width:14px;height:14px;border-radius:3px}
+.mini.nuevo{background:rgba(94,201,98,.35);border:1px solid #5ec962}
+.mini.sale{background:rgba(229,115,115,.25);border:1px dashed #e57373}
+
+.comunes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:34px}
+.comun{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.comun h3{margin:0 0 6px;font-size:.95rem}
+.comun p{font-size:.84rem;color:var(--text-dim);margin:0 0 10px}
+
+.rol-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.rol-cab h2{margin:0;padding:0;border:none;font-family:var(--serif);font-size:1.35rem}
+.rol-cab .quien{font-family:var(--mono);font-size:.74rem;color:var(--text-dim)}
+.cuentas{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.cuenta{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:.8rem}
+.cuenta strong{font-family:var(--mono);font-size:.95rem}
+
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;align-items:start}
+.marco{min-width:0}
+.marco>.etiqueta{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.marco>.etiqueta b{display:inline-block;padding:2px 9px;border-radius:5px;color:#fff}
+.marco.hoy>.etiqueta b{background:#6b7c70}
+.marco.nuevo>.etiqueta b{background:var(--accent)}
+
+.sidebar{width:100%;max-width:300px;background:linear-gradient(180deg,var(--sb-bg),var(--sb-bg2));border-radius:14px;padding:14px 0 16px;box-shadow:0 8px 26px rgba(0,0,0,.22);color:var(--sb-text)}
+.sb-user{display:flex;align-items:center;gap:10px;padding:2px 16px 12px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:8px}
+.sb-av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#43a047,#1b5e20);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.sb-nom{font-size:.8rem;font-weight:600;line-height:1.2}
+.sb-rol{font-size:.66rem;color:var(--sb-muted)}
+.it{display:flex;align-items:center;gap:10px;margin:2px 8px;padding:8px 10px;border-radius:9px;font-size:.8rem;border:1px solid transparent;line-height:1.25}
+.it i.ic{width:16px;text-align:center;color:var(--sb-muted);font-size:.8rem;flex-shrink:0}
+.it .txt{flex:1;min-width:0}
+.it .chev{font-size:.62rem;color:var(--sb-muted);opacity:.8}
+.it.grupo{font-weight:600}
+.it.sub{margin-left:26px;padding:6px 10px;font-size:.76rem;color:#cfe8d1}
+.it.sub i.ic{font-size:.7rem}
+.it.activo{background:var(--sb-active);border-left:3px solid #5ec962}
+.it.nuevo{background:rgba(94,201,98,.22);border-color:#5ec962}
+.it.sale{background:rgba(229,115,115,.14);border:1px dashed #e57373;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.5);color:#c9b3b3}
+.bdg{background:#ef5350;color:#fff;font-size:.62rem;font-weight:700;border-radius:999px;padding:0 6px;min-width:18px;text-align:center;line-height:16px}
+.bdg.suma{background:#ffb300;color:#3a2a00}
+.sb-tag{margin-left:4px}
+
+.cambios{margin-top:18px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px}
+.cambios h3{margin:0 0 8px;font-size:.95rem}
+.cambios ul{margin:0;padding-left:20px;font-size:.88rem}
+.cambios li{margin-bottom:5px}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:600px}
+th{text-align:left;font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);padding:7px 12px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+td{padding:7px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--border);color:var(--text-dim);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <div class="doc-type">Informe visual — Navegación</div>
+  <h1>El sidebar de cada rol: cómo está hoy y cómo quedaría</h1>
+  <p class="lede">
+    Cada rol se dibuja con el mismo aspecto que el menú real. A la izquierda, lo que
+    ya está aplicado hoy. A la derecha, lo que se propone. Cada cambio lleva una
+    etiqueta que dice si se puede hacer ya o si depende de una fase pendiente.
+  </p>
+</div>
+
+<div class="leyenda" aria-label="Leyenda">
+  <span><span class="tag ahora">ahora</span> Solo menú: ya aplicado el 18/09/2026 (el lado “Hoy” muestra el estado anterior)</span>
+  <span><span class="tag f5">fase 5</span> Necesita el expediente por folio</span>
+  <span><span class="tag f6">fase 6</span> Necesita Campañas y Siembras</span>
+  <span><span class="mini nuevo"></span> Entrada nueva o modificada</span>
+  <span><span class="mini sale"></span> Entrada que desaparece o se une a otra</span>
+</div>
+
+<nav class="indice" aria-label="Roles">
+  <a href="#comunes">Mejoras comunes</a>
+  <a href="#auxiliar_agronomo">Auxiliar</a>
+  <a href="#administrador">Mayerly</a>
+  <a href="#tecnico_agronomo">Franklin</a>
+  <a href="#gerente">Ricardo</a>
+  <a href="#sysadmin">Sysadmin</a>
+  <a href="#contador">Contador</a>
+  <a href="#resumen">Resumen</a>
+</nav>
+
+<section id="comunes">
+  <h2 class="titulo">Mejoras que valen para todos los roles</h2>
+  <p class="sub">Se dibujan una vez aquí y se aplican en cada menú.</p>
+  <div class="comunes">
+    <div class="comun">
+      <h3>1. El grupo cerrado muestra el total</h3>
+      <p>Hoy un grupo plegado no avisa que tiene pendientes adentro. Con la mejora muestra la suma de sus contadores.</p>
+      <div class="sidebar" style="max-width:250px" id="demo-suma"></div>
+    </div>
+    <div class="comun">
+      <h3>2. Un solo ítem, entrada directa</h3>
+      <p>Un grupo con una sola opción se convierte en un enlace directo. Ahorra un toque en la tablet.</p>
+      <div class="sidebar" style="max-width:250px" id="demo-directa"></div>
+    </div>
+    <div class="comun">
+      <h3>3. Planificación agrupada</h3>
+      <p>Calendario y Precipitaciones ocupan hoy dos filas sueltas. Pasan a un solo grupo.</p>
+      <div class="sidebar" style="max-width:250px" id="demo-plan"></div>
+    </div>
+  </div>
+</section>
+
+<div id="roles"></div>
+
+<section id="resumen">
+  <h2 class="titulo">Resumen y dependencias</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Rol</th><th>Entradas en la raíz (hoy → propuesto)</th><th>Opciones dentro de grupos (hoy → propuesto)</th><th>Depende de</th></tr></thead>
+    <tbody id="tabla-resumen"></tbody>
+  </table></div>
+  <p class="sub" style="margin-top:12px">
+    Las etiquetas “ahora” se pueden aplicar sin construir nada nuevo. Las de la fase 5
+    necesitan la lista de Aplicaciones con expediente por folio, y las de la fase 6
+    necesitan las pantallas de Campañas y Siembras.
+  </p>
+</section>
+
+<div class="foot">
+  Basado en <code>src/frontend/js/navigation.js</code> en el estado del 18/09/2026.
+  Documento de propuesta: no modifica el menú.
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Convención de cada ítem: l=etiqueta, i=icono, b=contador, t=etiqueta de fase,
+     n=nuevo o modificado (resaltado), x=desaparece o se une (tachado), c=hijos, s=suma en el grupo */
+  var R = {};
+
+  R.auxiliar_agronomo = {
+    nombre: 'Auxiliar agrónomo', quien: 'aux_demo1 · ejecuta y hace el descargo con el mapa', ini: 'AU',
+    hoy: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Mis Tareas de Campo', i: 'fa-tasks' },
+      { l: 'Mis Aplicaciones', i: 'fa-spray-can', c: [
+        { l: 'Nuevo Descargo (pintar mapa)', i: 'fa-spray-can', x: 1 },
+        { l: 'Mis Descargos', i: 'fa-list', x: 1 },
+        { l: 'Mis Devoluciones', i: 'fa-undo-alt', x: 1 },
+        { l: 'Devolución manual (excepción)', i: 'fa-plus', x: 1 }
+      ] },
+      { l: 'Tractores', i: 'fa-tractor' },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt' },
+      { l: 'Calendario Agrícola', i: 'fa-calendar-alt' }
+    ],
+    nuevo: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Mis Aplicaciones', i: 'fa-spray-can', n: 1, t: 'f5' },
+      { l: 'Mis Tareas de Campo', i: 'fa-tasks' },
+      { l: 'Tractores', i: 'fa-tractor' },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt' },
+      { l: 'Calendario Agrícola', i: 'fa-calendar-alt' }
+    ],
+    cambios: [
+      '“Mis Aplicaciones” deja de ser un submenú de cuatro opciones y pasa a ser una sola pantalla.',
+      'Esa pantalla lista las órdenes recibidas, cada una con su estado y un botón “Hacer descargo” que abre el mapa para pintar.',
+      'Mis descargos y mis devoluciones se vuelven filtros dentro de esa pantalla, no entradas del menú.',
+      'La devolución manual pasa a un botón secundario dentro de la pantalla. Sale del menú porque la normal se genera sola.',
+      'Queda con seis toques directos y ningún submenú, pensado para tablet en campo.'
+    ]
+  };
+
+  R.administrador = {
+    nombre: 'Mayerly', quien: 'administrador · despacha, valida y aprueba', ini: 'MA',
+    hoy: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Pendientes', i: 'fa-inbox', c: [
+        { l: 'Órdenes por Despachar', i: 'fa-truck-loading', b: 2 },
+        { l: 'Descargos por Validar', i: 'fa-file-signature', b: 1 },
+        { l: 'Devoluciones por Aprobar', i: 'fa-clipboard-check', b: 2 }
+      ], abierto: 1 },
+      { l: 'Aplicaciones', i: 'fa-spray-can', c: [
+        { l: 'Salidas de Productos', i: 'fa-truck-loading', x: 1 },
+        { l: 'Descargos', i: 'fa-file-invoice', x: 1 },
+        { l: 'Devoluciones', i: 'fa-undo-alt', x: 1 }
+      ] },
+      { l: 'Tractores', i: 'fa-tractor', x: 1 },
+      { l: 'Inventario', i: 'fa-warehouse', c: [
+        { l: 'Nuevo Producto', i: 'fa-plus-circle' }, { l: 'Cargar Stock', i: 'fa-truck-loading' },
+        { l: 'Consultar Stock', i: 'fa-search' }, { l: 'Análisis de Stock', i: 'fa-chart-pie' },
+        { l: 'Carga desde Excel', i: 'fa-file-excel' }, { l: 'Historial de Cargas', i: 'fa-history' }
+      ], cerrado: 1 },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt' },
+      { l: 'Calendario Agrícola', i: 'fa-calendar-alt', x: 1 },
+      { l: 'Precipitaciones', i: 'fa-cloud-rain', x: 1 },
+      { l: 'Análisis Fitosanitario', i: 'fa-bug', c: [
+        { l: 'Evaluaciones Registradas', i: 'fa-chart-line' }, { l: 'Trazabilidad', i: 'fa-route' }
+      ], cerrado: 1 },
+      { l: 'Cosecha', i: 'fa-wheat-awn', c: [
+        { l: 'Órdenes de Carga', i: 'fa-list', x: 1 }, { l: 'Nueva Orden de Carga', i: 'fa-plus-circle', x: 1 }
+      ], cerrado: 1 }
+    ],
+    nuevo: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Pendientes', i: 'fa-inbox', b: 5, n: 1, t: 'f5' },
+      { l: 'Aplicaciones', i: 'fa-spray-can', n: 1, t: 'f5' },
+      { l: 'Logística', i: 'fa-truck', n: 1, t: 'ahora', c: [
+        { l: 'Tractores', i: 'fa-tractor' },
+        { l: 'Órdenes de Carga', i: 'fa-list' },
+        { l: 'Nueva Orden de Carga', i: 'fa-plus-circle' }
+      ], abierto: 1 },
+      { l: 'Inventario', i: 'fa-warehouse', c: [
+        { l: 'Nuevo Producto', i: 'fa-plus-circle' }, { l: 'Cargar Stock', i: 'fa-truck-loading' },
+        { l: 'Consultar Stock', i: 'fa-search' }, { l: 'Análisis de Stock', i: 'fa-chart-pie' },
+        { l: 'Carga desde Excel', i: 'fa-file-excel' }, { l: 'Historial de Cargas', i: 'fa-history' }
+      ], cerrado: 1 },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt' },
+      { l: 'Planificación', i: 'fa-calendar-check', n: 1, t: 'ahora', c: [
+        { l: 'Calendario Agrícola', i: 'fa-calendar-alt' }, { l: 'Precipitaciones', i: 'fa-cloud-rain' }
+      ], cerrado: 1 },
+      { l: 'Análisis Fitosanitario', i: 'fa-bug', c: [
+        { l: 'Evaluaciones Registradas', i: 'fa-chart-line' }, { l: 'Trazabilidad', i: 'fa-route' }
+      ], cerrado: 1 }
+    ],
+    cambios: [
+      '“Pendientes” pasa a ser una sola pantalla con tres pestañas: por despachar, descargos por validar y devoluciones por aprobar. Su contador es la suma de las tres.',
+      '“Aplicaciones” pasa a la lista con estado y expediente por folio. Las tres listas separadas se vuelven filtros.',
+      'Tractores y Cosecha se juntan en “Logística”, porque ambos mueven algo fuera del lote. Es un agrupamiento nuevo respecto al menú de hoy.',
+      'Calendario y Precipitaciones se agrupan en “Planificación”.',
+      'Inventario, Mapas y Análisis Fitosanitario no cambian.'
+    ]
+  };
+
+  R.tecnico_agronomo = {
+    nombre: 'Franklin', quien: 'técnico agrónomo · crea la orden y asigna visitas', ini: 'FR',
+    hoy: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Aplicaciones', i: 'fa-spray-can', c: [
+        { l: 'Nueva Orden', i: 'fa-plus', x: 1 }, { l: 'Mis Órdenes', i: 'fa-list', x: 1 },
+        { l: 'Órdenes Aprobadas', i: 'fa-check-circle', x: 1 }, { l: 'Salidas de Productos', i: 'fa-truck-loading', x: 1 },
+        { l: 'Nuevo Descargo', i: 'fa-spray-can', x: 1 }, { l: 'Descargos', i: 'fa-file-invoice', x: 1 },
+        { l: 'Devoluciones', i: 'fa-undo-alt', x: 1 }, { l: 'Devolución manual (excepción)', i: 'fa-plus', x: 1 }
+      ] },
+      { l: 'Tractores', i: 'fa-tractor' },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt', c: [
+        { l: 'Ver Mapas', i: 'fa-map' }, { l: 'Editor de Lotes', i: 'fa-pencil-alt' }
+      ], cerrado: 1 },
+      { l: 'Calendario Agrícola', i: 'fa-calendar-alt', x: 1 },
+      { l: 'Precipitaciones', i: 'fa-cloud-rain', x: 1 },
+      { l: 'Análisis Fitosanitario', i: 'fa-bug', c: [
+        { l: 'Evaluaciones Registradas', i: 'fa-chart-line' }, { l: 'Asignar Visitas de Campo', i: 'fa-map-location-dot' },
+        { l: 'Trazabilidad', i: 'fa-route' }
+      ], cerrado: 1 },
+      { l: 'Inventario', i: 'fa-warehouse', c: [ { l: 'Análisis de Stock', i: 'fa-chart-pie', x: 1 } ], x: 1 }
+    ],
+    nuevo: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Nueva Orden', i: 'fa-plus', n: 1, t: 'f5' },
+      { l: 'Aplicaciones', i: 'fa-spray-can', n: 1, t: 'f5' },
+      { l: 'Campañas y Siembras', i: 'fa-seedling', n: 1, t: 'f6', c: [
+        { l: 'Campañas', i: 'fa-flag' }, { l: 'Siembras', i: 'fa-seedling' }, { l: 'Costos de la Siembra', i: 'fa-coins' }
+      ], abierto: 1 },
+      { l: 'Tractores', i: 'fa-tractor' },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt', c: [
+        { l: 'Ver Mapas', i: 'fa-map' }, { l: 'Editor de Lotes', i: 'fa-pencil-alt' }
+      ], cerrado: 1 },
+      { l: 'Planificación', i: 'fa-calendar-check', n: 1, t: 'ahora', c: [
+        { l: 'Calendario Agrícola', i: 'fa-calendar-alt' }, { l: 'Precipitaciones', i: 'fa-cloud-rain' }
+      ], cerrado: 1 },
+      { l: 'Análisis Fitosanitario', i: 'fa-bug', c: [
+        { l: 'Evaluaciones Registradas', i: 'fa-chart-line' }, { l: 'Asignar Visitas de Campo', i: 'fa-map-location-dot' },
+        { l: 'Trazabilidad', i: 'fa-route' }
+      ], cerrado: 1 },
+      { l: 'Análisis de Stock', i: 'fa-chart-pie', n: 1, t: 'ahora' }
+    ],
+    cambios: [
+      'Las ocho opciones de “Aplicaciones” se reducen a dos entradas: “Nueva Orden”, su acción principal, y “Aplicaciones”, la lista con estado.',
+      'Desde la lista ve la orden, la salida, el descargo y la devolución de cada folio en un solo lugar.',
+      'Aparece “Campañas y Siembras” con campañas, siembras por lote y costos. Es el módulo que conecta todo con la rentabilidad.',
+      'Inventario, que hoy es un grupo de un solo ítem, pasa a ser “Análisis de Stock” directo.',
+      'Calendario y Precipitaciones se agrupan en “Planificación”.'
+    ]
+  };
+
+  R.gerente = {
+    nombre: 'Ricardo', quien: 'gerente · solo consulta, ya no aprueba', ini: 'RI',
+    hoy: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Aplicaciones', i: 'fa-spray-can', c: [
+        { l: 'Seguimiento de Órdenes', i: 'fa-route', x: 1 }, { l: 'Salidas de Productos', i: 'fa-truck-loading', x: 1 },
+        { l: 'Descargos', i: 'fa-file-invoice', x: 1 }, { l: 'Devoluciones', i: 'fa-undo-alt', x: 1 }
+      ] },
+      { l: 'Inventario', i: 'fa-warehouse', c: [
+        { l: 'Productos', i: 'fa-boxes' }, { l: 'Nuevo Producto', i: 'fa-plus-circle' }, { l: 'Análisis de Stock', i: 'fa-chart-pie' },
+        { l: 'Carga desde Excel', i: 'fa-file-excel' }, { l: 'Historial de Cargas', i: 'fa-history' },
+        { l: 'Movimientos', i: 'fa-exchange-alt' }, { l: 'Valorizar Lotes', i: 'fa-calculator' }
+      ], cerrado: 1 },
+      { l: 'Tractores', i: 'fa-tractor' },
+      { l: 'Administración', i: 'fa-cogs', c: [
+        { l: 'Usuarios', i: 'fa-users-cog' }, { l: 'Buzón de Sugerencias', i: 'fa-inbox' }, { l: 'Reportes', i: 'fa-chart-bar' }
+      ], cerrado: 1 },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt', c: [
+        { l: 'Ver Mapas', i: 'fa-map' }, { l: 'Editor de Lotes', i: 'fa-pencil-alt' }
+      ], cerrado: 1 },
+      { l: 'Calendario Agrícola', i: 'fa-calendar-alt', x: 1 },
+      { l: 'Precipitaciones', i: 'fa-cloud-rain', x: 1 },
+      { l: 'Análisis Fitosanitario', i: 'fa-bug', c: [
+        { l: 'Evaluaciones Registradas', i: 'fa-chart-line' }, { l: 'Trazabilidad', i: 'fa-route' }
+      ], cerrado: 1 }
+    ],
+    nuevo: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Rentabilidad', i: 'fa-chart-line', n: 1, t: 'f6' },
+      { l: 'Aplicaciones', i: 'fa-spray-can', n: 1, t: 'f5' },
+      { l: 'Inventario', i: 'fa-warehouse', c: [
+        { l: 'Productos', i: 'fa-boxes' }, { l: 'Nuevo Producto', i: 'fa-plus-circle' }, { l: 'Análisis de Stock', i: 'fa-chart-pie' },
+        { l: 'Carga desde Excel', i: 'fa-file-excel' }, { l: 'Historial de Cargas', i: 'fa-history' },
+        { l: 'Movimientos', i: 'fa-exchange-alt' }, { l: 'Valorizar Lotes', i: 'fa-calculator' }
+      ], cerrado: 1 },
+      { l: 'Tractores', i: 'fa-tractor' },
+      { l: 'Administración', i: 'fa-cogs', c: [
+        { l: 'Usuarios', i: 'fa-users-cog' }, { l: 'Buzón de Sugerencias', i: 'fa-inbox' }, { l: 'Reportes', i: 'fa-chart-bar' }
+      ], cerrado: 1 },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt', c: [
+        { l: 'Ver Mapas', i: 'fa-map' }, { l: 'Editor de Lotes', i: 'fa-pencil-alt' }
+      ], cerrado: 1 },
+      { l: 'Planificación', i: 'fa-calendar-check', n: 1, t: 'ahora', c: [
+        { l: 'Calendario Agrícola', i: 'fa-calendar-alt' }, { l: 'Precipitaciones', i: 'fa-cloud-rain' }
+      ], cerrado: 1 },
+      { l: 'Análisis Fitosanitario', i: 'fa-bug', c: [
+        { l: 'Evaluaciones Registradas', i: 'fa-chart-line' }, { l: 'Trazabilidad', i: 'fa-route' }
+      ], cerrado: 1 }
+    ],
+    cambios: [
+      '“Aplicaciones” pasa a ser una sola lista de solo lectura con el estado de cada folio. Sin botones de aprobar.',
+      'Aparece “Rentabilidad” justo debajo del Dashboard: el margen por hectárea de cada campaña. Sería su vista principal.',
+      'Administración conserva Usuarios, Buzón y Reportes.',
+      'Calendario y Precipitaciones se agrupan en “Planificación”.'
+    ]
+  };
+
+  R.sysadmin = {
+    nombre: 'Sysadmin', quien: 'sysadmin · controla el sistema', ini: 'SY',
+    hoy: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Aplicaciones', i: 'fa-spray-can', c: [
+        { l: 'Seguimiento de Órdenes', i: 'fa-route', x: 1 }, { l: 'Salidas de Productos', i: 'fa-truck-loading', x: 1 },
+        { l: 'Descargos', i: 'fa-file-invoice', x: 1 }, { l: 'Devoluciones', i: 'fa-undo-alt', x: 1 }
+      ] },
+      { l: 'Administración', i: 'fa-cogs', c: [
+        { l: 'Gestión de Usuarios', i: 'fa-users-cog' }, { l: 'Buzón de Sugerencias', i: 'fa-inbox' },
+        { l: 'Logs del Sistema', i: 'fa-clipboard-list' }, { l: 'Sesiones Activas', i: 'fa-user-clock' },
+        { l: 'Configuración', i: 'fa-sliders-h' }
+      ], cerrado: 1 },
+      { l: 'Inventario', i: 'fa-warehouse', c: [
+        { l: 'Productos', i: 'fa-boxes' }, { l: 'Nuevo Producto', i: 'fa-plus-circle' }, { l: 'Cargar Stock', i: 'fa-truck-loading' },
+        { l: 'Análisis de Stock', i: 'fa-chart-pie' }, { l: 'Carga desde Excel', i: 'fa-file-excel' }, { l: 'Historial de Cargas', i: 'fa-history' }
+      ], cerrado: 1 },
+      { l: 'Reportes', i: 'fa-chart-bar' },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt', c: [
+        { l: 'Ver Mapas', i: 'fa-map' }, { l: 'Editor de Lotes', i: 'fa-pencil-alt' }
+      ], cerrado: 1 },
+      { l: 'Calendario Agrícola', i: 'fa-calendar-alt', x: 1 },
+      { l: 'Precipitaciones', i: 'fa-cloud-rain', x: 1 },
+      { l: 'Análisis Fitosanitario', i: 'fa-bug' }
+    ],
+    nuevo: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Aplicaciones', i: 'fa-spray-can', n: 1, t: 'f5' },
+      { l: 'Administración', i: 'fa-cogs', c: [
+        { l: 'Gestión de Usuarios', i: 'fa-users-cog' }, { l: 'Buzón de Sugerencias', i: 'fa-inbox' },
+        { l: 'Logs del Sistema', i: 'fa-clipboard-list' }, { l: 'Sesiones Activas', i: 'fa-user-clock' },
+        { l: 'Configuración', i: 'fa-sliders-h' }
+      ], cerrado: 1 },
+      { l: 'Inventario', i: 'fa-warehouse', c: [
+        { l: 'Productos', i: 'fa-boxes' }, { l: 'Nuevo Producto', i: 'fa-plus-circle' }, { l: 'Cargar Stock', i: 'fa-truck-loading' },
+        { l: 'Análisis de Stock', i: 'fa-chart-pie' }, { l: 'Carga desde Excel', i: 'fa-file-excel' }, { l: 'Historial de Cargas', i: 'fa-history' }
+      ], cerrado: 1 },
+      { l: 'Reportes', i: 'fa-chart-bar' },
+      { l: 'Mapas de Lotes', i: 'fa-map-marked-alt', c: [
+        { l: 'Ver Mapas', i: 'fa-map' }, { l: 'Editor de Lotes', i: 'fa-pencil-alt' }
+      ], cerrado: 1 },
+      { l: 'Planificación', i: 'fa-calendar-check', n: 1, t: 'ahora', c: [
+        { l: 'Calendario Agrícola', i: 'fa-calendar-alt' }, { l: 'Precipitaciones', i: 'fa-cloud-rain' }
+      ], cerrado: 1 },
+      { l: 'Análisis Fitosanitario', i: 'fa-bug' }
+    ],
+    cambios: [
+      'Sigue viendo Aplicaciones en solo lectura; con el expediente pasa a ser una sola lista.',
+      'Administración sigue siendo su grupo principal, con usuarios, buzón, logs, sesiones y configuración.',
+      'Calendario y Precipitaciones se agrupan en “Planificación”.'
+    ]
+  };
+
+  R.contador = {
+    nombre: 'Contador', quien: 'contador · precios, valorización y costos', ini: 'CO',
+    hoy: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Inventario', i: 'fa-warehouse', c: [
+        { l: 'Productos', i: 'fa-boxes' }, { l: 'Análisis de Stock', i: 'fa-chart-pie' }, { l: 'Valorizar Lotes', i: 'fa-calculator' }
+      ] },
+      { l: 'Reportes', i: 'fa-chart-bar' }
+    ],
+    nuevo: [
+      { l: 'Dashboard', i: 'fa-home' },
+      { l: 'Inventario', i: 'fa-warehouse', c: [
+        { l: 'Productos', i: 'fa-boxes' }, { l: 'Análisis de Stock', i: 'fa-chart-pie' }, { l: 'Valorizar Lotes', i: 'fa-calculator' }
+      ] },
+      { l: 'Costos de la Siembra', i: 'fa-coins', n: 1, t: 'f6' },
+      { l: 'Rentabilidad', i: 'fa-chart-line', n: 1, t: 'f6' },
+      { l: 'Reportes', i: 'fa-chart-bar' }
+    ],
+    cambios: [
+      'Se suma “Costos de la Siembra” (maquinaria, mano de obra, servicios), porque es quien maneja esos números.',
+      'También ve “Rentabilidad” en solo lectura para contrastar costos con ingresos.',
+      'Todo lo demás queda igual.'
+    ]
+  };
+
+  var ORDEN = ['auxiliar_agronomo', 'administrador', 'tecnico_agronomo', 'gerente', 'sysadmin', 'contador'];
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function fila(item, sub, lado) {
+    var clases = 'it' + (sub ? ' sub' : '') + (item.c ? ' grupo' : '') +
+      (lado === 'nuevo' && item.n ? ' nuevo' : '') + (lado === 'hoy' && item.x ? ' sale' : '');
+    var chev = item.c ? '<i class="fas fa-chevron-' + (item.cerrado ? 'right' : 'down') + ' chev"></i>' : '';
+    var bdg = item.b ? '<span class="bdg' + (item.c || lado === 'nuevo' && item.n ? ' suma' : '') + '">' + item.b + '</span>' : '';
+    var tag = lado === 'nuevo' && item.t ? '<span class="tag ' + item.t + ' sb-tag">' + (item.t === 'ahora' ? 'ahora' : 'fase ' + item.t.slice(1)) + '</span>' : '';
+    var html = '<div class="' + clases + '"><i class="fas ' + item.i + ' ic"></i><span class="txt">' + esc(item.l) + '</span>' + bdg + tag + chev + '</div>';
+    if (item.c && !item.cerrado) {
+      html += item.c.map(function (h) { return fila(h, true, lado); }).join('');
+    }
+    return html;
+  }
+
+  function sidebar(rol, lista, lado) {
+    var d = R[rol];
+    return '<nav class="sidebar" aria-label="Menú ' + (lado === 'hoy' ? 'actual' : 'propuesto') + ' de ' + esc(d.nombre) + '">' +
+      '<div class="sb-user"><div class="sb-av">' + d.ini + '</div><div><div class="sb-nom">' + esc(d.nombre) + '</div>' +
+      '<div class="sb-rol">' + esc(rol.replace('_', ' ')) + '</div></div></div>' +
+      lista.map(function (it) { return fila(it, false, lado); }).join('') + '</nav>';
+  }
+
+  function contar(lista) {
+    var raiz = 0, hijos = 0;
+    lista.forEach(function (i) { raiz++; if (i.c) hijos += i.c.length; });
+    return { raiz: raiz, hijos: hijos };
+  }
+
+  var cont = document.getElementById('roles');
+  var filasResumen = '';
+  ORDEN.forEach(function (rol) {
+    var d = R[rol];
+    var h = contar(d.hoy), n = contar(d.nuevo);
+    var fases = {};
+    d.nuevo.forEach(function (i) { if (i.t) fases[i.t] = 1; (i.c || []).forEach(function (x) { if (x.t) fases[x.t] = 1; }); });
+    var etiquetas = Object.keys(fases).map(function (f) { return '<span class="tag ' + f + '">' + (f === 'ahora' ? 'ahora' : 'fase ' + f.slice(1)) + '</span>'; }).join(' ') || '—';
+
+    var sec = document.createElement('section');
+    sec.id = rol;
+    sec.innerHTML =
+      '<div class="rol-cab"><h2 class="titulo" style="border:none;padding:0;margin:0">' + esc(d.nombre) + '</h2><span class="quien">' + esc(d.quien) + '</span></div>' +
+      '<div class="cuentas">' +
+        '<div class="cuenta">Entradas en la raíz: <strong>' + h.raiz + ' → ' + n.raiz + '</strong></div>' +
+        '<div class="cuenta">Opciones dentro de grupos: <strong>' + h.hijos + ' → ' + n.hijos + '</strong></div>' +
+      '</div>' +
+      '<div class="par">' +
+        '<div class="marco hoy"><div class="etiqueta"><b>Hoy</b> ya aplicado</div>' + sidebar(rol, d.hoy, 'hoy') + '</div>' +
+        '<div class="marco nuevo"><div class="etiqueta"><b>Propuesto</b> con las mejoras</div>' + sidebar(rol, d.nuevo, 'nuevo') + '</div>' +
+      '</div>' +
+      '<div class="cambios"><h3>Qué cambia y por qué</h3><ul>' + d.cambios.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
+    cont.appendChild(sec);
+
+    filasResumen += '<tr><td><strong>' + esc(d.nombre) + '</strong></td><td>' + h.raiz + ' → <strong>' + n.raiz + '</strong></td><td>' + h.hijos + ' → <strong>' + n.hijos + '</strong></td><td>' + etiquetas + '</td></tr>';
+  });
+  document.getElementById('tabla-resumen').innerHTML = filasResumen;
+
+  // Demos de mejoras comunes
+  document.getElementById('demo-suma').innerHTML =
+    '<div class="it grupo"><i class="fas fa-inbox ic"></i><span class="txt">Pendientes</span><span class="bdg suma">5</span><i class="fas fa-chevron-right chev"></i></div>' +
+    '<div class="it grupo"><i class="fas fa-warehouse ic"></i><span class="txt">Inventario</span><i class="fas fa-chevron-right chev"></i></div>';
+  document.getElementById('demo-directa').innerHTML =
+    '<div class="it grupo"><i class="fas fa-warehouse ic"></i><span class="txt">Inventario</span><i class="fas fa-chevron-down chev"></i></div>' +
+    '<div class="it sub sale"><i class="fas fa-chart-pie ic"></i><span class="txt">Análisis de Stock</span></div>' +
+    '<div class="it nuevo"><i class="fas fa-chart-pie ic"></i><span class="txt">Análisis de Stock</span><span class="tag ahora sb-tag">ahora</span></div>';
+  document.getElementById('demo-plan').innerHTML =
+    '<div class="it sale"><i class="fas fa-calendar-alt ic"></i><span class="txt">Calendario Agrícola</span></div>' +
+    '<div class="it sale"><i class="fas fa-cloud-rain ic"></i><span class="txt">Precipitaciones</span></div>' +
+    '<div class="it nuevo grupo"><i class="fas fa-calendar-check ic"></i><span class="txt">Planificación</span><span class="tag ahora sb-tag">ahora</span><i class="fas fa-chevron-right chev"></i></div>';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+﻿<div class="mapas-editor-container">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PANEL IZQUIERDO — HERRAMIENTAS
+    ════════════════════════════════════════════════════════════ -->
+    <div class="panel-herramientas">
+
+        <!-- Header draggable -->
+        <div class="panel-header">
+            <div class="panel-header-left">
+                <button class="panel-back-btn" onclick="navigateTo('mapas')" title="Volver al visor">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <i class="fas fa-grip-vertical panel-grip-icon"></i>
+                <div>
+                    <div class="panel-title">Editor de Lotes</div>
+                    <div class="panel-subtitle">LaSierra360 Cartografía</div>
+                </div>
+            </div>
+            <button id="btn-minimizar-panel" class="panel-minimize-btn" title="Minimizar" onmousedown="event.stopPropagation()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <!-- ── Sección: Herramientas de Dibujo ── -->
+        <div class="seccion panel-section" data-seccion="herramientas">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-pencil-ruler"></i>
+                <span>Herramientas</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="herramientas-grid panel-section-body">
+                <button class="herramienta-btn" data-tool="select" title="Seleccionar y mover mapa">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+                    <span>Mover</span>
+                </button>
+                <button class="herramienta-btn" data-tool="freehand" title="Trazo libre — mantener clic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                    <span>Libre</span>
+                </button>
+                <button class="herramienta-btn" data-tool="polygon" title="Polígono — clics por vértice, doble-clic para cerrar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/></svg>
+                    <span>Polígono</span>
+                </button>
+                <button class="herramienta-btn" data-tool="rectangle" title="Rectángulo — traza la diagonal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                    <span>Rect.</span>
+                </button>
+                <button class="herramienta-btn" data-tool="curve" title="Curva suavizada">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12C2 12 5 2 12 2C19 2 22 12 22 12C22 12 19 22 12 22C5 22 2 12 2 12Z"/></svg>
+                    <span>Curva</span>
+                </button>
+                <button class="herramienta-btn" data-tool="bezier" title="Bezier — clic y arrastra el control">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/><path d="M4 20C4 12 12 4 20 4"/></svg>
+                    <span>Bezier</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ── Sección: Estilo visual del lote ── -->
+        <div class="seccion panel-section" data-seccion="estilo">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-palette"></i>
+                <span>Estilo del Lote</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+
+            <!-- Nombre + preview swatch en la misma fila -->
+            <div class="opcion-grupo">
+                <label>Nombre predeterminado</label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="text" id="nombre-lote" class="input-dark" placeholder="Ej: Lote A-001" style="flex:1;">
+                    <div id="lote-preview-swatch"
+                         title="Preview del lote"
+                         style="width:36px;height:36px;border-radius:8px;flex-shrink:0;border:3px solid #c62828;background:rgba(46,125,50,0.3);transition:all .2s;"></div>
+                </div>
+            </div>
+
+            <!-- Colores -->
+            <div class="color-row">
+                <div class="color-campo">
+                    <label>Borde</label>
+                    <div class="color-picker-wrap">
+                        <input type="color" id="color-borde" value="#c62828" class="color-picker-input">
+                        <input type="text" id="color-borde-text" value="#c62828" class="input-dark input-hex">
+                    </div>
+                </div>
+                <div class="color-campo">
+                    <label>Fondo</label>
+                    <div class="color-picker-wrap">
+                        <input type="color" id="color-relleno" value="#2e7d32" class="color-picker-input">
+                        <input type="text" id="color-relleno-text" value="#2e7d32" class="input-dark input-hex">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sliders con valor inline -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="opcion-grupo" style="margin-bottom:0;">
+                    <label style="display:flex;justify-content:space-between;align-items:center;">
+                        <span>Grosor</span>
+                        <span id="grosor-val" class="slider-val">3</span>
+                    </label>
+                    <input type="range" id="grosor" min="1" max="10" value="3" class="range-dark" style="margin-top:6px;">
+                </div>
+                <div class="opcion-grupo" style="margin-bottom:0;">
+                    <label style="display:flex;justify-content:space-between;align-items:center;">
+                        <span>Opacidad</span>
+                        <span id="opacidad-val" class="slider-val">30%</span>
+                    </label>
+                    <input type="range" id="opacidad" min="0" max="100" value="30" class="range-dark" style="margin-top:6px;">
+                </div>
+            </div>
+            </div><!-- /panel-section-body -->
+        </div>
+
+        <!-- ── Sección: Lista de Lotes ── -->
+        <div class="seccion panel-section panel-section-flex" data-seccion="lotes">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-layer-group"></i>
+                <span>Lotes</span>
+                <span class="lotes-count-badge" id="total-lotes">0</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="lista-lotes panel-section-body" id="lista-lotes">
+                <div class="lotes-empty-state">
+                    <i class="fas fa-draw-polygon"></i>
+                    <p>Selecciona una herramienta y dibuja el primer lote</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Footer: Acciones globales ── -->
+        <div class="panel-footer" style="flex-direction:column;gap:8px;padding:14px 16px;border-top:2px solid #f0fdf4;">
+
+            <!-- Botones primarios: Limpiar + Sincronizar -->
+            <div style="display:flex;gap:8px;width:100%;">
+                <button class="panel-btn-secondary" onclick="limpiarTodo()"
+                        style="flex:1;padding:10px 8px;border-radius:9px;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;">
+                    <i class="fas fa-eraser"></i> Limpiar
+                </button>
+                <button class="panel-btn-primary" onclick="guardarTodo()"
+                        style="flex:2;padding:10px 8px;border-radius:9px;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#166534,#15803d);box-shadow:0 3px 10px rgba(21,128,61,.3);">
+                    <i class="fas fa-cloud-upload-alt"></i> Sincronizar
+                </button>
+            </div>
+
+            <!-- Divisor -->
+            <div style="display:flex;align-items:center;gap:8px;">
+                <div style="flex:1;height:1px;background:#e2e8f0;"></div>
+                <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#94a3b8;">Importar</span>
+                <div style="flex:1;height:1px;background:#e2e8f0;"></div>
+            </div>
+
+            <!-- Botones de importación -->
+            <label id="btn-importar-dxf-wrap" style="width:100%;cursor:pointer;margin:0;">
+                <input type="file" id="input-importar-dxf" accept=".dxf" style="display:none;" onchange="importarDxfLote(this)">
+                <span class="panel-btn-secondary"
+                      style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;padding:9px 8px;border-radius:9px;font-size:.78rem;font-weight:700;border:1.5px dashed #cbd5e1;background:#f8fafc;color:#475569;transition:all .18s;cursor:pointer;"
+                      onmouseenter="this.style.borderColor='#15803d';this.style.color='#15803d';this.style.background='#f0fdf4'"
+                      onmouseleave="this.style.borderColor='#cbd5e1';this.style.color='#475569';this.style.background='#f8fafc'">
+                    <i class="fas fa-file-import"></i> Importar DXF
+                </span>
+            </label>
+            <label id="btn-importar-pdf-wrap" style="width:100%;cursor:pointer;margin:0;" title="Solo PDF georreferenciado (GeoPDF) exportado desde ArcGIS o QGIS">
+                <input type="file" id="input-importar-pdf" accept=".pdf" style="display:none;" onchange="importarPdfLote(this)">
+                <span class="panel-btn-secondary"
+                      style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;padding:9px 8px;border-radius:9px;font-size:.78rem;font-weight:700;border:1.5px dashed #cbd5e1;background:#f8fafc;color:#475569;transition:all .18s;cursor:pointer;"
+                      onmouseenter="this.style.borderColor='#b91c1c';this.style.color='#b91c1c';this.style.background='#fef2f2'"
+                      onmouseleave="this.style.borderColor='#cbd5e1';this.style.color='#475569';this.style.background='#f8fafc'">
+                    <i class="fas fa-file-pdf"></i> Importar PDF Georreferenciado
+                </span>
+            </label>
+            <button id="btn-cargar-geojson-wrap" onclick="abrirPanelGeoJSON()"
+                    style="width:100%;padding:9px 8px;border-radius:9px;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed #cbd5e1;background:#f8fafc;color:#475569;cursor:pointer;transition:all .18s;box-sizing:border-box;"
+                    onmouseenter="this.style.borderColor='#0369a1';this.style.color='#0369a1';this.style.background='#eff6ff'"
+                    onmouseleave="this.style.borderColor='#cbd5e1';this.style.color='#475569';this.style.background='#f8fafc'">
+                <i class="fas fa-layer-group"></i> Cargar Polígonos GeoJSON
+            </button>
+            <button id="btn-ortofotos-wrap" onclick="abrirPanelOrtofotos()" title="Subir y ver ortofotos GeoTIFF (COG) sobre el mapa"
+                    style="width:100%;padding:9px 8px;border-radius:9px;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed #cbd5e1;background:#f8fafc;color:#475569;cursor:pointer;transition:all .18s;box-sizing:border-box;"
+                    onmouseenter="this.style.borderColor='#1e5799';this.style.color='#1e5799';this.style.background='#eff6ff'"
+                    onmouseleave="this.style.borderColor='#cbd5e1';this.style.color='#475569';this.style.background='#f8fafc'">
+                <i class="fas fa-satellite"></i> Ortofotos (GeoTIFF)
+            </button>
+            <button id="btn-png-georef-wrap" onclick="abrirPanelPngGeoref()" title="Subir un PNG liviano + su world file (.pgw/.wld)"
+                    style="width:100%;padding:9px 8px;border-radius:9px;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed #cbd5e1;background:#f8fafc;color:#475569;cursor:pointer;transition:all .18s;box-sizing:border-box;"
+                    onmouseenter="this.style.borderColor='#1e5799';this.style.color='#1e5799';this.style.background='#eff6ff'"
+                    onmouseleave="this.style.borderColor='#cbd5e1';this.style.color='#475569';this.style.background='#f8fafc'">
+                <i class="fas fa-image"></i> PNG Georreferenciado
+            </button>
+        </div>
+    </div><!-- /panel-herramientas -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         MAPA
+    ════════════════════════════════════════════════════════════ -->
+    <div id="map" style="flex: 1; z-index: 1;"></div>
+    <canvas id="draw-canvas"></canvas>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         MODAL — DATOS DEL LOTE (al terminar de dibujar)
+    ════════════════════════════════════════════════════════════ -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-editor">
+
+            <!-- Cabecera modal -->
+            <div class="modal-editor-header">
+                <div>
+                    <div class="modal-editor-title">
+                        <i class="fas fa-seedling"></i> Registrar Lote
+                    </div>
+                    <div class="modal-editor-subtitle">Complete la ficha agronómica del lote</div>
+                </div>
+                <button class="modal-editor-close" onclick="cerrarModal()" title="Cancelar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Badge de área -->
+            <div class="modal-area-badge">
+                <div class="modal-area-icon"><i class="fas fa-ruler-combined"></i></div>
+                <div class="modal-area-data">
+                    <div class="modal-area-label">Área calculada (PostGIS)</div>
+                    <div class="modal-area-valor" id="modal-area-valor">— ha</div>
+                </div>
+            </div>
+
+            <!-- Cuerpo del formulario -->
+            <div class="modal-editor-body">
+
+                <!-- Bloque 1: Identificación -->
+                <div class="modal-form-block">
+                    <div class="modal-form-block-title"><i class="fas fa-tag"></i> Identificación</div>
+                    <div class="modal-form-grid-2">
+                        <div class="form-field">
+                            <label class="form-field-label">Nombre del Lote <span class="required">*</span></label>
+                            <input type="text" id="modal-nombre" class="form-field-input" placeholder="Ej: Lote B-04">
+                        </div>
+                        <div class="form-field">
+                            <label class="form-field-label">Bloque</label>
+                            <div style="display: flex; gap: 8px;">
+                                <select id="modal-grupo" class="form-field-input form-field-select" style="flex: 1;">
+                                    <option value="">— Seleccionar Bloque —</option>
+                                    <!-- Llenado dinámicamente -->
+                                </select>
+                                <button type="button" class="panel-btn-primary" onclick="window.MapasModule && window.MapasModule.promptNuevoBloque ? window.MapasModule.promptNuevoBloque() : alert('Cargando módulo...')" style="padding: 0 12px; height: 38px;" title="Nuevo Bloque">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-form-grid-2">
+                        <div class="form-field">
+                            <label class="form-field-label">Cultivo Principal <span class="required">*</span></label>
+                            <select id="modal-cultivo" class="form-field-input form-field-select">
+                                <option value="">— Seleccionar —</option>
+                                <option value="soya">Soya</option>
+                                <option value="maiz">Maíz</option>
+                                <option value="girasol">Girasol</option>
+                                <option value="sorgo">Sorgo</option>
+                                <option value="trigo">Trigo</option>
+                                <option value="arroz">Arroz</option>
+                                <option value="caña">Caña de Azúcar</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque 2: Datos Agronómicos -->
+                <div class="modal-form-block">
+                    <div class="modal-form-block-title"><i class="fas fa-flask"></i> Datos Agronómicos</div>
+                    <div class="modal-form-grid-2">
+                        <div class="form-field">
+                            <label class="form-field-label">Variedad / Híbrido</label>
+                            <select id="modal-variedad" class="form-field-input form-field-select">
+                                <option value="">— Cargando inventario… —</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-field-label">Técnico Responsable</label>
+                            <select id="modal-responsable" class="form-field-input form-field-select">
+                                <option value="">— Cargando usuarios… —</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-form-grid-2">
+                        <div class="form-field">
+                            <label class="form-field-label">Fecha de Siembra</label>
+                            <input type="date" id="modal-fecha-siembra" class="form-field-input">
+                        </div>
+                        <div class="form-field">
+                            <label class="form-field-label">Tipo de Suelo</label>
+                            <select id="modal-tipo-suelo" class="form-field-input form-field-select">
+                                <option value="">— Seleccionar —</option>
+                                <option value="arcilloso">Arcilloso</option>
+                                <option value="arenoso">Arenoso</option>
+                                <option value="limoso">Limoso</option>
+                                <option value="franco">Franco</option>
+                                <option value="franco-arcilloso">Franco-Arcilloso</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque 3: Observaciones -->
+                <div class="modal-form-block">
+                    <div class="modal-form-block-title"><i class="fas fa-clipboard-list"></i> Observaciones</div>
+                    <div class="form-field">
+                        <textarea id="modal-observaciones" class="form-field-input form-field-textarea"
+                            placeholder="Estado del suelo, historial de plagas, notas agronómicas previas…"></textarea>
+                    </div>
+                </div>
+
+            </div><!-- /modal-editor-body -->
+
+            <!-- Footer modal -->
+            <div class="modal-editor-footer">
+                <button class="modal-btn-cancel" onclick="cerrarModal()">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button class="modal-btn-save" onclick="confirmarLote()">
+                    <i class="fas fa-save"></i> Guardar Lote
+                </button>
+            </div>
+
+        </div>
+    </div><!-- /modal -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         DRAWER — DETALLE DEL LOTE (panel derecho deslizable)
+    ════════════════════════════════════════════════════════════ -->
+    <div class="detalle-overlay" id="detalle-overlay" onclick="cerrarDetalleLote()"></div>
+    <div class="detalle-drawer" id="detalle-drawer">
+        <div class="detalle-drawer-header">
+            <div>
+                <div class="detalle-drawer-title" id="detalle-nombre">Detalle del Lote</div>
+                <div class="detalle-drawer-subtitle" id="detalle-area-sub">—</div>
+            </div>
+            <button class="detalle-close-btn" onclick="cerrarDetalleLote()" title="Cerrar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="detalle-drawer-body" id="detalle-body">
+            <!-- Contenido dinámico -->
+        </div>
+        <div class="detalle-drawer-footer">
+            <button class="panel-btn-secondary" onclick="cerrarDetalleLote()">Cerrar</button>
+            <button class="panel-btn-primary" id="detalle-btn-sentinel" onclick="">
+                <i class="fas fa-satellite"></i> Análisis NDVI
+            </button>
+        </div>
+    </div>
+
+    <!-- Instrucciones flotantes -->
+    <div class="instrucciones" id="instrucciones">
+        Selecciona una herramienta geométrica para comenzar
+    </div>
+
+    <!-- ═══ Banner DXF — aparece cuando hay polígonos cargados desde DXF ═══ -->
+    <div id="dxf-guardar-banner" style="display:none;position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:2000;font-family:Inter,Arial,sans-serif;">
+        <div style="background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.22);border:1.5px solid #bbf7d0;display:flex;align-items:center;gap:0;overflow:hidden;min-width:400px;max-width:600px;">
+            <!-- Franja verde izquierda -->
+            <div style="background:linear-gradient(135deg,#14532d,#15803d);width:6px;align-self:stretch;flex-shrink:0;"></div>
+            <!-- Icono -->
+            <div style="padding:14px 14px 14px 16px;flex-shrink:0;">
+                <div style="width:40px;height:40px;background:#f0fdf4;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fas fa-map-marked-alt" style="color:#15803d;font-size:1.1rem;"></i>
+                </div>
+            </div>
+            <!-- Texto -->
+            <div style="flex:1;padding:14px 0;">
+                <div style="font-weight:700;font-size:.88rem;color:#111827;" id="dxf-banner-titulo">Polígonos cargados desde DXF</div>
+                <div style="font-size:.75rem;color:#64748b;margin-top:2px;" id="dxf-banner-subtitulo">Listos para guardar como lotes permanentes</div>
+            </div>
+            <!-- Botón guardar -->
+            <div style="padding:14px 16px 14px 8px;flex-shrink:0;display:flex;gap:8px;align-items:center;">
+                <button onclick="abrirGuardarLotesDxf()"
+                    style="padding:10px 18px;border-radius:9px;border:none;background:linear-gradient(135deg,#14532d,#15803d);color:#fff;cursor:pointer;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:7px;box-shadow:0 3px 10px rgba(21,128,61,.35);white-space:nowrap;">
+                    <i class="fas fa-cloud-upload-alt"></i> Guardar como lotes
+                </button>
+                <button onclick="dxfDescartarCarga()"
+                    title="Descartar polígonos DXF"
+                    style="padding:10px 12px;border-radius:9px;border:1.5px solid #e2e8f0;background:#fff;color:#64748b;cursor:pointer;font-size:.82rem;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ═══ Modal: Importar DXF ═══════════════════════════════════════════════════ -->
+<div id="modal-dxf-preview" class="modal" style="z-index:10000;">
+    <div class="modal-content" style="max-width:860px;width:96vw;max-height:92vh;display:flex;flex-direction:column;">
+
+        <!-- Cabecera -->
+        <div class="modal-header" style="background:linear-gradient(135deg,#1a472a,#2e7d32);border-radius:12px 12px 0 0;flex-shrink:0;padding:14px 20px;">
+            <h3 style="color:#fff;display:flex;align-items:center;gap:9px;font-size:1rem;margin:0;">
+                <i class="fas fa-file-import" style="opacity:.85;"></i>
+                Importar DXF &mdash; <span id="dxf-preview-nombre" style="font-weight:400;opacity:.9;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            </h3>
+            <button class="btn-close" onclick="cerrarModalDxf()" style="color:rgba(255,255,255,.7);font-size:1.1rem;"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Banda de estado -->
+        <div id="dxf-preview-info" style="padding:8px 20px;font-size:.78rem;color:#64748b;background:#f8fafc;border-bottom:1px solid #e2e8f0;flex-shrink:0;display:flex;align-items:center;gap:6px;">
+            <i class="fas fa-spinner fa-spin" id="dxf-info-spinner"></i>
+            <span id="dxf-info-texto">Procesando archivo…</span>
+        </div>
+
+        <!-- Cuerpo: dos columnas -->
+        <div style="display:flex;flex:1;overflow:hidden;min-height:0;">
+
+            <!-- Columna izquierda: capas -->
+            <div style="width:260px;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid #e2e8f0;background:#f9fafb;">
+                <!-- Header capas -->
+                <div style="padding:10px 14px 8px;border-bottom:1px solid #e2e8f0;flex-shrink:0;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#374151;">
+                            <i class="fas fa-layer-group" style="margin-right:4px;color:#15803d;"></i>Capas DXF
+                        </span>
+                        <span id="dxf-capa-count" style="font-size:.7rem;font-weight:700;color:#15803d;background:#dcfce7;border-radius:99px;padding:1px 7px;"></span>
+                    </div>
+                    <div style="display:flex;gap:5px;">
+                        <button onclick="dxfCapaSelTodos(true)"
+                            style="flex:1;font-size:.68rem;padding:3px 0;border-radius:4px;border:1.5px solid #15803d;background:#f0fdf4;color:#15803d;cursor:pointer;font-weight:700;">
+                            <i class="fas fa-check-double"></i> Todas
+                        </button>
+                        <button onclick="dxfCapaSelTodos(false)"
+                            style="flex:1;font-size:.68rem;padding:3px 0;border-radius:4px;border:1.5px solid #dc2626;background:#fef2f2;color:#dc2626;cursor:pointer;font-weight:700;">
+                            <i class="fas fa-times"></i> Ninguna
+                        </button>
+                    </div>
+                </div>
+                <!-- Lista capas con scroll -->
+                <div id="dxf-capa-lista" style="flex:1;overflow-y:auto;"></div>
+                <!-- select oculto para compatibilidad -->
+                <select id="dxf-capa-select" style="display:none;"></select>
+            </div>
+
+            <!-- Columna derecha: mapa preview -->
+            <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+                <div style="padding:8px 14px;font-size:.72rem;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;background:#fff;flex-shrink:0;display:flex;align-items:center;gap:6px;">
+                    <i class="fas fa-map" style="color:#15803d;"></i> Previsualización — primera capa seleccionada
+                </div>
+                <div id="dxf-preview-mapa" style="flex:1;min-height:320px;"></div>
+            </div>
+        </div>
+
+        <!-- Pie -->
+        <div style="padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e2e8f0;background:#f8fafc;flex-shrink:0;border-radius:0 0 12px 12px;">
+            <span id="dxf-poligonos-info" style="font-size:.78rem;color:#64748b;"></span>
+            <div style="display:flex;gap:10px;">
+                <button class="btn btn-secondary" onclick="cerrarModalDxf()">Cancelar</button>
+                <button class="btn btn-primary" id="btn-dxf-cargar" onclick="cargarCapaDxf()" disabled
+                        style="display:flex;align-items:center;gap:7px;background:#15803d;">
+                    <i class="fas fa-map-marked-alt"></i> Cargar capas seleccionadas
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Modal: Importar PDF Georreferenciado ══════════════════════════════════ -->
+<div id="modal-pdf-preview" class="modal" style="z-index:10000;">
+    <div class="modal-content" style="max-width:780px;width:96vw;max-height:92vh;display:flex;flex-direction:column;">
+
+        <!-- Cabecera -->
+        <div class="modal-header" style="background:linear-gradient(135deg,#7f1d1d,#b91c1c);border-radius:12px 12px 0 0;flex-shrink:0;padding:14px 20px;">
+            <h3 style="color:#fff;display:flex;align-items:center;gap:9px;font-size:1rem;margin:0;">
+                <i class="fas fa-file-pdf" style="opacity:.85;"></i>
+                Importar PDF &mdash; <span id="pdf-preview-nombre" style="font-weight:400;opacity:.9;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            </h3>
+            <button class="btn-close" onclick="cerrarModalPdfPreview()" style="color:rgba(255,255,255,.7);font-size:1.1rem;"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Banda de estado -->
+        <div id="pdf-preview-info" style="padding:8px 20px;font-size:.78rem;color:#64748b;background:#f8fafc;border-bottom:1px solid #e2e8f0;flex-shrink:0;">
+            <i class="fas fa-spinner fa-spin"></i> Procesando archivo…
+        </div>
+
+        <!-- Mapa preview -->
+        <div id="pdf-preview-mapa" style="flex:1;min-height:380px;"></div>
+
+        <!-- Chips de selección de polígono (solo si hay más de uno) -->
+        <div id="pdf-poligonos-lista" style="padding:8px 20px;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid #e2e8f0;background:#f9fafb;"></div>
+
+        <!-- Pie -->
+        <div style="padding:12px 20px;display:flex;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid #e2e8f0;background:#f8fafc;flex-shrink:0;border-radius:0 0 12px 12px;">
+            <button class="btn btn-secondary" onclick="cerrarModalPdfPreview()">Cancelar</button>
+            <button class="btn btn-primary" id="btn-pdf-guardar-lote" onclick="guardarLotesDesdePdf()" disabled
+                    style="display:flex;align-items:center;gap:7px;background:#b91c1c;">
+                <i class="fas fa-save"></i> Guardar lote en el mapa
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Modal: Cargar Polígonos (GeoJSON predefinidos) ════════════════════ -->
+<div id="modal-geojson" class="modal" style="z-index:10000;">
+    <div class="modal-content" style="max-width:520px;max-height:85vh;display:flex;flex-direction:column;">
+        <div class="modal-header" style="background:linear-gradient(135deg,#1a3a5c,#1e5799);border-radius:12px 12px 0 0;flex-shrink:0;">
+            <h3 style="color:#fff;display:flex;align-items:center;gap:8px;">
+                <i class="fas fa-layer-group"></i> Cargar Polígonos
+            </h3>
+            <button class="btn-close" onclick="cerrarPanelGeoJSON()" style="color:rgba(255,255,255,.7);"><i class="fas fa-times"></i></button>
+        </div>
+        <div style="padding:18px 20px;overflow-y:auto;flex:1;font-family:Arial,sans-serif;">
+            <p style="font-size:.82rem;color:#64748b;margin:0 0 16px;">
+                Selecciona un archivo de polígonos guardado en el servidor, o sube un GeoJSON desde tu equipo.
+            </p>
+            <!-- Archivos del servidor -->
+            <div style="font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#374151;margin-bottom:8px;">Archivos disponibles</div>
+            <div id="geojson-lista-servidor" style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;">
+                <div style="color:#94a3b8;font-size:.8rem;"><i class="fas fa-spinner fa-spin"></i> Cargando…</div>
+            </div>
+            <!-- Subir GeoJSON propio -->
+            <div style="border-top:1px solid #e2e8f0;padding-top:16px;">
+                <div style="font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#374151;margin-bottom:8px;">O sube tu GeoJSON</div>
+                <label style="cursor:pointer;display:block;">
+                    <input type="file" id="input-geojson-custom" accept=".geojson,.json" style="display:none;" onchange="cargarGeoJSONPersonalizado(this)">
+                    <div style="border:2px dashed #93c5fd;border-radius:8px;padding:14px;text-align:center;background:#eff6ff;color:#1e5799;font-size:.82rem;">
+                        <i class="fas fa-upload" style="font-size:1.2rem;margin-bottom:5px;display:block;"></i>
+                        <strong>Seleccionar archivo .geojson</strong>
+                    </div>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Modal: Ortofotos GeoTIFF (COG) ═════════════════════════════════════ -->
+<div id="modal-ortofotos" class="modal" style="z-index:10000;">
+    <div class="modal-content" style="max-width:520px;max-height:85vh;display:flex;flex-direction:column;">
+        <div class="modal-header" style="background:linear-gradient(135deg,#1a3a5c,#1e5799);border-radius:12px 12px 0 0;flex-shrink:0;">
+            <h3 style="color:#fff;display:flex;align-items:center;gap:8px;">
+                <i class="fas fa-satellite"></i> Ortofotos (GeoTIFF)
+            </h3>
+            <button class="btn-close" onclick="cerrarPanelOrtofotos()" style="color:rgba(255,255,255,.7);"><i class="fas fa-times"></i></button>
+        </div>
+        <div style="padding:18px 20px;overflow-y:auto;flex:1;font-family:Arial,sans-serif;">
+            <p style="font-size:.82rem;color:#64748b;margin:0 0 16px;">
+                Sube un GeoTIFF (idealmente Cloud Optimized) para verlo como capa sobre el mapa,
+                o carga uno ya subido antes. El archivo se descarga completo al navegador, así que
+                conviene que esté liviano (recortado al lote y comprimido en JPEG).
+            </p>
+            <div id="ortofotos-lista">
+                <div style="color:#94a3b8;font-size:.82rem;"><i class="fas fa-spinner fa-spin"></i> Cargando lista…</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Modal: PNG Georreferenciado (world file) ═══════════════════════════ -->
+<div id="modal-png-georef" class="modal" style="z-index:10000;">
+    <div class="modal-content" style="max-width:520px;max-height:88vh;display:flex;flex-direction:column;">
+        <div class="modal-header" style="background:linear-gradient(135deg,#1a3a5c,#1e5799);border-radius:12px 12px 0 0;flex-shrink:0;">
+            <h3 style="color:#fff;display:flex;align-items:center;gap:8px;">
+                <i class="fas fa-image"></i> PNG Georreferenciado
+            </h3>
+            <button class="btn-close" onclick="cerrarPanelPngGeoref()" style="color:rgba(255,255,255,.7);"><i class="fas fa-times"></i></button>
+        </div>
+        <div style="padding:18px 20px;overflow-y:auto;flex:1;font-family:Arial,sans-serif;">
+            <p style="font-size:.82rem;color:#64748b;margin:0 0 14px;">
+                Más liviano que un GeoTIFF: sube el PNG y su <em>world file</em> (.pgw o .wld, el
+                archivo de texto con 6 números que trae la georreferencia). No se necesita ninguna
+                librería pesada para verlo — se dibuja directo sobre el mapa.
+            </p>
+
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:.8rem;color:#374151;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;">
+                <input type="checkbox" id="png-georef-utm" checked style="width:16px;height:16px;">
+                <label for="png-georef-utm" style="cursor:pointer;">El world file trae coordenadas en <strong>UTM 20S (metros)</strong>, no en grados</label>
+            </div>
+
+            <!-- Paso 1: PNG -->
+            <div style="font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#374151;margin-bottom:8px;">1. Selecciona el PNG</div>
+            <label style="cursor:pointer;display:block;margin-bottom:14px;">
+                <input type="file" id="input-png-georef" accept=".png" style="display:none;" onchange="seleccionarPngGeoref(this)">
+                <div style="border:2px dashed #93c5fd;border-radius:8px;padding:12px;text-align:center;background:#eff6ff;color:#1e5799;font-size:.82rem;">
+                    <i class="fas fa-image" style="font-size:1.1rem;margin-bottom:4px;display:block;"></i>
+                    <strong>Seleccionar archivo .png</strong>
+                </div>
+            </label>
+
+            <!-- Paso 2: world file -->
+            <div style="font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#374151;margin-bottom:8px;">2. Selecciona su world file</div>
+            <label style="cursor:pointer;display:block;margin-bottom:14px;">
+                <input type="file" id="input-png-worldfile" accept=".pgw,.wld,.pngw" style="display:none;" onchange="seleccionarWorldFile(this)">
+                <div style="border:2px dashed #93c5fd;border-radius:8px;padding:12px;text-align:center;background:#eff6ff;color:#1e5799;font-size:.82rem;">
+                    <i class="fas fa-file-lines" style="font-size:1.1rem;margin-bottom:4px;display:block;"></i>
+                    <strong>Seleccionar archivo .pgw / .wld</strong>
+                </div>
+            </label>
+
+            <div id="png-georef-estado" style="font-size:.8rem;color:#374151;margin-bottom:16px;min-height:18px;"></div>
+
+            <div style="border-top:1px solid #e2e8f0;padding-top:14px;">
+                <div style="font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#374151;margin-bottom:8px;">Archivos ya subidos</div>
+                <div id="png-georef-lista">
+                    <div style="color:#94a3b8;font-size:.82rem;"><i class="fas fa-spinner fa-spin"></i> Cargando lista…</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

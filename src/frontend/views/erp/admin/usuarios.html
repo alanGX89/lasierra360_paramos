@@ -1,0 +1,687 @@
+<!-- Vista Parcial: Gestion de Usuarios (Solo SYSADMIN) -->
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h2><i class="fas fa-users-cog"></i> Gestion de Usuarios</h2>
+    </div>
+    <div class="header-actions">
+        <!-- Toggle de Tema -->
+        <button id="theme-toggle" class="btn-action"
+            style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 1.1rem; padding: 6px 12px; border-radius: 8px;"
+            onclick="toggleTheme()" title="Cambiar a Modo Oscuro">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn-action success" onclick="mostrarModalCrearUsuario()">
+            <i class="fas fa-user-plus"></i> Nuevo Usuario
+        </button>
+    </div>
+</div>
+
+<div class="app-content">
+    <!-- Estadisticas rapidas -->
+    <div class="stats-grid" style="margin-bottom: 20px;">
+        <div class="stat-card">
+            <div class="stat-icon primary"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+                <h3 id="totalUsuarios">0</h3>
+                <p>Total Usuarios</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon success"><i class="fas fa-user-check"></i></div>
+            <div class="stat-info">
+                <h3 id="usuariosActivos">0</h3>
+                <p>Activos</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon danger"><i class="fas fa-user-slash"></i></div>
+            <div class="stat-info">
+                <h3 id="usuariosInactivos">0</h3>
+                <p>Inactivos</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="data-table-container">
+        <div class="data-table-header">
+            <span class="data-table-title"><i class="fas fa-list"></i> Usuarios del Sistema</span>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button type="button" id="btnFiltroActivos" class="btn-action secondary" onclick="toggleFiltroActivos()"
+                    title="Ver solo usuarios trabajando en este momento">
+                    <i class="fas fa-globe"></i> <span>Ver Sesiones Activas</span>
+                </button>
+                <input type="text" id="buscarUsuario" placeholder="Buscar usuario..."
+                    style="padding: 8px 15px; border: 1px solid #ddd; border-radius: 6px; width: 250px;"
+                    onkeyup="filtrarUsuariosAdmin(this.value)">
+            </div>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="data-table" id="tablaUsuariosAdmin">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Persona</th>
+                        <th>Sangre</th>
+                        <th>CI</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Ultimo Acceso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="bodyUsuariosAdmin">
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-spinner fa-spin"></i> Cargando usuarios...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Crear/Editar Usuario (se mueve al body via JS para evitar z-index del SPA) -->
+<div id="modalUsuario" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalUsuarioTitulo"><i class="fas fa-user-plus"></i> Nuevo Usuario</h3>
+            <button class="modal-close" onclick="cerrarModalUsuario()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="formUsuario" onsubmit="guardarUsuario(event)">
+                <input type="hidden" id="usuarioId">
+
+                <div class="form-group">
+                    <label for="username">Usuario *</label>
+                    <input type="text" id="username" required minlength="3" maxlength="50" pattern="[a-zA-Z0-9_]+"
+                        title="Solo letras, numeros y guion bajo">
+                </div>
+
+                <div class="form-group">
+                    <label for="nombreCompleto">Nombre Completo *</label>
+                    <input type="text" id="nombreCompleto" required minlength="2" maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="rolUsuario">Rol *</label>
+                    <select id="rolUsuario" required>
+                        <option value="">Cargando roles...</option>
+                    </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="ci">N° CI</label>
+                        <input type="text" id="ci" maxlength="20" placeholder="Opcional">
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaNacimiento">F. Nacimiento</label>
+                        <input type="date" id="fechaNacimiento">
+                    </div>
+                </div>
+
+                <div class="form-group" id="grupoPassword">
+                    <label for="password">Contrasena *</label>
+                    <input type="password" id="password" minlength="6" maxlength="50">
+                    <small style="color: #666;">Minimo 6 caracteres</small>
+                </div>
+
+                <div class="form-group" id="grupoPasswordConfirm">
+                    <label for="passwordConfirm">Confirmar Contrasena *</label>
+                    <input type="password" id="passwordConfirm" minlength="6" maxlength="50">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-action secondary" onclick="cerrarModalUsuario()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn-action success">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid #e0e0e0;
+        background: #1a472a;
+        color: white;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        opacity: 0.8;
+    }
+
+    .modal-close:hover {
+        opacity: 1;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-footer {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #1a472a;
+        box-shadow: 0 0 0 2px rgba(26, 71, 42, 0.1);
+    }
+
+    .badge-rol {
+        padding: 4px 10px;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        text-transform: capitalize;
+    }
+
+    .badge-sysadmin {
+        background: #9C27B0;
+        color: white;
+    }
+
+    .badge-gerente {
+        background: #2196F3;
+        color: white;
+    }
+
+    .badge-tecnico {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .badge-administrativa {
+        background: #FF9800;
+        color: white;
+    }
+
+    .badge-estado {
+        padding: 4px 10px;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    .badge-activo {
+        background: #E8F5E9;
+        color: #2E7D32;
+    }
+
+    .badge-inactivo {
+        background: #FFEBEE;
+        color: #C62828;
+    }
+
+    .en-linea-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background-color: #4CAF50;
+        border-radius: 50%;
+        margin-right: 5px;
+        margin-left: 5px;
+        box-shadow: 0 0 5px #4CAF50;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(0.95);
+            box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+        }
+
+        70% {
+            transform: scale(1);
+            box-shadow: 0 0 0 6px rgba(76, 175, 80, 0);
+        }
+
+        100% {
+            transform: scale(0.95);
+            box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+        }
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+    }
+</style>
+
+<script>
+    (function () {
+        var usuariosData = [];
+        var rolesData = [];
+        var soloSesionesActivas = false;
+
+        // Inicialización
+        cargarRolesAdmin();
+        cargarUsuariosAdmin();
+
+        async function cargarRolesAdmin() {
+            try {
+                const response = await fetch('/api/usuarios/roles');
+                const data = await response.json();
+                if (data.success) {
+                    rolesData = data.data;
+                    const select = document.getElementById('rolUsuario');
+                    select.innerHTML = '<option value="">Seleccionar rol...</option>' + 
+                        rolesData.map(r => `<option value="${r.id}">${r.nombre} - ${r.descripcion}</option>`).join('');
+                }
+            } catch (error) {
+                console.error('Error cargando roles:', error);
+            }
+        }
+
+        async function cargarUsuariosAdmin() {
+            try {
+                const response = await fetch('/api/usuarios');
+                const data = await response.json();
+
+                if (data.success || data.data) {
+                    usuariosData = data.data || [];
+                    renderizarUsuarios(usuariosData);
+                    actualizarEstadisticas(usuariosData);
+                } else {
+                    throw new Error(data.error || 'Error al cargar usuarios');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('bodyUsuariosAdmin').innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 40px; color: #c62828;">
+                            <i class="fas fa-exclamation-triangle"></i> Error al cargar usuarios: ${error.message}
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function avatarUsuarioAdmin(u) {
+            const nombre = u.nombre_completo || u.nombreCompleto || u.username || '?';
+            const iniciales = nombre.split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+            const caja = 'width:40px;height:40px;border-radius:50%;flex-shrink:0;';
+            if (u.foto_url) {
+                return `<img src="${u.foto_url}" alt="" style="${caja}object-fit:cover;" onerror="this.style.display='none'">`;
+            }
+            return `<div style="${caja}background:#1b5e20;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">${iniciales}</div>`;
+        }
+
+        function renderizarUsuarios(usuarios) {
+            const tbody = document.getElementById('bodyUsuariosAdmin');
+
+            if (usuarios.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-users"></i> No hay usuarios registrados
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = usuarios.map(u => `
+                <tr data-id="${u.id}" class="${!u.activo ? 'row-inactive' : ''}">
+                    <td><strong>${u.username}</strong></td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            ${avatarUsuarioAdmin(u)}
+                            <div>
+                                <div>${u.nombre_completo || u.nombreCompleto || '-'}</div>
+                                <small style="color:#64748b;">${[u.profesion, u.especialidad].filter(Boolean).join(' · ') || 'Sin profesión registrada'}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${u.tipo_sangre ? `<span style="font-weight:700;color:#b91c1c;">${u.tipo_sangre}</span>` : '<span style="color:#94a3b8;">—</span>'}</td>
+                    <td>${u.ci || '-'}</td>
+                    <td>${u.email || '-'}</td>
+                    <td><span class="badge-rol badge-${u.rol}">${getRolLabelAdmin(u.rol)}</span></td>
+                    <td>
+                        <span class="badge-estado badge-${u.activo ? 'activo' : 'inactivo'}">
+                            ${u.activo ? 'Activo' : 'Inactivo'}
+                        </span>
+                    </td>
+                    <td>
+                        ${formatearFechaAdmin(u.ultimo_acceso)}
+                        ${esUsuarioOnline(u.ultimo_acceso) ? '<span class="en-linea-dot" title="En línea ahora"></span>' : ''}
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn-icono icono-editar" onclick="editarUsuarioAdmin(${u.id})" title="Editar" aria-label="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            ${u.activo ? `
+                                <button class="btn-icono icono-desactivar" onclick="toggleEstadoUsuario(${u.id}, false)" title="Desactivar" aria-label="Desactivar">
+                                    <i class="fas fa-user-slash"></i>
+                                </button>
+                            ` : `
+                                <button class="btn-icono icono-activar" onclick="toggleEstadoUsuario(${u.id}, true)" title="Activar" aria-label="Activar">
+                                    <i class="fas fa-user-check"></i>
+                                </button>
+                            `}
+                            <button class="btn-icono icono-eliminar" onclick="eliminarUsuarioPermanente(${u.id})" title="Eliminar Permanentemente" aria-label="Eliminar">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function actualizarEstadisticas(usuarios) {
+            const total = usuarios.length;
+            const activos = usuarios.filter(u => u.activo).length;
+            const inactivos = total - activos;
+
+            document.getElementById('totalUsuarios').textContent = total;
+            document.getElementById('usuariosActivos').textContent = activos;
+            document.getElementById('usuariosInactivos').textContent = inactivos;
+        }
+
+        function getRolLabelAdmin(rol) {
+            const labels = {
+                sysadmin: 'Admin Sistema',
+                gerente: 'Gerente',
+                tecnico: 'Técnico',
+                administrativa: 'Administrativa',
+                editor_mapa: 'Editor Mapas'
+            };
+            return labels[rol] || rol;
+        }
+
+        function formatearFechaAdmin(fecha) {
+            if (!fecha) return 'Nunca';
+            const d = new Date(fecha);
+            return d.toLocaleDateString('es-ES') + ' ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function esUsuarioOnline(fecha) {
+            if (!fecha) return false;
+            const umbralInactividad = 15 * 60 * 1000;
+            const diff = Date.now() - new Date(fecha).getTime();
+            return diff < umbralInactividad;
+        }
+
+        function filtrarUsuariosAdmin(texto) {
+            let filtrados = usuariosData;
+
+            if (texto) {
+                const t = texto.toLowerCase();
+                filtrados = filtrados.filter(u =>
+                    u.username.toLowerCase().includes(t) ||
+                    (u.nombre_completo || '').toLowerCase().includes(t) ||
+                    (u.email || '').toLowerCase().includes(t) ||
+                    u.rol.toLowerCase().includes(t)
+                );
+            }
+
+            if (soloSesionesActivas) {
+                filtrados = filtrados.filter(u => esUsuarioOnline(u.ultimo_acceso));
+            }
+
+            renderizarUsuarios(filtrados);
+        }
+
+        function toggleFiltroActivos() {
+            soloSesionesActivas = !soloSesionesActivas;
+            const btn = document.getElementById('btnFiltroActivos');
+            const span = btn.querySelector('span');
+
+            if (soloSesionesActivas) {
+                btn.classList.replace('secondary', 'success');
+                span.innerHTML = 'Mostrando Activos';
+            } else {
+                btn.classList.replace('success', 'secondary');
+                span.innerHTML = 'Ver Sesiones Activas';
+            }
+
+            filtrarUsuariosAdmin(document.getElementById('buscarUsuario').value);
+        }
+
+        function _abrirModal() {
+            const modal = document.getElementById('modalUsuario');
+            // Mover al body para escapar del stacking context del SPA
+            if (modal.parentNode !== document.body) {
+                document.body.appendChild(modal);
+            }
+            modal.style.cssText = 'display:flex; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; z-index:9999;';
+        }
+
+        function mostrarModalCrearUsuario() {
+            document.getElementById('modalUsuarioTitulo').innerHTML = '<i class="fas fa-user-plus"></i> Nuevo Usuario';
+            document.getElementById('formUsuario').reset();
+            document.getElementById('usuarioId').value = '';
+            document.getElementById('username').disabled = false;
+            document.getElementById('password').required = true;
+            document.getElementById('passwordConfirm').required = true;
+            _abrirModal();
+        }
+
+        function editarUsuarioAdmin(id) {
+            const u = usuariosData.find(u => u.id === id);
+            if (!u) return;
+
+            document.getElementById('modalUsuarioTitulo').innerHTML = '<i class="fas fa-user-edit"></i> Editar Usuario';
+            document.getElementById('usuarioId').value = id;
+            document.getElementById('username').value = u.username;
+            document.getElementById('username').disabled = false;
+            document.getElementById('nombreCompleto').value = u.nombre_completo || u.nombreCompleto || '';
+            document.getElementById('email').value = u.email || '';
+            document.getElementById('rolUsuario').value = u.rol;
+            document.getElementById('ci').value = u.ci || '';
+            document.getElementById('fechaNacimiento').value = u.fecha_nacimiento ? u.fecha_nacimiento.split('T')[0] : '';
+            document.getElementById('password').value = '';
+            document.getElementById('passwordConfirm').value = '';
+            document.getElementById('password').required = false;
+            document.getElementById('passwordConfirm').required = false;
+            _abrirModal();
+        }
+
+        function cerrarModalUsuario() {
+            document.getElementById('modalUsuario').style.display = 'none';
+        }
+
+        async function guardarUsuario(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('usuarioId').value;
+            const username = document.getElementById('username').value;
+            const nombreCompleto = document.getElementById('nombreCompleto').value;
+            const email = document.getElementById('email').value;
+            const rol = document.getElementById('rolUsuario').value;
+            const ci = document.getElementById('ci').value;
+            const fecha_nacimiento = document.getElementById('fechaNacimiento').value;
+            const password = document.getElementById('password').value;
+            const passwordConfirm = document.getElementById('passwordConfirm').value;
+
+            if (password && password !== passwordConfirm) {
+                if (window.showToast) window.showToast('Las contraseñas no coinciden', 'error');
+                return;
+            }
+
+            const datos = { username, nombre_completo: nombreCompleto, email, rol, ci, fecha_nacimiento };
+            if (password) datos.password = password;
+
+            try {
+                const method = id ? 'PUT' : 'POST';
+                const url = id ? `/api/usuarios/${id}` : '/api/usuarios';
+                
+                const response = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+
+                const result = await response.json();
+                console.log('Respuesta crear usuario:', response.status, result);
+
+                if (result.success) {
+                    if (window.showToast) window.showToast(id ? 'Usuario actualizado' : 'Usuario creado exitosamente', 'success');
+                    cerrarModalUsuario();
+                    cargarUsuariosAdmin();
+                } else {
+                    const msg = result.error || (result.errores ? result.errores.join(', ') : 'Error desconocido');
+                    console.error('Error API usuarios:', msg, result);
+                    alert('Error al guardar usuario:\n' + msg);
+                }
+            } catch (error) {
+                console.error('Error de red al guardar usuario:', error);
+                alert('Error de conexión. Revisa la consola del navegador (F12).');
+            }
+        }
+
+        window.toggleEstadoUsuario = function(id, activar) {
+            const u = usuariosData.find(u => u.id === id);
+            
+            if (window.showConfirmModal) {
+                window.showConfirmModal({
+                    title: activar ? 'Reactivar Usuario' : 'Desactivar Usuario',
+                    message: `¿Está seguro de que desea ${activar ? 'permitir' : 'bloquear'} el acceso al usuario <strong>${u.username}</strong>?`,
+                    type: activar ? 'primary' : 'warning',
+                    confirmText: activar ? 'Sí, Activar' : 'Sí, Desactivar',
+                    onConfirm: async () => {
+                        try {
+                            const url = activar ? `/api/usuarios/${id}/reactivar` : `/api/usuarios/${id}`;
+                            const method = activar ? 'POST' : 'DELETE';
+                            
+                            const response = await fetch(url, { method });
+                            const result = await response.json();
+
+                            if (result.success) {
+                                if (window.showToast) window.showToast(`Usuario ${activar ? 'activado' : 'desactivado'}`, 'success');
+                                cargarUsuariosAdmin();
+                            } else {
+                                if (window.showToast) window.showToast(result.error || 'Error al cambiar estado', 'error');
+                            }
+                        } catch (error) {
+                            if (window.showToast) window.showToast('Error de red', 'error');
+                        }
+                    }
+                });
+            }
+        };
+
+        window.eliminarUsuarioPermanente = function(id) {
+            const u = usuariosData.find(u => u.id === id);
+            
+            if (window.showConfirmModal) {
+                window.showConfirmModal({
+                    title: 'Eliminar Usuario Permanentemente',
+                    message: `<div style="color: #c62828; font-weight: bold; margin-bottom: 10px;">
+                                <i class="fas fa-exclamation-triangle"></i> ¡ATENCIÓN! Esta acción es irreversible.
+                              </div>
+                              ¿Está seguro de que desea eliminar permanentemente al usuario <strong>${u.username}</strong>?
+                              <br><small>Se borrarán todos sus datos y no podrá ser recuperado.</small>`,
+                    type: 'danger',
+                    confirmText: 'Sí, Eliminar Permanentemente',
+                    onConfirm: async () => {
+                        try {
+                            const response = await fetch(`/api/usuarios/${id}/eliminar`, { method: 'DELETE' });
+                            const result = await response.json();
+
+                            if (result.success) {
+                                if (window.showToast) window.showToast('Usuario eliminado del sistema', 'success');
+                                cargarUsuariosAdmin();
+                            } else {
+                                if (window.showToast) window.showToast(result.error || 'No se pudo eliminar el usuario', 'error');
+                            }
+                        } catch (error) {
+                            if (window.showToast) window.showToast('Error de red al eliminar', 'error');
+                        }
+                    }
+                });
+            }
+        };
+
+        // Exponer funciones al scope global
+        window.cargarUsuariosAdmin = cargarUsuariosAdmin;
+        window.filtrarUsuariosAdmin = filtrarUsuariosAdmin;
+        window.toggleFiltroActivos = toggleFiltroActivos;
+        window.mostrarModalCrearUsuario = mostrarModalCrearUsuario;
+        window.editarUsuarioAdmin = editarUsuarioAdmin;
+        window.cerrarModalUsuario = cerrarModalUsuario;
+        window.guardarUsuario = guardarUsuario;
+        window.eliminarUsuarioPermanente = eliminarUsuarioPermanente;
+    })();
+</script>

@@ -1,0 +1,19 @@
+{
+  "registro": 210,
+  "ortofotos": 71,
+  "ambientes": 139,
+  "nuevas_capas": 48,
+  "teselas": 158233,
+  "bytes": 20079232106,
+  "bloques": {
+    "B": 16,
+    "D": 5,
+    "C": 15,
+    "ER": 8,
+    "E": 4
+  },
+  "pruebas_publicas": 384,
+  "capas_anteriores_intactas": true,
+  "libre_bytes": 29395546112,
+  "verificado_en": "2026-11-05T09:50:12.999774+00:00"
+}

@@ -1,0 +1,304 @@
+﻿<div class="mapas-flex-container">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PANEL "UBICAR LOTES" — sidebar flotante del visor
+    ════════════════════════════════════════════════════════════ -->
+    <div class="panel-herramientas" id="panel-visor">
+
+        <!-- Cabecera draggable -->
+        <div class="panel-header">
+            <div class="panel-header-left">
+                <i class="fas fa-grip-vertical panel-grip-icon"></i>
+                <div>
+                    <div class="panel-title">Ubicar Lotes</div>
+                    <div class="panel-subtitle">LaSierra360 Cartografía</div>
+                </div>
+            </div>
+            <button id="btn-minimizar-visor" class="panel-minimize-btn"
+                    type="button" aria-label="Abrir o contraer Ubicar lotes" aria-expanded="false"
+                    title="Minimizar" onmousedown="event.stopPropagation()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <!-- Búsqueda y filtro -->
+        <div class="seccion panel-section">
+            <div class="panel-section-header">
+                <i class="fas fa-search"></i>
+                <span>Buscar lote</span>
+                <span class="lotes-count-badge" id="visor-count">0</span>
+            </div>
+            <input type="text" id="visor-search" class="input-dark"
+                   placeholder="Nombre o cultivo…"
+                   oninput="window.MapasModule.filtrarLotesVisor(this.value)">
+        </div>
+
+        <!-- Lista de lotes -->
+        <div class="seccion panel-section panel-section-flex">
+            <div class="panel-section-header">
+                <i class="fas fa-layer-group"></i>
+                <span>Lotes registrados</span>
+            </div>
+            <div class="lista-lotes" id="lista-visor">
+                <div class="lotes-empty-state">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Cargando lotes…</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="panel-footer" style="flex-direction: column; gap: 8px;">
+            <button class="panel-btn-primary" style="width:100%; background: #15803d;"
+                    onclick="window.MapasModule.activarModoOrden()">
+                <i class="fas fa-file-invoice"></i> Crear Orden desde Mapa
+            </button>
+            <button class="panel-btn-secondary" style="width:100%;"
+                    onclick="window.MapasModule.centrarTodosLotes()">
+                <i class="fas fa-expand-arrows-alt"></i> Ver todos los lotes
+            </button>
+        </div>
+
+    </div><!-- /panel-visor -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PANEL "CAPAS" — fondo del mapa + capas de Monitoreo (solo
+         visualización; el detalle completo de cada evaluación vive en
+         Monitoreo → Mapa de campo). Mismo estilo que "Ubicar Lotes",
+         movible: se arrastra desde la cabecera.
+    ════════════════════════════════════════════════════════════ -->
+    <div id="mapas-capas" class="panel-herramientas panel-capas">
+
+        <div class="panel-header" id="mapas-capas-head">
+            <div class="panel-header-left">
+                <i class="fas fa-grip-vertical panel-grip-icon"></i>
+                <div>
+                    <div class="panel-title">Capas</div>
+                    <div class="panel-subtitle">Fondo, ambientes y Monitoreo</div>
+                </div>
+            </div>
+            <button id="btn-minimizar-capas" class="panel-minimize-btn"
+                    type="button" aria-label="Abrir o contraer Capas" aria-expanded="false"
+                    title="Minimizar / expandir" onmousedown="event.stopPropagation()"
+                    onclick="window.MapasModule.toggleMinimizarCapas()">
+                <i class="fas fa-chevron-up"></i>
+            </button>
+        </div>
+
+        <div class="seccion panel-section" data-seccion="mapas-fondo">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-globe-americas"></i>
+                <span>Fondo</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+                <label><input type="radio" name="mapas-fondo" value="sat" checked onchange="window.MapasModule.cambiarFondoMapa(this.value)"> Satélite con calles</label>
+                <label><input type="radio" name="mapas-fondo" value="blanco" onchange="window.MapasModule.cambiarFondoMapa(this.value)"> Blanco</label>
+            </div>
+        </div>
+
+        <div class="seccion panel-section colapsada" data-seccion="mapas-ortofotos">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-camera"></i>
+                <span>Ortomosaicos</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+                <div id="mapas-ortofotos-lista" class="mapas-teselas-lista" aria-label="Capas de ortomosaicos">
+                    <p class="mapas-capas-nota" role="status">Cargando ortomosaicos…</p>
+                </div>
+                <p class="mapas-capas-nota">Busca un lote y pulsa el ojo para ubicarlo. Marca su casilla para mostrar la ortofoto.</p>
+            </div>
+        </div>
+
+        <div class="seccion panel-section colapsada" data-seccion="mapas-ambientes">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-seedling"></i>
+                <span>Mapas de ambientes</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+                <div id="mapas-ambientes-lista" class="mapas-teselas-lista" aria-label="Capas de mapas de ambientes">
+                    <p class="mapas-capas-nota" role="status">Cargando mapas de ambientes…</p>
+                </div>
+                <p class="mapas-capas-nota">Busca un lote y pulsa el ojo para ubicarlo. Marca su casilla cuando quieras mostrar el mapa de ambientes.</p>
+            </div>
+        </div>
+
+        <div class="seccion panel-section colapsada" data-seccion="mapas-ndvi">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-leaf"></i>
+                <span>NDVI</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+                <div id="mapas-ndvi-lista" class="mapas-teselas-lista" aria-label="Capas de NDVI">
+                    <p class="mapas-capas-nota" role="status">Cargando mapas NDVI…</p>
+                </div>
+                <p class="mapas-capas-nota">Busca un lote y pulsa el ojo para ubicarlo. Marca su casilla para mostrar el NDVI.</p>
+            </div>
+        </div>
+
+        <div class="seccion panel-section colapsada" data-seccion="mapas-cultivo-rgb">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-image"></i>
+                <span>analisis de cultivo rgb</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+                <div id="mapas-cultivo-rgb-lista" class="mapas-teselas-lista" aria-label="Capas de analisis de cultivo rgb">
+                    <p class="mapas-capas-nota" role="status">Cargando mapas RGB…</p>
+                </div>
+                <p class="mapas-capas-nota">Busca un lote y pulsa el ojo para ubicarlo. Marca su casilla para mostrar el análisis RGB.</p>
+            </div>
+        </div>
+
+        <div class="seccion panel-section colapsada" data-seccion="mapas-hidrografia">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-water"></i>
+                <span>Hidrografía / agua</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+                <label><input type="checkbox" id="mapas-cap-hidro" onchange="window.MapasModule.toggleHidrografia(this.checked)"> Ríos y lagunas (referencia mundial)</label>
+                <label><input type="checkbox" id="mapas-cap-hidro-jrc" onchange="window.MapasModule.toggleHidrografiaJRC(this.checked)"> Frecuencia histórica de agua (satelital, alta precisión)</label>
+                <p class="mapas-capas-nota">La primera es una referencia general (Natural Earth). La segunda muestra, satelitalmente, dónde se detectó agua entre 1984-2020 cerca de tus lotes — útil para ver zonas anegadizas recurrentes (JRC / Comisión Europea).</p>
+            </div>
+        </div>
+
+        <div class="seccion panel-section colapsada" data-seccion="mapas-riesgos-inra">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-triangle-exclamation"></i>
+                <span>Riesgos climáticos (INRA)</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+                <label><input type="checkbox" id="mapas-cap-riesgo-inundacion" onchange="window.MapasModule.toggleRiesgoInra('inundacion', this.checked)"> Amenaza de inundación</label>
+                <label><input type="checkbox" id="mapas-cap-riesgo-sequia" onchange="window.MapasModule.toggleRiesgoInra('sequia', this.checked)"> Amenaza de sequía</label>
+                <label><input type="checkbox" id="mapas-cap-riesgo-helada" onchange="window.MapasModule.toggleRiesgoInra('helada', this.checked)"> Amenaza de helada</label>
+                <label><input type="checkbox" id="mapas-cap-riesgo-granizo" onchange="window.MapasModule.toggleRiesgoInra('granizo', this.checked)"> Amenaza de granizo</label>
+                <label><input type="checkbox" id="mapas-cap-riesgo-cumat" onchange="window.MapasModule.toggleRiesgoInra('cumat', this.checked)"> Aptitud de suelo (CUMAT)</label>
+                <p class="mapas-capas-nota">Datos oficiales de Bolivia (INRA / SENAMHI / VIDECI), descargados y actualizados una vez al mes — no en vivo, para que una caída de su servidor nunca rompa este mapa. Cada capa pesa varios MB: puede tardar un momento en aparecer la primera vez que se prende.</p>
+            </div>
+        </div>
+
+        <div class="seccion panel-section colapsada" data-seccion="mapas-monitoreo">
+            <div class="panel-section-header" onclick="toggleSeccionPanel(this)" title="Mostrar / ocultar">
+                <i class="fas fa-layer-group"></i>
+                <span>Monitoreo</span>
+                <i class="fas fa-chevron-down seccion-chevron"></i>
+            </div>
+            <div class="panel-section-body">
+                <label><input type="checkbox" onchange="window.MapasModule.toggleCapaMonitoreo('evaluaciones', this.checked)"> Evaluaciones</label>
+                <label><input type="checkbox" onchange="window.MapasModule.toggleCapaMonitoreo('recorridos', this.checked)"> Recorridos</label>
+                <label><input type="checkbox" onchange="window.MapasModule.toggleCapaMonitoreo('visitas', this.checked)"> Visitas asignadas</label>
+                <label><input type="checkbox" onchange="window.MapasModule.toggleCapaMonitoreo('vivo', this.checked)"> Técnicos en vivo</label>
+                <p class="mapas-capas-nota">Solo para ubicar de un vistazo. Para ver el detalle completo, entrá a Monitoreo → Mapa de campo.</p>
+            </div>
+        </div>
+
+        <div class="panel-footer">
+            <div class="panel-capas-total">Lotes registrados: <span id="total">0</span></div>
+            <button class="panel-btn-primary" onclick="window.MapasModule.imprimirMapa()" title="Imprimir mapa con nombres de lotes">
+                <i class="fas fa-print"></i> Imprimir
+            </button>
+        </div>
+
+    </div><!-- /mapas-capas -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         MAPA
+    ════════════════════════════════════════════════════════════ -->
+    <div id="map"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         CONTROLES DEL MAPA — joystick, zoom, ver todo, pantalla
+         completa. Igual que en Monitoreo (reemplaza el +/- nativo
+         de Leaflet, ya innecesario con el zoom de la ruedita).
+    ════════════════════════════════════════════════════════════ -->
+    <div class="mapas-controles" id="mapas-controles">
+        <div class="mapas-joy" id="mapas-joy" title="Arrastrá la perilla para mover el mapa">
+            <i class="fas fa-caret-up flecha f-n"></i><i class="fas fa-caret-down flecha f-s"></i>
+            <i class="fas fa-caret-left flecha f-o"></i><i class="fas fa-caret-right flecha f-e"></i>
+            <div class="mapas-joy-knob" id="mapas-joy-knob"></div>
+        </div>
+        <div class="mapas-ctrl-fila">
+            <button title="Alejar" onclick="window.MapasModule.zoomMapa(-1)"><i class="fas fa-minus"></i></button>
+            <button title="Acercar" onclick="window.MapasModule.zoomMapa(1)"><i class="fas fa-plus"></i></button>
+            <button title="Ver todo el mapa" onclick="window.MapasModule.centrarTodosLotes()"><i class="fas fa-crosshairs"></i></button>
+            <button id="mapas-btn-full" title="Pantalla completa (Esc para salir)" onclick="window.MapasModule.pantallaCompletaMapa()"><i class="fas fa-expand"></i></button>
+        </div>
+    </div>
+
+    <!-- Cabecera visible solo al imprimir -->
+    <div class="print-header" id="print-header">
+        <div class="print-header-logo">LaSierra360</div>
+        <div class="print-header-title">Mapa de Lotes — Finca La Sierra</div>
+        <div class="print-header-fecha" id="print-header-fecha"></div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="mapa-loading-overlay" id="loading">
+        <div class="mapa-loading-spinner"></div>
+        <div class="mapa-loading-text" id="loading-text">Cargando mapa...</div>
+    </div>
+
+    <!-- Panel NDVI / Satélite -->
+    <div id="panel-ndvi" class="panel-ndvi" style="display: none;">
+        <h4 class="panel-ndvi-titulo">
+            <i class="fas fa-satellite-dish"></i> Datos Satelitales
+        </h4>
+        <p id="panel-nombre-analisis" class="panel-ndvi-indice">Índice Aplicado</p>
+        <div id="panel-desc-analisis" class="panel-ndvi-desc"></div>
+        <button class="panel-ndvi-cerrar" onclick="cerrarNDVI()">
+            <i class="fas fa-times"></i> Remover Capa
+        </button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         DRAWER — DETALLE DEL LOTE (igual que en el editor)
+    ════════════════════════════════════════════════════════════ -->
+    <div class="detalle-overlay" id="detalle-overlay" onclick="cerrarDetalleLote()"></div>
+    <div class="detalle-drawer" id="detalle-drawer">
+        <div class="detalle-drawer-header">
+            <div>
+                <div class="detalle-drawer-title" id="detalle-nombre">Detalle del Lote</div>
+                <div class="detalle-drawer-subtitle" id="detalle-area-sub">—</div>
+            </div>
+            <button class="detalle-close-btn" onclick="cerrarDetalleLote()" title="Cerrar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="detalle-drawer-body" id="detalle-body">
+            <!-- Contenido dinámico -->
+        </div>
+        <div class="detalle-drawer-footer">
+            <button class="panel-btn-secondary" onclick="cerrarDetalleLote()">Cerrar</button>
+            <button class="panel-btn-primary" id="detalle-btn-sentinel">
+                <i class="fas fa-satellite"></i> Análisis NDVI
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PANEL DE SELECCIÓN PARA ORDEN (Sticky inferior)
+    ════════════════════════════════════════════════════════════ -->
+    <div id="panel-seleccion-oa" class="panel-seleccion-oa" style="display: none;">
+        <div class="seleccion-info">
+            <div class="seleccion-titulo">
+                <i class="fas fa-check-square"></i> Modo Selección para Orden
+            </div>
+            <div class="seleccion-stats">
+                <span class="seleccion-stat-item"><span id="lotes-seleccionados-count">0</span> lotes</span>
+                <span class="seleccion-area-badge"><span id="lotes-seleccionados-area">0.00</span> ha</span>
+            </div>
+        </div>
+        <div class="seleccion-acciones">
+            <button class="panel-btn-secondary btn-cancelar-oa" onclick="window.MapasModule.cancelarModoOrden()">Cancelar</button>
+            <button class="panel-btn-primary btn-siguiente-oa" id="btn-continuar-oa" onclick="window.MapasModule.continuarOrdenMapa()" disabled>
+                Siguiente <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+</div>

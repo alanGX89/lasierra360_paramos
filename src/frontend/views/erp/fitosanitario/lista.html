@@ -1,0 +1,291 @@
+<style>
+    .pintado-lote-etiqueta { background:#14532d; border:2px solid #fff; border-radius:9px; box-shadow:0 3px 12px rgba(0,0,0,.5); color:#fff; font-weight:800; font-size:16px; letter-spacing:.3px; padding:6px 14px; z-index:100000 !important; }
+    .pintado-lote-etiqueta::before { display:none; }
+    .fito-mapa-controles { position:absolute; right:12px; bottom:12px; z-index:1000; display:flex; flex-direction:column; align-items:center; gap:8px; }
+    .fito-joy { position:relative; width:92px; height:92px; border-radius:50%; background:rgba(255,255,255,.94); border:1px solid #cbd5e1; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+    .fito-joy .flecha { position:absolute; font-size:.7rem; color:#94a3b8; pointer-events:none; }
+    .fito-joy .f-n { top:5px; left:50%; transform:translateX(-50%); }
+    .fito-joy .f-s { bottom:5px; left:50%; transform:translateX(-50%); }
+    .fito-joy .f-o { left:6px; top:50%; transform:translateY(-50%); }
+    .fito-joy .f-e { right:6px; top:50%; transform:translateY(-50%); }
+    .fito-joy-knob { position:absolute; top:50%; left:50%; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%; background:linear-gradient(145deg,#43a047,#2e7d32); border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.4); cursor:grab; touch-action:none; }
+    .fito-joy-knob:active { cursor:grabbing; }
+    .fito-fila { display:flex; gap:4px; }
+    .fito-mapa-controles button { width:34px; height:34px; border:1px solid #cbd5e1; border-radius:8px; background:rgba(255,255,255,.95); color:#334155; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+    .fito-mapa-controles button:hover { background:#2e7d32; color:#fff; border-color:#2e7d32; }
+    .fito-capas { position:absolute; top:10px; right:12px; z-index:1000; display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+    .fito-capas-toggle { display:flex; align-items:center; gap:6px; padding:7px 12px; border:1px solid #cbd5e1; border-radius:10px; background:rgba(255,255,255,.96); color:#334155; font-weight:600; font-size:.82rem; cursor:pointer; box-shadow:0 1px 5px rgba(0,0,0,.3); }
+    .fito-capas-panel { display:none; width:210px; background:rgba(255,255,255,.98); border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px; box-shadow:0 4px 14px rgba(0,0,0,.3); font-size:.82rem; }
+    .fito-capas-panel.abierto { display:block; }
+    .fito-capas-panel .tit { font-size:.68rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#64748b; margin:8px 0 4px; }
+    .fito-capas-panel .tit:first-child { margin-top:0; }
+    .fito-capas-panel label { display:flex; align-items:center; gap:7px; padding:3px 0; cursor:pointer; color:#1e293b; }
+    .fito-filtros { position:absolute; left:12px; top:12px; z-index:1000; width:236px; border-radius:12px; background:rgba(255,255,255,.80); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.65); box-shadow:0 4px 16px rgba(0,0,0,.28); opacity:.86; transition:opacity .15s; font-size:.74rem; }
+    .fito-filtros:hover, .fito-filtros:focus-within, .fito-filtros.arrastrando { opacity:1; }
+    .fito-filtros-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px; cursor:grab; user-select:none; touch-action:none; font-weight:700; font-size:.78rem; color:#1e293b; }
+    .fito-filtros.arrastrando .fito-filtros-head { cursor:grabbing; }
+    .fito-filtros-head .fa-grip-vertical { color:#94a3b8; margin-right:2px; }
+    .fito-filtros-badge { background:#2e7d32; color:#fff; border-radius:999px; padding:0 7px; font-size:.66rem; margin-left:4px; }
+    .fito-filtros-min { border:none; background:transparent; color:#475569; cursor:pointer; padding:2px 6px; border-radius:6px; }
+    .fito-filtros-min:hover { background:rgba(0,0,0,.08); }
+    .fito-filtros-body { padding:2px 10px 10px; display:flex; flex-direction:column; gap:3px; }
+    .fito-filtros.minimizado .fito-filtros-body { display:none; }
+    .fito-filtros.minimizado .fito-filtros-min i { transform:rotate(180deg); }
+    .fito-filtros-body label { font-weight:600; color:#475569; margin-top:4px; }
+    .fito-filtros-fila { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .fito-filtros-body .form-control { width:100%; min-width:0; height:28px; padding:2px 6px; font-size:.74rem; background:rgba(255,255,255,.75); border:1px solid #cbd5e1; border-radius:7px; }
+    .fito-filtros-limpiar { margin-top:8px; border:1px solid #cbd5e1; background:rgba(255,255,255,.8); border-radius:7px; padding:4px 8px; font-size:.72rem; font-weight:600; color:#475569; cursor:pointer; }
+    .fito-filtros-limpiar:hover { background:#2e7d32; color:#fff; border-color:#2e7d32; }
+    .fito-ini { width:30px; height:30px; border-radius:50%; border:2px solid #fff; color:#fff; font:800 11px/1 system-ui,sans-serif; letter-spacing:.2px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 6px rgba(0,0,0,.55); text-shadow:0 1px 1px rgba(0,0,0,.4); transition:transform .12s, box-shadow .12s; }
+    .fito-ini.hover { transform:scale(1.25); }
+    .fito-ini.sel { transform:scale(1.4); box-shadow:0 0 0 3px #111827, 0 2px 8px rgba(0,0,0,.6); }
+    .fito-fila-ini { width:26px !important; height:26px !important; margin-top:0 !important; display:flex; align-items:center; justify-content:center; color:#fff; font-size:.62rem; font-weight:800; }
+    .fito-kpis { width:262px; }
+    .fito-kpis .fito-filtros-body { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:2px 8px 8px; }
+    .fito-kpi { display:flex; align-items:center; gap:7px; padding:5px 8px; border-radius:9px; background:rgba(255,255,255,.65); border-left:3px solid var(--c); min-width:0; }
+    .fito-kpi > i { color:var(--c); font-size:.9rem; }
+    .fito-kpi span { display:block; font-size:.6rem; text-transform:uppercase; letter-spacing:.3px; color:#475569; font-weight:700; line-height:1.1; }
+    .fito-kpi b { display:block; font-size:1.05rem; line-height:1.15; color:#0f172a; }
+    .fito-kpi-click { cursor:pointer; transition:box-shadow .15s, transform .15s; }
+    .fito-kpi-click:hover { box-shadow:0 4px 14px rgba(0,0,0,.15); transform:translateY(-1px); }
+    .fito-mapa-wrap.fito-mapa-full { position:fixed !important; inset:0; z-index:5000; background:#fff; }
+    .fito-mapa-wrap.fito-mapa-full #fito-mapa-general { height:100vh !important; border-radius:0 !important; }
+    .fito-split { display:flex; gap:14px; align-items:stretch; flex-wrap:wrap; }
+    .fito-mapa-col { flex:1 1 560px; min-width:0; }
+    .fito-panel { flex:0 0 370px; max-width:100%; height:calc(100vh - 165px); min-height:460px; overflow-y:auto; border:1px solid var(--border-color,#e2e8f0); border-radius:10px; padding:10px; background:var(--card-bg,#fff); }
+    @media (max-width:1000px) { .fito-panel { flex:1 1 100%; height:auto; max-height:560px; min-height:0; } }
+    .fito-panel-head { display:flex; align-items:center; justify-content:space-between; font-weight:700; font-size:.9rem; margin-bottom:10px; }
+    .fito-contador { background:#e8f3e8; color:#14532d; border-radius:999px; padding:1px 10px; font-size:.75rem; }
+    .fito-volver { border:1px solid #cbd5e1; background:#fff; border-radius:8px; padding:6px 12px; font-size:.8rem; font-weight:600; cursor:pointer; margin-bottom:10px; }
+    .fito-volver:hover { background:#2e7d32; color:#fff; border-color:#2e7d32; }
+    .fito-fila-eval { display:flex; gap:10px; align-items:flex-start; padding:10px; border:1px solid var(--border-color,#e2e8f0); border-radius:10px; margin-bottom:8px; cursor:pointer; background:var(--card-bg,#fff); transition:box-shadow .15s, border-color .15s; }
+    .fito-fila-eval:hover, .fito-fila-eval.sel { border-color:#2e7d32; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+    .fito-fila-eval.sel { background:#f1f8f1; }
+    .fito-fila-dot { width:13px; height:13px; border-radius:50%; margin-top:4px; flex-shrink:0; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.25); }
+    .fito-fila-info { flex:1; min-width:0; }
+    .fito-fila-lote { font-weight:700; font-size:.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .fito-fila-meta { font-size:.75rem; color:var(--text-secondary,#64748b); margin:1px 0 4px; }
+    .fito-fila-badges { display:flex; flex-wrap:wrap; gap:4px; font-size:.72rem; color:#94a3b8; }
+    .fito-fila-pct { font-weight:800; font-size:1.05rem; flex-shrink:0; }
+    .fito-sin-lista { text-align:center; color:#94a3b8; padding:30px 10px; font-size:.85rem; }
+    .fito-visor-btn.activo { background: var(--primary-color, #2e7d32); color: #fff; border-color: var(--primary-color, #2e7d32); }
+</style>
+<div class="app-header" style="margin-bottom: 15px;">
+    <div class="header-title">
+        <h2><i class="fas fa-map-location-dot"></i> Mapa de campo</h2>
+        <p>Monitoreos, recorridos y visitas de campo sobre el mapa. Elegí el fondo y las capas en el botón "Capas".</p>
+    </div>
+    <div class="header-actions" id="fito-header-actions">
+        <button class="btn btn-secondary" onclick="loadFitosanitarioEvaluaciones()" title="Recargar">
+            <i class="fas fa-sync-alt"></i> Recargar
+        </button>
+    </div>
+</div>
+
+<div class="app-content-body">
+    <!-- Mapa: dónde se hizo cada evaluación -->
+    <div class="card" style="margin-bottom: 20px; padding: 16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;font-size:1rem;"><i class="fas fa-map-marked-alt"></i> Dónde se hicieron las evaluaciones</h3>
+            <div id="fito-mapa-leyenda" style="display:flex;gap:14px;font-size:.78rem;color:#64748b;flex-wrap:wrap;"></div>
+        </div>
+        <div class="fito-split">
+        <div class="fito-mapa-col">
+        <div id="fito-mapa-wrap" class="fito-mapa-wrap" style="position:relative;">
+            <div id="fito-mapa-general" style="height:calc(100vh - 165px);min-height:460px;width:100%;border-radius:10px;overflow:hidden;background:#e5e7eb;"></div>
+            <div class="fito-filtros" id="fito-filtros">
+                <div class="fito-filtros-head" id="fito-filtros-head" title="Arrastrá para mover este panel">
+                    <span><i class="fas fa-grip-vertical"></i> <i class="fas fa-filter"></i> Filtros <span class="fito-filtros-badge" id="fito-filtros-badge" style="display:none;">0</span></span>
+                    <button type="button" class="fito-filtros-min" id="fito-filtros-min" onclick="fitoFiltrosMinimizar()" title="Minimizar / expandir"><i class="fas fa-chevron-up"></i></button>
+                </div>
+                <div class="fito-filtros-body" id="fito-filtros-body">
+                    <label for="fito-filter-lote">Lote</label>
+                    <select id="fito-filter-lote" class="form-control" onchange="applyFitosanitarioFiltros()">
+                        <option value="">Todos</option>
+                    </select>
+                    <div class="fito-filtros-fila">
+                        <div>
+                            <label for="fito-filter-desde">Desde</label>
+                            <input type="date" id="fito-filter-desde" class="form-control" onchange="applyFitosanitarioFiltros()">
+                        </div>
+                        <div>
+                            <label for="fito-filter-hasta">Hasta</label>
+                            <input type="date" id="fito-filter-hasta" class="form-control" onchange="applyFitosanitarioFiltros()">
+                        </div>
+                    </div>
+                    <label for="fito-filter-tipo">Tipo de hallazgo</label>
+                    <select id="fito-filter-tipo" class="form-control" onchange="applyFitosanitarioFiltros()">
+                        <option value="">Todos</option>
+                        <option value="lepidoptero">Lepidópteros</option>
+                        <option value="enfermedad">Enfermedades</option>
+                        <option value="otra_plaga">Otras Plagas</option>
+                        <option value="maleza">Malezas</option>
+                        <option value="plaga">Plagas (registro antiguo)</option>
+                    </select>
+                    <label for="fito-filter-nivel">Nivel</label>
+                    <select id="fito-filter-nivel" class="form-control" onchange="applyFitosanitarioFiltros()">
+                        <option value="">Todos</option>
+                        <option value="Bajo">Bajo</option>
+                        <option value="Medio">Medio</option>
+                        <option value="Alto">Alto</option>
+                    </select>
+                    <button type="button" class="fito-filtros-limpiar" onclick="resetFitosanitarioFiltros()"><i class="fas fa-times"></i> Limpiar filtros</button>
+                </div>
+            </div>
+            <div class="fito-filtros fito-kpis" id="fito-kpis">
+                <div class="fito-filtros-head" id="fito-kpis-head" title="Arrastrá para mover este panel">
+                    <span><i class="fas fa-grip-vertical"></i> <i class="fas fa-chart-simple"></i> Resumen <span class="fito-filtros-badge" id="fito-kpi-mini" style="background:#475569;">0</span></span>
+                    <button type="button" class="fito-filtros-min" onclick="fitoKpisMinimizar()" title="Minimizar / expandir"><i class="fas fa-chevron-up"></i></button>
+                </div>
+                <div class="fito-filtros-body">
+                    <div class="fito-kpi fito-kpi-click" style="--c:#2e7d32;" onclick="fitoKpiFiltro('todas')" title="Ver todas las evaluaciones">
+                        <i class="fas fa-clipboard-list"></i>
+                        <div><span>Evaluaciones</span><b id="fito-kpi-total">0</b></div>
+                    </div>
+                    <div class="fito-kpi fito-kpi-click" style="--c:#ef4444;" onclick="fitoKpiFiltro('alto')" title="Filtrar solo los de nivel Alto">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div><span>Nivel Alto</span><b id="fito-kpi-alto">0</b></div>
+                    </div>
+                    <div class="fito-kpi" style="--c:#f59e0b;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><span>Lotes evaluados</span><b id="fito-kpi-lotes">0</b></div>
+                    </div>
+                    <div class="fito-kpi" style="--c:#0ea5e9;">
+                        <i class="fas fa-calendar-check"></i>
+                        <div><span>Última</span><b id="fito-kpi-ultima" style="font-size:.78rem;">-</b></div>
+                    </div>
+                </div>
+            </div>
+            <div class="fito-capas">
+                <button class="fito-capas-toggle" onclick="fitoCapasToggle()" title="Elegir fondo y capas"><i class="fas fa-layer-group"></i> Capas</button>
+                <div class="fito-capas-panel" id="fito-capas-panel">
+                    <div class="tit">Fondo</div>
+                    <label><input type="radio" name="fito-base" value="sat" checked onchange="fitoCambiarBase(this.value)"> Satélite con calles</label>
+                    <label><input type="radio" name="fito-base" value="blanco" onchange="fitoCambiarBase(this.value)"> Blanco</label>
+                    <div class="tit">Encima</div>
+                    <label><input type="checkbox" id="fito-ov-lotes" checked onchange="fitoToggleCapa('lotes', this.checked)"> Lotes</label>
+                    <label><input type="checkbox" id="fito-ov-eval" checked onchange="fitoToggleCapa('eval', this.checked)"> Evaluaciones</label>
+                    <label><input type="checkbox" id="fito-ov-recorridos" onchange="fitoToggleCapa('recorridos', this.checked)"> Recorridos</label>
+                    <label><input type="checkbox" id="fito-ov-visitas" onchange="fitoToggleCapa('visitas', this.checked)"> Visitas asignadas</label>
+                    <label><input type="checkbox" id="fito-ov-orto" onchange="fitoToggleCapa('orto', this.checked)"> Ortofotos propias</label>
+                    <label><input type="checkbox" id="fito-ov-vivo" onchange="fitoToggleCapa('vivo', this.checked)"> Técnicos en vivo</label>
+                </div>
+            </div>
+            <div class="fito-mapa-controles">
+                <div class="fito-joy" id="fito-joy" title="Arrastrá la perilla para mover el mapa">
+                    <i class="fas fa-caret-up flecha f-n"></i><i class="fas fa-caret-down flecha f-s"></i>
+                    <i class="fas fa-caret-left flecha f-o"></i><i class="fas fa-caret-right flecha f-e"></i>
+                    <div class="fito-joy-knob" id="fito-joy-knob"></div>
+                </div>
+                <div class="fito-fila">
+                    <button title="Alejar" onclick="fitoMapaZoom(-1)"><i class="fas fa-minus"></i></button>
+                    <button title="Acercar" onclick="fitoMapaZoom(1)"><i class="fas fa-plus"></i></button>
+                    <button title="Ver todo el mapa" onclick="fitoMapaVerTodo()"><i class="fas fa-crosshairs"></i></button>
+                </div>
+                <div class="fito-fila">
+                    <button class="fito-giro" title="Girar en sentido antihorario" onclick="fitoMapaGirar(-15)"><i class="fas fa-rotate-left"></i></button>
+                    <button class="fito-giro" title="Norte arriba" onclick="fitoMapaNorte()" style="font-weight:700;font-size:.72rem;">N</button>
+                    <button class="fito-giro" title="Girar en sentido horario" onclick="fitoMapaGirar(15)"><i class="fas fa-rotate-right"></i></button>
+                    <button id="fito-btn-full" title="Pantalla completa (Esc para salir)" onclick="fitoMapaPantallaCompleta()"><i class="fas fa-expand"></i></button>
+                </div>
+            </div>
+        </div>
+        <p id="fito-mapa-sin-ubicacion" style="display:none;margin:8px 0 0;font-size:.8rem;color:#94a3b8;">
+            <i class="fas fa-circle-info"></i> Algunas evaluaciones no tienen coordenadas GPS y no aparecen en el mapa.
+        </p>
+        </div>
+        <aside class="fito-panel" id="fito-panel">
+            <div id="fito-panel-lista">
+                <div class="fito-panel-head">
+                    <span><i class="fas fa-list"></i> Evaluaciones</span>
+                    <span class="fito-contador" id="fito-panel-contador">0</span>
+                </div>
+                <div id="fito-lista-container">
+                    <div class="loading-view"><i class="fas fa-spinner fa-spin fa-2x"></i><p>Cargando evaluaciones...</p></div>
+                </div>
+            </div>
+            <div id="fito-panel-detalle" style="display:none;">
+                <button class="fito-volver" onclick="fitoVolverALista()"><i class="fas fa-arrow-left"></i> Volver a la lista</button>
+                <div id="fito-panel-detalle-body"></div>
+            </div>
+        </aside>
+        </div>
+    </div>
+
+</div>
+
+<!-- Modal: Detalle de evaluación -->
+<div id="modal-fito-detalle" class="modal">
+    <div class="modal-content" style="max-width: 720px; max-height: 90vh; overflow-y: auto;">
+        <div class="modal-header">
+            <h3 id="fito-detalle-titulo">Evaluación fitosanitaria</h3>
+            <button class="btn-close" onclick="closeFitosanitarioModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="fito-detalle-body" style="padding: 20px;">
+            <!-- Se llena dinámicamente -->
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Visor de evidencia (lupa, dibujo, informe previo) -->
+<div id="modal-fito-visor" class="modal">
+    <div class="modal-content" style="max-width: 1100px; width: 96vw; max-height: 94vh; display: flex; flex-direction: column;">
+        <div class="modal-header">
+            <h3 id="fito-visor-titulo" style="display:flex;align-items:center;gap:8px;">
+                <i class="fas fa-magnifying-glass-chart"></i> <span>Visor de evidencia</span>
+            </h3>
+            <button class="btn-close" onclick="cerrarVisorEvidencia()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" style="padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; flex: 1; min-height: 0;">
+
+            <!-- Barra de herramientas -->
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-bottom:8px; border-bottom:1px solid var(--border-color, #e2e8f0);">
+                <button class="btn btn-secondary fito-visor-btn" id="fito-visor-btn-lupa" title="Lupa: seguí el mouse sobre la foto" onclick="fitoVisorAlternarLupa()">
+                    <i class="fas fa-magnifying-glass"></i> Lupa
+                </button>
+                <button class="btn btn-secondary fito-visor-btn" id="fito-visor-btn-lapiz" title="Dibujar sobre la foto" onclick="fitoVisorAlternarDibujo()">
+                    <i class="fas fa-pencil"></i> Dibujar
+                </button>
+                <input type="color" id="fito-visor-color" value="#ff2d2d" title="Color del trazo" style="width:32px;height:32px;padding:0;border:1px solid var(--border-color,#e2e8f0);border-radius:6px;cursor:pointer;">
+                <input type="range" id="fito-visor-grosor" min="1" max="12" value="3" title="Grosor del trazo" style="width:80px;">
+                <button class="btn btn-secondary" title="Deshacer último trazo" onclick="fitoVisorDeshacer()"><i class="fas fa-rotate-left"></i></button>
+                <button class="btn btn-secondary" title="Borrar todos los trazos" onclick="fitoVisorLimpiarDibujo()"><i class="fas fa-eraser"></i></button>
+                <span style="width:1px;height:22px;background:var(--border-color,#e2e8f0);"></span>
+                <button class="btn btn-secondary" title="Acercar" onclick="fitoVisorZoom(1.25)"><i class="fas fa-magnifying-glass-plus"></i></button>
+                <button class="btn btn-secondary" title="Alejar" onclick="fitoVisorZoom(0.8)"><i class="fas fa-magnifying-glass-minus"></i></button>
+                <button class="btn btn-secondary" title="Restablecer zoom" onclick="fitoVisorResetZoom()"><i class="fas fa-compress"></i></button>
+                <span style="flex:1;"></span>
+                <button class="btn btn-secondary" title="Abrir imagen original en otra pestaña" id="fito-visor-original" onclick="window.open(document.getElementById('fito-visor-img').src, '_blank')">
+                    <i class="fas fa-up-right-from-square"></i> Original
+                </button>
+                <button class="btn btn-primary" title="Analizar la foto con inteligencia artificial (próximamente)" onclick="fitoVisorAnalizarIA()">
+                    <i class="fas fa-wand-magic-sparkles"></i> Analizar con IA
+                </button>
+            </div>
+
+            <!-- Cuerpo: imagen + informe previo -->
+            <div style="display:flex; gap:14px; flex:1; min-height:0; flex-wrap:wrap;">
+                <div id="fito-visor-viewport" style="flex:2; min-width:280px; position:relative; overflow:hidden; background:#0f172a; border-radius:10px; cursor:grab;">
+                    <div id="fito-visor-lienzo" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(1); transform-origin:center center;">
+                        <img id="fito-visor-img" src="" alt="Evidencia" style="display:block; max-width:none; user-select:none; -webkit-user-drag:none;">
+                        <canvas id="fito-visor-canvas" style="position:absolute; top:0; left:0;"></canvas>
+                    </div>
+                    <div id="fito-visor-lupa-lente" style="display:none; position:absolute; width:160px; height:160px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.4); pointer-events:none; background-repeat:no-repeat; z-index:5;"></div>
+                </div>
+
+                <div style="flex:1; min-width:240px; display:flex; flex-direction:column; gap:8px;">
+                    <div style="background:var(--info-soft,#e6eefb); border:1px solid #b8d0f0; border-radius:8px; padding:10px 12px; font-size:.8rem; color:#1f4f8f;">
+                        <i class="fas fa-circle-info"></i> El análisis automático por IA todavía no está activado — este botón queda listo para cuando se conecte el proveedor. Mientras tanto, usá la lupa y el dibujo para revisar la foto y dejar tu propio informe previo.
+                    </div>
+                    <label style="font-weight:600; font-size:.85rem;">Informe previo del técnico agrónomo (borrador)</label>
+                    <textarea id="fito-visor-informe" rows="10" class="form-control" style="flex:1; resize:vertical; font-size:.88rem;"
+                              placeholder="Ej: Se observa patrón compatible con roya asiática en tercio inferior. Sugiero confirmar en próxima visita y evaluar aplicación de fungicida triazol..."></textarea>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <button class="btn btn-primary" style="flex:1;" onclick="fitoVisorGuardarInforme()"><i class="fas fa-save"></i> Guardar borrador</button>
+                    </div>
+                    <p id="fito-visor-informe-estado" style="font-size:.74rem; color:var(--text-secondary); margin:0;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

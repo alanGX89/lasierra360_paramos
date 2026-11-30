@@ -1,0 +1,173 @@
+{
+  "ortofoto-z9-z10-z11-z21": {
+    "bloque": "Z",
+    "lote": "Z9-Z10-Z11",
+    "archivo": "Z9-Z10-Z11.tif",
+    "teselas": 2352,
+    "bytes": 284644706,
+    "bounds": {
+      "west": -63.6540875,
+      "east": -63.6444858,
+      "south": -16.2923916,
+      "north": -16.2836239
+    },
+    "creado_en": "2026-11-05T14:23:02.270960+00:00",
+    "verificado_en": "2026-11-05T14:28:39.677047+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z9-z10-z11-z21/14/5295/8943.png",
+        "sha256": "62d20d6e70d39f6fa277b494b40876a729e893a6c2cdcd50b2f6d1e8e549bcc4"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z9-z10-z11-z21/15/10590/17886.png",
+        "sha256": "6b6f707f7a5950976e977155cd44ebf5a61b4505fdc06cf088967b79728395ab"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z9-z10-z11-z21/16/21181/35773.png",
+        "sha256": "e54c6da3498d2e36f4a84f4c599d9e64f44e818a188fbfb45b72e7ff64982295"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z9-z10-z11-z21/17/42361/71547.png",
+        "sha256": "3962d9fce7dfa8b6abb96b44f407971c1ad29c1d9d48790c6704832856a69715"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z9-z10-z11-z21/18/84721/143095.png",
+        "sha256": "a3a6a95c83073da4ddbecbfafec6fa88bc2e2e3febcdf8b3b02d20693636c7bd"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z9-z10-z11-z21/19/169446/286187.png",
+        "sha256": "d2c316e432425d09228d2b2da899d08e6462254243a22b6f6b7bb49584d12b07"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z9-z10-z11-z21/20/338898/572391.png",
+        "sha256": "f3dbba90ed8185aa1a53c917c4f94532abeb4a65e7b0abc85c4547e7a3fea57d"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z9-z10-z11-z21/21/677807/1144754.png",
+        "sha256": "de6485497426a55aaac733c09354025837ab897b4c3da56ae98bfce714fedf8e"
+      }
+    ]
+  },
+  "ortofoto-z5-z6-z21": {
+    "bloque": "Z",
+    "lote": "Z5-Z6",
+    "archivo": "Z5-Z6.tif",
+    "teselas": 2457,
+    "bytes": 248991114,
+    "bounds": {
+      "west": -63.6580978,
+      "east": -63.6482071,
+      "south": -16.2989169,
+      "north": -16.2881009
+    },
+    "creado_en": "2026-11-05T14:31:36.185340+00:00",
+    "verificado_en": "2026-11-05T14:31:51.198842+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z5-z6-z21/14/5295/8943.png",
+        "sha256": "e1d90362ea7d41a0f70f67f23b839b2acf1184e6c1b4d775f84dbdaef1b60587"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z5-z6-z21/15/10590/17887.png",
+        "sha256": "490cde479f607f64dc242012f6f3d1b332045675c7ff47bd988835f803558de8"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z5-z6-z21/16/21180/35775.png",
+        "sha256": "01c734a7d17d1604273247784422afe260349552ced352a90167e4ffacb8389d"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z5-z6-z21/17/42360/71550.png",
+        "sha256": "0ba2a1137dcd1ec59a53f363ad562360a1f25e7119f64de1f159ee86fb3a9d48"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z5-z6-z21/18/84719/143098.png",
+        "sha256": "df861ed2dc30ee7cc8bcdef8804358642758e2597a7fd90e7980afa5f0ad7ead"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z5-z6-z21/19/169438/286196.png",
+        "sha256": "292c90c3a3eb2dd559af5617a688117166eb22ccd7d18f8ccf05ec9da40cfeb9"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z5-z6-z21/20/338878/572389.png",
+        "sha256": "e5d5cae38d9187fa6fe9604bbe193ca3b4cf94029be0c3853ab5a6efd6296cc9"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z5-z6-z21/21/677750/1144787.png",
+        "sha256": "8425005cbbff70578d096eb6c83184fc3bbdf032da48a1b3feb6135f9c7304b9"
+      }
+    ]
+  },
+  "ortofoto-z1-al-z7-z21": {
+    "bloque": "Z",
+    "lote": "Z1 AL Z7",
+    "archivo": "Z1 AL Z7.tif",
+    "teselas": 5001,
+    "bytes": 615309648,
+    "bounds": {
+      "west": -63.6518288,
+      "east": -63.6389113,
+      "south": -16.3027097,
+      "north": -16.2894835
+    },
+    "creado_en": "2026-11-05T14:35:32.378099+00:00",
+    "verificado_en": "2026-11-05T14:35:51.904137+00:00",
+    "http_publico": [
+      {
+        "zoom": 14,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z1-al-z7-z21/14/5295/8943.png",
+        "sha256": "13aa5daccbeb192807344f9f1c9674a50d648e8aa83a0b1c4d1693cbc0416f72"
+      },
+      {
+        "zoom": 15,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z1-al-z7-z21/15/10590/17887.png",
+        "sha256": "1a62f6001751e41a7f3d3e52f902ceb75a09f98b5ef8b10782b954b269552532"
+      },
+      {
+        "zoom": 16,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z1-al-z7-z21/16/21181/35775.png",
+        "sha256": "a398daf2b35c676a2f1ab8773185a24f0a5c07b3ca75730e93c45df0012febfa"
+      },
+      {
+        "zoom": 17,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z1-al-z7-z21/17/42364/71551.png",
+        "sha256": "316fa3f6e1d20d7d619e3ec2ed11b284d11f50a77b101854a57d0da0b26f2a31"
+      },
+      {
+        "zoom": 18,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z1-al-z7-z21/18/84728/143099.png",
+        "sha256": "d180c2c55beeedfb822b819e91c2e7c9be1f1b0d5b3e37f534ad640b1e85b8e7"
+      },
+      {
+        "zoom": 19,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z1-al-z7-z21/19/169459/286205.png",
+        "sha256": "9e5950fda4b148878e5255ac068248c5e415cdceaa191a6db4359052df5953d0"
+      },
+      {
+        "zoom": 20,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z1-al-z7-z21/20/338922/572416.png",
+        "sha256": "f2719941f795d7e67ae238780116b31cba6e8ecf15ecefb2d7d9b665be26c015"
+      },
+      {
+        "zoom": 21,
+        "url": "https://lasierra360.hswaretecnologia.com/tiles/ortofoto-z1-al-z7-z21/21/677841/1144828.png",
+        "sha256": "c2b18b6c4a96ed5c7c628d712e0fb3014966953a446239bc98c803eac668fd37"
+      }
+    ]
+  }
+}

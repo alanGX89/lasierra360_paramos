@@ -1,0 +1,32 @@
+[
+  {
+    "numero": 1,
+    "capa": "ortofoto-z9-z10-z11-z21",
+    "archivo": "Z9-Z10-Z11.tif",
+    "lote": "Z9-Z10-Z11",
+    "bloque": "Z",
+    "bytes": 3545749732,
+    "ancho": 30625,
+    "alto": 28943
+  },
+  {
+    "numero": 2,
+    "capa": "ortofoto-z5-z6-z21",
+    "archivo": "Z5-Z6.tif",
+    "lote": "Z5-Z6",
+    "bloque": "Z",
+    "bytes": 4523326570,
+    "ancho": 31588,
+    "alto": 35796
+  },
+  {
+    "numero": 3,
+    "capa": "ortofoto-z1-al-z7-z21",
+    "archivo": "Z1 AL Z7.tif",
+    "lote": "Z1 AL Z7",
+    "bloque": "Z",
+    "bytes": 7091300292,
+    "ancho": 40882,
+    "alto": 43357
+  }
+]

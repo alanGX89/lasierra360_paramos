@@ -1,0 +1,26 @@
+{
+  "resultado": "publicado",
+  "fecha": "2026-11-05T19:45:02.234346+00:00",
+  "archivos": [
+    {
+      "ruta": "src/frontend/js/mapas.js",
+      "archivo": "mapas.js",
+      "anterior": "51f50e19a942ffbb992cb7c98ddc6bc31d550500f90279e010df6444ed35980a",
+      "nuevo": "d39783219e0aa07ff3e251c84efd1d16721cfd3a6af87f075b27d42c0cb43bbf"
+    },
+    {
+      "ruta": "src/frontend/css/mapas.css",
+      "archivo": "mapas.css",
+      "anterior": "d0cdac6bf7d12c83034df6a6670b140ad4313f1b2cada40895101d33e8dcfe44",
+      "nuevo": "140d5cf8b3b4487d42c0ac772a2202ad2c7c0bf809794ac672f988d807918af5"
+    },
+    {
+      "ruta": "src/frontend/views/erp/mapas/mapas.html",
+      "archivo": "mapas.html",
+      "anterior": "092626021c8ab06e8f9d504907abe9821f6aca4047fdbeb69aedb989903e6e17",
+      "nuevo": "d1d8cf17402fc29ea9b485da17fb0277e898a8d798186ce58236b05d8d67fe2f"
+    }
+  ],
+  "registro_intacto": 283,
+  "respaldo": "/root/backups/mapas-iphone-20261105"
+}

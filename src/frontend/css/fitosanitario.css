@@ -1,0 +1,133 @@
+/**
+ * Estilos del módulo de Monitoreo (evaluaciones fitosanitarias de la app móvil)
+ *
+ * Colores y radios tomados de los tokens globales (src/frontend/css/styles.css).
+ * Ver docs/design-system.html para la referencia completa de la paleta.
+ */
+
+.fito-eval-card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-left: 4px solid var(--primary-color);
+}
+
+.fito-eval-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.fito-eval-card.nivel-alto { border-left-color: var(--danger-color); }
+.fito-eval-card.nivel-medio { border-left-color: var(--warning-color); }
+.fito-eval-card.nivel-bajo { border-left-color: var(--success-color); }
+
+.fito-eval-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.fito-eval-lote {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.fito-eval-meta {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.fito-badge-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Mismos pares fondo/texto que .status-badge en navigation.js — mantener
+   sincronizado con docs/design-system.html si cambian. */
+.fito-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.fito-badge.nivel-bajo { background: #e8f5e9; color: #2e7d32; }
+.fito-badge.nivel-medio { background: #fef3c7; color: #92400e; }
+.fito-badge.nivel-alto { background: #ffebee; color: #c62828; }
+.fito-badge.nivel-ninguno { background: var(--hover-bg); color: var(--text-secondary); }
+
+.fito-detalle-seccion {
+    margin-bottom: 20px;
+}
+
+.fito-detalle-seccion h4 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 6px;
+}
+
+.fito-hallazgo-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px;
+    background: var(--hover-bg);
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+}
+
+.fito-hallazgo-foto {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--border-color);
+    cursor: zoom-in;
+}
+
+.fito-hallazgo-info {
+    flex: 1;
+    min-width: 0;
+    color: var(--text-primary);
+}
+
+.fito-hallazgo-gps {
+    font-size: 0.78rem;
+    color: var(--success-color);
+    margin-top: 6px;
+}
+
+.fito-hallazgo-gps a {
+    color: inherit;
+}
+
+.fito-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+/* ─── Modo oscuro ──────────────────────────────────────────────── */
+:root.dark-mode .fito-badge.nivel-bajo { background: rgba(46, 125, 50, 0.22); color: #6fcf73; }
+:root.dark-mode .fito-badge.nivel-medio { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+:root.dark-mode .fito-badge.nivel-alto { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+:root.dark-mode .fito-hallazgo-gps { color: #6fcf73; }

@@ -1,0 +1,77 @@
+direction: down
+vars: { d2-config: { theme-id: 5 } }
+
+A: "Login web" { shape: oval }
+B: "Dashboard"
+C: "Elige modulo" { shape: diamond }
+D: "Ordenes de Aplicacion"
+D1: "Nueva OA"
+D2: "OA enviada al Gerente"
+D3: "Aprobada?" { shape: diamond }
+D4: "Pasa a Notas de Salida"
+D5: "Corregir y reenviar"
+E: "Notas de Salida / Devoluciones"
+F: "Descargos"
+F1: "Nuevo descargo"
+F2: "Validar descargos pendientes"
+G: "Analisis Fitosanitario"
+G1: "Resumen de Analisis"
+G1a: "Ver evaluacion completa"
+G1b: "Ver recorrido en el mapa"
+H: "Asignar Analisis"
+H1: "Tocar el mapa: 1 o varios puntos"
+H2: "Elegir auxiliar o asignarse a si mismo"
+H3: "Tarea creada"
+H4: "Auxiliar ejecuta en la app movil" { shape: diamond }
+H5: "Evaluacion llega al Resumen de Analisis"
+I: "Trazabilidad"
+I1: "Filtrar por persona / fecha"
+I2: "Ver capa del recorrido"
+I3: "Ver analisis ligado"
+J: "Mapas de Lotes"
+J1: "Ver Mapas"
+J2: "Editor de Lotes"
+J2a: "Importar DXF"
+J2b: "Importar PDF georreferenciado"
+J2c: "Ortofotos GeoTIFF"
+J2d: "PNG Georreferenciado"
+J2e: "Cargar Poligonos GeoJSON"
+K: "Calendario / Precipitaciones"
+L: "Inventario: Analisis de Stock"
+
+A -> B
+B -> C
+C -> D
+D -> D1
+D1 -> D2
+D2 -> D3
+D3 -> D4: "Si"
+D3 -> D5: "No"
+C -> E
+C -> F
+F -> F1
+F -> F2
+C -> G
+G -> G1
+G1 -> G1a
+G1a -> G1b
+C -> H
+H -> H1
+H1 -> H2
+H2 -> H3
+H3 -> H4
+H4 -> H5
+C -> I
+I -> I1
+I1 -> I2
+I2 -> I3
+C -> J
+J -> J1
+J -> J2
+J2 -> J2a
+J2 -> J2b
+J2 -> J2c
+J2 -> J2d
+J2 -> J2e
+C -> K
+C -> L

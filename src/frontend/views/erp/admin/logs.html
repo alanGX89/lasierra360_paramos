@@ -1,0 +1,432 @@
+<!-- Vista Parcial: Logs del Sistema (Solo SYSADMIN) -->
+<div class="app-header">
+    <div class="header-title">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h2><i class="fas fa-clipboard-list"></i> Logs del Sistema</h2>
+    </div>
+    <div class="header-actions">
+        <!-- Toggle de Tema -->
+        <button id="theme-toggle" class="btn-action"
+            style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 1.1rem; padding: 6px 12px; border-radius: 8px;"
+            onclick="toggleTheme()" title="Cambiar a Modo Oscuro">
+            <i class="fas fa-moon"></i>
+        </button>
+        <select id="filtroNivelLog" onchange="cargarLogsAdmin()"
+            style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ddd;">
+            <option value="">Todos los niveles</option>
+            <option value="info">Info</option>
+            <option value="warning">Warning</option>
+            <option value="error">Error</option>
+            <option value="security">Seguridad</option>
+        </select>
+        <button class="btn-action info" onclick="cargarLogsAdmin()">
+            <i class="fas fa-sync"></i> Actualizar
+        </button>
+        <button class="btn-action danger" onclick="limpiarLogsAntiguos()">
+            <i class="fas fa-trash"></i> Limpiar Antiguos
+        </button>
+    </div>
+</div>
+
+<div class="app-content">
+    <!-- Estadisticas de logs -->
+    <div class="stats-grid" style="margin-bottom: 20px;">
+        <div class="stat-card">
+            <div class="stat-icon primary"><i class="fas fa-list"></i></div>
+            <div class="stat-info">
+                <h3 id="totalLogs">0</h3>
+                <p>Total Registros</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon info"><i class="fas fa-info-circle"></i></div>
+            <div class="stat-info">
+                <h3 id="logsInfo">0</h3>
+                <p>Info</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="stat-info">
+                <h3 id="logsWarning">0</h3>
+                <p>Warnings</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon danger"><i class="fas fa-times-circle"></i></div>
+            <div class="stat-info">
+                <h3 id="logsError">0</h3>
+                <p>Errores</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de logs -->
+    <div class="data-table-container">
+        <div class="data-table-header">
+            <span class="data-table-title"><i class="fas fa-history"></i> Ultimos 100 registros</span>
+            <input type="text" id="buscarLog" placeholder="Buscar en logs..."
+                style="padding: 8px 15px; border: 1px solid #ddd; border-radius: 6px; width: 250px;"
+                onkeyup="filtrarLogsLocal(this.value)">
+        </div>
+        <div style="max-height: 500px; overflow-y: auto;">
+            <table class="data-table" id="tablaLogsAdmin">
+                <thead>
+                    <tr>
+                        <th style="width: 150px;">Fecha/Hora</th>
+                        <th style="width: 80px;">Nivel</th>
+                        <th style="width: 120px;">Usuario</th>
+                        <th style="width: 150px;">Accion</th>
+                        <th style="width: 100px;">Modulo</th>
+                        <th>Descripcion</th>
+                    </tr>
+                </thead>
+                <tbody id="bodyLogsAdmin">
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-spinner fa-spin"></i> Cargando logs...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Detalle de Log -->
+<div id="modalDetalleLog" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 700px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-info-circle"></i> Detalle del Log</h3>
+            <button class="modal-close" onclick="cerrarModalDetalleLog()">&times;</button>
+        </div>
+        <div class="modal-body" id="contenidoDetalleLog">
+            <!-- Se llena dinamicamente -->
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid #e0e0e0;
+        background: #1a472a;
+        color: white;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        opacity: 0.8;
+    }
+
+    .modal-close:hover {
+        opacity: 1;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .badge-nivel {
+        padding: 4px 10px;
+        border-radius: 15px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .badge-info {
+        background: #E3F2FD;
+        color: #1565C0;
+    }
+
+    .badge-warning {
+        background: #FFF3E0;
+        color: #E65100;
+    }
+
+    .badge-error {
+        background: #FFEBEE;
+        color: #C62828;
+    }
+
+    .badge-security {
+        background: #F3E5F5;
+        color: #7B1FA2;
+    }
+
+    .log-row-error {
+        background-color: #FFEBEE;
+    }
+
+    .log-row-warning {
+        background-color: #FFF3E0;
+    }
+
+    .log-row-security {
+        background-color: #F3E5F5;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .stat-icon.info {
+        background: #E3F2FD;
+        color: #1565C0;
+    }
+
+    .stat-icon.warning {
+        background: #FFF3E0;
+        color: #E65100;
+    }
+
+    .detalle-grid {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 10px;
+    }
+
+    .detalle-label {
+        font-weight: bold;
+        color: #666;
+    }
+
+    .detalle-valor {
+        word-break: break-word;
+    }
+
+    .json-viewer {
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-size: 0.85rem;
+        white-space: pre-wrap;
+        word-break: break-all;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+</style>
+
+<script>
+    (function () {
+        var logsData = [];
+
+        // Cargar logs al iniciar (se llama inmediatamente porque es vista parcial)
+        cargarLogsAdmin();
+
+        async function cargarLogsAdmin() {
+            try {
+                const nivel = document.getElementById('filtroNivelLog').value;
+                let url = '/api/sistema/logs?limite=100';
+                if (nivel) url += `&nivel=${nivel}`;
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.success) {
+                    logsData = data.data || [];
+                    renderizarLogs(logsData);
+                    actualizarEstadisticasLogs(logsData);
+                } else {
+                    throw new Error(data.error || 'Error al cargar logs');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('bodyLogsAdmin').innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 40px; color: #c62828;">
+                    <i class="fas fa-exclamation-triangle"></i> Error al cargar logs: ${error.message}
+                </td>
+            </tr>
+        `;
+            }
+        }
+
+        function renderizarLogs(logs) {
+            const tbody = document.getElementById('bodyLogsAdmin');
+
+            if (logs.length === 0) {
+                tbody.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 40px;">
+                    <i class="fas fa-clipboard-list"></i> No hay logs registrados
+                </td>
+            </tr>
+        `;
+                return;
+            }
+
+            tbody.innerHTML = logs.map(log => `
+        <tr class="log-row-${log.nivel}" onclick="verDetalleLog(${log.id})" style="cursor: pointer;">
+            <td style="white-space: nowrap;">${formatearFechaLog(log.created_at)}</td>
+            <td><span class="badge-nivel badge-${log.nivel}">${log.nivel}</span></td>
+            <td>${log.usuario_nombre || 'Sistema'}</td>
+            <td>${log.accion}</td>
+            <td>${log.modulo || '-'}</td>
+            <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                ${log.descripcion || '-'}
+            </td>
+        </tr>
+    `).join('');
+        }
+
+        function actualizarEstadisticasLogs(logs) {
+            document.getElementById('totalLogs').textContent = logs.length;
+            document.getElementById('logsInfo').textContent = logs.filter(l => l.nivel === 'info').length;
+            document.getElementById('logsWarning').textContent = logs.filter(l => l.nivel === 'warning').length;
+            document.getElementById('logsError').textContent = logs.filter(l => l.nivel === 'error').length;
+        }
+
+        function formatearFechaLog(fecha) {
+            if (!fecha) return '-';
+            const d = new Date(fecha);
+            return d.toLocaleDateString('es-ES') + ' ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        function filtrarLogsLocal(texto) {
+            const filtrados = logsData.filter(log =>
+                (log.accion || '').toLowerCase().includes(texto.toLowerCase()) ||
+                (log.descripcion || '').toLowerCase().includes(texto.toLowerCase()) ||
+                (log.usuario_nombre || '').toLowerCase().includes(texto.toLowerCase()) ||
+                (log.modulo || '').toLowerCase().includes(texto.toLowerCase())
+            );
+            renderizarLogs(filtrados);
+        }
+
+        function verDetalleLog(id) {
+            const log = logsData.find(l => l.id === id);
+            if (!log) return;
+
+            const contenido = document.getElementById('contenidoDetalleLog');
+            contenido.innerHTML = `
+        <div class="detalle-grid">
+            <span class="detalle-label">ID:</span>
+            <span class="detalle-valor">${log.id}</span>
+
+            <span class="detalle-label">Fecha/Hora:</span>
+            <span class="detalle-valor">${formatearFechaLog(log.created_at)}</span>
+
+            <span class="detalle-label">Nivel:</span>
+            <span class="detalle-valor"><span class="badge-nivel badge-${log.nivel}">${log.nivel}</span></span>
+
+            <span class="detalle-label">Usuario:</span>
+            <span class="detalle-valor">${log.usuario_nombre || 'Sistema'} (ID: ${log.usuario_id || '-'})</span>
+
+            <span class="detalle-label">Accion:</span>
+            <span class="detalle-valor">${log.accion}</span>
+
+            <span class="detalle-label">Modulo:</span>
+            <span class="detalle-valor">${log.modulo || '-'}</span>
+
+            <span class="detalle-label">Entidad:</span>
+            <span class="detalle-valor">${log.entidad || '-'} ${log.entidad_id ? `(ID: ${log.entidad_id})` : ''}</span>
+
+            <span class="detalle-label">IP:</span>
+            <span class="detalle-valor">${log.ip_address || '-'}</span>
+
+            <span class="detalle-label">Descripcion:</span>
+            <span class="detalle-valor">${log.descripcion || '-'}</span>
+        </div>
+
+        ${log.datos_anteriores ? `
+            <div style="margin-top: 15px;">
+                <strong>Datos Anteriores:</strong>
+                <div class="json-viewer">${formatearJSON(log.datos_anteriores)}</div>
+            </div>
+        ` : ''}
+
+        ${log.datos_nuevos ? `
+            <div style="margin-top: 15px;">
+                <strong>Datos Nuevos:</strong>
+                <div class="json-viewer">${formatearJSON(log.datos_nuevos)}</div>
+            </div>
+        ` : ''}
+    `;
+
+            document.getElementById('modalDetalleLog').style.display = 'flex';
+        }
+
+        function formatearJSON(jsonString) {
+            try {
+                const obj = typeof jsonString === 'string' ? JSON.parse(jsonString) : jsonString;
+                return JSON.stringify(obj, null, 2);
+            } catch (e) {
+                return jsonString;
+            }
+        }
+
+        function cerrarModalDetalleLog() {
+            document.getElementById('modalDetalleLog').style.display = 'none';
+        }
+
+        async function limpiarLogsAntiguos() {
+            const dias = prompt('Eliminar logs anteriores a X dias (por defecto 30):', '30');
+            if (dias === null) return;
+
+            const diasNum = parseInt(dias) || 30;
+            if (!confirm(`¿Eliminar todos los logs de hace mas de ${diasNum} dias?`)) return;
+
+            try {
+                const response = await fetch(`/api/sistema/logs?dias=${diasNum}`, { method: 'DELETE' });
+                const result = await response.json();
+
+                if (result.success) {
+                    alert(`Se eliminaron ${result.eliminados} registros`);
+                    cargarLogsAdmin();
+                } else {
+                    alert('Error: ' + (result.error || 'Error desconocido'));
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // Exponer funciones al scope global para onclick handlers
+        window.cargarLogsAdmin = cargarLogsAdmin;
+        window.filtrarLogsLocal = filtrarLogsLocal;
+        window.verDetalleLog = verDetalleLog;
+        window.cerrarModalDetalleLog = cerrarModalDetalleLog;
+        window.limpiarLogsAntiguos = limpiarLogsAntiguos;
+    })();
+</script>

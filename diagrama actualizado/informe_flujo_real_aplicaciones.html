@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe — Flujo real de aplicaciones y reorganización</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root {
+  --bg:#f7faf7; --surface:#fff; --surface-2:#eef3ec; --border:#dbe5db;
+  --text:#16241a; --text-dim:#46564a; --accent:#2e7d32; --accent-dark:#1a472a; --accent-soft:#e5f3e6;
+  --warn:#9a5a12; --warn-soft:#fdf1e2; --bad:#a51c1c; --bad-soft:#fbeaea;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--text);font-family:var(--sans);margin:0;line-height:1.6;padding:0 16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 0 50px}
+.cover{padding:36px 0 22px;border-bottom:3px solid var(--accent);margin-bottom:24px}
+.cover .doc-type{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:10px}
+.cover h1{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 10px;text-wrap:balance}
+.cover .lede{font-size:1rem;color:var(--text-dim);max-width:74ch;margin:0 0 14px}
+section{margin-bottom:28px}
+h2.section-title{font-family:var(--serif);font-size:1.3rem;display:flex;align-items:baseline;gap:12px;margin:0 0 4px;padding-top:12px;border-top:1px solid var(--border);text-wrap:balance}
+h2.section-title .n{font-family:var(--mono);font-size:.82rem;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;flex-shrink:0}
+.section-sub{color:var(--text-dim);font-size:.88rem;max-width:76ch;margin:0 0 12px}
+h3{font-size:1rem;margin:16px 0 6px}
+p{max-width:78ch;margin:0 0 10px}
+code{font-family:var(--mono);background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:.86em}
+.callout{border-radius:10px;padding:10px 16px;margin:8px 0;font-size:.87rem;border:1px solid;max-width:80ch}
+.callout strong{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.callout.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)} .callout.bad strong{color:var(--bad)}
+.callout.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)} .callout.warn strong{color:var(--warn)}
+.callout.good{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)} .callout.good strong{color:var(--accent-dark)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.82rem;min-width:620px}
+th{text-align:left;font-family:var(--mono);font-size:.63rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);padding:6px 12px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+td{padding:6px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.now{font-weight:600} .dim{color:var(--text-dim)}
+.tag{font-family:var(--mono);font-size:.66rem;padding:1px 7px;border-radius:5px;white-space:nowrap}
+.tag.ok{background:var(--accent-soft);color:var(--accent-dark)}
+.tag.mid{background:var(--warn-soft);color:var(--warn)}
+.tag.no{background:var(--bad-soft);color:var(--bad)}
+.diagram-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;margin:8px 0;overflow-x:auto;text-align:center}
+.diagram-card .mermaid{display:inline-block}
+.diagram-card .mermaid svg{max-width:none!important;height:auto!important}
+.foot-note{margin-top:28px;padding-top:12px;border-top:1px solid var(--border);color:var(--text-dim);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <div class="doc-type">Informe técnico — Flujo real de campo</div>
+  <h1>Aplicaciones fitosanitarias: del papel al sistema, sin repetir datos</h1>
+  <p class="lede">
+    Reorganización de los módulos y del sidebar a partir de los documentos reales
+    de los folios 70 y 73 (Salida de Productos, Mapa, Descargo y Devolución).
+    Objetivo: cada dato se escribe una sola vez, cada proceso vive en un solo lugar
+    y llegar a él toma pocos toques, también desde la tablet.
+  </p>
+</div>
+
+<section>
+  <h2 class="section-title"><span class="n">01</span>Resumen</h2>
+  <p>
+    En el papel, un mismo trabajo genera cuatro hojas (Salida, Mapa, Descargo y
+    Devolución) y en tres de ellas se vuelven a escribir fecha, hora, propiedad y
+    productos. En el sistema hoy ese trabajo se reparte en cuatro módulos con
+    cuatro listas distintas. Este informe propone dos cambios de fondo:
+  </p>
+  <ol>
+    <li><strong>Un expediente por Orden de Aplicación.</strong> Una sola pantalla que muestra el estado de todo el ciclo y da acceso a cada documento.</li>
+    <li><strong>Datos derivados, no digitados.</strong> Área y lotes salen del mapa, el volumen sale de área por dosis, y la devolución sale de restar lo aplicado a lo despachado.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="section-title"><span class="n">02</span>Qué dicen los documentos reales</h2>
+  <p class="section-sub">Lectura de los folios 70 (con devolución) y 73 (sin devolución).</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Hecho observado</th><th>Folio 70</th><th>Folio 73</th></tr></thead>
+      <tbody>
+        <tr><td>Bloques que cubre el descargo</td><td>B y C</td><td>C, E y Entre Ríos</td></tr>
+        <tr><td>Área por producto</td><td class="now">Distinta: 600 ha en seis productos, 480 ha en Bio Cupper y Grap Boric</td><td>Igual en los ocho: 73 ha</td></tr>
+        <tr><td>Cómo cierra el volumen</td><td>Área × dosis, por producto</td><td>Área × dosis, por producto</td></tr>
+        <tr><td>Salida menos Descargo</td><td class="now">Bio Cupper: 160 − 144 = 16</td><td>Cero en los ocho productos</td></tr>
+        <tr><td>Devolución</td><td class="now">Existe, con una sola fila: Bio Cupper 16</td><td>No existe</td></tr>
+        <tr><td>Anotaciones en el mapa</td><td>Dos grupos: A=480 con ocho productos y A=120 con seis</td><td>Q=50, A=73 y la dosis de cada producto</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>Una regla que el sistema aún no cubre</strong>
+    En el folio 70, Pac Control muestra 17 en Salida y en Descargo, pero 600 ha × 0,03 da 18.
+    El papel redondea. El sistema hoy no impide que lo calculado supere lo despachado.
+    Hace falta una advertencia cuando el volumen calculado pase lo entregado por bodega.
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title"><span class="n">03</span>El proceso, en orden y con responsables</h2>
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart TD
+    A["1 · Franklin<br/>Orden de Aplicacion"] --> C["2 · Mayerly<br/>Salida de Productos"]
+    C --> D["3 · Auxiliar<br/>Recibe y aplica en el lote"]
+    D --> E["4 · Auxiliar<br/>Descargo: pinta el mapa y pone la dosis"]
+    E --> F{"5 · Salida menos Descargo<br/>es mayor que cero?"}
+    F -- No --> H["Cierre automatico"]
+    F -- Si --> G["6 · Devolucion generada sola"]
+    G --> I["7 · Mayerly<br/>Aprueba y reingresa a bodega"]
+    I --> H
+</pre>
+  </div>
+  <p>
+    Ricardo ya no aprueba nada en este ciclo: ni la orden, ni el descargo, ni la
+    devolución. Solo consulta. Si no sobra producto, el descargo se cierra solo y
+    Mayerly no tiene nada pendiente.
+  </p>
+  <div class="callout warn">
+    <strong>Consecuencia técnica de quitar la aprobación de la orden</strong>
+    Hoy el sistema exige que la orden esté en estado aprobada para poder despacharla
+    y para que aparezca al auxiliar. Sin la aprobación de Ricardo, la orden debe
+    quedar aprobada en cuanto Franklin la crea. Ese cambio está pendiente y afecta
+    la creación de órdenes, no solo el menú.
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title"><span class="n">04</span>Cada dato se escribe una vez</h2>
+  <p class="section-sub">De dónde sale cada campo de las hojas de papel y cuánto de eso resuelve el sistema hoy.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Campo del papel</th><th>Debe salir de</th><th>Estado hoy</th></tr></thead>
+      <tbody>
+        <tr><td>Fecha, hora y propiedad de Salida</td><td>La Nota de Salida, al despachar</td><td><span class="tag ok">Hecho</span></td></tr>
+        <tr><td>Productos y volumen despachado</td><td>La Nota de Salida</td><td><span class="tag ok">Hecho</span></td></tr>
+        <tr><td>Campaña, técnico, cultivo, variedad</td><td>La Orden de Aplicación</td><td><span class="tag no">El formulario de descargo no los muestra</span></td></tr>
+        <tr><td>Lotes aplicados</td><td>El mapa pintado</td><td><span class="tag mid">Corregido, falta confirmar en producción</span></td></tr>
+        <tr><td>Área por producto</td><td>El mapa pintado</td><td><span class="tag mid">Corregido, falta confirmar en producción</span></td></tr>
+        <tr><td>Dosis por producto</td><td>Lo único que escribe el auxiliar, por producto</td><td><span class="tag ok">Hecho</span></td></tr>
+        <tr><td>Volumen aplicado</td><td>Área por dosis, calculado</td><td><span class="tag ok">Hecho</span></td></tr>
+        <tr><td>Boquilla, caudal, máquina, tiempo</td><td>Una vez por aplicación</td><td><span class="tag ok">Hecho</span></td></tr>
+        <tr><td>Devolución completa</td><td>Salida menos Descargo, sin digitar</td><td><span class="tag ok">Hecho en código</span></td></tr>
+        <tr><td>Orden aprobada sin pasar por Ricardo</td><td>La orden nace aprobada al crearla Franklin</td><td><span class="tag no">Pendiente</span></td></tr>
+        <tr><td>Folio único (70, 73)</td><td>El número de la Orden, visible en todos los documentos</td><td><span class="tag no">Pendiente</span></td></tr>
+        <tr><td>Aviso si lo calculado supera lo despachado</td><td>Validación en el descargo</td><td><span class="tag no">Pendiente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title"><span class="n">05</span>Expediente por Orden de Aplicación</h2>
+  <p class="section-sub">Una pantalla por orden, con el estado de todo el ciclo y acceso directo a cada documento.</p>
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart LR
+    L["Lista de Aplicaciones<br/>una fila por folio"] --> X["Expediente del folio"]
+    X --> T1["Orden"]
+    X --> T2["Salida de Productos"]
+    X --> T3["Mapa y Descargo"]
+    X --> T4["Devolucion<br/>solo si hubo sobrante"]
+</pre>
+  </div>
+  <p>
+    Cada fila de la lista lleva una etiqueta de estado:
+    <code>Pedida</code>, <code>Aprobada</code>, <code>Despachada</code>,
+    <code>Aplicada</code>, <code>Devolución pendiente</code> o <code>Cerrada</code>.
+    Cada rol ve primero lo que le toca: el auxiliar, las órdenes recibidas sin
+    descargo; Mayerly, lo que espera despacho o aprobación; Ricardo, todo en
+    lectura.
+  </p>
+</section>
+
+<section>
+  <h2 class="section-title"><span class="n">06</span>Redundancias detectadas y cómo se eliminan</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Redundancia</th><th>Dónde se ve</th><th>Solución</th></tr></thead>
+      <tbody>
+        <tr><td>Cuatro listas para un mismo trabajo</td><td>Órdenes, Notas de Salida, Descargos y Devoluciones por separado</td><td>Una lista de Aplicaciones con estado, y los documentos dentro del expediente</td></tr>
+        <tr><td>Devolución manual además de la automática</td><td>Menú "Nueva Devolución" del auxiliar</td><td>Dejarla solo para casos excepcionales, con motivo distinto de sobrante</td></tr>
+        <tr><td>Fecha, hora y propiedad repetidas en tres hojas</td><td>Papel y formularios</td><td>Heredarlas de la orden y de la nota de salida</td></tr>
+        <tr><td>Tres pantallas de aprobación separadas</td><td>Aprobar órdenes, descargos y devoluciones</td><td>Una sola bandeja "Pendientes" con pestañas</td></tr>
+        <tr><td>Código duplicado de una misma pantalla</td><td>Nuevo Descargo existía dos veces y la vieja tapaba a la nueva</td><td>Ya eliminado; conviene revisar Devoluciones con el mismo criterio</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title"><span class="n">07</span>Sidebar propuesto por rol</h2>
+  <p class="section-sub">Pocas entradas, con el mismo nombre en todos los roles.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Rol</th><th>Entradas del menú</th><th>Qué resuelve</th></tr></thead>
+      <tbody>
+        <tr><td class="now">Auxiliar agrónomo</td><td>Dashboard · Mis Aplicaciones · Mis Visitas de Campo · Mapas</td><td class="dim">Entra a "Mis Aplicaciones" y ve las órdenes recibidas con el botón "Hacer descargo"</td></tr>
+        <tr><td class="now">Mayerly (administrador)</td><td>Dashboard · Aplicaciones · Pendientes · Inventario · Tractores y Cosecha</td><td class="dim">"Pendientes" junta despachos por hacer y devoluciones por aprobar. Es la única bandeja de aprobación</td></tr>
+        <tr><td class="now">Franklin (técnico agrónomo)</td><td>Dashboard · Aplicaciones · Análisis Fitosanitario · Mapas · Planificación · Tractores</td><td class="dim">Crea la orden desde "Aplicaciones"</td></tr>
+        <tr><td class="now">Ricardo (gerente)</td><td>Dashboard · Aplicaciones (solo lectura) · Inventario · Mapas · Campañas y Siembras · Administración</td><td class="dim">Consulta cualquier folio. No tiene botones de aprobar</td></tr>
+        <tr><td class="now">Contador</td><td>Dashboard · Inventario · Reportes</td><td class="dim">Sin cambios</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title"><span class="n">08</span>Decisiones que necesito de ti</h2>
+  <div class="callout good">
+    <strong>Dos puntos a confirmar antes de tocar el menú</strong>
+    <ol style="margin:0;padding-left:18px">
+      <li>¿Se conserva "Nueva Devolución" manual para casos excepcionales, o se quita del todo?</li>
+      <li>¿El folio del papel (70, 73) pasa a ser el número visible de todo el ciclo? Hoy cada documento cuenta por separado.</li>
+    </ol>
+    <p style="margin:8px 0 0">Ya decidido: Ricardo no aprueba en este ciclo.</p>
+  </div>
+</section>
+
+<div class="foot-note">
+  Basado en los folios 70 y 73 de <code>diagrama actualizado/FLUJO_FOTOS</code>, en el informe anterior de reorganización del sidebar y en el estado del código al 18/09/2026. Documento de propuesta: no modifica el menú.
+</div>
+
+</div>
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  flowchart: { curve: 'linear', useMaxWidth: false },
+  themeVariables: {
+    primaryColor: '#e5f3e6', primaryTextColor: '#16241a', primaryBorderColor: '#2e7d32',
+    lineColor: '#2e7d32', secondaryColor: '#eef3ec', tertiaryColor: '#ffffff',
+    fontFamily: 'IBM Plex Sans, system-ui, sans-serif', fontSize: '14px'
+  }
+});
+</script>
+</body>
+</html>

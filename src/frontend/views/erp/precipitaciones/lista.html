@@ -1,0 +1,301 @@
+<div class="app-header" style="margin-bottom: 15px;">
+    <div class="header-title">
+        <h2><i class="fas fa-cloud-rain"></i> Registro Visual de Precipitaciones</h2>
+        <p>Ingreso de datos en cuadrícula y análisis anual por pluviómetro</p>
+    </div>
+    <div class="header-actions" id="preci-header-actions">
+        <!-- Botones globales de acción (Importar/Exportar) -->
+    </div>
+</div>
+
+<!-- Selector de pestañas -->
+<div class="preci-tabs-wrapper" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); display: flex; gap: 10px;">
+    <button class="preci-tab-btn active" data-tab="datos" onclick="switchPreciTab('datos')" style="padding: 10px 20px; font-weight: 600; font-size: 0.95rem; border: none; background: none; border-bottom: 3px solid var(--primary-color); color: var(--primary-color); cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease;">
+        <i class="fas fa-table"></i> Datos
+    </button>
+    <button class="preci-tab-btn" data-tab="reporte" onclick="switchPreciTab('reporte')" style="padding: 10px 20px; font-weight: 600; font-size: 0.95rem; border: none; background: none; border-bottom: 3px solid transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease;">
+        <i class="fas fa-chart-line"></i> Reporte Gerencial
+    </button>
+</div>
+
+<div class="app-content-body">
+    <!-- Pestaña 1: Datos -->
+    <div id="preci-tab-content-datos" class="preci-tab-content active">
+        <!-- Panel de control de la cuadrícula -->
+        <div class="card card-controls" style="margin-bottom: 20px;">
+            <div class="card-body" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding: 20px;">
+                <div class="selector-group" style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                    <div class="control-item">
+                        <label for="preci-year-select" style="font-weight: 600; font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 5px;">Año de Registro</label>
+                        <select id="preci-year-select" class="form-control" style="min-width: 120px;">
+                            <!-- Se llena dinámicamente -->
+                        </select>
+                    </div>
+                    <div class="control-item">
+                        <label for="preci-plu-select" style="font-weight: 600; font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 5px;">Pluviómetro</label>
+                        <div style="display: flex; gap: 8px;">
+                            <select id="preci-plu-select" class="form-control" style="min-width: 220px;">
+                                <!-- Se llena dinámicamente con opción "+ Agregar nuevo..." -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-group" style="display: flex; gap: 12px; align-items: flex-end;">
+                    <button class="btn btn-secondary" onclick="loadGridData()" title="Recargar datos actuales">
+                        <i class="fas fa-sync-alt"></i> Recargar
+                    </button>
+                    <button class="btn btn-danger" id="btn-discard-changes" onclick="discardPreciChanges()" title="Descartar cambios no guardados" style="display: none;" disabled>
+                        <i class="fas fa-times-circle"></i> Descartar Cambios
+                    </button>
+                    <button class="btn btn-primary" id="btn-save-grid" onclick="savePreciGrid()" style="background: linear-gradient(135deg, #10b981, #059669); border: none; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); display: none;">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenedor de la Cuadrícula Principal -->
+        <div class="card" style="margin-bottom: 25px;">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0;"><i class="fas fa-calendar-alt" style="color: var(--primary-color); margin-right: 8px;"></i> Calendario de Lluvias (mm)</h3>
+                <span class="grid-status-badge" id="grid-status" style="font-size: 0.85rem; color: var(--text-secondary);">
+                    <i class="fas fa-check-circle" style="color: #10b981;"></i> Datos sincronizados
+                </span>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="grid-table-wrapper" style="overflow-x: auto; width: 100%; border-radius: 0 0 20px 20px;">
+                    <table class="grid-table" id="preci-grid-table">
+                        <thead>
+                            <tr>
+                                <th class="sticky-col-header" style="left: 0; z-index: 4; min-width: 110px;">Mes</th>
+                                <!-- Generado dinámicamente de 1 a 31 -->
+                                <th class="day-col-header">1</th><th class="day-col-header">2</th><th class="day-col-header">3</th><th class="day-col-header">4</th><th class="day-col-header">5</th>
+                                <th class="day-col-header">6</th><th class="day-col-header">7</th><th class="day-col-header">8</th><th class="day-col-header">9</th><th class="day-col-header">10</th>
+                                <th class="day-col-header">11</th><th class="day-col-header">12</th><th class="day-col-header">13</th><th class="day-col-header">14</th><th class="day-col-header">15</th>
+                                <th class="day-col-header">16</th><th class="day-col-header">17</th><th class="day-col-header">18</th><th class="day-col-header">19</th><th class="day-col-header">20</th>
+                                <th class="day-col-header">21</th><th class="day-col-header">22</th><th class="day-col-header">23</th><th class="day-col-header">24</th><th class="day-col-header">25</th>
+                                <th class="day-col-header">26</th><th class="day-col-header">27</th><th class="day-col-header">28</th><th class="day-col-header">29</th><th class="day-col-header">30</th>
+                                <th class="day-col-header">31</th>
+                                <th class="total-col-header" style="right: 0; z-index: 4;">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="preci-grid-body">
+                            <!-- 12 Filas (Meses) autogeneradas con Javascript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Analítica y Estadísticas Rápidas -->
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; flex-wrap: wrap;" class="stats-analytic-grid">
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(14, 165, 233, 0.1); display: flex; align-items: center; justify-content: center; color: #0ea5e9; font-size: 1.5rem;">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.5px; font-weight: 600;">Total Acumulado Anual</span>
+                        <h3 style="margin: 5px 0 0 0; font-size: 1.6rem; font-weight: 700;" id="stats-total-anual">0.00 mm</h3>
+                    </div>
+                </div>
+                
+                <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(245, 158, 11, 0.1); display: flex; align-items: center; justify-content: center; color: #f59e0b; font-size: 1.5rem;">
+                        <i class="fas fa-cloud-showers-heavy"></i>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.5px; font-weight: 600;">Mes con Mayor Lluvia</span>
+                        <h3 style="margin: 5px 0 0 0; font-size: 1.3rem; font-weight: 700;" id="stats-mes-maximo">-</h3>
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); display: flex; align-items: center; justify-content: center; color: #10b981; font-size: 1.5rem;">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.5px; font-weight: 600;">Días con Precipitación</span>
+                        <h3 style="margin: 5px 0 0 0; font-size: 1.6rem; font-weight: 700;" id="stats-dias-lluvia">0 días</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico de distribución mensual -->
+            <div class="card" style="padding: 20px;">
+                <h3 style="margin: 0 0 15px 0; font-size: 1.1rem; color: var(--text-primary);"><i class="fas fa-chart-bar" style="color: #0ea5e9; margin-right: 8px;"></i> Distribución Mensual de Lluvias (mm)</h3>
+                <div style="position: relative; height: 180px; width: 100%;">
+                    <canvas id="preci-chart-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pestaña 2: Reporte -->
+    <div id="preci-tab-content-reporte" class="preci-tab-content" style="display: none;">
+        <!-- Panel de control del Reporte -->
+        <div class="card card-controls" style="margin-bottom: 20px;">
+            <div class="card-body" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding: 20px;">
+                <div class="selector-group" style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                    <div class="control-item">
+                        <label for="preci-report-year-select" style="font-weight: 600; font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 5px;">Año del Reporte</label>
+                        <select id="preci-report-year-select" class="form-control" style="min-width: 120px;">
+                            <!-- Se llena dinámicamente -->
+                        </select>
+                    </div>
+                </div>
+                <div class="action-group">
+                    <button class="btn btn-secondary" onclick="loadReportData()" title="Recargar datos del reporte">
+                        <i class="fas fa-sync-alt"></i> Actualizar Reporte
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fila de KPIs del Reporte -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 25px;">
+            <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px; border-left: 4px solid #0ea5e9;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(14, 165, 233, 0.1); display: flex; align-items: center; justify-content: center; color: #0ea5e9; font-size: 1.5rem;">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <div>
+                    <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.5px; font-weight: 600;">Lluvia Promedio Anual</span>
+                    <h3 style="margin: 5px 0 0 0; font-size: 1.5rem; font-weight: 700;" id="kpi-preci-promedio">0.00 mm</h3>
+                </div>
+            </div>
+            
+            <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px; border-left: 4px solid #ef4444;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(239, 68, 68, 0.1); display: flex; align-items: center; justify-content: center; color: #ef4444; font-size: 1.5rem;">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div>
+                    <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.5px; font-weight: 600;">Máxima Lluvia Diaria</span>
+                    <h3 style="margin: 5px 0 0 0; font-size: 1.25rem; font-weight: 700;" id="kpi-preci-max-dia">0.00 mm</h3>
+                    <span id="kpi-preci-max-dia-detalle" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-top: 3px; font-weight: 500;">-</span>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px; border-left: 4px solid #f59e0b;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(245, 158, 11, 0.1); display: flex; align-items: center; justify-content: center; color: #f59e0b; font-size: 1.5rem;">
+                    <i class="fas fa-cloud-showers-heavy"></i>
+                </div>
+                <div>
+                    <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.5px; font-weight: 600;">Mes Más Lluvioso</span>
+                    <h3 style="margin: 5px 0 0 0; font-size: 1.3rem; font-weight: 700;" id="kpi-preci-max-mes">-</h3>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px; border-left: 4px solid #10b981;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); display: flex; align-items: center; justify-content: center; color: #10b981; font-size: 1.5rem;">
+                    <i class="fas fa-umbrella"></i>
+                </div>
+                <div>
+                    <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.5px; font-weight: 600;">Días de Lluvia</span>
+                    <h3 style="margin: 5px 0 0 0; font-size: 1.5rem; font-weight: 700;" id="kpi-preci-dias">0 días</h3>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fila de Gráficos -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;" class="report-charts-grid">
+            <div class="card" style="padding: 20px;">
+                <h3 style="margin: 0 0 15px 0; font-size: 1.1rem; color: var(--text-primary);"><i class="fas fa-chart-bar" style="color: var(--primary-color); margin-right: 8px;"></i> Comparativa de Pluviómetros (mm anuales)</h3>
+                <div style="position: relative; height: 260px; width: 100%;">
+                    <canvas id="report-pluviometros-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card" style="padding: 20px;">
+                <h3 style="margin: 0 0 15px 0; font-size: 1.1rem; color: var(--text-primary);"><i class="fas fa-chart-line" style="color: #0ea5e9; margin-right: 8px;"></i> Evolución Mensual Comparada</h3>
+                <div style="position: relative; height: 260px; width: 100%;">
+                    <canvas id="report-mensual-line-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fila 3: Distribución por Rangos y Tabla de Resumen Anual -->
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px;" class="report-bottom-grid">
+            <div class="card" style="padding: 20px;">
+                <h3 style="margin: 0 0 15px 0; font-size: 1.1rem; color: var(--text-primary);"><i class="fas fa-chart-pie" style="color: #f59e0b; margin-right: 8px;"></i> Intensidad de Precipitaciones</h3>
+                <div style="position: relative; height: 220px; width: 100%;">
+                    <canvas id="report-rangos-donut-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 20px;">
+                <h3 style="margin: 0 0 15px 0; font-size: 1.1rem; color: var(--text-primary);"><i class="fas fa-table" style="color: var(--primary-color); margin-right: 8px;"></i> Resumen Anual por Pluviómetro</h3>
+                <div style="overflow-x: auto; width: 100%;">
+                    <table class="grid-table" style="font-size: 0.85rem;" id="report-summary-table">
+                        <thead>
+                            <tr>
+                                <th>Pluviómetro</th>
+                                <th style="text-align: right;">Total Anual (mm)</th>
+                                <th style="text-align: right;">Máximo Diario (mm)</th>
+                                <th style="text-align: right;">Días de Lluvia</th>
+                                <th style="text-align: right;">Promedio Diario (mm)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-summary-table-body">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Crear Nuevo Pluviómetro -->
+<div id="modal-new-pluviometro" class="modal">
+    <div class="modal-content" style="max-width: 400px;">
+        <div class="modal-header">
+            <h3>Nuevo Pluviómetro</h3>
+            <button class="btn-close" onclick="closePreciModal('modal-new-pluviometro')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" style="padding: 20px;">
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label for="new-plu-name" style="font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; display: block;">Nombre / Ubicación <span class="required">*</span></label>
+                <input type="text" id="new-plu-name" class="form-control" placeholder="Ej: Pluviómetro Norte (Lote B)" required>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closePreciModal('modal-new-pluviometro')">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="createNewPluviometroOption()">Crear</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Importar CSV -->
+<div id="modal-preci-import" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3>Importar CSV de Precipitaciones</h3>
+            <button class="btn-close" onclick="closePreciModal('modal-preci-import')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" style="padding: 25px;">
+            <div class="alert alert-info" style="margin-bottom: 15px; font-size: 0.85rem;">
+                El archivo debe ser CSV delimitado por punto y coma (;). Columnas requeridas: <br>
+                <strong>Fecha;Ubicacion Pluviometro;precipitacion</strong> <br>
+                Formato de fecha: <strong>DD/MM/YYYY</strong>.
+            </div>
+            <form id="form-import-preci">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; display: block;">Seleccione Archivo CSV <span class="required">*</span></label>
+                    <input type="file" id="preci-file" accept=".csv" class="form-control" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closePreciModal('modal-preci-import')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-upload-csv">
+                        <i class="fas fa-upload"></i> Importar
+                    </button>
+                </div>
+            </form>
+            <div id="import-results" style="display:none; margin-top: 15px; padding: 15px; border-radius: 10px; background: rgba(0,0,0,0.02);">
+                <h4 style="font-size: 0.95rem; margin-top: 0;">Resultados de la importación</h4>
+                <p id="import-success" class="text-success" style="font-size: 0.85rem; font-weight: 600; margin: 5px 0;"></p>
+                <p id="import-errors" class="text-danger" style="font-size: 0.85rem; margin: 5px 0;"></p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planeación — el eje del ciclo de campo</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root {
+  --bg:#f7faf7; --surface:#fff; --surface-2:#eef3ec; --border:#dbe5db;
+  --text:#16241a; --text-dim:#46564a; --accent:#2e7d32; --accent-dark:#1a472a; --accent-soft:#e5f3e6;
+  --warn:#9a5a12; --warn-soft:#fdf1e2; --bad:#a51c1c; --bad-soft:#fbeaea; --info:#1f4f8f; --info-soft:#e6eefb;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--text);font-family:var(--sans);margin:0;line-height:1.65;padding:0 16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 0 60px}
+p{max-width:78ch;margin:0 0 10px}
+code{font-family:var(--mono);background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:.86em}
+
+.cover{padding:36px 0 22px;border-bottom:3px solid var(--accent);margin-bottom:24px}
+.cover .doc-type{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:10px}
+.cover h1{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 10px;text-wrap:balance}
+.cover .lede{font-size:1rem;color:var(--text-dim);max-width:76ch;margin:0}
+
+nav.indice{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--border)}
+nav.indice a{font-size:.8rem;font-weight:600;color:var(--accent-dark);text-decoration:none;background:var(--accent-soft);border-radius:999px;padding:5px 12px}
+nav.indice a:hover{background:var(--accent);color:#fff}
+
+h2.titulo{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px;padding-top:14px;border-top:1px solid var(--border);text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2.titulo .n{font-family:var(--mono);font-size:.8rem;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;flex-shrink:0}
+.sub{color:var(--text-dim);font-size:.9rem;max-width:78ch;margin:0 0 14px}
+h3{font-size:1.02rem;margin:18px 0 8px}
+section{margin-bottom:34px;scroll-margin-top:56px}
+
+.callout{border-radius:10px;padding:12px 18px;margin:10px 0;font-size:.9rem;border:1px solid;max-width:82ch}
+.callout strong{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.callout.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)} .callout.bad strong{color:var(--bad)}
+.callout.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)} .callout.warn strong{color:var(--warn)}
+.callout.good{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)} .callout.good strong{color:var(--accent-dark)}
+.callout.info{background:var(--info-soft);border-color:color-mix(in srgb,var(--info) 35%,transparent)} .callout.info strong{color:var(--info)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:620px}
+th{text-align:left;font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.now{font-weight:600} .dim{color:var(--text-dim)}
+.tag{font-family:var(--mono);font-size:.66rem;padding:1px 7px;border-radius:5px;white-space:nowrap}
+.tag.ok{background:var(--accent-soft);color:var(--accent-dark)}
+.tag.no{background:var(--bad-soft);color:var(--bad)}
+
+.diagram-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0;overflow-x:auto;text-align:center}
+.diagram-card .mermaid{display:inline-block}
+.diagram-card .mermaid svg{max-width:none!important;height:auto!important}
+
+.ejemplo{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin:10px 0}
+.ejemplo .titulo-ej{font-weight:700;font-size:.85rem;color:var(--accent-dark);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+
+.mapa-lote { display:flex; gap:0; border:2px solid #475569; border-radius:8px; overflow:hidden; max-width:520px; margin:14px 0; font-family:var(--mono); font-size:.78rem; }
+.mapa-lote .zona { flex:1; padding:22px 10px; text-align:center; color:#fff; }
+.mapa-lote .zona.a { background:#2e7d32; }
+.mapa-lote .zona.b { background:#5e9c40; flex:0.8; }
+.mapa-lote .zona small { display:block; font-weight:400; opacity:.85; margin-top:4px; }
+
+.pasos-plan { counter-reset:paso; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.pasos-plan li { position:relative; padding:12px 16px 12px 50px; background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+.pasos-plan li::before { counter-increment:paso; content:counter(paso); position:absolute; left:14px; top:50%; transform:translateY(-50%); width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; font-family:var(--mono); font-size:.78rem; display:flex; align-items:center; justify-content:center; }
+.pasos-plan b { display:block; margin-bottom:2px; }
+
+.foot{margin-top:32px;padding-top:14px;border-top:1px solid var(--border);color:var(--text-dim);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <div class="doc-type">Estudio técnico — Fundamento del sistema</div>
+  <h1>Planeación de campaña: el eslabón que falta antes de todo lo demás</h1>
+  <p class="lede">
+    Cómo modelar barbecho, siembra por variedad, aplicaciones fitosanitarias y
+    cosecha como un solo ciclo por lote y por campaña, sin perder de vista dónde
+    está cada hectárea y cuánto deja de margen. Basado en cómo lo resuelven los
+    sistemas de gestión agrícola (FMIS) usados en agricultura extensiva mecanizada,
+    contrastado contra lo que ya existe hoy en la base de datos de LaSierra360.
+  </p>
+</div>
+
+<nav class="indice">
+  <a href="#resumen">Resumen</a>
+  <a href="#problema">El problema de fondo</a>
+  <a href="#ciclo">El ciclo real</a>
+  <a href="#ejemplo">El caso de las dos variedades</a>
+  <a href="#modelo">Modelo de datos propuesto</a>
+  <a href="#pantallas">Cómo se ve en pantalla</a>
+  <a href="#fases">Cómo construirlo sin romper lo que ya funciona</a>
+  <a href="#decisiones">Decisiones que necesito de ti</a>
+</nav>
+
+<section id="resumen">
+  <h2 class="titulo"><span class="n">01</span>Resumen</h2>
+  <p>
+    El sistema hoy organiza todo alrededor del <strong>lote</strong>: un polígono fijo,
+    dibujado una vez, que no cambia de una campaña a la siguiente. Eso funciona para
+    catastro, pero no alcanza para agronomía. En la práctica, la unidad que de verdad
+    importa cambia cada campaña y a veces es <em>más chica</em> que el lote: un mismo
+    lote puede llevar dos variedades de soya, una franja de arroz junto a una de soya,
+    o quedar en barbecho sin sembrar nada. Ese es exactamente el problema que describiste.
+  </p>
+  <p>
+    La solución no es agregar más campos al lote — es reconocer que hacen falta
+    <strong>dos capas separadas</strong>: el lote (catastral, fijo) y la
+    <strong>unidad de siembra</strong> (agronómica, una por campaña, con su propio
+    contorno dentro del lote). Todo lo demás — barbecho, aplicaciones, cosecha,
+    costos, rentabilidad — cuelga de la unidad de siembra, no del lote directamente.
+    Esa idea ya está sembrada a medias en tu base de datos (la tabla <code>siembras</code>
+    de la migración 018), pero le falta la pieza que resuelve tu pregunta: que cada
+    siembra tenga su propio dibujo en el mapa, no solo una referencia al lote entero.
+  </p>
+</section>
+
+<section id="problema">
+  <h2 class="titulo"><span class="n">02</span>El problema de fondo, dicho con precisión</h2>
+  <p class="sub">Qué existe hoy, revisado directamente en el código y las migraciones — no una suposición.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Pieza</th><th>Qué es hoy</th><th>Por qué no alcanza</th></tr></thead>
+      <tbody>
+        <tr><td><code>lotes_mapa</code></td><td>Un polígono por lote, fijo, dibujado una vez en el editor de mapas</td><td>No tiene versión "por campaña" — no puede tener una forma en la campaña de verano y otra en invierno, ni dividirse</td></tr>
+        <tr><td><code>siembras</code></td><td>Lote + campaña + cultivo, con <code>UNIQUE(lote_id, campania_id, cultivo)</code></td><td>Esa regla impide literalmente el caso que describes: dos variedades del mismo cultivo en el mismo lote y campaña quedan bloqueadas por la base de datos</td></tr>
+        <tr><td>Geometría de la siembra</td><td>No existe — <code>siembras</code> solo apunta a <code>lote_id</code>, nunca a un contorno propio</td><td>Aunque se permitieran dos filas, ninguna sabría "cuál mitad del lote" le corresponde a cada una</td></tr>
+        <tr><td>Barbecho y preparación de suelo</td><td>No existe ninguna tabla — no hay dónde registrar rastra, chapeo, nivelación</td><td>El ciclo real empieza ahí, y hoy es invisible para el sistema</td></tr>
+        <tr><td>Aplicaciones fitosanitarias (OA)</td><td><code>ordenes</code> ya tiene <code>campania_id</code> y <code>orden_lotes.siembra_id</code> (migración 018)</td><td class="now">Ya apunta en la dirección correcta — falta que el formulario la use</td></tr>
+        <tr><td>Cosecha</td><td><code>ordenes_carga_lotes.siembra_id</code> ya existe</td><td class="now">También ya apunta a la siembra, no al lote — buena base</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout bad">
+    <strong>El hallazgo concreto</strong>
+    No es que falte todo. Falta un solo eslabón: que <code>siembras</code> tenga su
+    propio polígono y que se le quite la regla que impide repetir cultivo en el mismo
+    lote. Aplicaciones y cosecha ya estaban preparadas para conectarse a esa pieza
+    desde la migración 018 — nadie llegó a construir la parte de dibujar y elegir
+    la siembra correcta.
+  </div>
+</section>
+
+<section id="ciclo">
+  <h2 class="titulo"><span class="n">03</span>El ciclo real de campo, en orden</h2>
+  <p class="sub">
+    Contrastado contra cómo lo resuelven los sistemas de agricultura extensiva
+    (los mismos conceptos que usan Climate FieldView, John Deere Operations Center o
+    Trimble Ag: separan el "field boundary", el límite catastral fijo, del
+    "crop zone" o "planted area", el área realmente sembrada esa temporada, que
+    puede ser una porción del field o cruzar varios).
+  </p>
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart TD
+    A["0 · Planificacion<br/>que se PIENSA sembrar, donde"] --> B["1 · Barbecho / preparacion de suelo<br/>rastra, chapeo, nivelacion"]
+    B --> C["2 · Siembra<br/>se dibuja la unidad real: cultivo + variedad + contorno"]
+    C --> D["3 · Aplicaciones fitosanitarias<br/>ligadas a esa unidad, no al lote entero"]
+    D --> E["4 · Cosecha<br/>rendimiento de esa misma unidad"]
+    E --> F["5 · Rentabilidad<br/>ingreso - costos, por unidad de siembra"]
+    F -.siguiente campania.-> B
+</pre>
+  </div>
+  <p>
+    El punto de partida que preguntabas — "no sé dónde empezaría el ciclo" — es,
+    en rigor, un paso <strong>anterior</strong> al barbecho: la <strong>intención</strong>
+    de qué sembrar. En campo real, Ricardo o Franklin deciden en febrero "este lote
+    va a arroz este invierno" antes de mandar la rastra, y esa intención puede cambiar
+    (cambiar de arroz a soya, dividir el lote) hasta el día que efectivamente se siembra.
+    Por eso el paso 0 (Planificación) y el paso 2 (Siembra real) tienen que ser dos
+    cosas distintas: una es un plan editable sin compromiso, la otra es el hecho ya
+    ocurrido, con su polígono exacto, del que cuelgan costos y trazabilidad.
+  </p>
+  <div class="callout info">
+    <strong>Sobre "arboleo"</strong>
+    Lo uso en este documento como el nombre que le diste a un paso de preparación de
+    suelo distinto de la rastra (nivelación, nivelado láser, nivelado para riego,
+    o remoción de rebrote — el término varía por región). Para modelarlo bien
+    necesito que confirmes qué operación exacta es: si es una labor de maquinaria
+    puntual, entra directo en la tabla de labores de barbecho que propongo abajo,
+    con su propio tipo.
+  </div>
+</section>
+
+<section id="ejemplo">
+  <h2 class="titulo"><span class="n">04</span>El caso de las dos variedades, con números</h2>
+  <p class="sub">Un ejemplo concreto de lo que hoy el sistema no puede registrar.</p>
+  <div class="ejemplo">
+    <div class="titulo-ej">Lote C7 — 18.11 ha, campaña Invierno 2026</div>
+    <p style="margin-bottom:6px;">
+      Franklin decide sembrar soya en todo el lote, pero con dos variedades porque
+      una parte tiene mejor drenaje: la variedad de ciclo corto en la zona alta,
+      la de ciclo largo en la zona baja, para escalonar la cosecha.
+    </p>
+    <div class="mapa-lote">
+      <div class="zona a">SW 4864<br><small>10.4 ha · ciclo corto</small></div>
+      <div class="zona b">NA 5909<br><small>7.7 ha · ciclo largo</small></div>
+    </div>
+    <p style="margin:8px 0 0;font-size:.88rem;">
+      Hoy: <code>siembras</code> solo admite una fila por (lote, campaña, cultivo) —
+      la segunda variedad no se puede guardar sin inventar un cultivo distinto como
+      truco. Con el modelo propuesto: son dos <em>unidades de siembra</em> del mismo
+      lote, cada una con su propio polígono, su propia fecha de siembra y su propia
+      fecha de cosecha — y cada aplicación fitosanitaria y cada carga de cosecha se
+      registra contra la unidad correcta, no contra "el lote C7" en general.
+    </p>
+  </div>
+</section>
+
+<section id="modelo">
+  <h2 class="titulo"><span class="n">05</span>Modelo de datos propuesto</h2>
+  <p class="sub">Aditivo: no borra nada de lo que ya existe, extiende la tabla <code>siembras</code> y agrega una tabla nueva para labores.</p>
+
+  <h3>5.1 — <code>siembras</code> gana su propio contorno</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Cambio</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <tr><td><code>geometria JSONB</code> (nueva columna)</td><td>El polígono real sembrado, en el mismo formato que ya usa <code>lotes_mapa.coordenadas</code> — si queda vacío, se asume "todo el lote" (compatible con lo que ya existe hoy)</td></tr>
+        <tr><td>Quitar <code>UNIQUE(lote_id, campania_id, cultivo)</code></td><td>Es la regla que bloquea el caso de las dos variedades</td></tr>
+        <tr><td>Agregar <code>UNIQUE(lote_id, campania_id, cultivo, variedad)</code> <span class="dim">(opcional, más flexible)</span></td><td>Sigue evitando duplicar por error la misma variedad dos veces, sin bloquear variedades distintas</td></tr>
+        <tr><td><code>estado_plan VARCHAR</code>: <code>'planificado' | 'confirmado'</code></td><td>Distingue la intención (paso 0) de la siembra ya ejecutada con polígono real (paso 2) sin necesitar dos tablas separadas</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5.2 — Tabla nueva: <code>labores_campo</code></h3>
+  <p>Todo lo que pasa en el lote antes o independiente de una siembra puntual: barbecho, rastra, nivelación, lo que llamas arboleo.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Columna</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><code>lote_id</code></td><td>A qué lote (puede no tener siembra asignada todavía)</td></tr>
+        <tr><td><code>siembra_id</code> <span class="dim">(opcional)</span></td><td>Si ya se sabe qué se va a sembrar, se liga de una vez; si no, se completa después</td></tr>
+        <tr><td><code>campania_id</code></td><td>A qué campaña pertenece la labor</td></tr>
+        <tr><td><code>tipo</code></td><td><code>barbecho</code> · <code>rastra</code> · <code>nivelacion</code> (arboleo) · <code>chapeo</code> · <code>siembra_mecanica</code> · <code>otro</code></td></tr>
+        <tr><td><code>fecha</code>, <code>maquinaria</code>, <code>ha_trabajadas</code>, <code>costo</code></td><td>Igual de estructura que <code>costos_siembra</code> — si <code>siembra_id</code> está lleno, este costo entra directo en la rentabilidad de esa siembra</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5.3 — Vista de cobertura por campaña (nueva)</h3>
+  <p>
+    Para "no perderse", como pediste: una vista <code>v_cobertura_lote_campania</code>
+    que compare, por lote y campaña, cuánta área ya tiene una siembra registrada
+    contra el área total del lote. Un lote con 18 ha y solo 10 ha con siembra
+    asignada muestra "8 ha sin planificar" — así Ricardo ve de un vistazo qué le
+    falta decidir antes de que empiece la campaña.
+  </p>
+</section>
+
+<section id="pantallas">
+  <h2 class="titulo"><span class="n">06</span>Cómo se ve esto en pantalla</h2>
+  <p class="sub">La respuesta directa a "dónde tener la disponibilidad del mapa y poder dibujarlo".</p>
+  <ol class="pasos-plan">
+    <li><b>Plan de Campaña (nuevo, es el punto de partida real)</b> Franklin abre el mapa, entra a un lote, y en vez de "crear una orden" elige "Planificar este lote" — ahí escribe la intención: cultivo, variedad tentativa, área aproximada. No dibuja nada todavía, no compromete nada. Esto llena la columna "sin planificar" de la vista de cobertura.</li>
+    <li><b>Confirmar Siembra</b> Cuando la maquinaria ya sembró de verdad, Franklin (o el auxiliar) vuelve a esa misma pantalla y ahora sí dibuja el contorno real sobre el mapa — la misma herramienta de dibujo que ya existe en el Editor de Lotes, reutilizada para dibujar dentro de un lote en vez de crear uno nuevo. Si el lote se dividió en dos variedades, dibuja dos polígonos y cada uno queda como su propia unidad de siembra.</li>
+    <li><b>Aplicaciones Fitosanitarias</b> Al crear una nueva orden, el selector de "lote" pasa a ser un selector de "unidad de siembra" — muestra el nombre del lote más la variedad, para que no haya ambigüedad de a cuál de las dos zonas corresponde la aplicación.</li>
+    <li><b>Cosecha</b> Lo mismo: la Orden de Carga se liga a la unidad de siembra, no al lote — el rendimiento (toneladas) queda asociado a la variedad correcta, no mezclado con la otra.</li>
+    <li><b>Rentabilidad</b> Sigue funcionando igual que ya la construimos, pero ahora cada fila de la tabla es una unidad de siembra real (lote + variedad), no un lote genérico — se ve el margen por hectárea de cada variedad por separado, que es justo la comparación que le interesa a un agrónomo para decidir qué volver a sembrar el próximo año.</li>
+  </ol>
+</section>
+
+<section id="fases">
+  <h2 class="titulo"><span class="n">07</span>Cómo construirlo sin romper lo que ya funciona</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Fase</th><th>Qué incluye</th><th>Riesgo de romper algo existente</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A — Base de datos</strong></td><td>Agregar <code>geometria</code> y <code>estado_plan</code> a <code>siembras</code>, quitar la regla que bloquea dos variedades, crear <code>labores_campo</code> y la vista de cobertura</td><td class="dim">Ninguno — es aditivo, las pantallas de Campañas y Siembras que ya existen siguen funcionando igual</td></tr>
+        <tr><td><strong>B — Dibujar la siembra en el mapa</strong></td><td>Reutilizar la herramienta de dibujo del Editor de Lotes para trazar el polígono de una siembra dentro de un lote</td><td class="dim">Bajo — es una pantalla nueva, no toca las existentes</td></tr>
+        <tr><td><strong>C — Conectar Aplicaciones y Cosecha</strong></td><td>Cambiar el selector de "lote" por "unidad de siembra" en Nueva Orden y en Orden de Carga</td><td class="dim">Medio — hay que decidir qué pasa con las órdenes ya creadas antes de este cambio (ver decisiones abajo)</td></tr>
+        <tr><td><strong>D — Plan de Campaña y labores</strong></td><td>La pantalla de intención (paso 0) y el registro de barbecho/nivelación</td><td class="dim">Ninguno — todo nuevo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="decisiones">
+  <h2 class="titulo"><span class="n">08</span>Decisiones que necesito de ti antes de tocar código</h2>
+  <div class="callout warn">
+    <strong>Cinco preguntas concretas</strong>
+    <ol style="margin:8px 0 0;padding-left:18px;">
+      <li>¿"Arboleo" es una labor de maquinaria puntual (una pasada, con fecha y costo), o es algo más — por ejemplo destronque de un lote recién habilitado? Cambia si va en <code>labores_campo</code> tal cual o necesita su propio tipo de registro.</li>
+      <li>Cuando un lote se divide en dos siembras, ¿el sistema debe impedir que las dos áreas se traslapen (obligarte a dibujar bien), o solo avisar sin bloquear?</li>
+      <li>¿El "Plan de Campaña" (la intención, antes de sembrar) lo llena Franklin solo, o también Ricardo desde su rol de gerencia, como una meta que luego Franklin ejecuta?</li>
+      <li>Las siembras que ya existen hoy en la base de datos (si las hay) — ¿las migramos asumiendo que su "geometría" es el lote completo, o prefieres revisarlas una por una?</li>
+      <li>¿Esto se construye ahora, como una fase más, o prefieres que primero uses un tiempo el sistema tal como está (con Campañas y Siembras a nivel de lote completo) antes de meterle esta capa adicional?</li>
+    </ol>
+  </div>
+</section>
+
+<div class="foot">
+  Estudio basado en <code>database/postgresql/018_trazabilidad_siembras.sql</code>,
+  <code>src/backend/routes/mapasRoutes.js</code>, y en el patrón de separar límite
+  catastral fijo ("field") de zona de cultivo por temporada ("crop zone") que usan
+  los sistemas de gestión agrícola de agricultura extensiva mecanizada.
+  Documento de estudio: no modifica el código ni la base de datos.
+</div>
+
+</div>
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  flowchart: { curve: 'linear', useMaxWidth: false },
+  themeVariables: {
+    primaryColor: '#e5f3e6', primaryTextColor: '#16241a', primaryBorderColor: '#2e7d32',
+    lineColor: '#2e7d32', secondaryColor: '#eef3ec', tertiaryColor: '#ffffff',
+    fontFamily: 'IBM Plex Sans, system-ui, sans-serif', fontSize: '14px'
+  }
+});
+</script>
+</body>
+</html>

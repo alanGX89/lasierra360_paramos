@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe — Reorganización del Sidebar LaSierra360</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #f7faf7; --surface: #ffffff; --surface-2: #eef3ec; --border: #dbe5db;
+  --text: #16241a; --text-dim: #46564a; --accent: #2e7d32; --accent-dark: #1a472a; --accent-soft: #e5f3e6;
+  --warn: #9a5a12; --warn-soft: #fdf1e2; --bad: #a51c1c; --bad-soft: #fbeaea;
+  --serif: 'Source Serif 4', Georgia, serif; --sans: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body { color: var(--text); font-family: var(--sans); margin: 0; line-height: 1.6; padding: 0 16px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 0 50px; }
+
+/* ── Portada ── */
+.cover { padding: 36px 0 22px; border-bottom: 3px solid var(--accent); margin-bottom: 24px; }
+.cover .doc-type { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 10px; }
+.cover h1 { font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 10px; text-wrap: balance; }
+.cover .lede { font-size: 1rem; color: var(--text-dim); max-width: 74ch; margin: 0 0 14px; }
+.cover-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 18px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+.cover-meta dt { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 2px; }
+.cover-meta dd { margin: 0; font-weight: 600; font-size: 0.88rem; }
+
+/* ── Tabla de contenidos ── */
+.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 22px; margin-bottom: 24px; }
+.toc h2 { font-family: var(--serif); font-size: 1rem; margin: 0 0 8px; }
+.toc ol { margin: 0; padding-left: 20px; columns: 3; column-gap: 24px; font-size: 0.84rem; }
+.toc li { margin-bottom: 4px; break-inside: avoid; }
+.toc a { color: var(--text); text-decoration: none; }
+.toc a:hover { color: var(--accent-dark); text-decoration: underline; }
+@media (max-width: 760px) { .toc ol { columns: 2; } }
+@media (max-width: 480px) { .toc ol { columns: 1; } }
+
+/* ── Secciones ── */
+section { margin-bottom: 26px; }
+h2.section-title { font-family: var(--serif); font-size: 1.3rem; display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; padding-top: 12px; border-top: 1px solid var(--border); text-wrap: balance; }
+h2.section-title .n { font-family: var(--mono); font-size: 0.82rem; color: #fff; background: var(--accent); border-radius: 6px; padding: 2px 8px; flex-shrink: 0; }
+.section-sub { color: var(--text-dim); font-size: 0.88rem; max-width: 76ch; margin: 0 0 12px; }
+h3 { font-size: 1rem; margin: 16px 0 6px; }
+p { max-width: 78ch; margin: 0 0 10px; }
+
+/* ── Callouts ── */
+.callout { border-radius: 10px; padding: 10px 16px; margin: 8px 0; font-size: 0.87rem; border: 1px solid; max-width: 80ch; }
+.callout.bad { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.callout.warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.callout.good { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.callout strong { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+.callout.bad strong { color: var(--bad); } .callout.warn strong { color: var(--warn); } .callout.good strong { color: var(--accent-dark); }
+.callout code { background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 4px; font-size: 0.86em; }
+
+/* ── Módulos ── */
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 10px; margin: 10px 0; align-items: start; }
+.module-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; }
+.module-name { font-weight: 700; font-size: 0.94rem; display: flex; align-items: center; gap: 8px; }
+.module-name .idx { font-family: var(--mono); font-size: 0.68rem; color: var(--accent-dark); background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; }
+.module-why { color: var(--text-dim); font-size: 0.82rem; margin: 5px 0 8px; }
+.roles-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.role-chip { font-family: var(--mono); font-size: 0.64rem; padding: 2px 7px; border-radius: 5px; background: var(--surface-2); color: var(--text-dim); border: 1px solid var(--border); }
+.role-chip.on { background: var(--accent-soft); color: var(--accent-dark); border-color: transparent; font-weight: 600; }
+.sub-list { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.sub-list li { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 6px; background: var(--surface-2); font-size: 0.8rem; }
+.sub-list .new { font-weight: 600; }
+.sub-list .dash { color: var(--accent); flex-shrink: 0; }
+
+/* ── Tablas ── */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin: 8px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.82rem; min-width: 600px; }
+th { text-align: left; font-family: var(--mono); font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); padding: 6px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+td { padding: 6px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.was { font-family: var(--mono); font-size: 0.75rem; color: var(--text-dim); }
+.now { font-weight: 600; }
+.reason { color: var(--text-dim); font-size: 0.78rem; }
+
+/* ── Diagramas ── */
+.diagram-block { margin: 10px 0 14px; }
+.diagram-label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-dark); margin-bottom: 6px; }
+.diagram-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; overflow-x: auto; text-align: center; }
+.diagram-card .mermaid { display: inline-block; }
+.diagram-card .mermaid svg { max-width: none !important; height: auto !important; }
+
+/* ── Lista de mejoras ── */
+.improve-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 8px; }
+.improve-list li { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; }
+.improve-list li strong { display: block; margin-bottom: 2px; }
+.improve-list li.priority-alta { border-left-color: var(--bad); }
+.improve-list li.priority-media { border-left-color: var(--warn); }
+.priority-tag { font-family: var(--mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 1px 6px; border-radius: 4px; margin-left: 6px; background: var(--surface-2); color: var(--text-dim); vertical-align: middle; }
+.priority-alta .priority-tag { background: var(--bad-soft); color: var(--bad); }
+.priority-media .priority-tag { background: var(--warn-soft); color: var(--warn); }
+
+.role-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+.foot-note { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; }
+code { font-family: var(--mono); }
+
+@media (max-width: 600px) {
+  .cover { padding: 40px 0 28px; }
+  section { margin-bottom: 44px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <div class="doc-type">Informe técnico — Auditoría de navegación</div>
+  <h1>Reorganización del sidebar de LaSierra360</h1>
+  <p class="lede">
+    Análisis completo de los menús actuales del ERP (<code>navigation.js</code>) y
+    los permisos reales del sistema (<code>roles.js</code>), con una propuesta de
+    módulos, submódulos y nomenclatura ordenados según el flujo agronómico real
+    de la operación — no según el orden en que las pantallas se fueron agregando.
+  </p>
+  <dl class="cover-meta">
+    <div><dt>Alcance</dt><dd>App web (6 roles reales) y su equivalencia en la app móvil</dd></div>
+    <div><dt>Fuentes revisadas</dt><dd>navigation.js, roles.js</dd></div>
+    <div><dt>Estado</dt><dd>Propuesta — sin cambios aplicados al código</dd></div>
+    <div><dt>Formato</dt><dd>Documento local, diagramas Mermaid incrustados</dd></div>
+  </dl>
+</div>
+
+<div class="toc">
+  <h2>Contenido</h2>
+  <ol>
+    <li><a href="#resumen">Resumen ejecutivo</a></li>
+    <li><a href="#concepto-central">El concepto central: Lote + Campaña</a></li>
+    <li><a href="#metodologia">Metodología</a></li>
+    <li><a href="#hallazgos">Hallazgos sobre el estado actual</a></li>
+    <li><a href="#mapa-modulos">Mapa de módulos propuesto</a></li>
+    <li><a href="#ciclo">Diagrama de proceso: ciclo de Aplicaciones Fitosanitarias</a></li>
+    <li><a href="#modulos">Los 8 módulos, en detalle</a></li>
+    <li><a href="#nombres">Nomenclatura: antes y después</a></li>
+    <li><a href="#roles">Sidebar propuesto por rol (con diagrama)</a></li>
+    <li><a href="#movil">Equivalencia con la app móvil</a></li>
+    <li><a href="#fases">Fases sugeridas de crecimiento</a></li>
+    <li><a href="#mejoras">Mejoras recomendadas, priorizadas</a></li>
+  </ol>
+</div>
+
+<section id="resumen">
+  <h2 class="section-title"><span class="n">01</span>Resumen ejecutivo</h2>
+  <p>
+    Se revisó de punta a punta la configuración de menús de los 11 roles definidos en
+    <code>navigation.js</code> y se contrastó contra los 6 roles que realmente existen
+    en el sistema de permisos (<code>roles.js</code>). El resultado muestra un sidebar
+    que creció por acumulación: módulos del mismo proceso de negocio quedaron separados
+    en entradas distintas, un rol (Auxiliar Agrónomo) ve opciones que sus permisos le
+    niegan, y cinco roles del menú no corresponden a ningún usuario real del sistema.
+  </p>
+  <p>
+    La propuesta agrupa todo lo existente — sin inventar funcionalidad nueva — en
+    <strong>7 módulos</strong> ordenados según el ciclo real de trabajo de la finca:
+    desde que se ordena un producto fitosanitario hasta que se rinde cuenta de su uso,
+    pasando por la ejecución en el lote, el mapa, el inventario, la planificación
+    climática, la logística de salida y la administración del sistema.
+  </p>
+</section>
+
+<section id="concepto-central">
+  <h2 class="section-title"><span class="n">02</span>El concepto central: Lote + Campaña</h2>
+  <p class="section-sub">
+    Este es el reencuadre más importante del informe: no organizar el sistema como
+    "un conjunto de formularios" (OA, NS, Devolución...), sino alrededor de una sola
+    pregunta que debería poder responderse para cualquier hectárea:
+    <strong>¿qué pasó en este lote, en esta campaña, y cuánto dinero generó?</strong>
+  </p>
+
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart TD
+    A["1 · LOTE"] --> B["2 · SIEMBRA"]
+    B --> C["3 · Ejecucion<br/>OA · Fitosanitario · NS"]
+    B --> D["4 · Costos"]
+    B --> E["5 · Cosecha"]
+    E --> F["6 · Venta"]
+    D --> G["7 · Margen por Ha"]
+    F --> G
+    G --> H["8 · RENTABILIDAD"]
+</pre>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Paso</th><th>Qué es</th><th>Estado real hoy</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Lote</td><td>El terreno físico</td><td class="now">Existe — <code>lotes_mapa</code></td></tr>
+        <tr><td>2 · Siembra</td><td>Lote + cultivo + campaña</td><td class="was">Tabla existe (<code>siembras</code>) — sin pantalla</td></tr>
+        <tr><td>3 · Ejecución</td><td>OA, Notas de Salida, Devoluciones, Descargos, Fitosanitario</td><td class="was">Existe — sin FK real a la siembra</td></tr>
+        <tr><td>4 · Costos</td><td>Maquinaria, mano de obra, servicios</td><td class="was">Tabla existe (<code>costos_siembra</code>) — sin pantalla</td></tr>
+        <tr><td>5 · Cosecha</td><td>Órdenes de Carga</td><td class="was">Existe — sin FK real a la siembra</td></tr>
+        <tr><td>6 · Venta</td><td>Precio por tonelada</td><td class="was">Columna existe — sin pantalla</td></tr>
+        <tr><td>7 · Margen por Ha</td><td>Ingreso − costos, por hectárea</td><td class="was">Vista lista (<code>v_margen_por_siembra</code>) — sin dashboard</td></tr>
+        <tr><td>8 · Rentabilidad</td><td>Por lote y por campaña</td><td class="was">Depende de construir los pasos 2, 4, 6 y 7</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout bad">
+    <strong>Hallazgo central del informe — la columna vertebral ya existe, pero está desconectada</strong>
+    En una migración anterior (<code>database/postgresql/018_trazabilidad_siembras.sql</code>)
+    ya se crearon las tablas <code>campanias</code> y <code>siembras</code> (exactamente
+    "lote + cultivo + campaña" que describes), <code>costos_siembra</code>, y una vista
+    <code>v_margen_por_siembra</code> que calcula ingreso, costo y margen por hectárea
+    de forma automática. También se agregaron columnas de enlace
+    (<code>campania_id</code>, <code>siembra_id</code>) en Órdenes, Notas de Salida y
+    Cosecha. <strong>El problema: no existe ni un solo endpoint de API ni una sola
+    pantalla que use nada de esto.</strong> Hoy "campaña" en la web es solo un menú
+    desplegable decorativo para numerar una OA (<code>orden-nueva.js</code>) — no crea
+    una siembra, no llena <code>siembra_id</code>, y la vista de margen nunca se consulta.
+    Es, literalmente, el corazón del sistema descrito en la propuesta — construido a
+    medias y sin usar.
+  </div>
+
+  <p>
+    Este hallazgo cambia la prioridad de todo lo demás en este informe: reordenar
+    nombres y menús (secciones 4 a 9) mejora la experiencia de uso de lo que ya
+    funciona, pero <strong>construir la interfaz de Campañas y Siembras es lo que
+    convierte a LaSierra360 de "un conjunto de formularios" a un verdadero sistema de
+    trazabilidad y rentabilidad por hectárea</strong> — que es exactamente la
+    diferencia que se describe como la propuesta de valor real de un AgroERP.
+  </p>
+</section>
+
+<section id="metodologia">
+  <h2 class="section-title"><span class="n">03</span>Metodología</h2>
+  <p class="section-sub">Cómo se llegó a cada hallazgo y cada recomendación de este informe.</p>
+  <ol>
+    <li>Lectura completa de <code>MENUS_POR_ROL</code> en <code>navigation.js</code> — los 11 bloques de menú definidos, ítem por ítem.</li>
+    <li>Lectura completa de <code>ROLES</code> y <code>PERMISOS_POR_ROL</code> en <code>roles.js</code> — los 6 roles reales y qué puede hacer cada uno.</li>
+    <li>Cruce de ambas fuentes: por cada ítem de menú, verificación de si el rol que lo ve tiene de verdad el permiso de backend correspondiente.</li>
+    <li>Agrupación de los ítems de menú por el proceso de negocio al que pertenecen (no por el orden en que aparecen en el archivo).</li>
+    <li>Revisión de la nomenclatura: mismas palabras, mismas tildes, mismo nivel de detalle, para el mismo concepto en todos los roles.</li>
+    <li>Revisión de las migraciones de base de datos (<code>database/postgresql/</code>) contra el código de rutas y de vistas, para detectar tablas construidas sin interfaz que las use.</li>
+  </ol>
+</section>
+
+<section id="hallazgos">
+  <h2 class="section-title"><span class="n">04</span>Hallazgos sobre el estado actual</h2>
+  <p class="section-sub">Evidencia concreta, con referencia directa al archivo y al rol donde se encontró.</p>
+
+  <div class="callout bad">
+    <strong>Hallazgo 1 — El Auxiliar Agrónomo ve módulos que no puede usar</strong>
+    Su menú web (<code>navigation.js</code>, bloque <code>auxiliar_agronomo</code>) incluye
+    "Órdenes de Aplicación", "Notas de Salida", "Devoluciones", "Descargos" e "Inventario".
+    Sus permisos reales en <code>roles.js</code> son únicamente tres:
+    <code>MAPAS_VER</code>, <code>TAREAS_VER</code> y <code>TAREAS_EJECUTAR</code>.
+    Cualquier auxiliar que entre a esos cinco módulos se encuentra con una pantalla vacía
+    o un rechazo de permiso — el menú promete algo que el backend no entrega.
+  </div>
+
+  <div class="callout warn">
+    <strong>Hallazgo 2 — Cinco roles de menú no existen en el sistema de permisos</strong>
+    <code>navigation.js</code> define menús completos para <code>tecnico</code>,
+    <code>encargado_agronomo</code>, <code>editor_mapa</code>, <code>comercial</code> y
+    <code>administrativa</code>. El objeto <code>ROLES</code> de <code>roles.js</code>
+    solo reconoce: <strong>sysadmin, gerente, tecnico_agronomo, administrador, contador,
+    auxiliar_agronomo</strong>. Ningún usuario puede iniciar sesión con esos cinco roles —
+    son bloques de código sin uso que además quedan desactualizados frente a las mejoras
+    que sí se aplican al rol real equivalente (por ejemplo, <code>tecnico</code> carece
+    de las funciones de Fitosanitario que <code>tecnico_agronomo</code> ya tiene).
+  </div>
+
+  <div class="callout warn">
+    <strong>Hallazgo 3 — Un mismo concepto, escrito de tres formas distintas</strong>
+    "Análisis de Stock" / "Analisis de Stock" / "Analisis Stock" son el mismo reporte,
+    en tres roles distintos, con tres grafías distintas. Lo mismo ocurre con
+    "Órdenes de Aplicación" vs. "Ordenes de Aplicacion", y "Análisis Fitosanitario" vs.
+    "Analisis Fitosanitario". No es una diferencia de contenido — es inconsistencia de
+    tildes que un usuario que cambia de rol (o compara capturas de pantalla) percibe
+    como falta de cuidado.
+  </div>
+
+  <div class="callout good">
+    <strong>Lo que ya está bien y no se toca</strong>
+    Calendario Agrícola y Precipitaciones aparecen idénticos en los 6 roles reales —
+    correcto, es información de contexto que todos necesitan igual. La app móvil ya
+    sigue esta misma lógica de agrupación por proceso, construida en paralelo durante
+    esta misma sesión de trabajo (ver sección 10).
+  </div>
+</section>
+
+<section id="mapa-modulos">
+  <h2 class="section-title"><span class="n">05</span>Mapa de módulos propuesto</h2>
+  <p class="section-sub">
+    Vista general: los 8 módulos que agrupan todo lo que ya existe hoy (repartido en
+    11 menús distintos), con "Campañas y Siembras" como base de la que cuelgan los
+    demás — según el concepto central de la sección 2.
+  </p>
+  <div class="diagram-block">
+    <div class="diagram-card">
+<pre class="mermaid">
+flowchart LR
+    ERP["ERP"] --> M0["0 · Campañas y Siembras"]
+    M0 --> M1["1 · Aplic. Fitosanitarias"]
+    M0 --> M2["2 · Analisis y Campo"]
+    M0 --> M6["6 · Logistica"]
+    ERP --> M3["3 · Mapas"]
+    ERP --> M4["4 · Inventario"]
+    ERP --> M5["5 · Planificacion"]
+    ERP --> M7["7 · Administracion"]
+</pre>
+    </div>
+  </div>
+</section>
+
+<section id="ciclo">
+  <h2 class="section-title"><span class="n">06</span>Diagrama de proceso: ciclo de Aplicaciones Fitosanitarias</h2>
+  <p class="section-sub">
+    Por qué Órdenes de Aplicación, Notas de Salida, Devoluciones y Descargos se agrupan
+    en un solo módulo: son 4 etapas consecutivas de un mismo proceso de negocio, no
+    4 funciones independientes.
+  </p>
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart TD
+    A["1 · Crear OA"] --> B{"2 · Aprueba?"}
+    B -- No --> A
+    B -- Si --> C["3 · Despacho / NS"]
+    C --> D["4 · Ejecucion en el lote"]
+    D --> E{"5 · Sobro?"}
+    E -- Si --> F["6 · Devolucion"]
+    E -- No --> G["7 · Descargo"]
+    F --> G
+    G --> H["8 · Ciclo cerrado"]
+</pre>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Paso</th><th>Quién</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Crear OA</td><td>Franklin</td><td>Pide el producto para un lote</td></tr>
+        <tr><td>2 · Aprueba</td><td>Ricardo</td><td>Si rechaza, vuelve a Franklin con motivo</td></tr>
+        <tr><td>3 · Despacho / NS</td><td>Mayerly</td><td>Nota de Salida — sale el producto de bodega</td></tr>
+        <tr><td>4 · Ejecución</td><td>Franklin / Auxiliar</td><td>Aplicación en el lote (módulo Análisis Fitosanitario)</td></tr>
+        <tr><td>5–6 · Devolución</td><td>Franklin → Mayerly</td><td>Si sobra producto, se devuelve y se aprueba</td></tr>
+        <tr><td>7 · Descargo</td><td>Franklin</td><td>Rinde cuentas de lo efectivamente usado</td></tr>
+        <tr><td>8 · Cierre</td><td>—</td><td>Ciclo completo de esta OA</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="modulos">
+  <h2 class="section-title"><span class="n">07</span>Los 8 módulos, en detalle</h2>
+  <p class="section-sub">Qué contiene cada módulo, por qué se agrupó así, y qué roles lo usan.</p>
+
+  <div class="modules">
+
+    <div class="module-card">
+      <div class="module-name"><span class="idx">00</span>Campañas y Siembras — el eje central</div>
+      <p class="module-why">
+        La pregunta que todo el sistema debería poder responder para cualquier hectárea:
+        qué se sembró, en qué campaña, qué costó, cuánto produjo y cuánto dejó de margen.
+        Las tablas ya existen (<code>campanias</code>, <code>siembras</code>,
+        <code>costos_siembra</code>) y la vista <code>v_margen_por_siembra</code> ya
+        calcula el margen por hectárea — pero no hay pantalla para crear una siembra,
+        ni un dashboard que muestre esa vista. Es el módulo de mayor prioridad para
+        construir, no para reorganizar.
+      </p>
+      <div class="roles-row">
+        <span class="role-chip on">Franklin — registra siembra y cosecha por lote</span>
+        <span class="role-chip on">Ricardo — dashboard de rentabilidad por campaña</span>
+      </div>
+      <ul class="sub-list">
+        <li><span class="dash">—</span><span class="new">Campañas</span><span>crear campaña, marcar activa/cerrada</span></li>
+        <li><span class="dash">—</span><span class="new">Siembras</span><span>lote + cultivo + variedad + fecha, por campaña</span></li>
+        <li><span class="dash">—</span><span class="new">Costos de la Siembra</span><span>maquinaria, mano de obra, servicios — no insumos</span></li>
+        <li><span class="dash">—</span><span class="new">Rentabilidad por Hectárea</span><span>dashboard sobre v_margen_por_siembra</span></li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <div class="module-name"><span class="idx">01</span>Aplicaciones Fitosanitarias</div>
+      <p class="module-why">
+        El ciclo central del negocio: pedir el producto, despacharlo, y — una vez
+        ejecutada la aplicación — devolver lo sobrante y rendir cuentas de lo usado.
+        Hoy son 4 menús separados que en realidad son 4 etapas de un mismo proceso
+        (ver diagrama de la sección 5).
+      </p>
+      <div class="roles-row">
+        <span class="role-chip on">Franklin — crea, despacha lo asignado</span>
+        <span class="role-chip on">Mayerly — despacha, aprueba</span>
+        <span class="role-chip on">Ricardo — aprueba, supervisa</span>
+      </div>
+      <ul class="sub-list">
+        <li><span class="dash">—</span><span class="new">Órdenes de Aplicación</span><span>crear, listar, ver aprobadas</span></li>
+        <li><span class="dash">—</span><span class="new">Notas de Salida</span><span>despacho del producto de bodega al campo</span></li>
+        <li><span class="dash">—</span><span class="new">Devoluciones</span><span>producto sobrante que regresa a bodega</span></li>
+        <li><span class="dash">—</span><span class="new">Descargos</span><span>rendición de lo efectivamente usado</span></li>
+        <li><span class="dash">—</span><span class="new">Aprobaciones Pendientes</span><span>vista unificada, solo para quien aprueba</span></li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <div class="module-name"><span class="idx">02</span>Análisis Fitosanitario y Campo</div>
+      <p class="module-why">
+        Todo lo que ocurre físicamente en el lote: quién revisa qué, la evaluación en sí
+        (con fotos y audio), y por dónde anduvo cada persona. El módulo que más creció
+        en trabajo reciente y el que más se beneficia de quedar unificado.
+      </p>
+      <div class="roles-row">
+        <span class="role-chip on">Franklin — crea y asigna</span>
+        <span class="role-chip on">Ricardo / Mayerly — solo lectura</span>
+        <span class="role-chip on">Auxiliar — ejecuta, vía app móvil</span>
+      </div>
+      <ul class="sub-list">
+        <li><span class="dash">—</span><span class="new">Evaluaciones Registradas</span><span>antes "Resumen de Análisis"</span></li>
+        <li><span class="dash">—</span><span class="new">Asignar Visitas de Campo</span><span>antes "Asignar Análisis" — solo Franklin</span></li>
+        <li><span class="dash">—</span><span class="new">Trazabilidad</span><span>recorridos GPS por persona y fecha</span></li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <div class="module-name"><span class="idx">03</span>Mapas y Cartografía</div>
+      <p class="module-why">
+        La infraestructura geográfica de la finca: lotes dibujados, ortofotos de dron,
+        y las herramientas de importación. Es soporte para otros módulos (Fitosanitario
+        y Cosecha lo consumen), por eso se mantiene aparte en vez de dentro de Fitosanitario.
+      </p>
+      <div class="roles-row">
+        <span class="role-chip on">Franklin — edita</span>
+        <span class="role-chip on">Ricardo / Mayerly / Auxiliar — visualizan</span>
+      </div>
+      <ul class="sub-list">
+        <li><span class="dash">—</span><span class="new">Ver Mapas</span></li>
+        <li><span class="dash">—</span><span class="new">Editor de Lotes</span><span>DXF, PDF georreferenciado, GeoTIFF, PNG, teselas</span></li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <div class="module-name"><span class="idx">04</span>Inventario e Insumos</div>
+      <p class="module-why">
+        Productos, stock y su valorización. Se relaciona con el módulo 1 (cada Nota de
+        Salida descuenta stock) pero es un dominio propio, con un rol dedicado
+        (Contador) que solo necesita la parte de precios y valorización.
+      </p>
+      <div class="roles-row">
+        <span class="role-chip on">Mayerly — carga y consulta</span>
+        <span class="role-chip on">Ricardo — supervisa</span>
+        <span class="role-chip on">Contador — valorización y precios</span>
+      </div>
+      <ul class="sub-list">
+        <li><span class="dash">—</span><span class="new">Productos</span></li>
+        <li><span class="dash">—</span><span class="new">Movimientos de Stock</span><span>carga, consulta, historial</span></li>
+        <li><span class="dash">—</span><span class="new">Análisis de Stock</span></li>
+        <li><span class="dash">—</span><span class="new">Valorización</span><span>solo Contador y Ricardo</span></li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <div class="module-name"><span class="idx">05</span>Planificación de Campo</div>
+      <p class="module-why">
+        Calendario agrícola y precipitaciones — contexto temporal que todos los roles
+        de campo consultan, pero ninguno "opera" en el sentido de crear registros de
+        negocio. Aparece igual en los 6 roles reales; no requiere cambios, solo
+        agruparse aparte conceptualmente.
+      </p>
+      <div class="roles-row"><span class="role-chip on">Todos los roles de campo</span></div>
+      <ul class="sub-list">
+        <li><span class="dash">—</span><span class="new">Calendario Agrícola</span></li>
+        <li><span class="dash">—</span><span class="new">Precipitaciones</span></li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <div class="module-name"><span class="idx">06</span>Logística: Tractores y Cosecha</div>
+      <p class="module-why">
+        Maquinaria y salida del producto final de la finca. Hoy están sueltos cada uno
+        por su lado; se agrupan como "logística de salida" porque ambos tratan de
+        mover algo fuera del lote.
+      </p>
+      <div class="roles-row">
+        <span class="role-chip on">Franklin — reporta tractores</span>
+        <span class="role-chip on">Mayerly — gestiona tractores y cosecha</span>
+      </div>
+      <ul class="sub-list">
+        <li><span class="dash">—</span><span class="new">Reporte de Tractores</span></li>
+        <li><span class="dash">—</span><span class="new">Órdenes de Carga</span><span>cosecha</span></li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <div class="module-name"><span class="idx">07</span>Administración del Sistema</div>
+      <p class="module-why">
+        Usuarios, reportes generales, logs y configuración — la operación del software
+        en sí, sin contenido agronómico. Se separa con claridad para que un futuro
+        módulo de negocio no termine mezclado aquí por descuido.
+      </p>
+      <div class="roles-row">
+        <span class="role-chip on">Sysadmin — control total</span>
+        <span class="role-chip on">Ricardo — usuarios y reportes</span>
+      </div>
+      <ul class="sub-list">
+        <li><span class="dash">—</span><span class="new">Usuarios</span></li>
+        <li><span class="dash">—</span><span class="new">Reportes</span></li>
+        <li><span class="dash">—</span><span class="new">Logs y Sesiones</span><span>solo sysadmin</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="nombres">
+  <h2 class="section-title"><span class="n">08</span>Nomenclatura: antes y después</h2>
+  <p class="section-sub">Mismo módulo, mismo nombre, en los 6 roles reales.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Aparece hoy como</th><th>En</th><th>Se sugiere</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <tr><td class="was">"Ordenes de Aplicacion" / "Órdenes de Aplicación"</td><td>tecnico_agronomo vs. otros</td><td class="now">Órdenes de Aplicación</td><td class="reason">Unificar tildes en los 6 roles reales</td></tr>
+        <tr><td class="was">"Analisis de Stock" / "Análisis de Stock" / "Analisis Stock"</td><td>3 variantes distintas</td><td class="now">Análisis de Stock</td><td class="reason">Es el mismo reporte en los 3 casos</td></tr>
+        <tr><td class="was">"Análisis Fitosanitario" / "Analisis Fitosanitario"</td><td>gerente vs. administrador</td><td class="now">Análisis Fitosanitario</td><td class="reason">Con tilde siempre</td></tr>
+        <tr><td class="was">"Seguimiento OA"</td><td>gerente</td><td class="now">Seguimiento del Flujo de OA</td><td class="reason">"OA" sin contexto no explica qué se sigue</td></tr>
+        <tr><td class="was">"Estado Tractores" / "Reporte Tractores" / "Gestion de Tractores"</td><td>gerente / técnico / administrador</td><td class="now">Tractores</td><td class="reason">Un mismo módulo; cada rol ve su propia acción adentro</td></tr>
+        <tr><td class="was">"Resumen de Análisis"</td><td>fitosanitario</td><td class="now">Evaluaciones Registradas</td><td class="reason">Es la lista con detalle de cada evaluación, no un agregado</td></tr>
+        <tr><td class="was">"Asignar Análisis"</td><td>fitosanitario (Franklin)</td><td class="now">Asignar Visitas de Campo</td><td class="reason">Se asigna una visita con puntos GPS, no "un análisis" abstracto</td></tr>
+        <tr><td class="was">"Mis Tareas de Campo"</td><td>auxiliar_agronomo (web)</td><td class="now">Mis Visitas Asignadas</td><td class="reason">Consistente con "Asignar Visitas de Campo"</td></tr>
+        <tr><td class="was">"Aprobar Devoluciones" / "Aprobar Descargos" / "Órdenes Pendientes"</td><td>3 menús sueltos</td><td class="now">Aprobaciones Pendientes</td><td class="reason">Un solo lugar con pestañas (OA / DEV / DA)</td></tr>
+        <tr><td class="was">"Mi Historial" (inventario)</td><td>administrador</td><td class="now">Historial de Cargas</td><td class="reason">Igualar con el mismo submódulo en gerente/sysadmin</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="roles">
+  <h2 class="section-title"><span class="n">09</span>Sidebar propuesto por rol</h2>
+  <p class="section-sub">
+    Solo los 6 roles reales de <code>roles.js</code>. Los 5 roles "fantasma"
+    (tecnico, encargado_agronomo, editor_mapa, comercial, administrativa) se eliminan
+    del archivo de navegación — no corresponden a ningún usuario del sistema.
+    Los números de cada caja son los mismos módulos de la sección 7 — ahí está el
+    detalle completo de submódulos, no repetido aquí.
+  </p>
+
+  <h3>Ricardo — Gerente</h3>
+  <p class="section-sub">Aprueba, supervisa y ve todo. No ejecuta operaciones de campo.</p>
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart LR
+    A(["gerente"]) --> B["Dashboard"]
+    B --> M0["0 · Rentabilidad por Campaña"]
+    B --> M1["1 · Aplic. Fitosanitarias"]
+    B --> M2["2 · Analisis y Campo (lectura)"]
+    B --> M3["3 · Mapas"]
+    B --> M4["4 · Inventario"]
+    B --> M5["5 · Planificacion"]
+    B --> M6["6 · Logistica"]
+    B --> M7["7 · Administracion"]
+</pre>
+  </div>
+
+  <h3>Franklin — Técnico Agrónomo</h3>
+  <p class="section-sub">El rol con más superficie: crea, ejecuta, asigna y administra el mapa.</p>
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart LR
+    A(["tecnico_agronomo"]) --> B["Dashboard"]
+    B --> M0["0 · Campañas y Siembras"]
+    B --> M1["1 · Aplic. Fitosanitarias"]
+    B --> M2["2 · Analisis y Campo"]
+    B --> M3["3 · Mapas"]
+    B --> M4["4 · Inventario"]
+    B --> M5["5 · Planificacion"]
+    B --> M6["6 · Logistica"]
+</pre>
+  </div>
+
+  <h3>Mayerly — Administrador</h3>
+  <p class="section-sub">Despacho, recepción, aprobación de devoluciones/descargos y cosecha.</p>
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart LR
+    A(["administrador"]) --> B["Dashboard"]
+    B --> M1["1 · Aplic. Fitosanitarias"]
+    B --> M2["2 · Analisis y Campo (lectura)"]
+    B --> M3["3 · Mapas"]
+    B --> M4["4 · Inventario"]
+    B --> M5["5 · Planificacion"]
+    B --> M6["6 · Logistica"]
+</pre>
+  </div>
+
+  <div class="role-pair">
+    <div>
+      <h3>Auxiliar Agrónomo — corregido</h3>
+      <p class="section-sub">
+        Antes veía 5 módulos que sus permisos no dejan usar. Menú liviano; el
+        trabajo real ocurre en la app móvil.
+      </p>
+      <div class="diagram-card">
+<pre class="mermaid">
+flowchart LR
+    A(["auxiliar_agronomo"]) --> B["Dashboard"]
+    B --> C["Mis Visitas Asignadas"]
+    B --> D["3 · Mapas"]
+    B --> E["5 · Planificacion"]
+    C -.-> F(["App movil"])
+</pre>
+      </div>
+    </div>
+    <div>
+      <h3>Contador</h3>
+      <p class="section-sub">Solo precios, valorización y reportes — no toca operación de campo.</p>
+      <div class="diagram-card">
+<pre class="mermaid">
+flowchart LR
+    A(["contador"]) --> B["Dashboard"]
+    B --> M4["4 · Inventario"]
+    B --> M7["7 · Administracion"]
+</pre>
+      </div>
+    </div>
+  </div>
+
+  <h3>Sysadmin</h3>
+  <p class="section-sub">El único con acceso a configuración y logs del sistema en sí.</p>
+  <div class="diagram-card">
+<pre class="mermaid">
+flowchart LR
+    A(["sysadmin"]) --> B["Dashboard"]
+    B --> M1["1 · Aplic. (lectura)"]
+    B --> M2["2 · Analisis y Campo"]
+    B --> M3["3 · Mapas"]
+    B --> M4["4 · Inventario"]
+    B --> M5["5 · Planificacion"]
+    B --> M7["7 · Administracion"]
+</pre>
+  </div>
+</section>
+
+<section id="movil">
+  <h2 class="section-title"><span class="n">10</span>Equivalencia con la app móvil</h2>
+  <p class="section-sub">
+    La app móvil no necesita reorganizarse — ya sigue esta misma lógica, porque se
+    construyó pensando en el mismo ciclo agronómico. Solo hay que mantener los mismos
+    nombres al hablarle al usuario en ambos lados.
+  </p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Pantalla móvil actual</th><th>Corresponde al módulo web</th></tr></thead>
+      <tbody>
+        <tr><td>Mis Tareas</td><td class="now">Análisis Fitosanitario y Campo → Mis Visitas Asignadas</td></tr>
+        <tr><td>Nueva Evaluación</td><td class="now">Análisis Fitosanitario y Campo → Evaluaciones Registradas (origen)</td></tr>
+        <tr><td>Mapa de Lotes + recorrido + huellas de análisis</td><td class="now">Mapas y Cartografía + Trazabilidad</td></tr>
+        <tr><td>Navegación (punto único / varios puntos)</td><td class="now">Análisis Fitosanitario y Campo → Mis Visitas Asignadas</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fases">
+  <h2 class="section-title"><span class="n">11</span>Fases sugeridas de crecimiento</h2>
+  <p class="section-sub">
+    Adaptando el roadmap típico de un AgroERP al punto real en que está LaSierra360 hoy
+    — algunas fases ya están más avanzadas de lo normal, otras ni empezaron.
+  </p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Fase</th><th>Qué incluye</th><th>Estado real en LaSierra360</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 — MVP</strong></td><td>Lotes, órdenes, inventario, costos básicos, dashboard</td><td class="now">Construido — falta conectar costos a la siembra</td></tr>
+        <tr><td><strong>2 — Operación agrícola</strong></td><td>Fitosanitario, órdenes de trabajo, trazabilidad GPS</td><td class="now">Muy avanzado — es el módulo más maduro del sistema</td></tr>
+        <tr><td><strong>3 — GIS</strong></td><td>Mapas, lotes, imágenes satelitales, ortofotos</td><td class="now">Avanzado — DXF, PDF georreferenciado, GeoTIFF, PNG y teselado ya funcionan</td></tr>
+        <tr><td><strong>—  Campañas y Siembras</strong></td><td>El eje central (sección 2 y 7)</td><td class="now">A medias — tablas y vistas en BD, cero interfaz. Prioridad inmediata</td></tr>
+        <tr><td><strong>4 — IoT</strong></td><td>Sensores, estaciones meteorológicas, ESP32/MQTT</td><td class="now">No iniciado</td></tr>
+        <tr><td><strong>5 — Inteligencia Artificial</strong></td><td>Predicción de rendimiento, alertas, recomendaciones</td><td class="now">No iniciado</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    El orden recomendado no es seguir la numeración original de fases, sino cerrar
+    primero <strong>Campañas y Siembras</strong> — porque sin eso, ni el módulo de
+    Costos ni el de Producción de las fases futuras tienen dónde "engancharse".
+  </p>
+</section>
+
+<section id="mejoras">
+  <h2 class="section-title"><span class="n">12</span>Mejoras recomendadas, priorizadas</h2>
+  <ul class="improve-list">
+    <li class="priority-alta">
+      <strong>Construir la interfaz de Campañas y Siembras <span class="priority-tag">Alta</span></strong>
+      Las tablas <code>campanias</code>, <code>siembras</code>, <code>costos_siembra</code>
+      y la vista <code>v_margen_por_siembra</code> ya existen en la base de datos
+      (migración 018) — falta el endpoint de API y las pantallas para crear una
+      campaña, registrar una siembra por lote, y un dashboard de rentabilidad por
+      hectárea para Ricardo. Es la mejora de mayor impacto de todo este informe.
+    </li>
+    <li class="priority-alta">
+      <strong>Corregir el menú del Auxiliar Agrónomo <span class="priority-tag">Alta</span></strong>
+      Quitar Órdenes de Aplicación, Notas de Salida, Devoluciones, Descargos e
+      Inventario de <code>navigation.js</code> (bloque <code>auxiliar_agronomo</code>) —
+      hoy muestran opciones que el backend rechaza.
+    </li>
+    <li class="priority-alta">
+      <strong>Eliminar los 5 roles de menú sin usuario real <span class="priority-tag">Alta</span></strong>
+      Borrar de <code>navigation.js</code> los bloques <code>tecnico</code>,
+      <code>encargado_agronomo</code>, <code>editor_mapa</code>, <code>comercial</code>
+      y <code>administrativa</code> — reduce el archivo y elimina el riesgo de
+      mantenerlos desactualizados sin que nadie lo note.
+    </li>
+    <li class="priority-media">
+      <strong>Unificar tildes y nombres repetidos <span class="priority-tag">Media</span></strong>
+      Aplicar la tabla de la sección 8 en los 6 roles reales — un solo texto por
+      concepto, sin variantes.
+    </li>
+    <li class="priority-media">
+      <strong>Agrupar OA / NS / DEV / DA bajo un mismo módulo padre <span class="priority-tag">Media</span></strong>
+      Reflejar en el sidebar la estructura de "Aplicaciones Fitosanitarias" de la
+      sección 7, en vez de 4 entradas de primer nivel independientes.
+    </li>
+    <li class="priority-media">
+      <strong>Unificar "Aprobaciones Pendientes" en una sola vista con pestañas <span class="priority-tag">Media</span></strong>
+      Hoy "Aprobar Devoluciones", "Aprobar Descargos" y "Órdenes Pendientes" son
+      3 entradas de menú separadas para el mismo tipo de acción (aprobar/rechazar
+      algo pendiente) — consolidar reduce el número de clics para Ricardo y Mayerly.
+    </li>
+  </ul>
+</section>
+
+<div class="foot-note">
+  Basado en <code>src/frontend/js/navigation.js</code> y
+  <code>src/backend/config/roles.js</code> tal como están hoy en el repositorio.
+  Documento de propuesta — ningún archivo de código fue modificado.
+</div>
+
+</div>
+
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  // useMaxWidth:false — sin esto, Mermaid encoge el diagrama completo para
+  // que quepa en el ancho de la pagina. Con diagramas anchos (Franklin y
+  // Mayerly, 6+ ramas), el texto quedaba ilegible. Ahora se dibuja a su
+  // tamano natural y el contenedor (.diagram-card, overflow-x:auto) deja
+  // hacer scroll horizontal en vez de achicarlo.
+  flowchart: { curve: 'linear', useMaxWidth: false },
+  themeVariables: {
+    primaryColor: '#e5f3e6',
+    primaryTextColor: '#16241a',
+    primaryBorderColor: '#2e7d32',
+    lineColor: '#2e7d32',
+    secondaryColor: '#eef3ec',
+    tertiaryColor: '#ffffff',
+    fontFamily: 'IBM Plex Sans, system-ui, sans-serif',
+    fontSize: '14px'
+  }
+});
+</script>
+</body>
+</html>
