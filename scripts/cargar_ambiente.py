@@ -18,14 +18,16 @@ import datetime, fcntl, hashlib, json, os, shutil, tarfile, tempfile, urllib.req
 from pathlib import Path
 config = CONFIG_PLACEHOLDER
 archive = Path(config['archive'])
-volume = Path('/var/lib/docker/volumes/lasierra360-rasters/_data/tiles')
+volume = Path(config['volume'])
 registry = volume/'registro.json'
 with archive.open('rb') as stream:
  assert hashlib.file_digest(stream, 'sha256').hexdigest() == config['sha256'], 'Transferencia incompleta'
 try:
+ volume.mkdir(parents=True, exist_ok=True)
  with (volume/'.registro.lock').open('a') as lock:
   fcntl.flock(lock, fcntl.LOCK_EX)
-  original = registry.read_bytes()
+  # Primera publicación en este volumen: aún no existe registro.json.
+  original = registry.read_bytes() if registry.exists() else b'[]'
   entries = json.loads(original)
   with tarfile.open(archive, 'r:gz') as tar, tempfile.TemporaryDirectory(prefix='.ambiente-', dir=volume) as staging:
    members = tar.getmembers()
@@ -58,7 +60,7 @@ try:
    (backup/'registro.json').write_bytes(original)
    os.replace(staging/name, volume/name)
    sample = max((volume/name).glob('*/*/*.png'), key=lambda p:p.stat().st_size)
-   with urllib.request.urlopen('http://127.0.0.1:3012/tiles/'+sample.relative_to(volume).as_posix(), timeout=20) as response:
+   with urllib.request.urlopen('http://127.0.0.1:'+str(config['puerto'])+'/tiles/'+sample.relative_to(volume).as_posix(), timeout=20) as response:
     assert response.read() == sample.read_bytes()
    entry['creado_en'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
    if entry.get('tema') == 'ortofoto':
@@ -68,7 +70,8 @@ try:
     entries.append(entry)
    pending = volume/('.registro-'+name+'.tmp')
    pending.write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding='utf-8')
-   assert registry.read_bytes() == original, 'El registro cambió; reintentar tras revisar'
+   actual = registry.read_bytes() if registry.exists() else b'[]'
+   assert actual == original, 'El registro cambió; reintentar tras revisar'
    os.replace(pending, registry)
    print(json.dumps(dict(resultado='publicado', capa=name, teselas=count, respaldo=str(backup)), ensure_ascii=False))
 finally:
@@ -104,9 +107,17 @@ def validar(carpeta, tema='mapa-de-ambientes'):
     return entry, tiles
 
 
+PROYECTOS = {
+    'lasierra360': dict(volume='/var/lib/docker/volumes/lasierra360-rasters/_data/tiles', puerto=3012),
+    'agroparamo':  dict(volume='/var/lib/docker/volumes/agroparamo_cartography/_data/tiles', puerto=3018),
+}
+
+
 def main(tema='mapa-de-ambientes'):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('carpeta', type=Path)
+    parser.add_argument('--proyecto', choices=sorted(PROYECTOS), default='lasierra360',
+                         help='A qué despliegue se publica: cada uno tiene su propio volumen Docker y puerto.')
     parser.add_argument('--servidor', default='root@76.13.233.243')
     parser.add_argument('--publicar', action='store_true', help='Transferir y registrar la capa validada.')
     parser.add_argument('--known-hosts', type=Path, help='Archivo de claves SSH de host verificadas, opcional.')
@@ -115,7 +126,8 @@ def main(tema='mapa-de-ambientes'):
         parser.error('Usa un servidor con formato usuario@host.')
     entry, tiles = validar(args.carpeta, tema)
     print(json.dumps(dict(capa=entry['nombre'], lote=entry['lote'], teselas=len(tiles),
-                         bytes=sum(p.stat().st_size for p in tiles), publicar=args.publicar), ensure_ascii=False), flush=True)
+                         bytes=sum(p.stat().st_size for p in tiles), publicar=args.publicar,
+                         proyecto=args.proyecto), ensure_ascii=False), flush=True)
     if not args.publicar:
         print('Validación local terminada. No se ha conectado al servidor ni publicado nada.')
         return
@@ -134,7 +146,9 @@ def main(tema='mapa-de-ambientes'):
         subprocess.run(['scp', *ssh_options, str(archive), args.servidor+':'+remote_path], check=True)
         with archive.open('rb') as stream:
             checksum = hashlib.file_digest(stream, 'sha256').hexdigest()
-        config = dict(archive=remote_path, sha256=checksum, entry=entry, count=len(tiles))
+        destino = PROYECTOS[args.proyecto]
+        config = dict(archive=remote_path, sha256=checksum, entry=entry, count=len(tiles),
+                      volume=destino['volume'], puerto=destino['puerto'])
         code = REMOTE.replace('CONFIG_PLACEHOLDER', repr(config))
         subprocess.run(['ssh', *ssh_options, args.servidor, 'python3 -'], input=code.encode('utf-8'), check=True)
 
