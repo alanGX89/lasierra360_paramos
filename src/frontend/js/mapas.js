@@ -860,19 +860,22 @@ window.MapasModule = (function() {
         if (!loteEstaOculto(loteIdReal)) formaOptimizada.addTo(mainLotesLayer);
         lotesArr.push(lote);
 
-        const safeBotonAnalisis = `
-            <div class="popup-container">
-                <div style="font-size:16px; font-weight:700; color:#1e293b; border-bottom: 2px solid #2e7d32; padding-bottom: 6px; margin-bottom: 8px;">${lote.nombre}</div>
-                <div style="font-size:11px; color:#64748b; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Panel Sentinel Hub</div>
-                <div class="ndvi-grid">
-                    <button class="btn-analisis-grid" onclick="window.MapasModule.dispararCentinela(${loteIdReal}, '${lote.nombre}', ${proyectoData.id}, 'NDVI', 'Salud Vegetal')"><i class="fas fa-leaf"></i> NDVI</button>
-                    <button class="btn-analisis-grid" onclick="window.MapasModule.dispararCentinela(${loteIdReal}, '${lote.nombre}', ${proyectoData.id}, 'NDMI', 'Humedad')"><i class="fas fa-tint"></i> NDMI</button>
-                    <button class="btn-analisis-grid" onclick="window.MapasModule.dispararCentinela(${loteIdReal}, '${lote.nombre}', ${proyectoData.id}, 'BSI', 'Suelo Desnudo')"><i class="fas fa-mountain"></i> BSI</button>
-                    <button class="btn-analisis-grid" onclick="window.MapasModule.dispararCentinela(${loteIdReal}, '${lote.nombre}', ${proyectoData.id}, 'TRUE_COLOR', 'RGB')"><i class="fas fa-satellite"></i> Real</button>
-                </div>
-            </div>`;
-
-        formaOptimizada.bindPopup(safeBotonAnalisis);
+        // Panel de análisis satelital (NDVI/NDMI/BSI/Real) al hacer click en el lote —
+        // no aplica en AgroParamo (perfil "mapas"), solo en LaSierra360.
+        if (!window.APP_DEPLOYMENT?.mapsOnly) {
+            const safeBotonAnalisis = `
+                <div class="popup-container">
+                    <div style="font-size:16px; font-weight:700; color:#1e293b; border-bottom: 2px solid #2e7d32; padding-bottom: 6px; margin-bottom: 8px;">${lote.nombre}</div>
+                    <div style="font-size:11px; color:#64748b; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Panel Sentinel Hub</div>
+                    <div class="ndvi-grid">
+                        <button class="btn-analisis-grid" onclick="window.MapasModule.dispararCentinela(${loteIdReal}, '${lote.nombre}', ${proyectoData.id}, 'NDVI', 'Salud Vegetal')"><i class="fas fa-leaf"></i> NDVI</button>
+                        <button class="btn-analisis-grid" onclick="window.MapasModule.dispararCentinela(${loteIdReal}, '${lote.nombre}', ${proyectoData.id}, 'NDMI', 'Humedad')"><i class="fas fa-tint"></i> NDMI</button>
+                        <button class="btn-analisis-grid" onclick="window.MapasModule.dispararCentinela(${loteIdReal}, '${lote.nombre}', ${proyectoData.id}, 'BSI', 'Suelo Desnudo')"><i class="fas fa-mountain"></i> BSI</button>
+                        <button class="btn-analisis-grid" onclick="window.MapasModule.dispararCentinela(${loteIdReal}, '${lote.nombre}', ${proyectoData.id}, 'TRUE_COLOR', 'RGB')"><i class="fas fa-satellite"></i> Real</button>
+                    </div>
+                </div>`;
+            formaOptimizada.bindPopup(safeBotonAnalisis);
+        }
         formaOptimizada.bindTooltip(lote.nombre, { direction: 'top' });
 
         // Hover Effect — solo resalta el borde (línea divisoria) en verde,

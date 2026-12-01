@@ -6,4 +6,5 @@ html[data-app-profile="mapas"] [data-seccion="mapas-cultivo-rgb"],
 html[data-app-profile="mapas"] [data-seccion="mapas-hidrografia"],
 html[data-app-profile="mapas"] [data-seccion="mapas-riesgos-inra"],
 html[data-app-profile="mapas"] [onclick*="activarModoOrden"],
-html[data-app-profile="mapas"] #panel-seleccion-oa { display: none !important; }
+html[data-app-profile="mapas"] #panel-seleccion-oa,
+html[data-app-profile="mapas"] .btn-ver { display: none !important; }
