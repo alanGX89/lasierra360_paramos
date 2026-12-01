@@ -1237,8 +1237,8 @@ window.MapasModule = (function() {
                     <button class="btn-mini btn-ver" title="Ver datos del lote" onclick="window.MapasModule.verDetalleLote(${l.id})">
                         <i class="fas fa-eye"></i>
                     </button>
-                    <button class="btn-mini btn-color" title="Editar color" onclick="window.MapasModule.abrirEditorColorLote(${l.id})">
-                        <i class="fas fa-palette"></i>
+                    <button class="btn-mini btn-color" title="Editar lote (nombre, ha, color)" onclick="window.MapasModule.abrirEditorColorLote(${l.id})">
+                        <i class="fas fa-pen"></i>
                     </button>
                     <button class="btn-mini btn-ocultar" title="${oculto ? 'Mostrar en el mapa' : 'Ocultar del mapa'}" onclick="window.MapasModule.toggleVisibilidadLote(${l.id})">
                         <i class="fas ${oculto ? 'fa-eye-slash' : 'fa-eye'}"></i>
@@ -1398,6 +1398,7 @@ window.MapasModule = (function() {
         const colorRelleno = lote.color_relleno || '#0f172a';
         const opacidadPct = Math.round((lote.opacidad !== undefined ? lote.opacidad : 0) * 100);
         const sinRelleno = opacidadPct === 0;
+        const haActual = lote.metadatos && lote.metadatos.area_ha != null ? lote.metadatos.area_ha : '';
 
         const modal = document.createElement('div');
         modal.id = 'modal-editar-color-lote';
@@ -1405,13 +1406,23 @@ window.MapasModule = (function() {
         modal.innerHTML = `
             <div style="background:#fff;border-radius:16px;width:100%;max-width:340px;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:Inter,Arial,sans-serif;overflow:hidden;">
                 <div style="background:linear-gradient(135deg,#5b21b6,#8b5cf6);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
-                    <div style="color:#fff;font-weight:700;font-size:.92rem;"><i class="fas fa-palette"></i> Color de "${lote.nombre}"</div>
+                    <div style="color:#fff;font-weight:700;font-size:.92rem;"><i class="fas fa-pen"></i> Editar lote</div>
                     <button onclick="document.getElementById('modal-editar-color-lote').remove()"
                         style="background:rgba(255,255,255,.15);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
                 <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
+                    <div>
+                        <label style="font-size:.76rem;font-weight:600;color:#475569;display:block;margin-bottom:5px;">Nombre del lote</label>
+                        <input type="text" id="editlote-nombre" value="${(lote.nombre || '').replace(/"/g, '&quot;')}" maxlength="120"
+                               style="width:100%;height:34px;border:1px solid #e2e8f0;border-radius:7px;padding:0 10px;font-size:.85rem;box-sizing:border-box;">
+                    </div>
+                    <div>
+                        <label style="font-size:.76rem;font-weight:600;color:#475569;display:block;margin-bottom:5px;">Hectáreas</label>
+                        <input type="number" id="editlote-ha" value="${haActual}" min="0" step="0.0001" placeholder="Sin calcular"
+                               style="width:100%;height:34px;border:1px solid #e2e8f0;border-radius:7px;padding:0 10px;font-size:.85rem;box-sizing:border-box;">
+                    </div>
                     <div>
                         <label style="font-size:.76rem;font-weight:600;color:#475569;display:block;margin-bottom:5px;">Color de borde</label>
                         <input type="color" id="editcolor-borde" value="${colorBorde}" style="width:100%;height:34px;border:1px solid #e2e8f0;border-radius:7px;cursor:pointer;">
@@ -1469,26 +1480,41 @@ window.MapasModule = (function() {
     }
 
     async function guardarColorLote(loteId) {
+        const lote = lotesArr.find(l => l.id === loteId);
+        if (!lote) return;
+        const nombre = document.getElementById('editlote-nombre')?.value.trim();
+        if (!nombre) {
+            if (window.showToast) window.showToast('El nombre del lote no puede quedar vacío', 'error');
+            return;
+        }
+        const haTexto = document.getElementById('editlote-ha')?.value;
+        const area_ha = haTexto !== '' && Number.isFinite(parseFloat(haTexto)) ? parseFloat(haTexto) : null;
         const sinRelleno = document.getElementById('editcolor-sin-relleno')?.checked;
         const color = document.getElementById('editcolor-borde')?.value;
         const color_relleno = document.getElementById('editcolor-relleno')?.value;
         const opacidad = sinRelleno ? 0 : parseInt(document.getElementById('editcolor-opacidad')?.value ?? 35, 10) / 100;
+        // Editar las ha a mano las marca como "oficiales" para que no se
+        // recalculen solas la próxima vez que se mueva un vértice (ver
+        // toggleEdicionVertices / metadatos.area_ha_fuente).
+        const metadatos = { ...(lote.metadatos || {}) };
+        if (area_ha !== null) { metadatos.area_ha = area_ha; metadatos.area_ha_fuente = 'manual'; }
         try {
             const res = await fetch(`/api/mapas/lotes/${loteId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ color, color_relleno, opacidad })
+                body: JSON.stringify({ nombre, color, color_relleno, opacidad, metadatos, area_ha })
             });
-            if (!res.ok) throw new Error('No se pudo guardar el color');
-            const lote = lotesArr.find(l => l.id === loteId);
-            if (lote) { lote.color = color; lote.color_relleno = color_relleno; lote.opacidad = opacidad; }
+            if (!res.ok) throw new Error('No se pudo guardar el lote');
+            lote.nombre = nombre;
+            lote.color = color; lote.color_relleno = color_relleno; lote.opacidad = opacidad;
+            lote.metadatos = metadatos;
             const capa = lotesLayerById.get(loteId);
             if (capa) capa.setStyle({ color, fillColor: color_relleno, fillOpacity: opacidad });
             cerrarEditorColorLote();
             actualizarHtmlVistaLotesEditor();
-            if (window.showToast) window.showToast('Color del lote actualizado', 'success');
+            if (window.showToast) window.showToast('Lote actualizado', 'success');
         } catch (e) {
-            if (window.showToast) window.showToast('Error al guardar color: ' + e.message, 'error');
+            if (window.showToast) window.showToast('Error al guardar el lote: ' + e.message, 'error');
         }
     }
 
