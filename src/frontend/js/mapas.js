@@ -344,16 +344,25 @@ window.MapasModule = (function() {
         window.renderizarCapasTeselas(map, data, id, tema, () => map === mapInstance);
     }
 
-    // Satélite con calles (por defecto) o Blanco (sin tiles, solo los lotes
-    // con su color propio) — igual que el selector de fondo de Monitoreo.
+    // Satélite con calles (por defecto), Sentinel-2 (resguardo para cuando Esri
+    // muestra "Map data not yet available" por falta de cobertura en zonas
+    // rurales) o Blanco (sin tiles, solo los lotes con su color propio) —
+    // igual que el selector de fondo de Monitoreo.
     function cambiarFondoMapa(id) {
         if (!mapInstance) return;
-        _mapaFondoId = (id === 'blanco') ? 'blanco' : 'sat';
+        _mapaFondoId = (id === 'blanco' || id === 'sentinel') ? id : 'sat';
         if (window._fitoGuardarPref) window._fitoGuardarPref('mapas_fondo', _mapaFondoId);
         if (_mapaBaseLayer) { mapInstance.removeLayer(_mapaBaseLayer); _mapaBaseLayer = null; }
         if (_mapaFondoId === 'sat') {
             _mapaBaseLayer = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
                 attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community', maxNativeZoom: 19, maxZoom: 21,
+            }).addTo(mapInstance).bringToBack();
+        } else if (_mapaFondoId === 'sentinel') {
+            // Mosaico libre de nubes, resolución ~10m (Sentinel-2) — sin huecos
+            // de cobertura, uso gratuito no comercial (ver atribución exigida).
+            _mapaBaseLayer = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg', {
+                attribution: 'Sentinel-2 cloudless &mdash; <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024)',
+                maxNativeZoom: 14, maxZoom: 21,
             }).addTo(mapInstance).bringToBack();
         }
         const contenedor = document.getElementById('map');

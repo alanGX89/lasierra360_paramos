@@ -93,7 +93,9 @@
             </div>
             <div class="panel-section-body">
                 <label><input type="radio" name="mapas-fondo" value="sat" checked onchange="window.MapasModule.cambiarFondoMapa(this.value)"> Satélite</label>
+                <label><input type="radio" name="mapas-fondo" value="sentinel" onchange="window.MapasModule.cambiarFondoMapa(this.value)"> Sentinel-2 (resguardo)</label>
                 <label><input type="radio" name="mapas-fondo" value="blanco" onchange="window.MapasModule.cambiarFondoMapa(this.value)"> Blanco</label>
+                <p class="mapas-capas-nota">Usa Sentinel-2 si el Satélite muestra "Map data not yet available" en zonas sin cobertura de alta resolución.</p>
             </div>
         </div>
 
