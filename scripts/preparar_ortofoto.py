@@ -20,6 +20,8 @@ def main(tema='ortofoto'):
     parser.add_argument('salida', type=Path)
     parser.add_argument('--lote')
     parser.add_argument('--bloque', help='Bloque de la imagen; por defecto se deduce del nombre del lote.')
+    parser.add_argument('--propiedad', default='Rio Verde')
+    parser.add_argument('--procesos', type=int, default=1, help='Procesos paralelos para gdal2tiles (por defecto 1).')
     args = parser.parse_args()
     if not args.origen.is_file() or args.origen.suffix.lower() not in ('.tif', '.tiff'):
         parser.error('Indica un TIFF existente.')
@@ -88,12 +90,12 @@ def main(tema='ortofoto'):
         projected = None
         print('3/3 Generando PNG XYZ 14-21 con transparencia...', flush=True)
         result = gdal2tiles.main(['gdal2tiles', '--xyz', '-z', '14-21', '-r', 'near' if tema == 'ndvi' else 'average',
-                                 '-w', 'none', '--processes=1',
+                                 '-w', 'none', f'--processes={args.procesos}',
                                  str(projected_path), str(args.salida/name)])
         if result not in (None, 0):
             raise RuntimeError(f'gdal2tiles terminó con código {result}')
     entry = dict(nombre=name, titulo=lote, tema=tema, lote=lote,
-                 propiedad='Rio Verde', bloque=bloque, archivo_origen=args.origen.name,
+                 propiedad=args.propiedad, bloque=bloque, archivo_origen=args.origen.name,
                  url=f'/tiles/{name}/{{z}}/{{x}}/{{y}}.png', bounds=bounds,
                  minZoom=14, maxZoom=21, seleccionable=True, visiblePorDefecto=False,
                  opacidad=1)
