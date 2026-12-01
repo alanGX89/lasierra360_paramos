@@ -679,7 +679,7 @@ function renderSidebar() {
         <div class="sidebar-header">
             <img src="/public/assets/images/lasierra360-icono.png" alt="LaSierra360" class="sidebar-logo" onerror="this.style.display='none'">
             <div class="sidebar-brand">
-                <h1>${window.APP_DEPLOYMENT?.mapsOnly ? 'Agro<b>Paramo</b>' : 'LaSierra<b>360</b>'}</h1>
+                <h1>LaSierra<b>360</b></h1>
                 <span>${window.APP_DEPLOYMENT?.mapsOnly ? 'Mapas de Lotes' : 'Sistema ERP Agrícola'}</span>
             </div>
         </div>
